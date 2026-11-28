@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Python Helper - Python part."""
 import io
+import logging
 
 from gi.repository import GLib, Gdk, Gio, Graphs
 
 import gio_pyio
 
-from graphs import ast, curve_fitting, operations
+from graphs import ast, curve_fitting, operations, project
 from graphs.canvas.canvas import Canvas
 from graphs.canvas.figure import Figure
 from graphs.window import PythonWindow
@@ -24,8 +25,10 @@ _REQUESTS = (
     "curve-fit",
     "export-figure",
     "has-singularities",
+    "load-project",
     "perform-operation",
     "python-method",
+    "save-project",
     "simplify-expression",
 )
 
@@ -162,6 +165,19 @@ class PythonHelper(Graphs.PythonHelper):
         return singularities(ast.sympify_item(item), x, domain)
 
     @staticmethod
+    def _on_load_project_request(
+        self,
+        file: Gio.File,
+        flags: Graphs.ProjectParseFlags,
+    ) -> Graphs.Project:
+        try:
+            return project.read_project_file(file, flags)
+        except project.ProjectParseError as error:
+            if error.log:
+                logging.exception(error)
+            self.props.load_project_error = error.message
+
+    @staticmethod
     def _on_perform_operation_request(
         self,
         window: Graphs.Window,
@@ -172,6 +188,14 @@ class PythonHelper(Graphs.PythonHelper):
     @staticmethod
     def _on_python_method_request(self, obj, method: str) -> None:
         getattr(obj, method)()
+
+    @staticmethod
+    def _on_save_project_request(
+        self,
+        file: Gio.File,
+        p: Graphs.Project,
+    ) -> None:
+        project.save_project(file, p)
 
     @staticmethod
     def _on_simplify_expression_request(self, expression: str) -> str:

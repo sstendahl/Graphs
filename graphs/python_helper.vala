@@ -38,6 +38,24 @@ namespace Graphs {
             return instance.has_singularities_request.emit (item, xstart, xstop);
         }
 
+        public signal Project load_project_request (File file, ProjectParseFlags flags);
+        public string load_project_error { private get; public set; }
+        public static Project load_project (File file, ProjectParseFlags flags = NONE) throws ProjectParseError {
+            var project = instance.load_project_request (file, flags);
+            if (project == null) {
+                var error = instance.load_project_error;
+                switch (error) {
+                    case "LEGACY_MIGRATION_DISALLOWED":
+                        throw new ProjectParseError.LEGACY_MIGRATION_DISALLOWED (_("Importing Legacy Projects is disallowed."));
+                    case "BETA_DISALLOWED":
+                        throw new ProjectParseError.BETA_DISALLOWED (_("Importing Beta Projects is disallowed."));
+                    default:
+                        throw new ProjectParseError.INVALID_PROJECT (error);
+                }
+            }
+            return project;
+        }
+
         protected signal void perform_operation_request (Window window, string name);
         public static void perform_operation (Window window, string name) {
             instance.perform_operation_request.emit (window, name);
@@ -48,12 +66,21 @@ namespace Graphs {
             instance.python_method_request.emit (object, method);
         }
 
+        public signal void save_project_request (File file, Project project);
+        public static void save_project (File file, Project project) {
+            instance.save_project_request.emit (file, project);
+        }
+
         protected signal string simplify_expression_request (Ast input);
         public static Ast simplify_expression (Ast input) throws MathError {
             string? simplified = instance.simplify_expression_request.emit (input);
             if (simplified == null) throw new MathError.DOMAIN ("unsupported expression");
             return expression_to_ast (simplified);
         }
+    }
+
+    public unowned string get_version () {
+        return Config.VERSION;
     }
 
     public unowned string python_data_linestyle_to_style (DataLinestyle linestyle) {

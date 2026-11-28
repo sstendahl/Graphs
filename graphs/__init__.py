@@ -13,7 +13,7 @@ def startup(debug: bool, localedir: str, gettext_package: str) -> None:
     from gi.repository import Graphs
 
     from graphs.canvas import scales
-    from graphs.file_import.parsers import project, xrdml
+    from graphs.file_import.parsers import xrdml
     from graphs.python_helper import PythonHelper
     from graphs.styles import StyleManager
 
@@ -46,7 +46,7 @@ def startup(debug: bool, localedir: str, gettext_package: str) -> None:
 
     parsers = [
         Graphs.ColumnsParser.new(),
-        project.ProjectParser(),
+        Graphs.ProjectParser.new(),
         Graphs.SqlParser.new(),
         Graphs.SpreadsheetParser.new(),
         xrdml.XrdmlParser(),
