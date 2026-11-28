@@ -414,6 +414,7 @@ def read_project_file(
 
 class ProjectSerializor:
     """Serialize the project."""
+
     def __init__(
         self,
         project: Graphs.Project,

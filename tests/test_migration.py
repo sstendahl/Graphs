@@ -7,8 +7,8 @@ import os
 from gi.repository import Gio, Graphs
 
 from graphs.project import (
-    ProjectMigrator,
     ProjectDeserializor,
+    ProjectMigrator,
     read_project_file,
 )
 
