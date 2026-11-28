@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-11-25 10:44+0000\n"
-"PO-Revision-Date: 2026-11-25 19:52+0200\n"
+"POT-Creation-Date: 2026-11-28 15:30+0000\n"
+"PO-Revision-Date: 2026-11-28 22:44+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -511,6 +511,60 @@ msgstr "Один стовпчик"
 msgid "X Value Equation"
 msgstr "Рівняння для значень X"
 
+#: data/ui/import/xrdml/main-group.blp:6
+msgid "Scans"
+msgstr "Скановані зображення"
+
+#: data/ui/import/xrdml/main-group.blp:14
+msgctxt "select scans"
+msgid "All"
+msgstr "Усі"
+
+#: data/ui/import/xrdml/main-group.blp:15
+#| msgctxt "shortcut window"
+#| msgid "Select All"
+msgid "Select All Scans"
+msgstr "Позначити всі скановані зображення"
+
+#: data/ui/import/xrdml/main-group.blp:24
+#| msgctxt "linestyle"
+#| msgid "None"
+msgctxt "select scans"
+msgid "None"
+msgstr "Немає"
+
+#: data/ui/import/xrdml/main-group.blp:25
+#| msgctxt "shortcut window"
+#| msgid "Select None"
+msgid "Select No Scans"
+msgstr "Зняти позначення сканованих зображень"
+
+#: data/ui/import/xrdml/main-group.blp:36
+#| msgid "X Axis"
+msgid "X-Axis"
+msgstr "Вісь X"
+
+#: data/ui/import/xrdml/main-group.blp:40
+msgid "Scan Angle"
+msgstr "Кут сканування"
+
+#: data/ui/import/xrdml/main-group.blp:41
+msgid "q (Reciprocal Space)"
+msgstr "q (обернений простір)"
+
+#: data/ui/import/xrdml/main-group.blp:47
+#| msgid "Intensity (cps)"
+msgid "Intensity"
+msgstr "Інтенсивність"
+
+#: data/ui/import/xrdml/main-group.blp:51
+msgid "Counts per Second"
+msgstr "Вимірювань за секунду"
+
+#: data/ui/import/xrdml/main-group.blp:52
+msgid "Counts"
+msgstr "Вимірювання"
+
 #: data/ui/import/dialog.blp:21
 msgid "Import Parameters"
 msgstr "Параметри імпортування"
@@ -577,201 +631,289 @@ msgid "Right"
 msgstr "Праворуч"
 
 #: data/ui/sidebar/edit-item/data.blp:9
-msgid "Line and Markers"
-msgstr "Лінія і позначки"
+#: data/ui/sidebar/figure-settings/settings-page.blp:52
+msgid "Appearance"
+msgstr "Вигляд"
 
-#: data/ui/sidebar/edit-item/data.blp:12
+#: data/ui/sidebar/edit-item/data.blp:12 data/ui/style-editor/editor-box.blp:66
+#| msgid "Plot"
+msgid "Plot Type"
+msgstr "Тип графіка"
+
+#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+#| msgid "Line"
+msgctxt "plottype"
+msgid "Line"
+msgstr "Лінія"
+
+#: data/ui/sidebar/edit-item/data.blp:18 data/ui/style-editor/editor-box.blp:72
+msgctxt "plottype"
+msgid "Stairs"
+msgstr "Сходи"
+
+#: data/ui/sidebar/edit-item/data.blp:19 data/ui/style-editor/editor-box.blp:73
+msgctxt "plottype"
+msgid "Bars"
+msgstr "Стовпчики"
+
+#: data/ui/sidebar/edit-item/data.blp:20 data/ui/style-editor/editor-box.blp:74
+msgctxt "plottype"
+msgid "Stems"
+msgstr "Стовбурова діаграма"
+
+#: data/ui/sidebar/edit-item/data.blp:26
+#| msgid "Legend Position"
+msgid "Step Position"
+msgstr "Розташування сходинки"
+
+#: data/ui/sidebar/edit-item/data.blp:31 data/ui/style-editor/editor-box.blp:85
+#| msgctxt "markerstyle"
+#| msgid "Point"
+msgctxt "stepposition"
+msgid "At Point"
+msgstr "У точці"
+
+#: data/ui/sidebar/edit-item/data.blp:32 data/ui/style-editor/editor-box.blp:86
+msgctxt "stepposition"
+msgid "Halfway"
+msgstr "На пів дороги"
+
+#: data/ui/sidebar/edit-item/data.blp:33 data/ui/style-editor/editor-box.blp:87
+msgctxt "stepposition"
+msgid "At Next Point"
+msgstr "На наступній точці"
+
+#: data/ui/sidebar/edit-item/data.blp:39 data/ui/style-editor/editor-box.blp:93
+#| msgid "Grid Width"
+msgid "Bar Width"
+msgstr "Ширина стовпчика"
+
+#: data/ui/sidebar/edit-item/data.blp:55
+msgid "Bar Alignment"
+msgstr "Вирівнювання стовпчиків"
+
+#: data/ui/sidebar/edit-item/data.blp:60
+#| msgid "Center"
+msgctxt "baralign"
+msgid "Center"
+msgstr "Центр"
+
+#: data/ui/sidebar/edit-item/data.blp:61
+#| msgid "Left"
+msgctxt "baralign"
+msgid "Left Edge"
+msgstr "Лівий край"
+
+#: data/ui/sidebar/edit-item/data.blp:62
+#| msgid "Right"
+msgctxt "baralign"
+msgid "Right Edge"
+msgstr "Правий край"
+
+#: data/ui/sidebar/edit-item/data.blp:68
+#| msgid "Line Width"
+msgid "Edge Width"
+msgstr "Ширина краю"
+
+#: data/ui/sidebar/edit-item/data.blp:84
+#| msgid "Add Color"
+msgid "Edge Color"
+msgstr "Колір краю"
+
+#: data/ui/sidebar/edit-item/data.blp:90
 #: data/ui/sidebar/edit-item/equation.blp:14
-#: data/ui/style-editor/editor-box.blp:66
+#: data/ui/style-editor/editor-box.blp:114
 msgid "Linestyle"
 msgstr "Стиль лінії"
 
-#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/style-editor/editor-box.blp:119
 msgctxt "linestyle"
 msgid "None"
 msgstr "Немає"
 
-#: data/ui/sidebar/edit-item/data.blp:18
+#: data/ui/sidebar/edit-item/data.blp:96
 #: data/ui/sidebar/edit-item/equation.blp:18
-#: data/ui/style-editor/editor-box.blp:72
+#: data/ui/style-editor/editor-box.blp:120
 msgctxt "linestyle"
 msgid "Solid"
 msgstr "Суцільна"
 
-#: data/ui/sidebar/edit-item/data.blp:19
+#: data/ui/sidebar/edit-item/data.blp:97
 #: data/ui/sidebar/edit-item/equation.blp:19
-#: data/ui/style-editor/editor-box.blp:73
+#: data/ui/style-editor/editor-box.blp:121
 msgctxt "linestyle"
 msgid "Dotted"
 msgstr "Пунктирна"
 
-#: data/ui/sidebar/edit-item/data.blp:20
+#: data/ui/sidebar/edit-item/data.blp:98
 #: data/ui/sidebar/edit-item/equation.blp:20
-#: data/ui/style-editor/editor-box.blp:74
+#: data/ui/style-editor/editor-box.blp:122
 msgctxt "linestyle"
 msgid "Dashed"
 msgstr "Штрихова"
 
-#: data/ui/sidebar/edit-item/data.blp:21
+#: data/ui/sidebar/edit-item/data.blp:99
 #: data/ui/sidebar/edit-item/equation.blp:21
-#: data/ui/style-editor/editor-box.blp:75
+#: data/ui/style-editor/editor-box.blp:123
 msgctxt "linestyle"
 msgid "Dashdot"
 msgstr "Штрих-пунктирна"
 
-#: data/ui/sidebar/edit-item/data.blp:27
+#: data/ui/sidebar/edit-item/data.blp:105
 #: data/ui/sidebar/edit-item/equation.blp:27
 msgid "Linewidth"
 msgstr "Товщина лінії"
 
-#: data/ui/sidebar/edit-item/data.blp:42 data/ui/style-editor/editor-box.blp:99
+#: data/ui/sidebar/edit-item/data.blp:120
+#: data/ui/style-editor/editor-box.blp:147
 msgid "Markers"
 msgstr "Позначки"
 
-#: data/ui/sidebar/edit-item/data.blp:47
-#: data/ui/style-editor/editor-box.blp:104
+#: data/ui/sidebar/edit-item/data.blp:125
+#: data/ui/style-editor/editor-box.blp:152
 msgctxt "markerstyle"
 msgid "None"
 msgstr "Немає"
 
-#: data/ui/sidebar/edit-item/data.blp:48
-#: data/ui/style-editor/editor-box.blp:105
+#: data/ui/sidebar/edit-item/data.blp:126
+#: data/ui/style-editor/editor-box.blp:153
 msgctxt "markerstyle"
 msgid "Point"
 msgstr "Крапка"
 
-#: data/ui/sidebar/edit-item/data.blp:49
-#: data/ui/style-editor/editor-box.blp:106
+#: data/ui/sidebar/edit-item/data.blp:127
+#: data/ui/style-editor/editor-box.blp:154
 msgctxt "markerstyle"
 msgid "Pixel"
 msgstr "Піксель"
 
-#: data/ui/sidebar/edit-item/data.blp:50
-#: data/ui/style-editor/editor-box.blp:107
+#: data/ui/sidebar/edit-item/data.blp:128
+#: data/ui/style-editor/editor-box.blp:155
 msgctxt "markerstyle"
 msgid "Circle"
 msgstr "Коло"
 
-#: data/ui/sidebar/edit-item/data.blp:51
-#: data/ui/style-editor/editor-box.blp:108
+#: data/ui/sidebar/edit-item/data.blp:129
+#: data/ui/style-editor/editor-box.blp:156
 msgctxt "markerstyle"
 msgid "Triangle Down"
 msgstr "Трикутник вниз"
 
-#: data/ui/sidebar/edit-item/data.blp:52
-#: data/ui/style-editor/editor-box.blp:109
+#: data/ui/sidebar/edit-item/data.blp:130
+#: data/ui/style-editor/editor-box.blp:157
 msgctxt "markerstyle"
 msgid "Triangle Up"
 msgstr "Трикутник вгору"
 
-#: data/ui/sidebar/edit-item/data.blp:53
-#: data/ui/style-editor/editor-box.blp:110
+#: data/ui/sidebar/edit-item/data.blp:131
+#: data/ui/style-editor/editor-box.blp:158
 msgctxt "markerstyle"
 msgid "Triangle Left"
 msgstr "Трикутник ліворуч"
 
-#: data/ui/sidebar/edit-item/data.blp:54
-#: data/ui/style-editor/editor-box.blp:111
+#: data/ui/sidebar/edit-item/data.blp:132
+#: data/ui/style-editor/editor-box.blp:159
 msgctxt "markerstyle"
 msgid "Triangle Right"
 msgstr "Трикутник праворуч"
 
-#: data/ui/sidebar/edit-item/data.blp:55
-#: data/ui/style-editor/editor-box.blp:112
+#: data/ui/sidebar/edit-item/data.blp:133
+#: data/ui/style-editor/editor-box.blp:160
 msgctxt "markerstyle"
 msgid "Octagon"
 msgstr "Восьмикутник"
 
-#: data/ui/sidebar/edit-item/data.blp:56
-#: data/ui/style-editor/editor-box.blp:113
+#: data/ui/sidebar/edit-item/data.blp:134
+#: data/ui/style-editor/editor-box.blp:161
 msgctxt "markerstyle"
 msgid "Square"
 msgstr "Квадрат"
 
-#: data/ui/sidebar/edit-item/data.blp:57
-#: data/ui/style-editor/editor-box.blp:114
+#: data/ui/sidebar/edit-item/data.blp:135
+#: data/ui/style-editor/editor-box.blp:162
 msgctxt "markerstyle"
 msgid "Pentagon"
 msgstr "П'ятикутник"
 
-#: data/ui/sidebar/edit-item/data.blp:58
-#: data/ui/style-editor/editor-box.blp:115
+#: data/ui/sidebar/edit-item/data.blp:136
+#: data/ui/style-editor/editor-box.blp:163
 msgctxt "markerstyle"
 msgid "Star"
 msgstr "Зірка"
 
-#: data/ui/sidebar/edit-item/data.blp:59
-#: data/ui/style-editor/editor-box.blp:116
+#: data/ui/sidebar/edit-item/data.blp:137
+#: data/ui/style-editor/editor-box.blp:164
 msgctxt "markerstyle"
 msgid "Hexagon 1"
 msgstr "Шестикутник 1"
 
-#: data/ui/sidebar/edit-item/data.blp:60
-#: data/ui/style-editor/editor-box.blp:117
+#: data/ui/sidebar/edit-item/data.blp:138
+#: data/ui/style-editor/editor-box.blp:165
 msgctxt "markerstyle"
 msgid "Hexagon 2"
 msgstr "Шестикутник 2"
 
-#: data/ui/sidebar/edit-item/data.blp:61
-#: data/ui/style-editor/editor-box.blp:118
+#: data/ui/sidebar/edit-item/data.blp:139
+#: data/ui/style-editor/editor-box.blp:166
 msgctxt "markerstyle"
 msgid "Plus"
 msgstr "Плюс"
 
-#: data/ui/sidebar/edit-item/data.blp:62
-#: data/ui/style-editor/editor-box.blp:119
+#: data/ui/sidebar/edit-item/data.blp:140
+#: data/ui/style-editor/editor-box.blp:167
 msgctxt "markerstyle"
 msgid "X"
 msgstr "X"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:64
-#: data/ui/style-editor/editor-box.blp:121
+#: data/ui/sidebar/edit-item/data.blp:142
+#: data/ui/style-editor/editor-box.blp:169
 msgctxt "markerstyle"
 msgid "Diamond"
 msgstr "Ромб"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:66
-#: data/ui/style-editor/editor-box.blp:123
+#: data/ui/sidebar/edit-item/data.blp:144
+#: data/ui/style-editor/editor-box.blp:171
 msgctxt "markerstyle"
 msgid "Thin Diamond"
 msgstr "Тонкий ромб"
 
-#: data/ui/sidebar/edit-item/data.blp:67
-#: data/ui/style-editor/editor-box.blp:124
+#: data/ui/sidebar/edit-item/data.blp:145
+#: data/ui/style-editor/editor-box.blp:172
 msgctxt "markerstyle"
 msgid "Vertical Line"
 msgstr "Вертикальна лінія"
 
-#: data/ui/sidebar/edit-item/data.blp:68
-#: data/ui/style-editor/editor-box.blp:125
+#: data/ui/sidebar/edit-item/data.blp:146
+#: data/ui/style-editor/editor-box.blp:173
 msgctxt "markerstyle"
 msgid "Horizontal Line"
 msgstr "Горизонтальна лінія"
 
-#: data/ui/sidebar/edit-item/data.blp:69
-#: data/ui/style-editor/editor-box.blp:126
+#: data/ui/sidebar/edit-item/data.blp:147
+#: data/ui/style-editor/editor-box.blp:174
 msgctxt "markerstyle"
 msgid "Filled Plus"
 msgstr "Заповнений плюс"
 
-#: data/ui/sidebar/edit-item/data.blp:70
-#: data/ui/style-editor/editor-box.blp:127
+#: data/ui/sidebar/edit-item/data.blp:148
+#: data/ui/style-editor/editor-box.blp:175
 msgctxt "markerstyle"
 msgid "Filled X"
 msgstr "Заповнений X"
 
-#: data/ui/sidebar/edit-item/data.blp:76
-#: data/ui/style-editor/editor-box.blp:133
+#: data/ui/sidebar/edit-item/data.blp:154
+#: data/ui/style-editor/editor-box.blp:181
 msgid "Marker Size"
 msgstr "Розмір позначки"
 
-#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/sidebar/edit-item/data.blp:173
 msgid "Reduce Detail"
 msgstr "Зменшити деталізацію"
 
-#: data/ui/sidebar/edit-item/data.blp:96
+#: data/ui/sidebar/edit-item/data.blp:174
 msgid "Draw fewer data points to improve performance"
 msgstr "Малювати менше точок даних для удосконалення швидкодії"
 
@@ -790,7 +932,7 @@ msgid "Simplify"
 msgstr "Спростити"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:9
-#: data/ui/style-editor/editor-box.blp:152
+#: data/ui/style-editor/editor-box.blp:200
 msgid "Error Bars"
 msgstr "Позначки похибок"
 
@@ -803,7 +945,7 @@ msgid "Show Vertical"
 msgstr "Показувати вертикально"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:22
-#: data/ui/style-editor/editor-box.blp:203
+#: data/ui/style-editor/editor-box.blp:251
 msgid "Draw Above Data"
 msgstr "Малювати над даними"
 
@@ -812,17 +954,17 @@ msgid "Color"
 msgstr "Колір"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:30
-#: data/ui/style-editor/editor-box.blp:155
+#: data/ui/style-editor/editor-box.blp:203
 msgid "Cap Length"
 msgstr "Довжина кінчика"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:44
-#: data/ui/style-editor/editor-box.blp:171
+#: data/ui/style-editor/editor-box.blp:219
 msgid "Cap Thickness"
 msgstr "Товщина кінчика"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:58
-#: data/ui/style-editor/editor-box.blp:187
+#: data/ui/style-editor/editor-box.blp:235
 msgid "Line Width"
 msgstr "Товщина лінії"
 
@@ -934,10 +1076,6 @@ msgstr "Ліва вісь Y"
 #: data/ui/sidebar/figure-settings/settings-page.blp:48
 msgid "Right Y Axis"
 msgstr "Права вісь Y"
-
-#: data/ui/sidebar/figure-settings/settings-page.blp:52
-msgid "Appearance"
-msgstr "Вигляд"
 
 #: data/ui/sidebar/figure-settings/settings-page.blp:55
 msgid "Show Legend"
@@ -1284,170 +1422,180 @@ msgid "Label size in relation to text size"
 msgstr "Розмір мітки відносно розміру тексту"
 
 #: data/ui/style-editor/editor-box.blp:63
+#| msgid "Dataset"
+msgid "Datasets"
+msgstr "Набори даних"
+
+#: data/ui/style-editor/editor-box.blp:80
+#| msgid "Name and Position"
+msgid "Stair Step Position"
+msgstr "Розташування сходинки сходів"
+
+#: data/ui/style-editor/editor-box.blp:111
 msgid "Lines"
 msgstr "Лінії"
 
-#: data/ui/style-editor/editor-box.blp:81
+#: data/ui/style-editor/editor-box.blp:129
 msgid "Line width"
 msgstr "Товщина лінії"
 
-#: data/ui/style-editor/editor-box.blp:209
+#: data/ui/style-editor/editor-box.blp:257
 msgid "Axes"
 msgstr "Вісі"
 
-#: data/ui/style-editor/editor-box.blp:212
+#: data/ui/style-editor/editor-box.blp:260
 msgid "Axis Width"
 msgstr "Товщина вісі"
 
-#: data/ui/style-editor/editor-box.blp:227
+#: data/ui/style-editor/editor-box.blp:275
 msgid "Draw Frame"
 msgstr "Рамка креслення"
 
-#: data/ui/style-editor/editor-box.blp:233
+#: data/ui/style-editor/editor-box.blp:281
 msgid "Ticks"
 msgstr "Позначки"
 
-#: data/ui/style-editor/editor-box.blp:236
+#: data/ui/style-editor/editor-box.blp:284
 msgid "Tick Directions"
 msgstr "Напрямки поділок"
 
-#: data/ui/style-editor/editor-box.blp:241
+#: data/ui/style-editor/editor-box.blp:289
 msgid "Inwards"
 msgstr "Всередину"
 
-#: data/ui/style-editor/editor-box.blp:242
+#: data/ui/style-editor/editor-box.blp:290
 msgid "Outwards"
 msgstr "Назовні"
 
-#: data/ui/style-editor/editor-box.blp:248
+#: data/ui/style-editor/editor-box.blp:296
 msgid "Minor Ticks"
 msgstr "Допоміжні позначки"
 
-#: data/ui/style-editor/editor-box.blp:253
+#: data/ui/style-editor/editor-box.blp:301
 msgid "Major Tick Width"
 msgstr "Товщина основних поділок"
 
-#: data/ui/style-editor/editor-box.blp:269
+#: data/ui/style-editor/editor-box.blp:317
 msgid "Minor Tick Width"
 msgstr "Товщина додаткових поділок"
 
-#: data/ui/style-editor/editor-box.blp:286
+#: data/ui/style-editor/editor-box.blp:334
 msgid "Major Tick Length"
 msgstr "Довжина основних поділок"
 
-#: data/ui/style-editor/editor-box.blp:302
+#: data/ui/style-editor/editor-box.blp:350
 msgid "Minor Tick Length"
 msgstr "Довжина додаткових поділок"
 
-#: data/ui/style-editor/editor-box.blp:319
+#: data/ui/style-editor/editor-box.blp:367
 msgid "Show Tick Labels on all Axes"
 msgstr "Показувати мітки поділок на усіх вісях"
 
-#: data/ui/style-editor/editor-box.blp:324
+#: data/ui/style-editor/editor-box.blp:372
 msgid "Ticks on Bottom Axis"
 msgstr "Поділки на нижній вісі"
 
-#: data/ui/style-editor/editor-box.blp:329
+#: data/ui/style-editor/editor-box.blp:377
 msgid "Ticks on Left Axis"
 msgstr "Поділки на лівій вісі"
 
-#: data/ui/style-editor/editor-box.blp:334
+#: data/ui/style-editor/editor-box.blp:382
 msgid "Ticks on Right Axis"
 msgstr "Поділки на правій вісі"
 
-#: data/ui/style-editor/editor-box.blp:339
+#: data/ui/style-editor/editor-box.blp:387
 msgid "Ticks on Top Axis"
 msgstr "Поділки на верхній вісі"
 
-#: data/ui/style-editor/editor-box.blp:345
+#: data/ui/style-editor/editor-box.blp:393
 msgid "Grid"
 msgstr "Ґратка"
 
-#: data/ui/style-editor/editor-box.blp:348
+#: data/ui/style-editor/editor-box.blp:396
 msgid "Show Grid"
 msgstr "Показати ґратку"
 
-#: data/ui/style-editor/editor-box.blp:353
+#: data/ui/style-editor/editor-box.blp:401
 msgid "Grid Width"
 msgstr "Товщина ґратки"
 
-#: data/ui/style-editor/editor-box.blp:370
+#: data/ui/style-editor/editor-box.blp:418
 msgid "Grid Opacity"
 msgstr "Непрозорість ґратки"
 
-#: data/ui/style-editor/editor-box.blp:388
+#: data/ui/style-editor/editor-box.blp:436
 msgid "Padding"
 msgstr "Фаска"
 
-#: data/ui/style-editor/editor-box.blp:389
+#: data/ui/style-editor/editor-box.blp:437
 msgid "Padding for different parts of the figure"
 msgstr "Інтервал між різними частинами рисунка"
 
-#: data/ui/style-editor/editor-box.blp:392
+#: data/ui/style-editor/editor-box.blp:440
 msgid "Value Padding"
 msgstr "Інтервал значень"
 
-#: data/ui/style-editor/editor-box.blp:393
+#: data/ui/style-editor/editor-box.blp:441
 msgid "Padding between axes and values"
 msgstr "Інтервал між осями і значеннями"
 
-#: data/ui/style-editor/editor-box.blp:409
+#: data/ui/style-editor/editor-box.blp:457
 msgid "Label Padding"
 msgstr "Інтервал міток"
 
-#: data/ui/style-editor/editor-box.blp:410
+#: data/ui/style-editor/editor-box.blp:458
 msgid "Padding between axes and labels"
 msgstr "Інтервал між осями і мітками"
 
-#: data/ui/style-editor/editor-box.blp:426
+#: data/ui/style-editor/editor-box.blp:474
 msgid "Title Padding"
 msgstr "Інтервал заголовка"
 
-#: data/ui/style-editor/editor-box.blp:427
+#: data/ui/style-editor/editor-box.blp:475
 msgid "Padding between axes and the title"
 msgstr "Інтервал між осями та заголовком"
 
-#: data/ui/style-editor/editor-box.blp:444
+#: data/ui/style-editor/editor-box.blp:492
 msgid "Colors"
 msgstr "Кольори"
 
-#: data/ui/style-editor/editor-box.blp:448
+#: data/ui/style-editor/editor-box.blp:496
 msgid "Label text might be hard to read"
 msgstr "Текст мітки може бути складним для читання"
 
-#: data/ui/style-editor/editor-box.blp:460
+#: data/ui/style-editor/editor-box.blp:508
 msgid "Poor Contrast"
 msgstr "Погана контрастність"
 
-#: data/ui/style-editor/editor-box.blp:476
+#: data/ui/style-editor/editor-box.blp:524
 msgid "Text Color"
 msgstr "Колір тексту"
 
-#: data/ui/style-editor/editor-box.blp:488
+#: data/ui/style-editor/editor-box.blp:536
 msgid "Tick Color"
 msgstr "Колір поділок"
 
-#: data/ui/style-editor/editor-box.blp:500
+#: data/ui/style-editor/editor-box.blp:548
 msgid "Axis Color"
 msgstr "Колір осей"
 
-#: data/ui/style-editor/editor-box.blp:512
+#: data/ui/style-editor/editor-box.blp:560
 msgid "Grid Color"
 msgstr "Колір сітки"
 
-#: data/ui/style-editor/editor-box.blp:524
+#: data/ui/style-editor/editor-box.blp:572
 msgid "Background Color"
 msgstr "Колір тла"
 
-#: data/ui/style-editor/editor-box.blp:536
+#: data/ui/style-editor/editor-box.blp:584
 msgid "Outline Color"
 msgstr "Колір контуру"
 
-#: data/ui/style-editor/editor-box.blp:544
+#: data/ui/style-editor/editor-box.blp:592
 msgid "Line Colors"
 msgstr "Кольори ліній"
 
-#: data/ui/style-editor/editor-box.blp:549
+#: data/ui/style-editor/editor-box.blp:597
 msgid "Error Bar Colors"
 msgstr "Кольори позначок похибок"
 
@@ -2083,6 +2231,7 @@ msgid "Spreadsheet"
 msgstr "Електронна таблиця"
 
 #: graphs/file_import/parsers/spreadsheet/reader.vala:13
+#: graphs/file_import/parsers/xrdml/reader.vala:15
 msgid "Failed to open File."
 msgstr "Не вдалося відкрити файл."
 
@@ -2107,23 +2256,55 @@ msgstr ""
 msgid "No data found in table column"
 msgstr "Не знайдено даних у стовпчику таблиці"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:24
+#: graphs/file_import/parsers/xrdml/main.vala:9
 msgctxt "import-mode"
 msgid "xrdml"
 msgstr "xrdml"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:25
+#: graphs/file_import/parsers/xrdml/main.vala:10
 msgctxt "file-filter"
 msgid "PANalytical XRDML"
 msgstr "XRDML PANalytical"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:69
+#: graphs/file_import/parsers/xrdml/reader.vala:21
+#: graphs/file_import/parsers/xrdml/reader.vala:375
+msgid "The file is not a valid XRDML file"
+msgstr "Цей файл не є коректним файлом XRDML"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/xrdml/reader.vala:117
+#| msgid "File {file}, does not contain name tag"
+msgid "The file does not contain any data points"
+msgstr "У файлі не міститься точок даних"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:148
+msgid "Intensity (cps)"
+msgstr "Інтенсивність (cps)"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:148
+#| msgid "Intensity (cps)"
+msgid "Intensity (counts)"
+msgstr "Інтенсивність (вимірювань)"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:160
+#: graphs/file_import/parsers/xrdml/reader.vala:168
+#| msgid "File {file}, does not contain name tag"
+msgid "The file does not contain any intensities"
+msgstr "У файлі не міститься значень інтенсивності"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:190
 msgid "No positions found for the scan axis"
 msgstr "Не знайдено позицій для вісі сканування"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:79
-msgid "Intensity (cps)"
-msgstr "Інтенсивність (cps)"
+#: graphs/file_import/parsers/xrdml/ui.vala:34
+#, c-format
+msgid "Scan %d"
+msgstr "Скан %d"
+
+#: graphs/file_import/parsers/xrdml/ui.vala:67
+#, c-format
+msgid "%d of %d selected"
+msgstr "Позначено %d з %d"
 
 #: graphs/file_import/parsers/xry/parser.vala:23
 msgctxt "import-mode"
@@ -2171,7 +2352,7 @@ msgctxt "file-filter"
 msgid "ASCII files"
 msgstr "файли ASCII"
 
-#: graphs/item/data_item.vala:179
+#: graphs/item/data_item.vala:228
 msgid "Dataset"
 msgstr "Набір даних"
 
@@ -2246,11 +2427,11 @@ msgstr "Ви справді хочете вилучити %s?"
 msgid "Graphs Style Editor — %s"
 msgstr "Редактор стилю графіка – %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:247
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
 msgid "X Label"
 msgstr "Мітка X"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:248
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
 msgid "Y Label"
 msgstr "Мітка Y"
 
@@ -2346,43 +2527,43 @@ msgstr ""
 "Похибка довірчої смуги: \n"
 "Коваріаційна матриця нестабільна."
 
-#: graphs/curve_fitting.vala:280
+#: graphs/curve_fitting.vala:283
 msgid "Residuals"
 msgstr "Лишки"
 
-#: graphs/curve_fitting.vala:383
+#: graphs/curve_fitting.vala:386
 msgid "Parameters"
 msgstr "Параметри"
 
-#: graphs/curve_fitting.vala:399
+#: graphs/curve_fitting.vala:402
 msgid "Statistics"
 msgstr "Статистика"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "RMSE"
 msgstr "КСКП"
 
-#: graphs/curve_fitting.vala:583
+#: graphs/curve_fitting.vala:586
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "Параметри апроксимації для %s"
 
-#: graphs/data.py:399
+#: graphs/data.py:175
 msgid "Failed to load project"
 msgstr "Не вдалося завантажити проєкт"
 
-#: graphs/data.vala:633
+#: graphs/data.vala:631
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr ""
 "Не вдалося обробити стиль %s — повертаємося до типового загальносистемного "
 "стилю"
 
-#: graphs/data.vala:1109
+#: graphs/data.vala:1292
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr ""
@@ -2469,23 +2650,23 @@ msgstr "У файлі проєкту не вистачає даних"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "Проєкт походить з нової несумісної версії «Графіків»"
 
-#: graphs/project.py:243 graphs/project.py:277 graphs/project.py:311
+#: graphs/project.py:244 graphs/project.py:284 graphs/project.py:318
 msgid "Invalid Item encountered."
 msgstr "Виявлено некоректний запис."
 
-#: graphs/project.py:334
+#: graphs/project.py:346
 msgid "Failed to do legacy migration"
 msgstr "Не вдалося перенести дані зі старої версії"
 
-#: graphs/project.py:336
+#: graphs/project.py:348
 msgid "Failed to parse project file"
 msgstr "Не вдалося обробити файл проєкту"
 
-#: graphs/project.py:342
+#: graphs/project.py:354
 msgid "Failed to migrate project"
 msgstr "Не вдалося перенести проєкт"
 
-#: graphs/project.py:348
+#: graphs/project.py:360
 msgid "Failed to validate project"
 msgstr "Не вдалося перевірити проєкт"
 
@@ -2497,27 +2678,27 @@ msgstr "Збережений проєкт"
 msgid "Project"
 msgstr "Проєкт"
 
-#: graphs/style_io.py:108
+#: graphs/style_io.py:111
 #, python-brace-format
 msgid "Missing colon in file {file}, line {line}"
 msgstr "Пропущено двокрапку у файлі {file}, рядок {line}"
 
-#: graphs/style_io.py:116
+#: graphs/style_io.py:119
 #, python-brace-format
 msgid "Non-style related parameter {param} in file {file}"
 msgstr "Непов'язаний із стилем параметр {param} у файлі {file}"
 
-#: graphs/style_io.py:119
+#: graphs/style_io.py:122
 #, python-brace-format
 msgid "Ignoring parameter {param} in file {file}"
 msgstr "Ігноруємо параметр {param} у файлі {file}"
 
-#: graphs/style_io.py:123
+#: graphs/style_io.py:126
 #, python-brace-format
 msgid "Duplicate key in file {file}, on line {line}"
 msgstr "Дублювання ключа у файлі {file}, рядок {line}"
 
-#: graphs/style_io.py:141
+#: graphs/style_io.py:144
 #, python-brace-format
 msgid ""
 "Bad value in file {file} on line {line}, custom parameter {key} is not "
@@ -2526,22 +2707,22 @@ msgstr ""
 "Помилкове значення у файлі {file}, рядок {line}, підтримки нетипового "
 "параметра {key} не передбачено"
 
-#: graphs/style_io.py:165
+#: graphs/style_io.py:168
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}"
 msgstr "Помилкове значення у файлі {file}, рядок {line}"
 
-#: graphs/style_io.py:170
+#: graphs/style_io.py:173
 #, python-brace-format
 msgid "Could not parse {filename}"
 msgstr "Не вдалося обробити {filename}"
 
-#: graphs/style_io.py:180
+#: graphs/style_io.py:183
 #, python-brace-format
 msgid "File {file}, does not contain name tag"
 msgstr "У файлі {file} не міститься теґу name"
 
-#: graphs/styles.vala:160
+#: graphs/styles.vala:163
 msgid "System"
 msgstr "Система"
 
@@ -2603,6 +2784,9 @@ msgstr[3] ""
 #: graphs/window.vala:531
 msgid "Open Location"
 msgstr "Відкрити адресу"
+
+#~ msgid "Line and Markers"
+#~ msgstr "Лінія і позначки"
 
 #~ msgid "Labels"
 #~ msgstr "Мітки"
