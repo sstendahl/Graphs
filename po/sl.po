@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-11-27 13:20+0000\n"
-"PO-Revision-Date: 2026-11-27 22:02+0100\n"
+"POT-Creation-Date: 2026-11-28 15:30+0000\n"
+"PO-Revision-Date: 2026-11-29 07:35+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -451,7 +451,6 @@ msgid "Scans"
 msgstr "Pregledi/Optična branja/Skeni"
 
 #: data/ui/import/xrdml/main-group.blp:14
-#, fuzzy
 msgctxt "select scans"
 msgid "All"
 msgstr "Vse"
@@ -464,9 +463,6 @@ msgid "Select All Scans"
 msgstr "Izbere vse"
 
 #: data/ui/import/xrdml/main-group.blp:24
-#, fuzzy
-#| msgctxt "linestyle"
-#| msgid "None"
 msgctxt "select scans"
 msgid "None"
 msgstr "Brez"
@@ -488,7 +484,6 @@ msgid "Scan Angle"
 msgstr "Kot optičnega branja"
 
 #: data/ui/import/xrdml/main-group.blp:41
-#, fuzzy
 msgid "q (Reciprocal Space)"
 msgstr "Q (recipročni prostor)"
 
@@ -570,168 +565,243 @@ msgstr "Levo"
 msgid "Right"
 msgstr "Desno"
 
-#: data/ui/sidebar/edit-item/data.blp:9
-msgid "Line and Markers"
-msgstr "Črta in oznake"
+#: data/ui/sidebar/edit-item/data.blp:9 data/ui/sidebar/figure-settings/settings-page.blp:52
+msgid "Appearance"
+msgstr "Videz"
 
-#: data/ui/sidebar/edit-item/data.blp:12 data/ui/sidebar/edit-item/equation.blp:14 data/ui/style-editor/editor-box.blp:66
+#: data/ui/sidebar/edit-item/data.blp:12 data/ui/style-editor/editor-box.blp:66
+msgid "Plot Type"
+msgstr "Vrsta grafa"
+
+#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+msgctxt "plottype"
+msgid "Line"
+msgstr "Črtni"
+
+#: data/ui/sidebar/edit-item/data.blp:18 data/ui/style-editor/editor-box.blp:72
+msgctxt "plottype"
+msgid "Stairs"
+msgstr "Stopnice"
+
+#: data/ui/sidebar/edit-item/data.blp:19 data/ui/style-editor/editor-box.blp:73
+msgctxt "plottype"
+msgid "Bars"
+msgstr "Stolpci"
+
+#: data/ui/sidebar/edit-item/data.blp:20 data/ui/style-editor/editor-box.blp:74
+#, fuzzy
+msgctxt "plottype"
+msgid "Stems"
+msgstr "Stebla"
+
+#: data/ui/sidebar/edit-item/data.blp:26
+msgid "Step Position"
+msgstr "Položaj koraka"
+
+#: data/ui/sidebar/edit-item/data.blp:31 data/ui/style-editor/editor-box.blp:85
+msgctxt "stepposition"
+msgid "At Point"
+msgstr "Pri točki"
+
+#: data/ui/sidebar/edit-item/data.blp:32 data/ui/style-editor/editor-box.blp:86
+msgctxt "stepposition"
+msgid "Halfway"
+msgstr "Na sredini"
+
+#: data/ui/sidebar/edit-item/data.blp:33 data/ui/style-editor/editor-box.blp:87
+msgctxt "stepposition"
+msgid "At Next Point"
+msgstr "Pri naslednji točki"
+
+#: data/ui/sidebar/edit-item/data.blp:39 data/ui/style-editor/editor-box.blp:93
+msgid "Bar Width"
+msgstr "Širina stolpca"
+
+#: data/ui/sidebar/edit-item/data.blp:55
+msgid "Bar Alignment"
+msgstr "Poravnava stolpcev"
+
+#: data/ui/sidebar/edit-item/data.blp:60
+msgctxt "baralign"
+msgid "Center"
+msgstr "Sredinsko"
+
+#: data/ui/sidebar/edit-item/data.blp:61
+msgctxt "baralign"
+msgid "Left Edge"
+msgstr "Levi rob"
+
+#: data/ui/sidebar/edit-item/data.blp:62
+msgctxt "baralign"
+msgid "Right Edge"
+msgstr "Desni rob"
+
+#: data/ui/sidebar/edit-item/data.blp:68
+msgid "Edge Width"
+msgstr "Širina robu"
+
+#: data/ui/sidebar/edit-item/data.blp:84
+msgid "Edge Color"
+msgstr "Barva robu"
+
+#: data/ui/sidebar/edit-item/data.blp:90 data/ui/sidebar/edit-item/equation.blp:14 data/ui/style-editor/editor-box.blp:114
 msgid "Linestyle"
 msgstr "Slog črte"
 
-#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+#: data/ui/sidebar/edit-item/data.blp:95 data/ui/style-editor/editor-box.blp:119
 msgctxt "linestyle"
 msgid "None"
 msgstr "Brez"
 
-#: data/ui/sidebar/edit-item/data.blp:18 data/ui/sidebar/edit-item/equation.blp:18 data/ui/style-editor/editor-box.blp:72
+#: data/ui/sidebar/edit-item/data.blp:96 data/ui/sidebar/edit-item/equation.blp:18 data/ui/style-editor/editor-box.blp:120
 msgctxt "linestyle"
 msgid "Solid"
 msgstr "Enakomerno"
 
-#: data/ui/sidebar/edit-item/data.blp:19 data/ui/sidebar/edit-item/equation.blp:19 data/ui/style-editor/editor-box.blp:73
+#: data/ui/sidebar/edit-item/data.blp:97 data/ui/sidebar/edit-item/equation.blp:19 data/ui/style-editor/editor-box.blp:121
 msgctxt "linestyle"
 msgid "Dotted"
 msgstr "pikasto"
 
-#: data/ui/sidebar/edit-item/data.blp:20 data/ui/sidebar/edit-item/equation.blp:20 data/ui/style-editor/editor-box.blp:74
+#: data/ui/sidebar/edit-item/data.blp:98 data/ui/sidebar/edit-item/equation.blp:20 data/ui/style-editor/editor-box.blp:122
 msgctxt "linestyle"
 msgid "Dashed"
 msgstr "Črtkano"
 
-#: data/ui/sidebar/edit-item/data.blp:21 data/ui/sidebar/edit-item/equation.blp:21 data/ui/style-editor/editor-box.blp:75
+#: data/ui/sidebar/edit-item/data.blp:99 data/ui/sidebar/edit-item/equation.blp:21 data/ui/style-editor/editor-box.blp:123
 msgctxt "linestyle"
 msgid "Dashdot"
 msgstr "črtica pika"
 
-#: data/ui/sidebar/edit-item/data.blp:27 data/ui/sidebar/edit-item/equation.blp:27
+#: data/ui/sidebar/edit-item/data.blp:105 data/ui/sidebar/edit-item/equation.blp:27
 msgid "Linewidth"
 msgstr "Širina črte"
 
-#: data/ui/sidebar/edit-item/data.blp:42 data/ui/style-editor/editor-box.blp:99
+#: data/ui/sidebar/edit-item/data.blp:120 data/ui/style-editor/editor-box.blp:147
 msgid "Markers"
 msgstr "Označevalniki"
 
-#: data/ui/sidebar/edit-item/data.blp:47 data/ui/style-editor/editor-box.blp:104
+#: data/ui/sidebar/edit-item/data.blp:125 data/ui/style-editor/editor-box.blp:152
 msgctxt "markerstyle"
 msgid "None"
 msgstr "Brez"
 
-#: data/ui/sidebar/edit-item/data.blp:48 data/ui/style-editor/editor-box.blp:105
+#: data/ui/sidebar/edit-item/data.blp:126 data/ui/style-editor/editor-box.blp:153
 msgctxt "markerstyle"
 msgid "Point"
 msgstr "Točka"
 
-#: data/ui/sidebar/edit-item/data.blp:49 data/ui/style-editor/editor-box.blp:106
+#: data/ui/sidebar/edit-item/data.blp:127 data/ui/style-editor/editor-box.blp:154
 msgctxt "markerstyle"
 msgid "Pixel"
 msgstr "Slikovna točka"
 
-#: data/ui/sidebar/edit-item/data.blp:50 data/ui/style-editor/editor-box.blp:107
+#: data/ui/sidebar/edit-item/data.blp:128 data/ui/style-editor/editor-box.blp:155
 msgctxt "markerstyle"
 msgid "Circle"
 msgstr "Krog"
 
-#: data/ui/sidebar/edit-item/data.blp:51 data/ui/style-editor/editor-box.blp:108
+#: data/ui/sidebar/edit-item/data.blp:129 data/ui/style-editor/editor-box.blp:156
 msgctxt "markerstyle"
 msgid "Triangle Down"
 msgstr "trikotnik navzdol"
 
-#: data/ui/sidebar/edit-item/data.blp:52 data/ui/style-editor/editor-box.blp:109
+#: data/ui/sidebar/edit-item/data.blp:130 data/ui/style-editor/editor-box.blp:157
 msgctxt "markerstyle"
 msgid "Triangle Up"
 msgstr "trikotnik navzgor"
 
-#: data/ui/sidebar/edit-item/data.blp:53 data/ui/style-editor/editor-box.blp:110
+#: data/ui/sidebar/edit-item/data.blp:131 data/ui/style-editor/editor-box.blp:158
 msgctxt "markerstyle"
 msgid "Triangle Left"
 msgstr "trikotnik levo"
 
-#: data/ui/sidebar/edit-item/data.blp:54 data/ui/style-editor/editor-box.blp:111
+#: data/ui/sidebar/edit-item/data.blp:132 data/ui/style-editor/editor-box.blp:159
 msgctxt "markerstyle"
 msgid "Triangle Right"
 msgstr "trikotnik desno"
 
-#: data/ui/sidebar/edit-item/data.blp:55 data/ui/style-editor/editor-box.blp:112
+#: data/ui/sidebar/edit-item/data.blp:133 data/ui/style-editor/editor-box.blp:160
 msgctxt "markerstyle"
 msgid "Octagon"
 msgstr "Osemkotnik"
 
-#: data/ui/sidebar/edit-item/data.blp:56 data/ui/style-editor/editor-box.blp:113
+#: data/ui/sidebar/edit-item/data.blp:134 data/ui/style-editor/editor-box.blp:161
 msgctxt "markerstyle"
 msgid "Square"
 msgstr "Pravokotno"
 
-#: data/ui/sidebar/edit-item/data.blp:57 data/ui/style-editor/editor-box.blp:114
+#: data/ui/sidebar/edit-item/data.blp:135 data/ui/style-editor/editor-box.blp:162
 msgctxt "markerstyle"
 msgid "Pentagon"
 msgstr "Peterokotnik"
 
-#: data/ui/sidebar/edit-item/data.blp:58 data/ui/style-editor/editor-box.blp:115
+#: data/ui/sidebar/edit-item/data.blp:136 data/ui/style-editor/editor-box.blp:163
 msgctxt "markerstyle"
 msgid "Star"
 msgstr "Zvezdica"
 
-#: data/ui/sidebar/edit-item/data.blp:59 data/ui/style-editor/editor-box.blp:116
+#: data/ui/sidebar/edit-item/data.blp:137 data/ui/style-editor/editor-box.blp:164
 msgctxt "markerstyle"
 msgid "Hexagon 1"
 msgstr "šesterokotnik 1"
 
-#: data/ui/sidebar/edit-item/data.blp:60 data/ui/style-editor/editor-box.blp:117
+#: data/ui/sidebar/edit-item/data.blp:138 data/ui/style-editor/editor-box.blp:165
 msgctxt "markerstyle"
 msgid "Hexagon 2"
 msgstr "šesterokotnik 2"
 
-#: data/ui/sidebar/edit-item/data.blp:61 data/ui/style-editor/editor-box.blp:118
+#: data/ui/sidebar/edit-item/data.blp:139 data/ui/style-editor/editor-box.blp:166
 msgctxt "markerstyle"
 msgid "Plus"
 msgstr "Plus"
 
-#: data/ui/sidebar/edit-item/data.blp:62 data/ui/style-editor/editor-box.blp:119
+#: data/ui/sidebar/edit-item/data.blp:140 data/ui/style-editor/editor-box.blp:167
 msgctxt "markerstyle"
 msgid "X"
 msgstr "X"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:64 data/ui/style-editor/editor-box.blp:121
+#: data/ui/sidebar/edit-item/data.blp:142 data/ui/style-editor/editor-box.blp:169
 msgctxt "markerstyle"
 msgid "Diamond"
 msgstr "Karo"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:66 data/ui/style-editor/editor-box.blp:123
+#: data/ui/sidebar/edit-item/data.blp:144 data/ui/style-editor/editor-box.blp:171
 msgctxt "markerstyle"
 msgid "Thin Diamond"
 msgstr "tanek romb"
 
-#: data/ui/sidebar/edit-item/data.blp:67 data/ui/style-editor/editor-box.blp:124
+#: data/ui/sidebar/edit-item/data.blp:145 data/ui/style-editor/editor-box.blp:172
 msgctxt "markerstyle"
 msgid "Vertical Line"
 msgstr "Navpična črta"
 
-#: data/ui/sidebar/edit-item/data.blp:68 data/ui/style-editor/editor-box.blp:125
+#: data/ui/sidebar/edit-item/data.blp:146 data/ui/style-editor/editor-box.blp:173
 msgctxt "markerstyle"
 msgid "Horizontal Line"
 msgstr "vodoravna črta"
 
-#: data/ui/sidebar/edit-item/data.blp:69 data/ui/style-editor/editor-box.blp:126
+#: data/ui/sidebar/edit-item/data.blp:147 data/ui/style-editor/editor-box.blp:174
 msgctxt "markerstyle"
 msgid "Filled Plus"
 msgstr "zapolnjeni plus"
 
-#: data/ui/sidebar/edit-item/data.blp:70 data/ui/style-editor/editor-box.blp:127
+#: data/ui/sidebar/edit-item/data.blp:148 data/ui/style-editor/editor-box.blp:175
 msgctxt "markerstyle"
 msgid "Filled X"
 msgstr "zapolnjeni X"
 
-#: data/ui/sidebar/edit-item/data.blp:76 data/ui/style-editor/editor-box.blp:133
+#: data/ui/sidebar/edit-item/data.blp:154 data/ui/style-editor/editor-box.blp:181
 msgid "Marker Size"
 msgstr "Velikost oznake"
 
-#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/sidebar/edit-item/data.blp:173
 msgid "Reduce Detail"
 msgstr "Manj podrobnosti"
 
-#: data/ui/sidebar/edit-item/data.blp:96
+#: data/ui/sidebar/edit-item/data.blp:174
 msgid "Draw fewer data points to improve performance"
 msgstr "Nariši manj podatkovnih točk za hitrejše delovanje"
 
@@ -748,7 +818,7 @@ msgstr "Y ="
 msgid "Simplify"
 msgstr "Poenostavi"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:9 data/ui/style-editor/editor-box.blp:152
+#: data/ui/sidebar/edit-item/errorbar-group.blp:9 data/ui/style-editor/editor-box.blp:200
 msgid "Error Bars"
 msgstr "Stolpci napake"
 
@@ -760,7 +830,7 @@ msgstr "Pokaži vodoravno"
 msgid "Show Vertical"
 msgstr "Pokaži navpično"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:22 data/ui/style-editor/editor-box.blp:203
+#: data/ui/sidebar/edit-item/errorbar-group.blp:22 data/ui/style-editor/editor-box.blp:251
 msgid "Draw Above Data"
 msgstr "Riši nad podatki"
 
@@ -768,15 +838,15 @@ msgstr "Riši nad podatki"
 msgid "Color"
 msgstr "Barva"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:30 data/ui/style-editor/editor-box.blp:155
+#: data/ui/sidebar/edit-item/errorbar-group.blp:30 data/ui/style-editor/editor-box.blp:203
 msgid "Cap Length"
 msgstr "Dolžina konice"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:44 data/ui/style-editor/editor-box.blp:171
+#: data/ui/sidebar/edit-item/errorbar-group.blp:44 data/ui/style-editor/editor-box.blp:219
 msgid "Cap Thickness"
 msgstr "Debelina konice"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:58 data/ui/style-editor/editor-box.blp:187
+#: data/ui/sidebar/edit-item/errorbar-group.blp:58 data/ui/style-editor/editor-box.blp:235
 msgid "Line Width"
 msgstr "Širina črte"
 
@@ -877,10 +947,6 @@ msgstr "Leva os Y"
 #: data/ui/sidebar/figure-settings/settings-page.blp:48
 msgid "Right Y Axis"
 msgstr "Desna os Y"
-
-#: data/ui/sidebar/figure-settings/settings-page.blp:52
-msgid "Appearance"
-msgstr "Videz"
 
 #: data/ui/sidebar/figure-settings/settings-page.blp:55
 msgid "Show Legend"
@@ -1218,170 +1284,178 @@ msgid "Label size in relation to text size"
 msgstr "Velikost oznake glede na velikost besedila"
 
 #: data/ui/style-editor/editor-box.blp:63
+msgid "Datasets"
+msgstr "Nabori podatkov"
+
+#: data/ui/style-editor/editor-box.blp:80
+msgid "Stair Step Position"
+msgstr "Položaj stopničastega koraka"
+
+#: data/ui/style-editor/editor-box.blp:111
 msgid "Lines"
 msgstr "Črte"
 
-#: data/ui/style-editor/editor-box.blp:81
+#: data/ui/style-editor/editor-box.blp:129
 msgid "Line width"
 msgstr "Širina črte"
 
-#: data/ui/style-editor/editor-box.blp:209
+#: data/ui/style-editor/editor-box.blp:257
 msgid "Axes"
 msgstr "Osi"
 
-#: data/ui/style-editor/editor-box.blp:212
+#: data/ui/style-editor/editor-box.blp:260
 msgid "Axis Width"
 msgstr "Širina osi"
 
-#: data/ui/style-editor/editor-box.blp:227
+#: data/ui/style-editor/editor-box.blp:275
 msgid "Draw Frame"
 msgstr "Nariši okvir"
 
-#: data/ui/style-editor/editor-box.blp:233
+#: data/ui/style-editor/editor-box.blp:281
 msgid "Ticks"
 msgstr "Kljukice"
 
-#: data/ui/style-editor/editor-box.blp:236
+#: data/ui/style-editor/editor-box.blp:284
 msgid "Tick Directions"
 msgstr "Smeri kljukic"
 
-#: data/ui/style-editor/editor-box.blp:241
+#: data/ui/style-editor/editor-box.blp:289
 msgid "Inwards"
 msgstr "Navznoter"
 
-#: data/ui/style-editor/editor-box.blp:242
+#: data/ui/style-editor/editor-box.blp:290
 msgid "Outwards"
 msgstr "Navzven"
 
-#: data/ui/style-editor/editor-box.blp:248
+#: data/ui/style-editor/editor-box.blp:296
 msgid "Minor Ticks"
 msgstr "Drugotne črtice"
 
-#: data/ui/style-editor/editor-box.blp:253
+#: data/ui/style-editor/editor-box.blp:301
 msgid "Major Tick Width"
 msgstr "Širina glavnih kljukic"
 
-#: data/ui/style-editor/editor-box.blp:269
+#: data/ui/style-editor/editor-box.blp:317
 msgid "Minor Tick Width"
 msgstr "Širina drugotnih kljukic"
 
-#: data/ui/style-editor/editor-box.blp:286
+#: data/ui/style-editor/editor-box.blp:334
 msgid "Major Tick Length"
 msgstr "Dolžina glavnih kljukic"
 
-#: data/ui/style-editor/editor-box.blp:302
+#: data/ui/style-editor/editor-box.blp:350
 msgid "Minor Tick Length"
 msgstr "Dolžina drugotnih kljukic"
 
-#: data/ui/style-editor/editor-box.blp:319
+#: data/ui/style-editor/editor-box.blp:367
 msgid "Show Tick Labels on all Axes"
 msgstr "Pokaži oznake kljukic na vseh oseh"
 
-#: data/ui/style-editor/editor-box.blp:324
+#: data/ui/style-editor/editor-box.blp:372
 msgid "Ticks on Bottom Axis"
 msgstr "Kljukice na spodnji osi"
 
-#: data/ui/style-editor/editor-box.blp:329
+#: data/ui/style-editor/editor-box.blp:377
 msgid "Ticks on Left Axis"
 msgstr "Kljukice na levi osi"
 
-#: data/ui/style-editor/editor-box.blp:334
+#: data/ui/style-editor/editor-box.blp:382
 msgid "Ticks on Right Axis"
 msgstr "Kljukice na desni osi"
 
-#: data/ui/style-editor/editor-box.blp:339
+#: data/ui/style-editor/editor-box.blp:387
 msgid "Ticks on Top Axis"
 msgstr "Kljukice na zgornji osi"
 
-#: data/ui/style-editor/editor-box.blp:345
+#: data/ui/style-editor/editor-box.blp:393
 msgid "Grid"
 msgstr "Mreža"
 
-#: data/ui/style-editor/editor-box.blp:348
+#: data/ui/style-editor/editor-box.blp:396
 msgid "Show Grid"
 msgstr "Pokaži mrežo"
 
-#: data/ui/style-editor/editor-box.blp:353
+#: data/ui/style-editor/editor-box.blp:401
 msgid "Grid Width"
 msgstr "Širina mreže"
 
-#: data/ui/style-editor/editor-box.blp:370
+#: data/ui/style-editor/editor-box.blp:418
 msgid "Grid Opacity"
 msgstr "Prekrivnost mreže"
 
-#: data/ui/style-editor/editor-box.blp:388
+#: data/ui/style-editor/editor-box.blp:436
 msgid "Padding"
 msgstr "Blazinjenje"
 
-#: data/ui/style-editor/editor-box.blp:389
+#: data/ui/style-editor/editor-box.blp:437
 msgid "Padding for different parts of the figure"
 msgstr "Blazinjenje za različne dele slike"
 
-#: data/ui/style-editor/editor-box.blp:392
+#: data/ui/style-editor/editor-box.blp:440
 msgid "Value Padding"
 msgstr "Blazinjenje vrednosti"
 
-#: data/ui/style-editor/editor-box.blp:393
+#: data/ui/style-editor/editor-box.blp:441
 msgid "Padding between axes and values"
 msgstr "Blazinjenje med osmi in vrednostmi"
 
-#: data/ui/style-editor/editor-box.blp:409
+#: data/ui/style-editor/editor-box.blp:457
 msgid "Label Padding"
 msgstr "Blazinjenje oznak"
 
-#: data/ui/style-editor/editor-box.blp:410
+#: data/ui/style-editor/editor-box.blp:458
 msgid "Padding between axes and labels"
 msgstr "Blazinjenje med osmi in oznakami"
 
-#: data/ui/style-editor/editor-box.blp:426
+#: data/ui/style-editor/editor-box.blp:474
 msgid "Title Padding"
 msgstr "Blazinjenje naslova"
 
-#: data/ui/style-editor/editor-box.blp:427
+#: data/ui/style-editor/editor-box.blp:475
 msgid "Padding between axes and the title"
 msgstr "Blazinjenje med osmi in naslovom"
 
-#: data/ui/style-editor/editor-box.blp:444
+#: data/ui/style-editor/editor-box.blp:492
 msgid "Colors"
 msgstr "Barve"
 
-#: data/ui/style-editor/editor-box.blp:448
+#: data/ui/style-editor/editor-box.blp:496
 msgid "Label text might be hard to read"
 msgstr "Besedilo oznake bo morda težko berljivo"
 
-#: data/ui/style-editor/editor-box.blp:460
+#: data/ui/style-editor/editor-box.blp:508
 msgid "Poor Contrast"
 msgstr "Slab kontrast"
 
-#: data/ui/style-editor/editor-box.blp:476
+#: data/ui/style-editor/editor-box.blp:524
 msgid "Text Color"
 msgstr "Barva besedila"
 
-#: data/ui/style-editor/editor-box.blp:488
+#: data/ui/style-editor/editor-box.blp:536
 msgid "Tick Color"
 msgstr "Barva kljukic"
 
-#: data/ui/style-editor/editor-box.blp:500
+#: data/ui/style-editor/editor-box.blp:548
 msgid "Axis Color"
 msgstr "Barva osi"
 
-#: data/ui/style-editor/editor-box.blp:512
+#: data/ui/style-editor/editor-box.blp:560
 msgid "Grid Color"
 msgstr "Barva mreže"
 
-#: data/ui/style-editor/editor-box.blp:524
+#: data/ui/style-editor/editor-box.blp:572
 msgid "Background Color"
 msgstr "Barva ozadja"
 
-#: data/ui/style-editor/editor-box.blp:536
+#: data/ui/style-editor/editor-box.blp:584
 msgid "Outline Color"
 msgstr "Barva orisa"
 
-#: data/ui/style-editor/editor-box.blp:544
+#: data/ui/style-editor/editor-box.blp:592
 msgid "Line Colors"
 msgstr "Barve črt"
 
-#: data/ui/style-editor/editor-box.blp:549
+#: data/ui/style-editor/editor-box.blp:597
 msgid "Error Bar Colors"
 msgstr "Barve stolpcev napak"
 
@@ -2122,7 +2196,7 @@ msgctxt "file-filter"
 msgid "ASCII files"
 msgstr "Datoteke ASCII"
 
-#: graphs/item/data_item.vala:179
+#: graphs/item/data_item.vala:228
 msgid "Dataset"
 msgstr "Nabor podatkov"
 
@@ -2197,11 +2271,11 @@ msgstr "Ali ste prepričani, da želite izbrisati %s?"
 msgid "Graphs Style Editor — %s"
 msgstr "Urejevalnik sloga grafov — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:247
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
 msgid "X Label"
 msgstr "Oznaka X"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:248
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
 msgid "Y Label"
 msgstr "Oznaka Y"
 
@@ -2297,41 +2371,41 @@ msgstr ""
 "Napaka pasu zaupanja: \n"
 "matrika kovariance ni stabilna."
 
-#: graphs/curve_fitting.vala:280
+#: graphs/curve_fitting.vala:283
 msgid "Residuals"
 msgstr "Ostanki"
 
-#: graphs/curve_fitting.vala:383
+#: graphs/curve_fitting.vala:386
 msgid "Parameters"
 msgstr "Parametri"
 
-#: graphs/curve_fitting.vala:399
+#: graphs/curve_fitting.vala:402
 msgid "Statistics"
 msgstr "Statistika"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:583
+#: graphs/curve_fitting.vala:586
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "Parametri prileganja za %s"
 
-#: graphs/data.py:399
+#: graphs/data.py:175
 msgid "Failed to load project"
 msgstr "Nalaganje projekta ni uspelo"
 
-#: graphs/data.vala:633
+#: graphs/data.vala:631
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "Ni bilo mogoče razčleniti sloga %s; povrnitev na privzeti sistemski slog"
 
-#: graphs/data.vala:1109
+#: graphs/data.vala:1292
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "Ni bilo mogoče najti sloga %s; povrnitev na privzeti sistemski slog"
@@ -2413,23 +2487,23 @@ msgstr "V datoteki projekta manjkajo podatki"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "Project je iz novejše nezdružljive različice Grafov"
 
-#: graphs/project.py:243 graphs/project.py:277 graphs/project.py:311
+#: graphs/project.py:244 graphs/project.py:284 graphs/project.py:318
 msgid "Invalid Item encountered."
 msgstr "Najden neveljaven element."
 
-#: graphs/project.py:334
+#: graphs/project.py:346
 msgid "Failed to do legacy migration"
 msgstr "Migracija opuščenega je spodletela"
 
-#: graphs/project.py:336
+#: graphs/project.py:348
 msgid "Failed to parse project file"
 msgstr "Razčlenjevanje projektne datoteke ni uspelo"
 
-#: graphs/project.py:342
+#: graphs/project.py:354
 msgid "Failed to migrate project"
 msgstr "Migriranje projekta ni uspelo"
 
-#: graphs/project.py:348
+#: graphs/project.py:360
 msgid "Failed to validate project"
 msgstr "Preverjanje projekta ni uspelo"
 
@@ -2441,47 +2515,47 @@ msgstr "Shranjeni projekt"
 msgid "Project"
 msgstr "Projekt"
 
-#: graphs/style_io.py:108
+#: graphs/style_io.py:111
 #, python-brace-format
 msgid "Missing colon in file {file}, line {line}"
 msgstr "Manjkajoče dvopičje v datoteki {file}, vrstica {line}"
 
-#: graphs/style_io.py:116
+#: graphs/style_io.py:119
 #, python-brace-format
 msgid "Non-style related parameter {param} in file {file}"
 msgstr "Parameter, ki ni povezan s slogom {param} v datoteki {file}"
 
-#: graphs/style_io.py:119
+#: graphs/style_io.py:122
 #, python-brace-format
 msgid "Ignoring parameter {param} in file {file}"
 msgstr "Prezrt parameter {param} v datoteki {file}"
 
-#: graphs/style_io.py:123
+#: graphs/style_io.py:126
 #, python-brace-format
 msgid "Duplicate key in file {file}, on line {line}"
 msgstr "Podvojen ključ v datoteki {file}, v vrstici {line}"
 
-#: graphs/style_io.py:141
+#: graphs/style_io.py:144
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}, custom parameter {key} is not supported"
 msgstr "Napačna vrednost v datoteki {file} v vrstici {line}, parameter po meri {key} ni podprt"
 
-#: graphs/style_io.py:165
+#: graphs/style_io.py:168
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}"
 msgstr "Napačna vrednost v datoteki {file} v vrstici {line}"
 
-#: graphs/style_io.py:170
+#: graphs/style_io.py:173
 #, python-brace-format
 msgid "Could not parse {filename}"
 msgstr "Ni mogoče razčleniti {filename}"
 
-#: graphs/style_io.py:180
+#: graphs/style_io.py:183
 #, python-brace-format
 msgid "File {file}, does not contain name tag"
 msgstr "Datoteka {file} ne vsebuje oznake z imenom"
 
-#: graphs/styles.vala:160
+#: graphs/styles.vala:163
 msgid "System"
 msgstr "Sistem"
 
