@@ -150,7 +150,8 @@ namespace Graphs {
             } catch (ParseError e) {
                 throw e;
             } catch (Error e) {
-                throw new ParseError.PARSE_ERROR (_("Failed to parse file."));
+                warning ("Failed to parse %s: %s", settings.filename, e.message);
+                throw new ParseError.PARSE_ERROR (_("Failed to parse file: %s").printf (e.message));
             }
         }
 
