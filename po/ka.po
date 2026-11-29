@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-11-27 13:20+0000\n"
-"PO-Revision-Date: 2026-11-28 05:08+0100\n"
+"POT-Creation-Date: 2026-11-28 15:30+0000\n"
+"PO-Revision-Date: 2026-11-29 05:22+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -539,168 +539,242 @@ msgstr "მარცხენა"
 msgid "Right"
 msgstr "მარჯვენა"
 
-#: data/ui/sidebar/edit-item/data.blp:9
-msgid "Line and Markers"
-msgstr "ხაზი და სანიშნები"
+#: data/ui/sidebar/edit-item/data.blp:9 data/ui/sidebar/figure-settings/settings-page.blp:52
+msgid "Appearance"
+msgstr "გარეგნობა"
 
-#: data/ui/sidebar/edit-item/data.blp:12 data/ui/sidebar/edit-item/equation.blp:14 data/ui/style-editor/editor-box.blp:66
+#: data/ui/sidebar/edit-item/data.blp:12 data/ui/style-editor/editor-box.blp:66
+msgid "Plot Type"
+msgstr "გრაფიკის ტიპი"
+
+#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+msgctxt "plottype"
+msgid "Line"
+msgstr "ხაზი"
+
+#: data/ui/sidebar/edit-item/data.blp:18 data/ui/style-editor/editor-box.blp:72
+msgctxt "plottype"
+msgid "Stairs"
+msgstr "კიბეები"
+
+#: data/ui/sidebar/edit-item/data.blp:19 data/ui/style-editor/editor-box.blp:73
+msgctxt "plottype"
+msgid "Bars"
+msgstr "ზოლები"
+
+#: data/ui/sidebar/edit-item/data.blp:20 data/ui/style-editor/editor-box.blp:74
+msgctxt "plottype"
+msgid "Stems"
+msgstr "ღეროები"
+
+#: data/ui/sidebar/edit-item/data.blp:26
+msgid "Step Position"
+msgstr "ნაბიჯის მდებარეობა"
+
+#: data/ui/sidebar/edit-item/data.blp:31 data/ui/style-editor/editor-box.blp:85
+msgctxt "stepposition"
+msgid "At Point"
+msgstr "წერტილთან"
+
+#: data/ui/sidebar/edit-item/data.blp:32 data/ui/style-editor/editor-box.blp:86
+msgctxt "stepposition"
+msgid "Halfway"
+msgstr "ნახევარი გზა"
+
+#: data/ui/sidebar/edit-item/data.blp:33 data/ui/style-editor/editor-box.blp:87
+msgctxt "stepposition"
+msgid "At Next Point"
+msgstr "შემდეგ წერტილთან"
+
+#: data/ui/sidebar/edit-item/data.blp:39 data/ui/style-editor/editor-box.blp:93
+msgid "Bar Width"
+msgstr "ზოლის სიგანე"
+
+#: data/ui/sidebar/edit-item/data.blp:55
+msgid "Bar Alignment"
+msgstr "ზოლის სწორება"
+
+#: data/ui/sidebar/edit-item/data.blp:60
+msgctxt "baralign"
+msgid "Center"
+msgstr "ცენტრი"
+
+#: data/ui/sidebar/edit-item/data.blp:61
+msgctxt "baralign"
+msgid "Left Edge"
+msgstr "მარცხენა წიბო"
+
+#: data/ui/sidebar/edit-item/data.blp:62
+msgctxt "baralign"
+msgid "Right Edge"
+msgstr "მარჯვენა წიბო"
+
+#: data/ui/sidebar/edit-item/data.blp:68
+msgid "Edge Width"
+msgstr "წიბოს სიგანე"
+
+#: data/ui/sidebar/edit-item/data.blp:84
+msgid "Edge Color"
+msgstr "წიბოს ფერი"
+
+#: data/ui/sidebar/edit-item/data.blp:90 data/ui/sidebar/edit-item/equation.blp:14 data/ui/style-editor/editor-box.blp:114
 msgid "Linestyle"
 msgstr "ხაზის სტილი"
 
-#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+#: data/ui/sidebar/edit-item/data.blp:95 data/ui/style-editor/editor-box.blp:119
 msgctxt "linestyle"
 msgid "None"
 msgstr "არაფერი"
 
-#: data/ui/sidebar/edit-item/data.blp:18 data/ui/sidebar/edit-item/equation.blp:18 data/ui/style-editor/editor-box.blp:72
+#: data/ui/sidebar/edit-item/data.blp:96 data/ui/sidebar/edit-item/equation.blp:18 data/ui/style-editor/editor-box.blp:120
 msgctxt "linestyle"
 msgid "Solid"
 msgstr "მყარი"
 
-#: data/ui/sidebar/edit-item/data.blp:19 data/ui/sidebar/edit-item/equation.blp:19 data/ui/style-editor/editor-box.blp:73
+#: data/ui/sidebar/edit-item/data.blp:97 data/ui/sidebar/edit-item/equation.blp:19 data/ui/style-editor/editor-box.blp:121
 msgctxt "linestyle"
 msgid "Dotted"
 msgstr "წერტილოვანი"
 
-#: data/ui/sidebar/edit-item/data.blp:20 data/ui/sidebar/edit-item/equation.blp:20 data/ui/style-editor/editor-box.blp:74
+#: data/ui/sidebar/edit-item/data.blp:98 data/ui/sidebar/edit-item/equation.blp:20 data/ui/style-editor/editor-box.blp:122
 msgctxt "linestyle"
 msgid "Dashed"
 msgstr "ტირეებით"
 
-#: data/ui/sidebar/edit-item/data.blp:21 data/ui/sidebar/edit-item/equation.blp:21 data/ui/style-editor/editor-box.blp:75
+#: data/ui/sidebar/edit-item/data.blp:99 data/ui/sidebar/edit-item/equation.blp:21 data/ui/style-editor/editor-box.blp:123
 msgctxt "linestyle"
 msgid "Dashdot"
 msgstr "ტირეწერტილი"
 
-#: data/ui/sidebar/edit-item/data.blp:27 data/ui/sidebar/edit-item/equation.blp:27
+#: data/ui/sidebar/edit-item/data.blp:105 data/ui/sidebar/edit-item/equation.blp:27
 msgid "Linewidth"
 msgstr "ხაზისსიგანე"
 
-#: data/ui/sidebar/edit-item/data.blp:42 data/ui/style-editor/editor-box.blp:99
+#: data/ui/sidebar/edit-item/data.blp:120 data/ui/style-editor/editor-box.blp:147
 msgid "Markers"
 msgstr "მარკერები"
 
-#: data/ui/sidebar/edit-item/data.blp:47 data/ui/style-editor/editor-box.blp:104
+#: data/ui/sidebar/edit-item/data.blp:125 data/ui/style-editor/editor-box.blp:152
 msgctxt "markerstyle"
 msgid "None"
 msgstr "არაფერი"
 
-#: data/ui/sidebar/edit-item/data.blp:48 data/ui/style-editor/editor-box.blp:105
+#: data/ui/sidebar/edit-item/data.blp:126 data/ui/style-editor/editor-box.blp:153
 msgctxt "markerstyle"
 msgid "Point"
 msgstr "წერტილი"
 
-#: data/ui/sidebar/edit-item/data.blp:49 data/ui/style-editor/editor-box.blp:106
+#: data/ui/sidebar/edit-item/data.blp:127 data/ui/style-editor/editor-box.blp:154
 msgctxt "markerstyle"
 msgid "Pixel"
 msgstr "პიქსელი"
 
-#: data/ui/sidebar/edit-item/data.blp:50 data/ui/style-editor/editor-box.blp:107
+#: data/ui/sidebar/edit-item/data.blp:128 data/ui/style-editor/editor-box.blp:155
 msgctxt "markerstyle"
 msgid "Circle"
 msgstr "წრე"
 
-#: data/ui/sidebar/edit-item/data.blp:51 data/ui/style-editor/editor-box.blp:108
+#: data/ui/sidebar/edit-item/data.blp:129 data/ui/style-editor/editor-box.blp:156
 msgctxt "markerstyle"
 msgid "Triangle Down"
 msgstr "სამკუთხედი დაბლა"
 
-#: data/ui/sidebar/edit-item/data.blp:52 data/ui/style-editor/editor-box.blp:109
+#: data/ui/sidebar/edit-item/data.blp:130 data/ui/style-editor/editor-box.blp:157
 msgctxt "markerstyle"
 msgid "Triangle Up"
 msgstr "სამკუთხედი მაღლა"
 
-#: data/ui/sidebar/edit-item/data.blp:53 data/ui/style-editor/editor-box.blp:110
+#: data/ui/sidebar/edit-item/data.blp:131 data/ui/style-editor/editor-box.blp:158
 msgctxt "markerstyle"
 msgid "Triangle Left"
 msgstr "სამკუთხედი მარცხნივ"
 
-#: data/ui/sidebar/edit-item/data.blp:54 data/ui/style-editor/editor-box.blp:111
+#: data/ui/sidebar/edit-item/data.blp:132 data/ui/style-editor/editor-box.blp:159
 msgctxt "markerstyle"
 msgid "Triangle Right"
 msgstr "სამკუთხედი მარჯვნივ"
 
-#: data/ui/sidebar/edit-item/data.blp:55 data/ui/style-editor/editor-box.blp:112
+#: data/ui/sidebar/edit-item/data.blp:133 data/ui/style-editor/editor-box.blp:160
 msgctxt "markerstyle"
 msgid "Octagon"
 msgstr "რვაკუთხედი"
 
-#: data/ui/sidebar/edit-item/data.blp:56 data/ui/style-editor/editor-box.blp:113
+#: data/ui/sidebar/edit-item/data.blp:134 data/ui/style-editor/editor-box.blp:161
 msgctxt "markerstyle"
 msgid "Square"
 msgstr "კვადრატი"
 
-#: data/ui/sidebar/edit-item/data.blp:57 data/ui/style-editor/editor-box.blp:114
+#: data/ui/sidebar/edit-item/data.blp:135 data/ui/style-editor/editor-box.blp:162
 msgctxt "markerstyle"
 msgid "Pentagon"
 msgstr "ხუთკუთხედი"
 
-#: data/ui/sidebar/edit-item/data.blp:58 data/ui/style-editor/editor-box.blp:115
+#: data/ui/sidebar/edit-item/data.blp:136 data/ui/style-editor/editor-box.blp:163
 msgctxt "markerstyle"
 msgid "Star"
 msgstr "ვარსკვლავი"
 
-#: data/ui/sidebar/edit-item/data.blp:59 data/ui/style-editor/editor-box.blp:116
+#: data/ui/sidebar/edit-item/data.blp:137 data/ui/style-editor/editor-box.blp:164
 msgctxt "markerstyle"
 msgid "Hexagon 1"
 msgstr "ექვსკუთხედი 1"
 
-#: data/ui/sidebar/edit-item/data.blp:60 data/ui/style-editor/editor-box.blp:117
+#: data/ui/sidebar/edit-item/data.blp:138 data/ui/style-editor/editor-box.blp:165
 msgctxt "markerstyle"
 msgid "Hexagon 2"
 msgstr "ექვსკუთხედი 2"
 
-#: data/ui/sidebar/edit-item/data.blp:61 data/ui/style-editor/editor-box.blp:118
+#: data/ui/sidebar/edit-item/data.blp:139 data/ui/style-editor/editor-box.blp:166
 msgctxt "markerstyle"
 msgid "Plus"
 msgstr "პლუსი"
 
-#: data/ui/sidebar/edit-item/data.blp:62 data/ui/style-editor/editor-box.blp:119
+#: data/ui/sidebar/edit-item/data.blp:140 data/ui/style-editor/editor-box.blp:167
 msgctxt "markerstyle"
 msgid "X"
 msgstr "X"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:64 data/ui/style-editor/editor-box.blp:121
+#: data/ui/sidebar/edit-item/data.blp:142 data/ui/style-editor/editor-box.blp:169
 msgctxt "markerstyle"
 msgid "Diamond"
 msgstr "პრიზმა"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:66 data/ui/style-editor/editor-box.blp:123
+#: data/ui/sidebar/edit-item/data.blp:144 data/ui/style-editor/editor-box.blp:171
 msgctxt "markerstyle"
 msgid "Thin Diamond"
 msgstr "თხელი პრიზმა"
 
-#: data/ui/sidebar/edit-item/data.blp:67 data/ui/style-editor/editor-box.blp:124
+#: data/ui/sidebar/edit-item/data.blp:145 data/ui/style-editor/editor-box.blp:172
 msgctxt "markerstyle"
 msgid "Vertical Line"
 msgstr "ვერტიკალური ხაზი"
 
-#: data/ui/sidebar/edit-item/data.blp:68 data/ui/style-editor/editor-box.blp:125
+#: data/ui/sidebar/edit-item/data.blp:146 data/ui/style-editor/editor-box.blp:173
 msgctxt "markerstyle"
 msgid "Horizontal Line"
 msgstr "ჰორიზონტალური ხაზი"
 
-#: data/ui/sidebar/edit-item/data.blp:69 data/ui/style-editor/editor-box.blp:126
+#: data/ui/sidebar/edit-item/data.blp:147 data/ui/style-editor/editor-box.blp:174
 msgctxt "markerstyle"
 msgid "Filled Plus"
 msgstr "შევსებული პლუს"
 
-#: data/ui/sidebar/edit-item/data.blp:70 data/ui/style-editor/editor-box.blp:127
+#: data/ui/sidebar/edit-item/data.blp:148 data/ui/style-editor/editor-box.blp:175
 msgctxt "markerstyle"
 msgid "Filled X"
 msgstr "შევსებული X"
 
-#: data/ui/sidebar/edit-item/data.blp:76 data/ui/style-editor/editor-box.blp:133
+#: data/ui/sidebar/edit-item/data.blp:154 data/ui/style-editor/editor-box.blp:181
 msgid "Marker Size"
 msgstr "მარკერის ზომა"
 
-#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/sidebar/edit-item/data.blp:173
 msgid "Reduce Detail"
 msgstr "დეტალების შემცირება"
 
-#: data/ui/sidebar/edit-item/data.blp:96
+#: data/ui/sidebar/edit-item/data.blp:174
 msgid "Draw fewer data points to improve performance"
 msgstr "ნაკლები მონაცემთა წერტილის დახატვა წარმადობის გასაზრდელად"
 
@@ -716,7 +790,7 @@ msgstr "Y ="
 msgid "Simplify"
 msgstr "გამარტივება"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:9 data/ui/style-editor/editor-box.blp:152
+#: data/ui/sidebar/edit-item/errorbar-group.blp:9 data/ui/style-editor/editor-box.blp:200
 msgid "Error Bars"
 msgstr "აცდენის ზოლები"
 
@@ -728,7 +802,7 @@ msgstr "ჰორიზონტალურის ჩვენება"
 msgid "Show Vertical"
 msgstr "ვერტიკალურის ჩვენება"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:22 data/ui/style-editor/editor-box.blp:203
+#: data/ui/sidebar/edit-item/errorbar-group.blp:22 data/ui/style-editor/editor-box.blp:251
 msgid "Draw Above Data"
 msgstr "დახატვა მონაცემების ზემოდან"
 
@@ -736,15 +810,15 @@ msgstr "დახატვა მონაცემების ზემოდ�
 msgid "Color"
 msgstr "ფერი"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:30 data/ui/style-editor/editor-box.blp:155
+#: data/ui/sidebar/edit-item/errorbar-group.blp:30 data/ui/style-editor/editor-box.blp:203
 msgid "Cap Length"
 msgstr "ბოლოს სიგრძე"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:44 data/ui/style-editor/editor-box.blp:171
+#: data/ui/sidebar/edit-item/errorbar-group.blp:44 data/ui/style-editor/editor-box.blp:219
 msgid "Cap Thickness"
 msgstr "ბოლოს სისქე"
 
-#: data/ui/sidebar/edit-item/errorbar-group.blp:58 data/ui/style-editor/editor-box.blp:187
+#: data/ui/sidebar/edit-item/errorbar-group.blp:58 data/ui/style-editor/editor-box.blp:235
 msgid "Line Width"
 msgstr "ხაზის სიგანე"
 
@@ -845,10 +919,6 @@ msgstr "მარცხენა Y-ღერძი"
 #: data/ui/sidebar/figure-settings/settings-page.blp:48
 msgid "Right Y Axis"
 msgstr "მარჯვენა Y ღერძი"
-
-#: data/ui/sidebar/figure-settings/settings-page.blp:52
-msgid "Appearance"
-msgstr "გარეგნობა"
 
 #: data/ui/sidebar/figure-settings/settings-page.blp:55
 msgid "Show Legend"
@@ -1185,170 +1255,178 @@ msgid "Label size in relation to text size"
 msgstr "ჭდის ზომა ტექსტის ზომასთან შედარებით"
 
 #: data/ui/style-editor/editor-box.blp:63
+msgid "Datasets"
+msgstr "მონაცემების ნაკრებები"
+
+#: data/ui/style-editor/editor-box.blp:80
+msgid "Stair Step Position"
+msgstr "კიბის საფეხურის მდებარეობა"
+
+#: data/ui/style-editor/editor-box.blp:111
 msgid "Lines"
 msgstr "ხაზები"
 
-#: data/ui/style-editor/editor-box.blp:81
+#: data/ui/style-editor/editor-box.blp:129
 msgid "Line width"
 msgstr "ხაზის სიგანე"
 
-#: data/ui/style-editor/editor-box.blp:209
+#: data/ui/style-editor/editor-box.blp:257
 msgid "Axes"
 msgstr "ღერძები"
 
-#: data/ui/style-editor/editor-box.blp:212
+#: data/ui/style-editor/editor-box.blp:260
 msgid "Axis Width"
 msgstr "ღერძის სიგანე"
 
-#: data/ui/style-editor/editor-box.blp:227
+#: data/ui/style-editor/editor-box.blp:275
 msgid "Draw Frame"
 msgstr "ჩარჩოს დახატვა"
 
-#: data/ui/style-editor/editor-box.blp:233
+#: data/ui/style-editor/editor-box.blp:281
 msgid "Ticks"
 msgstr "ტიკები"
 
-#: data/ui/style-editor/editor-box.blp:236
+#: data/ui/style-editor/editor-box.blp:284
 msgid "Tick Directions"
 msgstr "თოლიის მიმართულებები"
 
-#: data/ui/style-editor/editor-box.blp:241
+#: data/ui/style-editor/editor-box.blp:289
 msgid "Inwards"
 msgstr "შიგნითკენ"
 
-#: data/ui/style-editor/editor-box.blp:242
+#: data/ui/style-editor/editor-box.blp:290
 msgid "Outwards"
 msgstr "გარეთკენ"
 
-#: data/ui/style-editor/editor-box.blp:248
+#: data/ui/style-editor/editor-box.blp:296
 msgid "Minor Ticks"
 msgstr "დამხმარე ტიკები"
 
-#: data/ui/style-editor/editor-box.blp:253
+#: data/ui/style-editor/editor-box.blp:301
 msgid "Major Tick Width"
 msgstr "ძირითადი თოლიის სიგანე"
 
-#: data/ui/style-editor/editor-box.blp:269
+#: data/ui/style-editor/editor-box.blp:317
 msgid "Minor Tick Width"
 msgstr "დამხმარე თოლიის სიგანე"
 
-#: data/ui/style-editor/editor-box.blp:286
+#: data/ui/style-editor/editor-box.blp:334
 msgid "Major Tick Length"
 msgstr "ძირითადი თოლიის სიგრძე"
 
-#: data/ui/style-editor/editor-box.blp:302
+#: data/ui/style-editor/editor-box.blp:350
 msgid "Minor Tick Length"
 msgstr "დამხმარე თოლიის სიგრძე"
 
-#: data/ui/style-editor/editor-box.blp:319
+#: data/ui/style-editor/editor-box.blp:367
 msgid "Show Tick Labels on all Axes"
 msgstr "თოლიის ჭდეების ჩვენება ყველა ღერძზე"
 
-#: data/ui/style-editor/editor-box.blp:324
+#: data/ui/style-editor/editor-box.blp:372
 msgid "Ticks on Bottom Axis"
 msgstr "თოლიები ქვედა ღერძე"
 
-#: data/ui/style-editor/editor-box.blp:329
+#: data/ui/style-editor/editor-box.blp:377
 msgid "Ticks on Left Axis"
 msgstr "თოლიები მარცხენა ღერძზე"
 
-#: data/ui/style-editor/editor-box.blp:334
+#: data/ui/style-editor/editor-box.blp:382
 msgid "Ticks on Right Axis"
 msgstr "თოლიები მრჯვენა ღერძზე"
 
-#: data/ui/style-editor/editor-box.blp:339
+#: data/ui/style-editor/editor-box.blp:387
 msgid "Ticks on Top Axis"
 msgstr "თოლიები ზედა ღერძზე"
 
-#: data/ui/style-editor/editor-box.blp:345
+#: data/ui/style-editor/editor-box.blp:393
 msgid "Grid"
 msgstr "ბადე"
 
-#: data/ui/style-editor/editor-box.blp:348
+#: data/ui/style-editor/editor-box.blp:396
 msgid "Show Grid"
 msgstr "ბადის ჩვენება"
 
-#: data/ui/style-editor/editor-box.blp:353
+#: data/ui/style-editor/editor-box.blp:401
 msgid "Grid Width"
 msgstr "ბადის სიგანე"
 
-#: data/ui/style-editor/editor-box.blp:370
+#: data/ui/style-editor/editor-box.blp:418
 msgid "Grid Opacity"
 msgstr "ბადის გაუმჭვირვალობა"
 
-#: data/ui/style-editor/editor-box.blp:388
+#: data/ui/style-editor/editor-box.blp:436
 msgid "Padding"
 msgstr "შევსება"
 
-#: data/ui/style-editor/editor-box.blp:389
+#: data/ui/style-editor/editor-box.blp:437
 msgid "Padding for different parts of the figure"
 msgstr "ინტერვალი სურათის სხვადასხვა ნაწილებს შორის"
 
-#: data/ui/style-editor/editor-box.blp:392
+#: data/ui/style-editor/editor-box.blp:440
 msgid "Value Padding"
 msgstr "მნიშვნელობის შევსება"
 
-#: data/ui/style-editor/editor-box.blp:393
+#: data/ui/style-editor/editor-box.blp:441
 msgid "Padding between axes and values"
 msgstr "ინტერვალი ღერძებსა და მნიშვნელობებს შორის"
 
-#: data/ui/style-editor/editor-box.blp:409
+#: data/ui/style-editor/editor-box.blp:457
 msgid "Label Padding"
 msgstr "ჭდის შევსება"
 
-#: data/ui/style-editor/editor-box.blp:410
+#: data/ui/style-editor/editor-box.blp:458
 msgid "Padding between axes and labels"
 msgstr "ინტერვალი ღერძებსა და ჭდეებს შორის"
 
-#: data/ui/style-editor/editor-box.blp:426
+#: data/ui/style-editor/editor-box.blp:474
 msgid "Title Padding"
 msgstr "სათაურის შევსება"
 
-#: data/ui/style-editor/editor-box.blp:427
+#: data/ui/style-editor/editor-box.blp:475
 msgid "Padding between axes and the title"
 msgstr "ინტერვალი ღერძებსა და სათაურს შორის"
 
-#: data/ui/style-editor/editor-box.blp:444
+#: data/ui/style-editor/editor-box.blp:492
 msgid "Colors"
 msgstr "ფერები"
 
-#: data/ui/style-editor/editor-box.blp:448
+#: data/ui/style-editor/editor-box.blp:496
 msgid "Label text might be hard to read"
 msgstr "ჭდის ტექსტი შეიძლება ძნელი წასაკითხი იყოს"
 
-#: data/ui/style-editor/editor-box.blp:460
+#: data/ui/style-editor/editor-box.blp:508
 msgid "Poor Contrast"
 msgstr "ცუდი კონტრასტი"
 
-#: data/ui/style-editor/editor-box.blp:476
+#: data/ui/style-editor/editor-box.blp:524
 msgid "Text Color"
 msgstr "ტექსტის ფერი"
 
-#: data/ui/style-editor/editor-box.blp:488
+#: data/ui/style-editor/editor-box.blp:536
 msgid "Tick Color"
 msgstr "თოლიის ფერი"
 
-#: data/ui/style-editor/editor-box.blp:500
+#: data/ui/style-editor/editor-box.blp:548
 msgid "Axis Color"
 msgstr "ღერძის ფერი"
 
-#: data/ui/style-editor/editor-box.blp:512
+#: data/ui/style-editor/editor-box.blp:560
 msgid "Grid Color"
 msgstr "ბადის ფერი"
 
-#: data/ui/style-editor/editor-box.blp:524
+#: data/ui/style-editor/editor-box.blp:572
 msgid "Background Color"
 msgstr "ფონის ფერი"
 
-#: data/ui/style-editor/editor-box.blp:536
+#: data/ui/style-editor/editor-box.blp:584
 msgid "Outline Color"
 msgstr "კიდის ფერი"
 
-#: data/ui/style-editor/editor-box.blp:544
+#: data/ui/style-editor/editor-box.blp:592
 msgid "Line Colors"
 msgstr "ხაზის ფერები"
 
-#: data/ui/style-editor/editor-box.blp:549
+#: data/ui/style-editor/editor-box.blp:597
 msgid "Error Bar Colors"
 msgstr "აცდენის ზოლის ფერები"
 
@@ -2087,7 +2165,7 @@ msgctxt "file-filter"
 msgid "ASCII files"
 msgstr "ASCII ფაილები"
 
-#: graphs/item/data_item.vala:179
+#: graphs/item/data_item.vala:228
 msgid "Dataset"
 msgstr "მონაცემების სეტი"
 
@@ -2162,11 +2240,11 @@ msgstr "მართლა გნებავთ, წაშალოთ %s?"
 msgid "Graphs Style Editor — %s"
 msgstr "გრაფიკების სტილის რედაქტორი — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:247
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
 msgid "X Label"
 msgstr "X ჭდე"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:248
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
 msgid "Y Label"
 msgstr "Y ჭდე"
 
@@ -2262,41 +2340,41 @@ msgstr ""
 "ნდობის ზოლის შეცდომა: \n"
 "კოვარიანტული მატრიცა არასტაბილურია."
 
-#: graphs/curve_fitting.vala:280
+#: graphs/curve_fitting.vala:283
 msgid "Residuals"
 msgstr "ნაშთები"
 
-#: graphs/curve_fitting.vala:383
+#: graphs/curve_fitting.vala:386
 msgid "Parameters"
 msgstr "პარამეტრები"
 
-#: graphs/curve_fitting.vala:399
+#: graphs/curve_fitting.vala:402
 msgid "Statistics"
 msgstr "სტატისტიკა"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:583
+#: graphs/curve_fitting.vala:586
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "აპროქსიმაციის პარამეტრები %s-სთვის"
 
-#: graphs/data.py:399
+#: graphs/data.py:175
 msgid "Failed to load project"
 msgstr "პროექტის ჩატვირთვა ჩავარდა"
 
-#: graphs/data.vala:633
+#: graphs/data.vala:631
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
 
-#: graphs/data.vala:1109
+#: graphs/data.vala:1292
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
@@ -2378,23 +2456,23 @@ msgstr "პროექტის ფაილს მონაცემები 
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "პროექტი უფრო Graphs-ის უფრო ახალი, არათავსებადი ვერსიისაა"
 
-#: graphs/project.py:243 graphs/project.py:277 graphs/project.py:311
+#: graphs/project.py:244 graphs/project.py:284 graphs/project.py:318
 msgid "Invalid Item encountered."
 msgstr "აღმოჩენილია არასწორი ელემენტი."
 
-#: graphs/project.py:334
+#: graphs/project.py:346
 msgid "Failed to do legacy migration"
 msgstr "მოძველებული მიგრაცია ჩავარდა"
 
-#: graphs/project.py:336
+#: graphs/project.py:348
 msgid "Failed to parse project file"
 msgstr "პროექტის ფაილის დამუშავება ჩავარდა"
 
-#: graphs/project.py:342
+#: graphs/project.py:354
 msgid "Failed to migrate project"
 msgstr "პროექტის მიგრაცია ჩავარდა"
 
-#: graphs/project.py:348
+#: graphs/project.py:360
 msgid "Failed to validate project"
 msgstr "პროექტის გადამოწმება ჩავარდა"
 
@@ -2406,47 +2484,47 @@ msgstr "შენახული პროექტი"
 msgid "Project"
 msgstr "პროექტი"
 
-#: graphs/style_io.py:108
+#: graphs/style_io.py:111
 #, python-brace-format
 msgid "Missing colon in file {file}, line {line}"
 msgstr "აკლია სვეტი ფაილში {file} ხაზზე {line}"
 
-#: graphs/style_io.py:116
+#: graphs/style_io.py:119
 #, python-brace-format
 msgid "Non-style related parameter {param} in file {file}"
 msgstr "სტილთან დაუკავშირებელი პარამეტრი {param} ფაილში {file}"
 
-#: graphs/style_io.py:119
+#: graphs/style_io.py:122
 #, python-brace-format
 msgid "Ignoring parameter {param} in file {file}"
 msgstr "გამოვტოვე პარამეტრი {param} ფაილში {file}"
 
-#: graphs/style_io.py:123
+#: graphs/style_io.py:126
 #, python-brace-format
 msgid "Duplicate key in file {file}, on line {line}"
 msgstr "დუბლირებული პარამეტრი ფაილში {file}, ხაზზე {line}"
 
-#: graphs/style_io.py:141
+#: graphs/style_io.py:144
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}, custom parameter {key} is not supported"
 msgstr "არასწორი მნიშვნელობა ფაილში {file} ხაზზე {line}. მომხმარებლის პარამეტრი {key} მხარდაჭერილი არაა"
 
-#: graphs/style_io.py:165
+#: graphs/style_io.py:168
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}"
 msgstr "არასწორი მნიშვნელობა ფაილში {file} ხაზზე {line}"
 
-#: graphs/style_io.py:170
+#: graphs/style_io.py:173
 #, python-brace-format
 msgid "Could not parse {filename}"
 msgstr "{filename}-ის დამუშავება შეუძლებელია"
 
-#: graphs/style_io.py:180
+#: graphs/style_io.py:183
 #, python-brace-format
 msgid "File {file}, does not contain name tag"
 msgstr "ფაილი {file} სახელის ჭდე არ შეიცავს"
 
-#: graphs/styles.vala:160
+#: graphs/styles.vala:163
 msgid "System"
 msgstr "სისტემური"
 
@@ -2502,6 +2580,9 @@ msgstr[1] "%d ელემენტი იხატება შემცირ�
 #: graphs/window.vala:531
 msgid "Open Location"
 msgstr "მდებარეობის გახსნა"
+
+#~ msgid "Line and Markers"
+#~ msgstr "ხაზი და სანიშნები"
 
 #~ msgid "Labels"
 #~ msgstr "ჭდეები"
