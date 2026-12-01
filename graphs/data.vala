@@ -4,8 +4,6 @@ namespace Graphs {
      * Data class
      */
     public class Data : Object, ListModel, Gtk.SelectionModel {
-        private const int HISTORY_SIZE = 100;
-
         public bool can_undo { get; private set; default = false; }
         public bool can_redo { get; private set; default = false; }
         public bool can_view_back { get; private set; default = false; }
@@ -41,14 +39,8 @@ namespace Graphs {
         private Settings _settings;
         private bool _notify_selection_changed = true;
         private bool _restoring = false;
-        private Limits[] _view_history_states = new Limits[HISTORY_SIZE];
-        private int _current_view_history_state = 0;
-        private int _oldest_view_history_state = 0;
-        private int _newest_view_history_state = 0;
-        private DataHistoryState[] _data_history_states = new DataHistoryState[HISTORY_SIZE];
-        private int _current_data_history_state = 0;
-        private int _oldest_data_history_state = 0;
-        private int _newest_data_history_state = 0;
+        private History<Limits> _view_history = new History<Limits> ();
+        private History<DataHistoryState> _data_history = new History<DataHistoryState> ();
         private ManagedArray<DataHistoryChange> _current_batch = new ManagedArray<DataHistoryChange> ();
         private StyleParameters old_selected_style_params;
         private HashTable<string, Value?>[] _data_copy;
@@ -922,15 +914,8 @@ namespace Graphs {
         private void _clear_history () {
             var limits = figure_settings.get_limits ();
 
-            _view_history_states[0] = limits;
-            _current_view_history_state = 0;
-            _oldest_view_history_state = 0;
-            _newest_view_history_state = 0;
-
-            _data_history_states[0] = new DataHistoryState (limits, {});
-            _current_data_history_state = 0;
-            _oldest_data_history_state = 0;
-            _newest_data_history_state = 0;
+            _view_history.clear (limits);
+            _data_history.clear (new DataHistoryState (limits, {}));
 
             _current_batch.clear ();
         }
@@ -966,14 +951,7 @@ namespace Graphs {
 
         public void add_history_state () {
             var change = new DataHistoryState (figure_settings.get_limits (), _current_batch.steal ());
-
-            int next = (_current_data_history_state + 1) % HISTORY_SIZE;
-            _data_history_states[next] = change;
-            _current_data_history_state = next;
-            _newest_data_history_state = next;
-
-            if (next == _oldest_data_history_state)
-                _oldest_data_history_state = (_oldest_data_history_state + 1) % HISTORY_SIZE;
+            _data_history.add (change);
 
             _set_data_copy ();
             _current_batch.clear ();
@@ -987,9 +965,9 @@ namespace Graphs {
             if (!can_undo) return;
             _restoring = true;
 
-            unowned var changes = _data_history_states[_current_data_history_state].changes ();
-            _current_data_history_state = (_current_data_history_state - 1 + HISTORY_SIZE) % HISTORY_SIZE;
-            unowned var limits = _data_history_states[_current_data_history_state].limits ();
+            unowned var changes = _data_history.current ().changes ();
+            _data_history.back ();
+            unowned var limits = _data_history.current ().limits ();
 
             var selected = new Gtk.Bitset.empty ();
             var mask = new Gtk.Bitset.empty ();
@@ -1034,7 +1012,7 @@ namespace Graphs {
             _current_batch.clear ();
             _restoring = false;
 
-            this.can_undo = _current_data_history_state != _oldest_data_history_state;
+            this.can_undo = _data_history.can_back ();
             this.can_redo = true;
             add_view_history_state ();
         }
@@ -1043,8 +1021,8 @@ namespace Graphs {
             if (!can_redo) return;
             _restoring = true;
 
-            _current_data_history_state = (_current_data_history_state + 1) % HISTORY_SIZE;
-            unowned var state = _data_history_states[_current_data_history_state];
+            _data_history.forward ();
+            unowned var state = _data_history.current ();
 
             var selected = new Gtk.Bitset.empty ();
             var mask = new Gtk.Bitset.empty ();
@@ -1085,22 +1063,16 @@ namespace Graphs {
             _restoring = false;
 
             this.can_undo = true;
-            this.can_redo = _current_data_history_state != _newest_data_history_state;
+            this.can_redo = _data_history.can_forward ();
             add_view_history_state ();
         }
 
         public void add_view_history_state () {
             var limits = figure_settings.get_limits ();
-            var last = _view_history_states[_current_view_history_state];
+            var last = _view_history.current ();
             if (MathTools.all_close (limits.values (), last.values ())) return;
 
-            int next = (_current_view_history_state + 1) % HISTORY_SIZE;
-            _view_history_states[next] = limits;
-            _current_view_history_state = next;
-            _newest_view_history_state = next;
-
-            if (next == _oldest_view_history_state)
-                _oldest_view_history_state = (_oldest_view_history_state + 1) % HISTORY_SIZE;
+            _view_history.add (limits);
 
             this.can_view_back = true;
             this.can_view_forward = false;
@@ -1110,86 +1082,20 @@ namespace Graphs {
 
         public void view_back () {
             if (!can_view_back) return;
-            _current_view_history_state = (_current_view_history_state - 1 + HISTORY_SIZE) % HISTORY_SIZE;
-            figure_settings.set_limits (_view_history_states[_current_view_history_state]);
+            _view_history.back ();
+            figure_settings.set_limits (_view_history.current ());
 
-            this.can_view_back = _current_view_history_state != _oldest_view_history_state;
+            this.can_view_back = _view_history.can_back ();
             this.can_view_forward = true;
         }
 
         public void view_forward () {
             if (!can_view_forward) return;
-            _current_view_history_state = (_current_view_history_state + 1) % HISTORY_SIZE;
-            figure_settings.set_limits (_view_history_states[_current_view_history_state]);
+            _view_history.forward ();
+            figure_settings.set_limits (_view_history.current ());
 
             this.can_view_back = true;
-            this.can_view_forward = _current_view_history_state != _newest_view_history_state;
-        }
-
-        private int get_data_history (out DataHistoryState[] history) {
-            int n_states;
-            if (_newest_data_history_state >= _oldest_data_history_state)
-                n_states = _newest_data_history_state - _oldest_data_history_state + 1;
-            else
-                n_states = HISTORY_SIZE - _oldest_data_history_state + _newest_data_history_state + 1;
-
-            history = new DataHistoryState[n_states];
-
-            int index = _oldest_data_history_state;
-            for (int i = 0; i < n_states; i++) {
-                history[i] = _data_history_states[index];
-                index = (index + 1) % HISTORY_SIZE;
-            }
-
-            return ((_current_data_history_state - _oldest_data_history_state + HISTORY_SIZE) % HISTORY_SIZE) - n_states;
-        }
-
-        private void set_data_history (int pos, owned DataHistoryState[] history)
-            requires (history.length <= HISTORY_SIZE) {
-            int n_states = history.length;
-            for (int i = 0; i < n_states; i++) {
-                _data_history_states[i] = history[i];
-            }
-
-            _oldest_data_history_state = 0;
-            _newest_data_history_state = n_states - 1;
-            _current_data_history_state = _newest_data_history_state + pos + 1;
-
-            this.can_undo = pos.abs () < n_states;
-            this.can_redo = pos < -1;
-        }
-
-        private int get_view_history (out Limits[] history) {
-            int n_states;
-            if (_newest_view_history_state >= _oldest_view_history_state)
-                n_states = _newest_view_history_state - _oldest_view_history_state + 1;
-            else
-                n_states = HISTORY_SIZE - _oldest_view_history_state + _newest_view_history_state + 1;
-
-            history = new Limits[n_states];
-
-            int index = _oldest_view_history_state;
-            for (int i = 0; i < n_states; i++) {
-                history[i] = _view_history_states[index];
-                index = (index + 1) % HISTORY_SIZE;
-            }
-
-            return ((_current_view_history_state - _oldest_view_history_state + HISTORY_SIZE) % HISTORY_SIZE) - n_states;
-        }
-
-        private void set_view_history (int pos, owned Limits[] history)
-            requires (history.length <= HISTORY_SIZE) {
-            int n_states = history.length;
-            for (int i = 0; i < n_states; i++) {
-                _view_history_states[i] = history[i];
-            }
-
-            _oldest_view_history_state = 0;
-            _newest_view_history_state = n_states - 1;
-            _current_view_history_state = _newest_view_history_state + pos + 1;
-
-            this.can_view_back = pos.abs () < n_states;
-            this.can_view_forward = pos < -1;
+            this.can_view_forward = _view_history.can_forward ();
         }
 
         // End section history
@@ -1197,18 +1103,16 @@ namespace Graphs {
         // Section save & load
 
         private Project get_project () {
-            DataHistoryState[] data_history;
-            Limits[] view_history;
-
-            int data_history_pos = get_data_history (out data_history);
-            int view_history_pos = get_view_history (out view_history);
+            int data_history_pos, view_history_pos;
+            var data_history = _data_history.get_history (out data_history_pos);
+            var view_history = _view_history.get_history  (out view_history_pos);
 
             return new Project (
                 figure_settings,
                 get_items (),
-                data_history,
+                (owned) data_history,
                 data_history_pos,
-                view_history,
+                (owned) view_history,
                 view_history_pos
             );
         }
@@ -1222,8 +1126,14 @@ namespace Graphs {
         private void load_project (Project project) {
             figure_settings = project.figure_settings ();
             set_items (project.items ());
-            set_data_history (project.data_history_pos (), project.data_history_states ());
-            set_view_history (project.view_history_pos (), project.view_history_states ());
+
+            _data_history.set_history (project.data_history_pos (), project.data_history_states ());
+            _view_history.set_history (project.view_history_pos (), project.view_history_states ());
+
+            this.can_undo = _data_history.can_back ();
+            this.can_redo = _data_history.can_forward ();
+            this.can_view_back = _view_history.can_back ();
+            this.can_view_forward = _view_history.can_forward ();
         }
 
         public void load (File file, ProjectParseFlags flags = ProjectParseFlags.NONE) throws ProjectParseError {
