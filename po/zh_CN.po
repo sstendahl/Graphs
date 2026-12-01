@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-11-27 13:20+0000\n"
-"PO-Revision-Date: 2026-11-28 11:07+0800\n"
+"POT-Creation-Date: 2026-11-28 15:30+0000\n"
+"PO-Revision-Date: 2026-12-01 08:33+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -599,201 +599,278 @@ msgid "Right"
 msgstr "右侧"
 
 #: data/ui/sidebar/edit-item/data.blp:9
-msgid "Line and Markers"
-msgstr "线条和标记"
+#: data/ui/sidebar/figure-settings/settings-page.blp:52
+msgid "Appearance"
+msgstr "外观"
 
-#: data/ui/sidebar/edit-item/data.blp:12
+#: data/ui/sidebar/edit-item/data.blp:12 data/ui/style-editor/editor-box.blp:66
+msgid "Plot Type"
+msgstr "绘制类型"
+
+#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+msgctxt "plottype"
+msgid "Line"
+msgstr "线条"
+
+#: data/ui/sidebar/edit-item/data.blp:18 data/ui/style-editor/editor-box.blp:72
+msgctxt "plottype"
+msgid "Stairs"
+msgstr "阶梯"
+
+#: data/ui/sidebar/edit-item/data.blp:19 data/ui/style-editor/editor-box.blp:73
+msgctxt "plottype"
+msgid "Bars"
+msgstr "条柱"
+
+#: data/ui/sidebar/edit-item/data.blp:20 data/ui/style-editor/editor-box.blp:74
+msgctxt "plottype"
+msgid "Stems"
+msgstr "茎干"
+
+#: data/ui/sidebar/edit-item/data.blp:26
+msgid "Step Position"
+msgstr "分步位置"
+
+#: data/ui/sidebar/edit-item/data.blp:31 data/ui/style-editor/editor-box.blp:85
+msgctxt "stepposition"
+msgid "At Point"
+msgstr "数据点"
+
+#: data/ui/sidebar/edit-item/data.blp:32 data/ui/style-editor/editor-box.blp:86
+msgctxt "stepposition"
+msgid "Halfway"
+msgstr "中间"
+
+#: data/ui/sidebar/edit-item/data.blp:33 data/ui/style-editor/editor-box.blp:87
+msgctxt "stepposition"
+msgid "At Next Point"
+msgstr "下个数据点"
+
+#: data/ui/sidebar/edit-item/data.blp:39 data/ui/style-editor/editor-box.blp:93
+msgid "Bar Width"
+msgstr "条柱宽度"
+
+#: data/ui/sidebar/edit-item/data.blp:55
+msgid "Bar Alignment"
+msgstr "条柱对齐"
+
+#: data/ui/sidebar/edit-item/data.blp:60
+msgctxt "baralign"
+msgid "Center"
+msgstr "居中"
+
+#: data/ui/sidebar/edit-item/data.blp:61
+msgctxt "baralign"
+msgid "Left Edge"
+msgstr "左边"
+
+#: data/ui/sidebar/edit-item/data.blp:62
+msgctxt "baralign"
+msgid "Right Edge"
+msgstr "右边"
+
+#: data/ui/sidebar/edit-item/data.blp:68
+msgid "Edge Width"
+msgstr "边缘宽度"
+
+#: data/ui/sidebar/edit-item/data.blp:84
+msgid "Edge Color"
+msgstr "边缘颜色"
+
+#: data/ui/sidebar/edit-item/data.blp:90
 #: data/ui/sidebar/edit-item/equation.blp:14
-#: data/ui/style-editor/editor-box.blp:66
+#: data/ui/style-editor/editor-box.blp:114
 msgid "Linestyle"
 msgstr "线条样式"
 
-#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/style-editor/editor-box.blp:119
 msgctxt "linestyle"
 msgid "None"
 msgstr "无"
 
-#: data/ui/sidebar/edit-item/data.blp:18
+#: data/ui/sidebar/edit-item/data.blp:96
 #: data/ui/sidebar/edit-item/equation.blp:18
-#: data/ui/style-editor/editor-box.blp:72
+#: data/ui/style-editor/editor-box.blp:120
 msgctxt "linestyle"
 msgid "Solid"
 msgstr "实线"
 
-#: data/ui/sidebar/edit-item/data.blp:19
+#: data/ui/sidebar/edit-item/data.blp:97
 #: data/ui/sidebar/edit-item/equation.blp:19
-#: data/ui/style-editor/editor-box.blp:73
+#: data/ui/style-editor/editor-box.blp:121
 msgctxt "linestyle"
 msgid "Dotted"
 msgstr "点线"
 
-#: data/ui/sidebar/edit-item/data.blp:20
+#: data/ui/sidebar/edit-item/data.blp:98
 #: data/ui/sidebar/edit-item/equation.blp:20
-#: data/ui/style-editor/editor-box.blp:74
+#: data/ui/style-editor/editor-box.blp:122
 msgctxt "linestyle"
 msgid "Dashed"
 msgstr "虚线"
 
-#: data/ui/sidebar/edit-item/data.blp:21
+#: data/ui/sidebar/edit-item/data.blp:99
 #: data/ui/sidebar/edit-item/equation.blp:21
-#: data/ui/style-editor/editor-box.blp:75
+#: data/ui/style-editor/editor-box.blp:123
 msgctxt "linestyle"
 msgid "Dashdot"
 msgstr "点划线"
 
-#: data/ui/sidebar/edit-item/data.blp:27
+#: data/ui/sidebar/edit-item/data.blp:105
 #: data/ui/sidebar/edit-item/equation.blp:27
 msgid "Linewidth"
 msgstr "线宽"
 
-#: data/ui/sidebar/edit-item/data.blp:42 data/ui/style-editor/editor-box.blp:99
+#: data/ui/sidebar/edit-item/data.blp:120
+#: data/ui/style-editor/editor-box.blp:147
 msgid "Markers"
 msgstr "标记"
 
-#: data/ui/sidebar/edit-item/data.blp:47
-#: data/ui/style-editor/editor-box.blp:104
+#: data/ui/sidebar/edit-item/data.blp:125
+#: data/ui/style-editor/editor-box.blp:152
 msgctxt "markerstyle"
 msgid "None"
 msgstr "无"
 
-#: data/ui/sidebar/edit-item/data.blp:48
-#: data/ui/style-editor/editor-box.blp:105
+#: data/ui/sidebar/edit-item/data.blp:126
+#: data/ui/style-editor/editor-box.blp:153
 msgctxt "markerstyle"
 msgid "Point"
 msgstr "点"
 
-#: data/ui/sidebar/edit-item/data.blp:49
-#: data/ui/style-editor/editor-box.blp:106
+#: data/ui/sidebar/edit-item/data.blp:127
+#: data/ui/style-editor/editor-box.blp:154
 msgctxt "markerstyle"
 msgid "Pixel"
 msgstr "像素"
 
-#: data/ui/sidebar/edit-item/data.blp:50
-#: data/ui/style-editor/editor-box.blp:107
+#: data/ui/sidebar/edit-item/data.blp:128
+#: data/ui/style-editor/editor-box.blp:155
 msgctxt "markerstyle"
 msgid "Circle"
 msgstr "圆圈"
 
-#: data/ui/sidebar/edit-item/data.blp:51
-#: data/ui/style-editor/editor-box.blp:108
+#: data/ui/sidebar/edit-item/data.blp:129
+#: data/ui/style-editor/editor-box.blp:156
 msgctxt "markerstyle"
 msgid "Triangle Down"
 msgstr "向下三角"
 
-#: data/ui/sidebar/edit-item/data.blp:52
-#: data/ui/style-editor/editor-box.blp:109
+#: data/ui/sidebar/edit-item/data.blp:130
+#: data/ui/style-editor/editor-box.blp:157
 msgctxt "markerstyle"
 msgid "Triangle Up"
 msgstr "向上三角"
 
-#: data/ui/sidebar/edit-item/data.blp:53
-#: data/ui/style-editor/editor-box.blp:110
+#: data/ui/sidebar/edit-item/data.blp:131
+#: data/ui/style-editor/editor-box.blp:158
 msgctxt "markerstyle"
 msgid "Triangle Left"
 msgstr "向左三角"
 
-#: data/ui/sidebar/edit-item/data.blp:54
-#: data/ui/style-editor/editor-box.blp:111
+#: data/ui/sidebar/edit-item/data.blp:132
+#: data/ui/style-editor/editor-box.blp:159
 msgctxt "markerstyle"
 msgid "Triangle Right"
 msgstr "向右三角"
 
-#: data/ui/sidebar/edit-item/data.blp:55
-#: data/ui/style-editor/editor-box.blp:112
+#: data/ui/sidebar/edit-item/data.blp:133
+#: data/ui/style-editor/editor-box.blp:160
 msgctxt "markerstyle"
 msgid "Octagon"
 msgstr "八边形"
 
-#: data/ui/sidebar/edit-item/data.blp:56
-#: data/ui/style-editor/editor-box.blp:113
+#: data/ui/sidebar/edit-item/data.blp:134
+#: data/ui/style-editor/editor-box.blp:161
 msgctxt "markerstyle"
 msgid "Square"
 msgstr "方形"
 
-#: data/ui/sidebar/edit-item/data.blp:57
-#: data/ui/style-editor/editor-box.blp:114
+#: data/ui/sidebar/edit-item/data.blp:135
+#: data/ui/style-editor/editor-box.blp:162
 msgctxt "markerstyle"
 msgid "Pentagon"
 msgstr "五边形"
 
-#: data/ui/sidebar/edit-item/data.blp:58
-#: data/ui/style-editor/editor-box.blp:115
+#: data/ui/sidebar/edit-item/data.blp:136
+#: data/ui/style-editor/editor-box.blp:163
 msgctxt "markerstyle"
 msgid "Star"
 msgstr "星形"
 
-#: data/ui/sidebar/edit-item/data.blp:59
-#: data/ui/style-editor/editor-box.blp:116
+#: data/ui/sidebar/edit-item/data.blp:137
+#: data/ui/style-editor/editor-box.blp:164
 msgctxt "markerstyle"
 msgid "Hexagon 1"
 msgstr "六边形 1"
 
-#: data/ui/sidebar/edit-item/data.blp:60
-#: data/ui/style-editor/editor-box.blp:117
+#: data/ui/sidebar/edit-item/data.blp:138
+#: data/ui/style-editor/editor-box.blp:165
 msgctxt "markerstyle"
 msgid "Hexagon 2"
 msgstr "六边形 2"
 
-#: data/ui/sidebar/edit-item/data.blp:61
-#: data/ui/style-editor/editor-box.blp:118
+#: data/ui/sidebar/edit-item/data.blp:139
+#: data/ui/style-editor/editor-box.blp:166
 msgctxt "markerstyle"
 msgid "Plus"
 msgstr "加号"
 
-#: data/ui/sidebar/edit-item/data.blp:62
-#: data/ui/style-editor/editor-box.blp:119
+#: data/ui/sidebar/edit-item/data.blp:140
+#: data/ui/style-editor/editor-box.blp:167
 msgctxt "markerstyle"
 msgid "X"
 msgstr "X"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:64
-#: data/ui/style-editor/editor-box.blp:121
+#: data/ui/sidebar/edit-item/data.blp:142
+#: data/ui/style-editor/editor-box.blp:169
 msgctxt "markerstyle"
 msgid "Diamond"
 msgstr "菱形"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:66
-#: data/ui/style-editor/editor-box.blp:123
+#: data/ui/sidebar/edit-item/data.blp:144
+#: data/ui/style-editor/editor-box.blp:171
 msgctxt "markerstyle"
 msgid "Thin Diamond"
 msgstr "窄菱形"
 
-#: data/ui/sidebar/edit-item/data.blp:67
-#: data/ui/style-editor/editor-box.blp:124
+#: data/ui/sidebar/edit-item/data.blp:145
+#: data/ui/style-editor/editor-box.blp:172
 msgctxt "markerstyle"
 msgid "Vertical Line"
 msgstr "竖线"
 
-#: data/ui/sidebar/edit-item/data.blp:68
-#: data/ui/style-editor/editor-box.blp:125
+#: data/ui/sidebar/edit-item/data.blp:146
+#: data/ui/style-editor/editor-box.blp:173
 msgctxt "markerstyle"
 msgid "Horizontal Line"
 msgstr "横线"
 
-#: data/ui/sidebar/edit-item/data.blp:69
-#: data/ui/style-editor/editor-box.blp:126
+#: data/ui/sidebar/edit-item/data.blp:147
+#: data/ui/style-editor/editor-box.blp:174
 msgctxt "markerstyle"
 msgid "Filled Plus"
 msgstr "实心加号"
 
-#: data/ui/sidebar/edit-item/data.blp:70
-#: data/ui/style-editor/editor-box.blp:127
+#: data/ui/sidebar/edit-item/data.blp:148
+#: data/ui/style-editor/editor-box.blp:175
 msgctxt "markerstyle"
 msgid "Filled X"
 msgstr "实心 X"
 
-#: data/ui/sidebar/edit-item/data.blp:76
-#: data/ui/style-editor/editor-box.blp:133
+#: data/ui/sidebar/edit-item/data.blp:154
+#: data/ui/style-editor/editor-box.blp:181
 msgid "Marker Size"
 msgstr "标记大小"
 
-#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/sidebar/edit-item/data.blp:173
 msgid "Reduce Detail"
 msgstr "减少详情"
 
-#: data/ui/sidebar/edit-item/data.blp:96
+#: data/ui/sidebar/edit-item/data.blp:174
 msgid "Draw fewer data points to improve performance"
 msgstr "绘制较少数据点以提升性能"
 
@@ -812,7 +889,7 @@ msgid "Simplify"
 msgstr "简化"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:9
-#: data/ui/style-editor/editor-box.blp:152
+#: data/ui/style-editor/editor-box.blp:200
 msgid "Error Bars"
 msgstr "误差棒"
 
@@ -825,7 +902,7 @@ msgid "Show Vertical"
 msgstr "竖直显示"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:22
-#: data/ui/style-editor/editor-box.blp:203
+#: data/ui/style-editor/editor-box.blp:251
 msgid "Draw Above Data"
 msgstr "绘制在数据上方"
 
@@ -834,17 +911,17 @@ msgid "Color"
 msgstr "颜色"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:30
-#: data/ui/style-editor/editor-box.blp:155
+#: data/ui/style-editor/editor-box.blp:203
 msgid "Cap Length"
 msgstr "线端长度"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:44
-#: data/ui/style-editor/editor-box.blp:171
+#: data/ui/style-editor/editor-box.blp:219
 msgid "Cap Thickness"
 msgstr "线端厚度"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:58
-#: data/ui/style-editor/editor-box.blp:187
+#: data/ui/style-editor/editor-box.blp:235
 msgid "Line Width"
 msgstr "线宽"
 
@@ -956,10 +1033,6 @@ msgstr "左侧 Y 轴"
 #: data/ui/sidebar/figure-settings/settings-page.blp:48
 msgid "Right Y Axis"
 msgstr "右侧 Y 轴"
-
-#: data/ui/sidebar/figure-settings/settings-page.blp:52
-msgid "Appearance"
-msgstr "外观"
 
 #: data/ui/sidebar/figure-settings/settings-page.blp:55
 msgid "Show Legend"
@@ -1302,170 +1375,178 @@ msgid "Label size in relation to text size"
 msgstr "与文字大小相关的标签大小"
 
 #: data/ui/style-editor/editor-box.blp:63
+msgid "Datasets"
+msgstr "数据集"
+
+#: data/ui/style-editor/editor-box.blp:80
+msgid "Stair Step Position"
+msgstr "阶梯分步位置"
+
+#: data/ui/style-editor/editor-box.blp:111
 msgid "Lines"
 msgstr "线条"
 
-#: data/ui/style-editor/editor-box.blp:81
+#: data/ui/style-editor/editor-box.blp:129
 msgid "Line width"
 msgstr "线宽"
 
-#: data/ui/style-editor/editor-box.blp:209
+#: data/ui/style-editor/editor-box.blp:257
 msgid "Axes"
 msgstr "坐标轴"
 
-#: data/ui/style-editor/editor-box.blp:212
+#: data/ui/style-editor/editor-box.blp:260
 msgid "Axis Width"
 msgstr "坐标轴宽度"
 
-#: data/ui/style-editor/editor-box.blp:227
+#: data/ui/style-editor/editor-box.blp:275
 msgid "Draw Frame"
 msgstr "绘制框架"
 
-#: data/ui/style-editor/editor-box.blp:233
+#: data/ui/style-editor/editor-box.blp:281
 msgid "Ticks"
 msgstr "刻度"
 
-#: data/ui/style-editor/editor-box.blp:236
+#: data/ui/style-editor/editor-box.blp:284
 msgid "Tick Directions"
 msgstr "刻度方向"
 
-#: data/ui/style-editor/editor-box.blp:241
+#: data/ui/style-editor/editor-box.blp:289
 msgid "Inwards"
 msgstr "内部"
 
-#: data/ui/style-editor/editor-box.blp:242
+#: data/ui/style-editor/editor-box.blp:290
 msgid "Outwards"
 msgstr "外部"
 
-#: data/ui/style-editor/editor-box.blp:248
+#: data/ui/style-editor/editor-box.blp:296
 msgid "Minor Ticks"
 msgstr "次级刻度"
 
-#: data/ui/style-editor/editor-box.blp:253
+#: data/ui/style-editor/editor-box.blp:301
 msgid "Major Tick Width"
 msgstr "主要刻度宽度"
 
-#: data/ui/style-editor/editor-box.blp:269
+#: data/ui/style-editor/editor-box.blp:317
 msgid "Minor Tick Width"
 msgstr "次级刻度宽度"
 
-#: data/ui/style-editor/editor-box.blp:286
+#: data/ui/style-editor/editor-box.blp:334
 msgid "Major Tick Length"
 msgstr "主要刻度长度"
 
-#: data/ui/style-editor/editor-box.blp:302
+#: data/ui/style-editor/editor-box.blp:350
 msgid "Minor Tick Length"
 msgstr "次级刻度长度"
 
-#: data/ui/style-editor/editor-box.blp:319
+#: data/ui/style-editor/editor-box.blp:367
 msgid "Show Tick Labels on all Axes"
 msgstr "在所有坐标轴上显示刻度标签"
 
-#: data/ui/style-editor/editor-box.blp:324
+#: data/ui/style-editor/editor-box.blp:372
 msgid "Ticks on Bottom Axis"
 msgstr "底部坐标轴刻度"
 
-#: data/ui/style-editor/editor-box.blp:329
+#: data/ui/style-editor/editor-box.blp:377
 msgid "Ticks on Left Axis"
 msgstr "左侧坐标轴刻度"
 
-#: data/ui/style-editor/editor-box.blp:334
+#: data/ui/style-editor/editor-box.blp:382
 msgid "Ticks on Right Axis"
 msgstr "右侧坐标轴刻度"
 
-#: data/ui/style-editor/editor-box.blp:339
+#: data/ui/style-editor/editor-box.blp:387
 msgid "Ticks on Top Axis"
 msgstr "顶部坐标轴刻度"
 
-#: data/ui/style-editor/editor-box.blp:345
+#: data/ui/style-editor/editor-box.blp:393
 msgid "Grid"
 msgstr "网格"
 
-#: data/ui/style-editor/editor-box.blp:348
+#: data/ui/style-editor/editor-box.blp:396
 msgid "Show Grid"
 msgstr "显示网格"
 
-#: data/ui/style-editor/editor-box.blp:353
+#: data/ui/style-editor/editor-box.blp:401
 msgid "Grid Width"
 msgstr "网格宽度"
 
-#: data/ui/style-editor/editor-box.blp:370
+#: data/ui/style-editor/editor-box.blp:418
 msgid "Grid Opacity"
 msgstr "网格不透明度"
 
-#: data/ui/style-editor/editor-box.blp:388
+#: data/ui/style-editor/editor-box.blp:436
 msgid "Padding"
 msgstr "衬垫"
 
-#: data/ui/style-editor/editor-box.blp:389
+#: data/ui/style-editor/editor-box.blp:437
 msgid "Padding for different parts of the figure"
 msgstr "用于图表不同部分的衬垫"
 
-#: data/ui/style-editor/editor-box.blp:392
+#: data/ui/style-editor/editor-box.blp:440
 msgid "Value Padding"
 msgstr "数值衬垫"
 
-#: data/ui/style-editor/editor-box.blp:393
+#: data/ui/style-editor/editor-box.blp:441
 msgid "Padding between axes and values"
 msgstr "坐标轴和数值之间的衬垫"
 
-#: data/ui/style-editor/editor-box.blp:409
+#: data/ui/style-editor/editor-box.blp:457
 msgid "Label Padding"
 msgstr "标签衬垫"
 
-#: data/ui/style-editor/editor-box.blp:410
+#: data/ui/style-editor/editor-box.blp:458
 msgid "Padding between axes and labels"
 msgstr "坐标轴和标签之间的衬垫"
 
-#: data/ui/style-editor/editor-box.blp:426
+#: data/ui/style-editor/editor-box.blp:474
 msgid "Title Padding"
 msgstr "标题衬垫"
 
-#: data/ui/style-editor/editor-box.blp:427
+#: data/ui/style-editor/editor-box.blp:475
 msgid "Padding between axes and the title"
 msgstr "坐标轴和标题之间的衬垫"
 
-#: data/ui/style-editor/editor-box.blp:444
+#: data/ui/style-editor/editor-box.blp:492
 msgid "Colors"
 msgstr "颜色"
 
-#: data/ui/style-editor/editor-box.blp:448
+#: data/ui/style-editor/editor-box.blp:496
 msgid "Label text might be hard to read"
 msgstr "标签文本可能较难阅读"
 
-#: data/ui/style-editor/editor-box.blp:460
+#: data/ui/style-editor/editor-box.blp:508
 msgid "Poor Contrast"
 msgstr "对比度过低"
 
-#: data/ui/style-editor/editor-box.blp:476
+#: data/ui/style-editor/editor-box.blp:524
 msgid "Text Color"
 msgstr "文本颜色"
 
-#: data/ui/style-editor/editor-box.blp:488
+#: data/ui/style-editor/editor-box.blp:536
 msgid "Tick Color"
 msgstr "刻度颜色"
 
-#: data/ui/style-editor/editor-box.blp:500
+#: data/ui/style-editor/editor-box.blp:548
 msgid "Axis Color"
 msgstr "坐标轴颜色"
 
-#: data/ui/style-editor/editor-box.blp:512
+#: data/ui/style-editor/editor-box.blp:560
 msgid "Grid Color"
 msgstr "网格颜色"
 
-#: data/ui/style-editor/editor-box.blp:524
+#: data/ui/style-editor/editor-box.blp:572
 msgid "Background Color"
 msgstr "背景颜色"
 
-#: data/ui/style-editor/editor-box.blp:536
+#: data/ui/style-editor/editor-box.blp:584
 msgid "Outline Color"
 msgstr "轮廓颜色"
 
-#: data/ui/style-editor/editor-box.blp:544
+#: data/ui/style-editor/editor-box.blp:592
 msgid "Line Colors"
 msgstr "线条颜色"
 
-#: data/ui/style-editor/editor-box.blp:549
+#: data/ui/style-editor/editor-box.blp:597
 msgid "Error Bar Colors"
 msgstr "误差棒颜色"
 
@@ -2214,7 +2295,7 @@ msgctxt "file-filter"
 msgid "ASCII files"
 msgstr "ASCII 文件"
 
-#: graphs/item/data_item.vala:179
+#: graphs/item/data_item.vala:228
 msgid "Dataset"
 msgstr "数据集"
 
@@ -2289,11 +2370,11 @@ msgstr "您确定要删除 %s 吗？"
 msgid "Graphs Style Editor — %s"
 msgstr "Graphs 样式编辑器 — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:247
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
 msgid "X Label"
 msgstr "X 标签"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:248
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
 msgid "Y Label"
 msgstr "Y 标签"
 
@@ -2391,41 +2472,41 @@ msgstr ""
 "置信带错误：\n"
 "协方差矩阵不稳定。"
 
-#: graphs/curve_fitting.vala:280
+#: graphs/curve_fitting.vala:283
 msgid "Residuals"
 msgstr "残差"
 
-#: graphs/curve_fitting.vala:383
+#: graphs/curve_fitting.vala:386
 msgid "Parameters"
 msgstr "参数"
 
-#: graphs/curve_fitting.vala:399
+#: graphs/curve_fitting.vala:402
 msgid "Statistics"
 msgstr "统计"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:403
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:583
+#: graphs/curve_fitting.vala:586
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "%s 的拟合参数"
 
-#: graphs/data.py:399
+#: graphs/data.py:175
 msgid "Failed to load project"
 msgstr "加载工程失败"
 
-#: graphs/data.vala:633
+#: graphs/data.vala:631
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "无法解析样式 %s，默认加载系统样式"
 
-#: graphs/data.vala:1109
+#: graphs/data.vala:1292
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "无法找到样式 %s，默认加载系统样式"
@@ -2507,23 +2588,23 @@ msgstr "工程文件缺失数据"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "工程来自 Graphs 更新的不兼容版本"
 
-#: graphs/project.py:243 graphs/project.py:277 graphs/project.py:311
+#: graphs/project.py:244 graphs/project.py:284 graphs/project.py:318
 msgid "Invalid Item encountered."
 msgstr "遇到了无效的项目。"
 
-#: graphs/project.py:334
+#: graphs/project.py:346
 msgid "Failed to do legacy migration"
 msgstr "旧版本文件迁移失败"
 
-#: graphs/project.py:336
+#: graphs/project.py:348
 msgid "Failed to parse project file"
 msgstr "解析工程文件失败"
 
-#: graphs/project.py:342
+#: graphs/project.py:354
 msgid "Failed to migrate project"
 msgstr "迁移工程失败"
 
-#: graphs/project.py:348
+#: graphs/project.py:360
 msgid "Failed to validate project"
 msgstr "校验工程失败"
 
@@ -2535,49 +2616,49 @@ msgstr "保存的工程"
 msgid "Project"
 msgstr "工程"
 
-#: graphs/style_io.py:108
+#: graphs/style_io.py:111
 #, python-brace-format
 msgid "Missing colon in file {file}, line {line}"
 msgstr "文件 {file} 第 {line} 行缺少冒号"
 
-#: graphs/style_io.py:116
+#: graphs/style_io.py:119
 #, python-brace-format
 msgid "Non-style related parameter {param} in file {file}"
 msgstr "文件 {file} 中与样式无关的参数 {param}"
 
-#: graphs/style_io.py:119
+#: graphs/style_io.py:122
 #, python-brace-format
 msgid "Ignoring parameter {param} in file {file}"
 msgstr "忽略文件 {file} 中的参数 {param}"
 
-#: graphs/style_io.py:123
+#: graphs/style_io.py:126
 #, python-brace-format
 msgid "Duplicate key in file {file}, on line {line}"
 msgstr "文件 {file} 中第 {line} 行的键重复"
 
-#: graphs/style_io.py:141
+#: graphs/style_io.py:144
 #, python-brace-format
 msgid ""
 "Bad value in file {file} on line {line}, custom parameter {key} is not "
 "supported"
 msgstr "文件 {file} 第 {line} 行的错误值，不支持自定义参数 {key}"
 
-#: graphs/style_io.py:165
+#: graphs/style_io.py:168
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}"
 msgstr "文件 {file} 第 {line} 行的错误值"
 
-#: graphs/style_io.py:170
+#: graphs/style_io.py:173
 #, python-brace-format
 msgid "Could not parse {filename}"
 msgstr "无法解析 {filename}"
 
-#: graphs/style_io.py:180
+#: graphs/style_io.py:183
 #, python-brace-format
 msgid "File {file}, does not contain name tag"
 msgstr "文件 {file} 不包含名称标签"
 
-#: graphs/styles.vala:160
+#: graphs/styles.vala:163
 msgid "System"
 msgstr "系统"
 
@@ -2632,6 +2713,9 @@ msgstr[0] "%d 个项目是通过使用 %d 个点以减少详情的方式绘制�
 #: graphs/window.vala:531
 msgid "Open Location"
 msgstr "打开位置"
+
+#~ msgid "Line and Markers"
+#~ msgstr "线条和标记"
 
 #~ msgid "Labels"
 #~ msgstr "标签"
