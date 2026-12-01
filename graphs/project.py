@@ -352,7 +352,7 @@ class ProjectDeserializor:
                         raise ProjectParseError(msg)
                     self.items.insert(index, new_item)
                     new_change = Graphs.DataHistoryItemRemoved.new(
-                        new_item,
+                        data,
                         index,
                     )
                 case Graphs.ChangeType.ITEMS_SWAPPED:
