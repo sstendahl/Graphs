@@ -2,8 +2,6 @@
 """Main window."""
 from gi.repository import Graphs
 
-from graphs.data import Data
-
 
 class PythonWindow(Graphs.Window):
     """The main window class."""
@@ -11,7 +9,7 @@ class PythonWindow(Graphs.Window):
     __gtype_name__ = "GraphsPythonWindow"
 
     def __init__(self):
-        super().__init__(data=Data())
+        super().__init__()
         key_controller = self.props.key_controller
         key_controller.connect("key-pressed", self._on_key_press_event)
         key_controller.connect("key-released", self._on_key_release_event)

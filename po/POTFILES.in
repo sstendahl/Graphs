@@ -59,7 +59,7 @@ graphs/canvas/scales.py
 graphs/file_import/parsers/columns/main.vala
 graphs/file_import/parsers/columns/reader.vala
 graphs/file_import/parsers/columns/ui.vala
-graphs/file_import/parsers/project/__init__.py
+graphs/file_import/parsers/project/parser.vala
 graphs/file_import/parsers/spreadsheet/main.vala
 graphs/file_import/parsers/spreadsheet/reader.vala
 graphs/file_import/parsers/spreadsheet/ui.vala
@@ -115,7 +115,6 @@ graphs/color_row.vala
 graphs/color_swatch.vala
 graphs/curve_fitting.py
 graphs/curve_fitting.vala
-graphs/data.py
 graphs/data.vala
 graphs/export_figure.vala
 graphs/export_items.vala

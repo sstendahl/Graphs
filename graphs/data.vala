@@ -23,7 +23,7 @@ namespace Graphs {
         private FigureSettings _figure_settings;
         public FigureSettings figure_settings {
             get { return this._figure_settings; }
-            protected set {
+            private set {
                 this._figure_settings = value;
                 value.notify["custom-style"].connect (_on_custom_style);
                 value.notify["use-custom-style"].connect (_on_use_custom_style);
@@ -55,7 +55,6 @@ namespace Graphs {
         private HashTable <string, Variant> _figure_settings_copy;
 
         public signal void style_changed ();
-        protected signal string load_request (File file, ProjectParseFlags parse_flags);
 
         construct {
             items_changed.connect (_update_used_positions);
@@ -656,10 +655,6 @@ namespace Graphs {
 
         // Section misc
 
-        protected unowned string get_version () {
-            return Config.VERSION;
-        }
-
         public bool is_empty () {
             return _items.is_empty ();
         }
@@ -1117,7 +1112,7 @@ namespace Graphs {
             this.can_view_forward = _current_view_history_state != _newest_view_history_state;
         }
 
-        protected int get_data_history (out DataHistoryState[] history) {
+        private int get_data_history (out DataHistoryState[] history) {
             int n_states;
             if (_newest_data_history_state >= _oldest_data_history_state)
                 n_states = _newest_data_history_state - _oldest_data_history_state + 1;
@@ -1135,7 +1130,7 @@ namespace Graphs {
             return ((_current_data_history_state - _oldest_data_history_state + HISTORY_SIZE) % HISTORY_SIZE) - n_states;
         }
 
-        protected void set_data_history (int pos, owned DataHistoryState[] history)
+        private void set_data_history (int pos, owned DataHistoryState[] history)
             requires (history.length <= HISTORY_SIZE) {
             int n_states = history.length;
             for (int i = 0; i < n_states; i++) {
@@ -1150,7 +1145,7 @@ namespace Graphs {
             this.can_redo = pos < -1;
         }
 
-        protected int get_view_history (out Limits[] history) {
+        private int get_view_history (out Limits[] history) {
             int n_states;
             if (_newest_view_history_state >= _oldest_view_history_state)
                 n_states = _newest_view_history_state - _oldest_view_history_state + 1;
@@ -1168,7 +1163,7 @@ namespace Graphs {
             return ((_current_view_history_state - _oldest_view_history_state + HISTORY_SIZE) % HISTORY_SIZE) - n_states;
         }
 
-        protected void set_view_history (int pos, owned Limits[] history)
+        private void set_view_history (int pos, owned Limits[] history)
             requires (history.length <= HISTORY_SIZE) {
             int n_states = history.length;
             for (int i = 0; i < n_states; i++) {
@@ -1187,28 +1182,38 @@ namespace Graphs {
 
         // Section save & load
 
+        private Project get_project () {
+            DataHistoryState[] data_history;
+            Limits[] view_history;
+
+            int data_history_pos = get_data_history (out data_history);
+            int view_history_pos = get_view_history (out view_history);
+
+            return new Project (
+                figure_settings,
+                get_items (),
+                data_history,
+                data_history_pos,
+                view_history,
+                view_history_pos
+            );
+        }
+
         public void save () {
-            PythonHelper.run_method (this, "_save");
+            PythonHelper.save_project (file, get_project ());
             this.unsaved = false;
             notify_property ("unsaved");
         }
 
+        private void load_project (Project project) {
+            figure_settings = project.figure_settings ();
+            set_items (project.items ());
+            set_data_history (project.data_history_pos (), project.data_history_states ());
+            set_view_history (project.view_history_pos (), project.view_history_states ());
+        }
+
         public void load (File file, ProjectParseFlags flags = ProjectParseFlags.NONE) throws ProjectParseError {
-            string error = load_request.emit (file, flags);
-            if (error == "") {
-                this.file = file;
-                this.unsaved = false;
-                notify_property ("unsaved");
-            } else {
-                switch (error) {
-                    case "LEGACY_MIGRATION_DISALLOWED":
-                        throw new ProjectParseError.LEGACY_MIGRATION_DISALLOWED ("");
-                    case "BETA_DISALLOWED":
-                        throw new ProjectParseError.BETA_DISALLOWED ("");
-                    default:
-                        throw new ProjectParseError.INVALID_PROJECT (error);
-                }
-            }
+            load_project (PythonHelper.load_project (file, flags));
         }
 
         // End section save & load
