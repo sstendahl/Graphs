@@ -1105,7 +1105,7 @@ namespace Graphs {
         private Project get_project () {
             int data_history_pos, view_history_pos;
             var data_history = _data_history.get_history (out data_history_pos);
-            var view_history = _view_history.get_history  (out view_history_pos);
+            var view_history = _view_history.get_history (out view_history_pos);
 
             return new Project (
                 figure_settings,
