@@ -51,7 +51,7 @@ namespace Graphs {
         private int _newest_data_history_state = 0;
         private ManagedArray<DataHistoryChange> _current_batch = new ManagedArray<DataHistoryChange> ();
         private StyleParameters old_selected_style_params;
-        private Variant[] _data_copy;
+        private HashTable<string, Value?>[] _data_copy;
         private HashTable <string, Variant> _figure_settings_copy;
 
         public signal void style_changed ();
@@ -937,9 +937,23 @@ namespace Graphs {
 
         private void _set_data_copy () {
             int n_items = _items.length;
-            _data_copy = new Variant[n_items];
+            _data_copy = new HashTable<string, Value>[n_items];
+
             for (int i = 0; i < n_items; i++) {
-                _data_copy[i] = _items.get (i).to_variant (index);
+                var item_copy = new HashTable<string, Value?> (str_hash, str_equal);
+                var item = _items[i];
+
+                foreach (var spec in item.get_class ().list_properties ()) {
+                    unowned string prop = spec.name;
+                    if (prop == "typename" || prop == "visible")
+                        continue;
+
+                    Value val = Value (spec.value_type);
+                    item.get_property (prop, ref val);
+                    item_copy.set (prop, val);
+                }
+
+                _data_copy[i] = item_copy;
             }
 
             _figure_settings_copy = new HashTable<string, Variant> (str_hash, str_equal);
@@ -1226,11 +1240,16 @@ namespace Graphs {
             var item = (Item) object;
             unowned string prop = spec.name;
             uint i = index (item);
+
+            Value old_val = _data_copy[i].lookup (prop);
+            Value new_val = Value (spec.value_type);
+            item.get_property (prop, ref new_val);
+
             _current_batch.append (new DataHistoryPropertyChange (
                 i,
                 prop,
-                _data_copy[i].lookup_value (prop, null),
-                Tools.serialize_property (item, prop)
+                Tools.value_to_variant (old_val),
+                Tools.value_to_variant (new_val)
             ));
         }
 
