@@ -6,7 +6,11 @@ import os
 
 from gi.repository import Gio, Graphs
 
-from graphs.project import ProjectMigrator, ProjectValidator, read_project_file
+from graphs.project import (
+    ProjectDeserializor,
+    ProjectMigrator,
+    read_project_file,
+)
 
 import pytest
 
@@ -31,12 +35,12 @@ def migrated_project_dict(v1_project_dict):
 
 @pytest.fixture
 def validated_project(migrated_project_dict):
-    """Return a ProjectValidator after validating the migrated dict."""
-    validator = ProjectValidator(
+    """Return a ProjectDeserializor after validating the migrated dict."""
+    validator = ProjectDeserializor(
         migrated_project_dict,
         Graphs.ProjectParseFlags.NONE,
     )
-    validator.validate()
+    validator.deserialize()
     return validator
 
 
@@ -46,8 +50,7 @@ def test_read_old_project_file():
     result = read_project_file(
         file, Graphs.ProjectParseFlags.NONE,
     )
-    assert "data" in result
-    assert "figure-settings" in result
+    assert isinstance(result, Graphs.Project)
 
 
 def test_migration_completes_without_error(migrated_project_dict):
@@ -91,11 +94,11 @@ def test_migration_preserves_item_data(
 
 
 def test_migration_result_passes_validation(migrated_project_dict):
-    """Test if the migrated dict passes ProjectValidator without errors."""
-    ProjectValidator(
+    """Test if the migrated dict passes ProjectDeserializor without errors."""
+    ProjectDeserializor(
         migrated_project_dict,
         Graphs.ProjectParseFlags.NONE,
-    ).validate()
+    ).deserialize()
 
 
 def test_validator_constructs_figure_settings(validated_project):

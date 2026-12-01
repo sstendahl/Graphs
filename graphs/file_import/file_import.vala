@@ -4,7 +4,15 @@ namespace Graphs {
      * Small list class
      */
     public class ItemList : Object {
-        private ManagedArray<Item> _items = new ManagedArray<Item> ();
+        private ManagedArray<Item> _items;
+
+        public ItemList () {
+            _items = new ManagedArray<Item> ();
+        }
+
+        public ItemList.take (owned Item[] items) {
+            _items = new ManagedArray<Item>.take ((owned) items);
+        }
 
         public void add (Item item) {
             _items.append (item);

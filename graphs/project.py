@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Module for saving and loading projects."""
-import copy
 import json
 import logging
 import re
@@ -212,27 +211,25 @@ class ProjectMigrator:
                             change_index][1][i] = val + 1
 
 
-class ProjectValidator:
-    """Validate the project."""
+class ProjectDeserializor:
+    """Validate and deserialize the project."""
 
     def __init__(
         self,
         project_dict: dict,
         parse_flags: Graphs.ProjectParseFlags,
     ):
-        self.project_dict = copy.deepcopy(project_dict)
-        self.original_dict = project_dict
+        self.project_dict = project_dict
         self.parse_flags = parse_flags
 
-    def validate(self) -> dict:
-        """Run through the history states."""
+    def deserialize(self) -> Graphs.Project:
+        """Walk through the history states and construct a Project."""
         # Validate Figure Settings
-        self.figure_settings = Graphs.FigureSettings(
-            **{
-                key.replace("-", "_"): val
-                for (key, val) in self.project_dict["figure-settings"].items()
-            },
-        )
+        figure_settings_dict = {
+            key.replace("-", "_"): val
+            for (key, val) in self.project_dict["figure-settings"].items()
+        }
+        self.figure_settings = Graphs.FigureSettings(**figure_settings_dict)
 
         # Validate items
         data = [
@@ -250,10 +247,12 @@ class ProjectValidator:
         assert view_history_pos < 0
         view_history_pos = max(view_history_pos, -len(view_history_states))
         assert abs(view_history_pos) <= len(view_history_states)
+        self.view_history_states = []
         for history_state in view_history_states:
-            self.figure_settings.set_limits(Graphs.Limits.new(history_state))
-        self.original_dict["view-history-states"] = view_history_states
-        self.original_dict["view-history-position"] = view_history_pos
+            limits = Graphs.Limits.new(history_state)
+            self.figure_settings.set_limits(limits)
+            self.view_history_states.append(limits)
+        self.view_history_pos = view_history_pos
 
         # Validate data history
         history_states = self.project_dict["history-states"]
@@ -262,6 +261,10 @@ class ProjectValidator:
         assert history_pos < 0
         history_pos = max(history_pos, -len(history_states))
         assert abs(history_pos) <= len(history_states)
+        self.data_history_pos = history_pos
+        self.data_history_states = []
+
+        # Walk to the newest history state
         while history_pos < -1:
             history_pos += 1
             for (change_type, change) in history_states[history_pos][0]:
@@ -290,49 +293,98 @@ class ProjectValidator:
                         self.items.insert(change[1], self.items.pop(change[0]))
                     case Graphs.ChangeType.FIGURE_SETTINGS_CHANGED:
                         self.figure_settings.set_property(change[0], change[2])
+
+        # Verify and deserialize all history states
         for history_state in reversed(history_states):
-            limits = history_state[1]
-            self.figure_settings.set_limits(Graphs.Limits.new(limits))
-            for change_type, change in reversed(history_state[0]):
-                match change_type:
-                    case Graphs.ChangeType.ITEM_PROPERTY_CHANGED:
-                        index, prop, value = itemgetter(0, 1, 2)(change)
-                        Graphs.tools_deserialize_property(
-                            self.items[index],
-                            prop,
-                            utilities.value_to_gvariant(value),
-                        )
-                    case Graphs.ChangeType.ITEM_ADDED:
-                        self.items.pop()
-                    case Graphs.ChangeType.ITEM_REMOVED:
-                        index, data = change
+            self._deserialize_history_state(history_state)
 
-                        def callback(i, index=index):
-                            if i > index:
-                                i -= 1
-                            return self.items[i]
+        return Graphs.Project.new(
+            Graphs.FigureSettings(**figure_settings_dict),
+            Graphs.items_from_variants(data),
+            self.data_history_states,
+            self.data_history_pos,
+            self.view_history_states,
+            self.view_history_pos,
+        )
 
-                        data = utilities.value_to_gvariant(data)
-                        new_item = Graphs.item_from_variant(data, callback)
-                        if new_item is None:
-                            msg = _("Invalid Item encountered.")
-                            raise ProjectParseError(msg)
-                        self.items.insert(index, new_item)
-                    case Graphs.ChangeType.ITEMS_SWAPPED:
-                        self.items.insert(change[0], self.items.pop(change[1]))
-                    case Graphs.ChangeType.FIGURE_SETTINGS_CHANGED:
-                        self.figure_settings.set_property(change[0], change[1])
+    def _deserialize_history_state(self, state):
+        limits = Graphs.Limits.new(state[1])
+        self.figure_settings.set_limits(limits)
+        changes = []
+        for change_type, change in reversed(state[0]):
+            match change_type:
+                case Graphs.ChangeType.ITEM_PROPERTY_CHANGED:
+                    index, prop, old_value, new_value = change
+                    old_value = utilities.value_to_gvariant(old_value)
+                    assert old_value is not None
+                    new_value = utilities.value_to_gvariant(new_value)
+                    assert new_value is not None
+                    Graphs.tools_deserialize_property(
+                        self.items[index],
+                        prop,
+                        new_value,
+                    )
+                    new_change = Graphs.DataHistoryPropertyChange.new(
+                        index,
+                        prop,
+                        old_value,
+                        new_value,
+                    )
+                case Graphs.ChangeType.ITEM_ADDED:
+                    self.items.pop()
+                    new_item = utilities.value_to_gvariant(change)
+                    if new_item is None:
+                        msg = _("Invalid Item encountered.")
+                        raise ProjectParseError(msg)
+                    new_change = Graphs.DataHistoryItemAdded.new(new_item)
+                case Graphs.ChangeType.ITEM_REMOVED:
+                    index, data = change
 
-        self.original_dict["history-states"] = history_states
-        self.original_dict["history-position"] = history_pos
+                    def callback(i, index=index):
+                        if i > index:
+                            i -= 1
+                        return self.items[i]
 
-        return self.original_dict
+                    data = utilities.value_to_gvariant(data)
+                    new_item = Graphs.item_from_variant(data, callback)
+                    if new_item is None:
+                        msg = _("Invalid Item encountered.")
+                        raise ProjectParseError(msg)
+                    self.items.insert(index, new_item)
+                    new_change = Graphs.DataHistoryItemRemoved.new(
+                        new_item,
+                        index,
+                    )
+                case Graphs.ChangeType.ITEMS_SWAPPED:
+                    index2, index1 = change
+                    self.items.insert(index2, self.items.pop(index1))
+                    new_change = Graphs.DataHistoryItemsSwapped.new(
+                        index1,
+                        index2,
+                    )
+                case Graphs.ChangeType.FIGURE_SETTINGS_CHANGED:
+                    prop, old_value, new_value = change
+                    old_value = utilities.value_to_gvariant(old_value)
+                    new_value = utilities.value_to_gvariant(new_value)
+                    Graphs.tools_deserialize_property(
+                        self.figure_settings,
+                        prop,
+                        old_value,
+                    )
+                    new_change = Graphs.DataHistoryFigureSettingsChange.new(
+                        prop,
+                        old_value,
+                        new_value,
+                    )
+            changes.insert(0, new_change)
+        new_state = Graphs.DataHistoryState.new(limits, changes)
+        self.data_history_states.insert(0, new_state)
 
 
 def read_project_file(
     file: Gio.File,
     parse_flags: Graphs.ProjectParseFlags = Graphs.ProjectParseFlags.NONE,
-) -> dict:
+) -> Graphs.Project:
     """Read a project dict from file and account for migration."""
     try:
         with gio_pyio.open(file, "rb") as wrapper:
@@ -353,17 +405,83 @@ def read_project_file(
     except Exception as e:
         raise ProjectParseError(_("Failed to migrate project")) from e
     try:
-        project_dict = ProjectValidator(project_dict, parse_flags).validate()
+        return ProjectDeserializor(project_dict, parse_flags).deserialize()
     except ProjectParseError:
         raise
     except Exception as e:
         raise ProjectParseError(_("Failed to validate project")) from e
-    return project_dict
 
 
-def save_project_dict(file: Gio.File, project_dict: dict) -> None:
-    """Save a project dict to a file."""
-    project_dict["project-version"] = CURRENT_PROJECT_VERSION
+class ProjectSerializor:
+    """Serialize the project."""
+
+    def __init__(
+        self,
+        project: Graphs.Project,
+    ):
+        self.project = project
+
+    def serialize(self) -> dict:
+        """Serialize the project."""
+        figure_settings = self.project.figure_settings()
+        items = self.project.items()
+        return {
+            "version": Graphs.get_version(),
+            "project-version": CURRENT_PROJECT_VERSION,
+            "figure-settings": {
+                key.replace("_", "-"): figure_settings.get_property(key)
+                for key in dir(figure_settings.props)
+            },
+            "data": [
+                item.to_variant(items.index).unpack() for item in items
+            ],
+            "history-states": [
+                self._serialize_history_state(state)
+                for state in self.project.data_history_states()
+            ],
+            "history-position": self.project.data_history_pos(),
+            "view-history-states": [
+                lims.values() for lims in self.project.view_history_states()
+            ],
+            "view-history-position": self.project.view_history_pos(),
+        }
+
+    @staticmethod
+    def _serialize_history_state(state):
+        changes = []
+        for change in state.changes():
+            if isinstance(change, Graphs.DataHistoryPropertyChange):
+                new_change = (
+                    change.index(),
+                    change.prop(),
+                    change.old_value().unpack(),
+                    change.new_value().unpack(),
+                )
+                change_type = Graphs.ChangeType.ITEM_PROPERTY_CHANGED
+            elif isinstance(change, Graphs.DataHistoryItemAdded):
+                new_change = change.item().unpack()
+                change_type = Graphs.ChangeType.ITEM_ADDED
+            elif isinstance(change, Graphs.DataHistoryItemRemoved):
+                new_change = (change.index(), change.item().unpack())
+                change_type = Graphs.ChangeType.ITEM_REMOVED
+            elif isinstance(change, Graphs.DataHistoryItemsSwapped):
+                # This was swapped in previous implementations
+                new_change = (change.index2(), change.index1())
+                change_type = Graphs.ChangeType.ITEMS_SWAPPED
+            elif isinstance(change, Graphs.DataHistoryFigureSettingsChange):
+                new_change = (
+                    change.prop(),
+                    change.old_value().unpack(),
+                    change.new_value().unpack(),
+                )
+                change_type = Graphs.ChangeType.FIGURE_SETTINGS_CHANGED
+            changes.append((change_type, new_change))
+        return changes, state.limits().values()
+
+
+def save_project(file: Gio.File, project: Graphs.Project) -> None:
+    """Save a project to a file."""
+    project_dict = ProjectSerializor(project).serialize()
     with gio_pyio.open(file, "wt") as wrapper:
         json.dump(
             project_dict,
