@@ -374,7 +374,7 @@ class ProjectDeserializor:
                     )
                     cls = Graphs.DataHistoryFigureSettingsChange
                     new_change = cls.deserialize(
-                        prop,
+                        self.figure_settings.find_property(prop),
                         old_value,
                         new_value,
                     )
@@ -472,7 +472,7 @@ class ProjectSerializor:
                 change_type = Graphs.ChangeType.ITEMS_SWAPPED
             elif isinstance(change, Graphs.DataHistoryFigureSettingsChange):
                 new_change = (
-                    change.prop(),
+                    change.spec().name,
                     change.old_variant().unpack(),
                     change.new_variant().unpack(),
                 )
