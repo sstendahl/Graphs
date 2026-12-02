@@ -31,31 +31,48 @@ namespace Graphs {
 
     public class DataHistoryPropertyChange : DataHistoryChange {
         private uint _index;
-        private string _prop;
-        private Variant _old_value;
-        private Variant _new_value;
+        private ParamSpec _spec;
+        private Value _old_value;
+        private Value _new_value;
 
-        public DataHistoryPropertyChange (uint index, owned string prop, owned Variant old_value, owned Variant new_value) {
+        public DataHistoryPropertyChange (uint index, owned ParamSpec spec, owned Value old_value, owned Value new_value) {
             this._index = index;
-            this._prop = (owned) prop;
+            this._spec = (owned) spec;
             this._old_value = (owned) old_value;
             this._new_value = (owned) new_value;
+        }
+
+        // PyGObject does not expose GLib.Value API, so we need serialization helpers.
+        public DataHistoryPropertyChange.deserialize (uint index, owned ParamSpec spec, owned Variant old_value, owned Variant new_value) {
+            this._index = index;
+            unowned var type = spec.value_type;
+            this._spec = (owned) spec;
+            this._old_value = Tools.variant_to_value (old_value, type);
+            this._new_value = Tools.variant_to_value (new_value, type);
         }
 
         public uint index () {
             return _index;
         }
 
-        public unowned string prop () {
-            return _prop;
+        public unowned ParamSpec spec () {
+            return _spec;
         }
 
-        public unowned Variant old_value () {
+        public unowned Value old_value () {
             return _old_value;
         }
 
-        public unowned Variant new_value () {
+        public unowned Value new_value () {
             return _new_value;
+        }
+
+        public Variant old_variant () {
+            return Tools.value_to_variant (_old_value);
+        }
+
+        public Variant new_variant () {
+            return Tools.value_to_variant (_new_value);
         }
     }
 
@@ -108,26 +125,42 @@ namespace Graphs {
     }
 
     public class DataHistoryFigureSettingsChange : DataHistoryChange {
-        private string _prop;
-        private Variant _old_value;
-        private Variant _new_value;
+        private ParamSpec _spec;
+        private Value _old_value;
+        private Value _new_value;
 
-        public DataHistoryFigureSettingsChange (owned string prop, owned Variant old_value, owned Variant new_value) {
-            this._prop = (owned) prop;
+        public DataHistoryFigureSettingsChange (owned ParamSpec spec, owned Value old_value, owned Value new_value) {
+            this._spec = (owned) spec;
             this._old_value = (owned) old_value;
             this._new_value = (owned) new_value;
         }
 
-        public unowned string prop () {
-            return _prop;
+        // PyGObject does not expose GLib.Value API, so we need serialization helpers.
+        public DataHistoryFigureSettingsChange.deserialize (owned ParamSpec spec, owned Variant old_value, owned Variant new_value) {
+            unowned var type = spec.value_type;
+            this._spec = (owned) spec;
+            this._old_value = Tools.variant_to_value (old_value, type);
+            this._new_value = Tools.variant_to_value (new_value, type);
         }
 
-        public unowned Variant old_value () {
+        public unowned ParamSpec spec () {
+            return _spec;
+        }
+
+        public unowned Value old_value () {
             return _old_value;
         }
 
-        public unowned Variant new_value () {
+        public unowned Value new_value () {
             return _new_value;
+        }
+
+        public Variant old_variant () {
+            return Tools.value_to_variant (_old_value);
+        }
+
+        public Variant new_variant () {
+            return Tools.value_to_variant (_new_value);
         }
     }
 }
