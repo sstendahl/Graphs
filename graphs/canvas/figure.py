@@ -107,9 +107,12 @@ class Figure(GObject.Object, figure.Figure):
             pos = figure_settings.get_legend_position()
             legend_position = Graphs.legend_position_to_string(pos)
             self._legend_position = legend_position.replace("-", " ")
+            self._legend_x = figure_settings.get_legend_x()
+            self._legend_y = figure_settings.get_legend_y()
         else:
             self._legend = True
             self._legend_position = "best"
+            self._legend_x = self._legend_y = -1
 
         self._item_handler = items.connect("items-changed", self._redraw)
         self._redraw()
@@ -210,14 +213,13 @@ class Figure(GObject.Object, figure.Figure):
             if handles:
                 max_char = max(10, int(self.bbox.width / 15))
                 labels = [_ellipsize(h.get_label(), max_char) for h in handles]
-                self._legend_axis.legend(
+                legend = self._legend_axis.legend(
                     handles=handles,
                     labels=labels,
-                    loc=self._legend_position
-                    if self._legend_hold is None else self._legend_hold,
                     frameon=True,
                     reverse=True,
                 )
+                self._place_legend(legend)
                 self.queue_draw()
                 return
         legend = self._legend_axis.get_legend()
@@ -250,7 +252,7 @@ class Figure(GObject.Object, figure.Figure):
         self._legend_hold = tuple(
             to_axes.transform(legend.get_window_extent().p0),
         )
-        legend.set_loc(self._legend_hold)
+        self._place_legend(legend)
         return True
 
     def _release_legend(self) -> bool:
@@ -258,9 +260,44 @@ class Figure(GObject.Object, figure.Figure):
         self._legend_hold = None
         legend = self._legend_axis.get_legend()
         if legend is not None:
-            legend.set_loc(self._legend_position)
+            self._place_legend(legend)
             self.queue_draw()
         return False
+
+    def _place_legend(self, legend) -> None:
+        x, y = self._legend_x, self._legend_y
+        if self._legend_position == "manual" and x >= 0:
+            vertical = "upper" if y > 0.5 else "lower"
+            horizontal = "right" if x > 0.5 else "left"
+            legend.set_loc(f"{vertical} {horizontal}")
+            legend.set_bbox_to_anchor((x, y))
+            legend.borderaxespad = 0
+        elif self._legend_hold is not None:
+            legend.set_loc(self._legend_hold)
+        elif self._legend_position == "manual":
+            legend.set_loc("best")
+        else:
+            legend.set_loc(self._legend_position)
+
+    def get_draggable_legend(self):
+        """Get the legend if it can be dragged."""
+        if self._legend_position == "manual":
+            return self._legend_axis.get_legend()
+        return None
+
+    def move_legend(self, x: float, y: float) -> None:
+        """Move the lower left corner of the legend to x, y in pixels."""
+        legend = self._legend_axis.get_legend()
+        to_axes = self._legend_axis.transAxes.inverted()
+        width, height = legend.get_window_extent().transformed(to_axes).size
+        x, y = to_axes.transform((x, y))
+        x = min(max(x, 0), 1 - width)
+        y = min(max(y, 0), 1 - height)
+        # Use the closest corner, so it stays at the edges when resizing
+        self._legend_x = x + width if x + width / 2 > 0.5 else x
+        self._legend_y = y + height if y + height / 2 > 0.5 else y
+        self._place_legend(legend)
+        self.queue_draw()
 
     def queue_draw(self) -> None:
         """Queue a draw when in a canvas."""
@@ -290,6 +327,32 @@ class Figure(GObject.Object, figure.Figure):
     def legend_position(self, pos: Graphs.LegendPosition) -> None:
         legend_position = Graphs.legend_position_to_string(pos)
         self._legend_position = legend_position.replace("-", " ")
+        legend = self._legend_axis.get_legend()
+        if legend is not None and self._legend_position == "manual" \
+                and self._legend_x < 0:
+            self.move_legend(*legend.get_window_extent().p0)
+            self.notify("legend-x")
+            self.notify("legend-y")
+        self.update_legend()
+
+    @GObject.Property(type=float, default=-1)
+    def legend_x(self) -> float:
+        """Horizontal position of the legend when placed manually."""
+        return self._legend_x
+
+    @legend_x.setter
+    def legend_x(self, value: float) -> None:
+        self._legend_x = value
+        self.update_legend()
+
+    @GObject.Property(type=float, default=-1)
+    def legend_y(self) -> float:
+        """Vertical position of the legend when placed manually."""
+        return self._legend_y
+
+    @legend_y.setter
+    def legend_y(self, value: float) -> None:
+        self._legend_y = value
         self.update_legend()
 
     @GObject.Property(type=str)

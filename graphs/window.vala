@@ -321,6 +321,9 @@ namespace Graphs {
                 open_figure_settings (label_id);
             });
             canvas.view_changed.connect (data.add_view_history_state);
+            canvas.legend_moved.connect (() => {
+                if (is_main_view) data.add_history_state ();
+            });
 
             canvas.bind_property ("mode", this, "mode", 2);
             toast_overlay.set_child (canvas);
