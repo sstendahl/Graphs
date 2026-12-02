@@ -113,6 +113,7 @@ namespace Graphs {
                 item.link_dependencies (_data, callback);
         }
 
+        // static methods cannot be overridden, so fetch it in the same switch
         private static unowned Type item_type (string typename, out DeserializeDependenciesFunction callback) throws SerializationError {
             switch (typename) {
                 case "DataItem":
