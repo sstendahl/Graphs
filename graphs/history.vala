@@ -149,8 +149,6 @@ namespace Graphs {
             _type = item_type (typename.get_string (), out callback);
             var cls = (ObjectClass) _type.class_ref ();
 
-            print (cls.get_name ());
-
             string prop;
             Variant val;
 
