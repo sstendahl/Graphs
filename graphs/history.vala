@@ -8,12 +8,88 @@ namespace Graphs {
         FIGURE_SETTINGS_CHANGED
     }
 
+    private class History<T> {
+        private const int HISTORY_SIZE = 100;
+
+        private T[] _states = new T[HISTORY_SIZE];
+        private int _current_state = 0;
+        private int _oldest_state = 0;
+        private int _newest_state = 0;
+
+        public void clear (owned T initial) {
+            _states[0] = (owned) initial;
+            _current_state = 0;
+            _oldest_state = 0;
+            _newest_state = 0;
+        }
+
+        public void add (owned T state) {
+            int next = (_current_state + 1) % HISTORY_SIZE;
+            _states[next] = (owned) state;
+            _current_state = next;
+            _newest_state = next;
+
+            if (next == _oldest_state)
+                _oldest_state = (_oldest_state + 1) % HISTORY_SIZE;
+        }
+
+        public unowned T current () {
+            return _states[_current_state];
+        }
+
+        public void forward () {
+            _current_state = (_current_state + 1) % HISTORY_SIZE;
+        }
+
+        public void back () {
+            _current_state = (_current_state - 1 + HISTORY_SIZE) % HISTORY_SIZE;
+        }
+
+        public bool can_forward () {
+            return _current_state != _newest_state;
+        }
+
+        public bool can_back () {
+            return _current_state != _oldest_state;
+        }
+
+        public T[] get_history (out int pos) {
+            int n_states;
+            if (_newest_state >= _oldest_state)
+                n_states = _newest_state - _oldest_state + 1;
+            else
+                n_states = HISTORY_SIZE - _oldest_state + _newest_state + 1;
+
+            var history = new T[n_states];
+
+            int index = _oldest_state;
+            for (int i = 0; i < n_states; i++) {
+                history[i] = _states[index];
+                index = (index + 1) % HISTORY_SIZE;
+            }
+
+            pos = ((_current_state - _oldest_state + HISTORY_SIZE) % HISTORY_SIZE) - n_states;
+            return history;
+        }
+
+        public void set_history (int pos, owned T[] history) requires (history.length <= HISTORY_SIZE) {
+            int n_states = history.length;
+            for (int i = 0; i < n_states; i++) {
+                _states[i] = (owned) history[i];
+            }
+
+            _oldest_state = 0;
+            _newest_state = n_states - 1;
+            _current_state = _newest_state + pos + 1;
+        }
+    }
+
     public class DataHistoryState {
         private Limits _limits;
         private DataHistoryChange[] _changes;
 
-        public DataHistoryState (Limits limits, owned DataHistoryChange[] changes) {
-            this._limits = limits;
+        public DataHistoryState (owned Limits limits, owned DataHistoryChange[] changes) {
+            this._limits = (owned) limits;
             this._changes = (owned) changes;
         }
 
