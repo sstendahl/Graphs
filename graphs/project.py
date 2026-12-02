@@ -282,10 +282,11 @@ class ProjectDeserializor:
                             return self.items[i]
 
                         variant = utilities.value_to_gvariant(change)
-                        new_item = Graphs.item_from_variant(variant, callback)
-                        if new_item is None:
+                        if variant is None:
                             msg = _("Invalid Item encountered.")
                             raise ProjectParseError(msg)
+                        copy = Graphs.ItemCopy.deserialize(variant)
+                        new_item = copy.instantiate(callback)
                         self.items.append(new_item)
                     case Graphs.ChangeType.ITEM_REMOVED:
                         self.items.pop(change[0])
@@ -333,10 +334,11 @@ class ProjectDeserializor:
                     )
                 case Graphs.ChangeType.ITEM_ADDED:
                     self.items.pop()
-                    new_item = utilities.value_to_gvariant(change)
-                    if new_item is None:
+                    variant = utilities.value_to_gvariant(change)
+                    if variant is None:
                         msg = _("Invalid Item encountered.")
                         raise ProjectParseError(msg)
+                    new_item = Graphs.ItemCopy.deserialize(variant)
                     new_change = Graphs.DataHistoryItemAdded.new(new_item)
                 case Graphs.ChangeType.ITEM_REMOVED:
                     index, data = change
@@ -346,14 +348,15 @@ class ProjectDeserializor:
                             i -= 1
                         return self.items[i]
 
-                    data = utilities.value_to_gvariant(data)
-                    new_item = Graphs.item_from_variant(data, callback)
+                    variant = utilities.value_to_gvariant(data)
+                    copy = Graphs.ItemCopy.deserialize(variant)
+                    new_item = copy.instantiate(callback)
                     if new_item is None:
                         msg = _("Invalid Item encountered.")
                         raise ProjectParseError(msg)
                     self.items.insert(index, new_item)
                     new_change = Graphs.DataHistoryItemRemoved.new(
-                        data,
+                        copy,
                         index,
                     )
                 case Graphs.ChangeType.ITEMS_SWAPPED:
@@ -461,10 +464,11 @@ class ProjectSerializor:
                 )
                 change_type = Graphs.ChangeType.ITEM_PROPERTY_CHANGED
             elif isinstance(change, Graphs.DataHistoryItemAdded):
-                new_change = change.item().unpack()
+                new_change = change.item().to_variant().unpack()
                 change_type = Graphs.ChangeType.ITEM_ADDED
             elif isinstance(change, Graphs.DataHistoryItemRemoved):
-                new_change = (change.index(), change.item().unpack())
+                item = change.item().to_variant().unpack()
+                new_change = (change.index(), item)
                 change_type = Graphs.ChangeType.ITEM_REMOVED
             elif isinstance(change, Graphs.DataHistoryItemsSwapped):
                 # This was swapped in previous implementations

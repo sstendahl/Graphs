@@ -92,40 +92,49 @@ namespace Graphs {
     protected delegate Item ItemFindFunction (uint index);
 
     public class ItemCopy {
-        private unowned ObjectClass _type;
+        private delegate void DeserializeDependenciesFunction (HashTable<string, Value?> data, Variant variant);
+
+        private unowned Type _type;
         private HashTable<string, Value?> _data = new HashTable<string, Value?> (str_hash, str_equal);
 
         public ItemCopy (Item item, ItemIndexFunction? callback) {
-            _type = item.get_class ();
-            foreach (var spec in _type.list_properties ()) {
+            _type = item.get_type ();
+            foreach (var spec in item.get_class ().list_properties ()) {
                 unowned string prop = spec.name;
                 if (prop == "typename" || prop == "visible")
                     continue;
 
                 Value val = Value (spec.value_type);
                 item.get_property (prop, ref val);
-                _data.set (prop, (owned) val);
+                _data.insert (prop, (owned) val);
             }
 
-            if (callback == null) return;
-            item.link_dependencies (_data, callback);
+            if (callback != null)
+                item.link_dependencies (_data, callback);
         }
 
-        private static Type item_type (string typename) throws SerializationError {
+        private static unowned Type item_type (string typename, out DeserializeDependenciesFunction callback) throws SerializationError {
             switch (typename) {
                 case "DataItem":
+                    callback = null;
                     return typeof (DataItem);
                 case "GeneratedDataItem":
+                    callback = null;
                     return typeof (GeneratedDataItem);
                 case "EquationItem":
+                    callback = null;
                     return typeof (EquationItem);
                 case "TextItem":
+                    callback = null;
                     return typeof (TextItem);
                 case "MarkerItem":
+                    callback = null;
                     return typeof (MarkerItem);
                 case "VariableItem":
+                    callback = null;
                     return typeof (VariableItem);
                 case "FillItem":
+                    callback = FillItem.deserialize_dependencies;
                     return typeof (FillItem);
                 default:
                     throw new SerializationError.INVALID (_("Invalid Item Type."));
@@ -133,23 +142,48 @@ namespace Graphs {
         }
 
         public ItemCopy.deserialize (Variant variant) throws SerializationError {
-            var type = variant.lookup_value ("type", VariantType.STRING);
-            if (type == null) throw new SerializationError.INVALID (_("Invalid Item Type."));
-            _type = (ObjectClass) item_type (type.get_string ()).class_peek ();
+            var typename = variant.lookup_value ("type", VariantType.STRING);
+            if (typename == null) throw new SerializationError.INVALID (_("Invalid Item Type."));
+
+            DeserializeDependenciesFunction callback;
+            _type = item_type (typename.get_string (), out callback);
+            var cls = (ObjectClass) _type.class_ref ();
+
+            print (cls.get_name ());
 
             string prop;
             Variant val;
 
             var iter = variant.iterator ();
             while (iter.next("{sv}", out prop, out val)) {
-                var spec = _type.find_property (prop);
+                var spec = cls.find_property (prop);
                 if (spec == null) continue;
-                _data.@set (prop, Tools.variant_to_value (val, spec.value_type));
+                _data.insert (prop, Tools.variant_to_value (val, spec.value_type));
             }
+
+            if (callback != null)
+                callback (_data, variant);
+        }
+
+        public Variant to_variant () {
+            var builder = new VariantBuilder (new VariantType ("a{sv}"));
+
+            _data.foreach ((prop, val) => {
+                if (prop == "typename" || prop == "visible")
+                    return;
+
+                builder.add ("{sv}", prop, Tools.value_to_variant (val));
+            });
+
+            string typename = _type.name ().substring (6);
+            builder.add ("{sv}", "type", new Variant.string (typename));
+
+            return builder.end ();
         }
 
         public Item instantiate (ItemFindFunction? callback) {
-            var specs = _type.list_properties ();
+            var cls = (ObjectClass) _type.class_ref ();
+            var specs = cls.list_properties ();
             int n_props = specs.length - 2;
             var names = new string[n_props];
             var values = new Value[n_props];
@@ -167,7 +201,7 @@ namespace Graphs {
                 names.resize (i);
                 values.resize (i);
             }
-            var item = (Item) Object.new_with_properties (_type.get_type (), names, values);
+            var item = (Item) Object.new_with_properties (_type, names, values);
             if (callback != null)
                 item.resolve_dependencies (_data, callback);
             return item;

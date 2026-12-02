@@ -385,25 +385,26 @@ namespace Graphs {
         }
 
         internal override void resolve_dependencies (HashTable<string, Value?> data, ItemFindFunction callback) {
-            try {
-                Value? val;
+            Value? val;
 
-                val = data.lookup ("upper_equation");
-                if (val != null)
-                    _upper.equation = expression_to_ast ((string) val);
+            val = data.lookup ("upper_equation");
+            if (val != null)
+                _upper.equation = (Ast) val;
 
-                val = data.lookup ("lower_equation");
-                if (val != null)
-                    _lower.equation = expression_to_ast (val.get_string ());
+            val = data.lookup ("lower_equation");
+            if (val != null)
+                _lower.equation = (Ast) val;
 
-                val = data.lookup ("upper_source");
-                if (val != null)
-                    _upper.item = callback ((uint) val);
+            val = data.lookup ("upper_source");
+            if (val != null)
+                _upper.item = callback ((uint) val);
 
-                val = data.lookup ("lower_source");
-                if (val != null)
-                    _lower.item = callback ((uint) val);
-            } catch (MathError e) { assert_not_reached (); }
+            val = data.lookup ("lower_source");
+            if (val != null)
+                _lower.item = callback ((uint) val);
+        }
+
+        internal static void deserialize_dependencies (HashTable<string, Value?> data, Variant variant) {
         }
     }
 }

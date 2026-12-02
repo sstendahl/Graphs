@@ -44,15 +44,13 @@ namespace Graphs {
                     continue;
                 }
 
-                var copy = new ItemCopy.deserialize (variant);
-                items[i] = copy.instantiate (null);
+                items[i] = new ItemCopy.deserialize (variant).instantiate (null);
             }
 
             for (uint i = 0; i < n; i++) {
                 if (items[i] != null) continue;
 
-                var copy = new ItemCopy.deserialize (variants[i]);
-                items[i] = copy.instantiate ((index) => {
+                items[i] = new ItemCopy.deserialize (variants[i]).instantiate ((index) => {
                     return items[index];
                 });
             }
