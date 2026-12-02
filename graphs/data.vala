@@ -406,11 +406,11 @@ namespace Graphs {
             if (!_restoring) {
                 foreach (VariableItem item in _create_missing_variables (equation_item, {})) {
                     _add_item (item);
-                    _current_batch.append (new DataHistoryItemAdded (item.get_copy ()));
+                    _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
                 }
                 foreach (VariableItem item in _get_unused_variables ()) {
                     uint index = (uint) _items.index (item);
-                    _current_batch.append (new DataHistoryItemRemoved (item.get_copy (), index));
+                    _current_batch.append (new DataHistoryItemRemoved (new ItemCopy (item, this.index), index));
                     _remove_item (index);
                 }
             }
@@ -453,7 +453,7 @@ namespace Graphs {
                     if (get_variable_item (((VariableItem) item).variable) != null) continue;
                     _items.append (item);
                     _connect_to_item (item);
-                    _current_batch.append (new DataHistoryItemAdded (item.get_copy ()));
+                    _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
                     continue;
                 }
 
@@ -517,7 +517,7 @@ namespace Graphs {
                 }
                 item.visible = !figure_settings.hide_unselected || item.selected;
                 _connect_to_item (item);
-                _current_batch.append (new DataHistoryItemAdded (item.get_copy ()));
+                _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
             }
             _update_variable_values ();
             items_changed.emit (prev_size, 0, _items.length - prev_size);
@@ -560,7 +560,7 @@ namespace Graphs {
                 int position = _items.index (item);
                 if (position < 0) continue;
                 uint index = (uint) position;
-                _current_batch.append (new DataHistoryItemRemoved (item.get_copy (), index));
+                _current_batch.append (new DataHistoryItemRemoved (new ItemCopy (item, this.index), index));
                 _remove_item (index);
 
                 string axis_label;
@@ -925,7 +925,7 @@ namespace Graphs {
             _data_copy = new ItemCopy[n_items];
 
             for (int i = 0; i < n_items; i++) {
-                _data_copy[i] = _items[i].get_copy ();
+                _data_copy[i] = new ItemCopy (_items[i], null);
             }
 
             _figure_settings_copy = new HashTable<string, Value?> (str_hash, str_equal);
@@ -977,7 +977,13 @@ namespace Graphs {
                     _remove_item (_items.length - 1);
                 } else if (change is DataHistoryItemRemoved) {
                     unowned var item_removed = (DataHistoryItemRemoved) change;
-                    _insert_item (item_removed.item ().instantiate (), (int) item_removed.index ());
+                    uint index = item_removed.index ();
+                    var item = item_removed.item ().instantiate ((i) => {
+                        var j = i;
+                        if (i > index) j--;
+                        return (Item) get_item (j);
+                    });
+                    _insert_item (item, (int) index);
                 } else if (change is DataHistoryItemsSwapped) {
                     unowned var items_swapped = (DataHistoryItemsSwapped) change;
                     change_position (items_swapped.index2 (), items_swapped.index1 ());
@@ -1022,7 +1028,9 @@ namespace Graphs {
                     }
                 } else if (change is DataHistoryItemAdded) {
                     unowned var item_added = (DataHistoryItemAdded) change;
-                    _add_item (item_added.item ().instantiate ());
+                    _add_item (item_added.item ().instantiate ((i) => {
+                        return (Item) get_item (i);
+                    }));
                 } else if (change is DataHistoryItemRemoved) {
                     unowned var item_removed = (DataHistoryItemRemoved) change;
                     _remove_item (item_removed.index ());

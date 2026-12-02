@@ -106,6 +106,9 @@ namespace Graphs {
                 item.get_property (prop, ref val);
                 _data.set (prop, (owned) val);
             }
+
+            if (callback == null) return;
+            item.link_dependencies (_data, callback);
         }
 
         private static Type item_type (string typename) throws SerializationError {
@@ -129,7 +132,7 @@ namespace Graphs {
             }
         }
 
-        public ItemCopy.deserialize (Variant variant, ItemIndexFunction? callback) throws SerializationError {
+        public ItemCopy.deserialize (Variant variant) throws SerializationError {
             var type = variant.lookup_value ("type", VariantType.STRING);
             if (type == null) throw new SerializationError.INVALID (_("Invalid Item Type."));
             _type = (ObjectClass) item_type (type.get_string ()).class_peek ();
@@ -138,21 +141,14 @@ namespace Graphs {
             Variant val;
 
             var iter = variant.iterator ();
-            while (iter.next("{sv}", out prop, out value)) {
-                print("%s\n", key);
-                _data.@set (prop, Tools.variant_to_value (val, spec.value_type));
-            }
-
-            foreach (unowned var spec in _type.list_properties ()) {
-                unowned string prop = spec.name;
-                if (prop == "typename" || prop == "visible") continue;
-                var val = variant.lookup_value (prop, null);
-                if (val == null) continue;
+            while (iter.next("{sv}", out prop, out val)) {
+                var spec = _type.find_property (prop);
+                if (spec == null) continue;
                 _data.@set (prop, Tools.variant_to_value (val, spec.value_type));
             }
         }
 
-        public Item instantiate () {
+        public Item instantiate (ItemFindFunction? callback) {
             var specs = _type.list_properties ();
             int n_props = specs.length - 2;
             var names = new string[n_props];
@@ -161,11 +157,20 @@ namespace Graphs {
             foreach (unowned var spec in specs) {
                 string prop = spec.name;
                 if (prop == "typename" || prop == "visible") continue;
+                var val = _data.lookup (prop);
+                if (val == null) continue;
                 names[i] = prop;
-                values[i] = _data.lookup (prop);
+                values[i] = val;
                 i++;
             }
-            return (Item) Object.new_with_properties (_type.get_type (), names, values);
+            if (i < n_props) {
+                names.resize (i);
+                values.resize (i);
+            }
+            var item = (Item) Object.new_with_properties (_type.get_type (), names, values);
+            if (callback != null)
+                item.resolve_dependencies (_data, callback);
+            return item;
         }
 
         public unowned Value get_value (ParamSpec spec) {
