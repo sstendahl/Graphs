@@ -43,7 +43,7 @@ namespace Graphs {
         private History<DataHistoryState> _data_history = new History<DataHistoryState> ();
         private ManagedArray<DataHistoryChange> _current_batch = new ManagedArray<DataHistoryChange> ();
         private StyleParameters old_selected_style_params;
-        private HashTable<string, Value?>[] _data_copy;
+        private ItemCopy[] _data_copy;
         private HashTable<string, Value?> _figure_settings_copy;
 
         public signal void style_changed ();
@@ -406,11 +406,11 @@ namespace Graphs {
             if (!_restoring) {
                 foreach (VariableItem item in _create_missing_variables (equation_item, {})) {
                     _add_item (item);
-                    _current_batch.append (new DataHistoryItemAdded (item.to_variant (index)));
+                    _current_batch.append (new DataHistoryItemAdded (item.get_copy ()));
                 }
                 foreach (VariableItem item in _get_unused_variables ()) {
                     uint index = (uint) _items.index (item);
-                    _current_batch.append (new DataHistoryItemRemoved (item.to_variant (this.index), index));
+                    _current_batch.append (new DataHistoryItemRemoved (item.get_copy (), index));
                     _remove_item (index);
                 }
             }
@@ -453,7 +453,7 @@ namespace Graphs {
                     if (get_variable_item (((VariableItem) item).variable) != null) continue;
                     _items.append (item);
                     _connect_to_item (item);
-                    _current_batch.append (new DataHistoryItemAdded (item.to_variant (index)));
+                    _current_batch.append (new DataHistoryItemAdded (item.get_copy ()));
                     continue;
                 }
 
@@ -517,7 +517,7 @@ namespace Graphs {
                 }
                 item.visible = !figure_settings.hide_unselected || item.selected;
                 _connect_to_item (item);
-                _current_batch.append (new DataHistoryItemAdded (item.to_variant (index)));
+                _current_batch.append (new DataHistoryItemAdded (item.get_copy ()));
             }
             _update_variable_values ();
             items_changed.emit (prev_size, 0, _items.length - prev_size);
@@ -560,7 +560,7 @@ namespace Graphs {
                 int position = _items.index (item);
                 if (position < 0) continue;
                 uint index = (uint) position;
-                _current_batch.append (new DataHistoryItemRemoved (item.to_variant (this.index), index));
+                _current_batch.append (new DataHistoryItemRemoved (item.get_copy (), index));
                 _remove_item (index);
 
                 string axis_label;
@@ -922,23 +922,10 @@ namespace Graphs {
 
         private void _set_data_copy () {
             int n_items = _items.length;
-            _data_copy = new HashTable<string, Value>[n_items];
+            _data_copy = new ItemCopy[n_items];
 
             for (int i = 0; i < n_items; i++) {
-                var item_copy = new HashTable<string, Value?> (str_hash, str_equal);
-                var item = _items[i];
-
-                foreach (var spec in item.get_class ().list_properties ()) {
-                    unowned string prop = spec.name;
-                    if (prop == "typename" || prop == "visible")
-                        continue;
-
-                    Value val = Value (spec.value_type);
-                    item.get_property (prop, ref val);
-                    item_copy.set (prop, val);
-                }
-
-                _data_copy[i] = item_copy;
+                _data_copy[i] = _items[i].get_copy ();
             }
 
             _figure_settings_copy = new HashTable<string, Value?> (str_hash, str_equal);
@@ -990,13 +977,7 @@ namespace Graphs {
                     _remove_item (_items.length - 1);
                 } else if (change is DataHistoryItemRemoved) {
                     unowned var item_removed = (DataHistoryItemRemoved) change;
-                    uint index = item_removed.index ();
-                    var item = item_from_variant (item_removed.item (), (i) => {
-                        var j = i;
-                        if (i > index) j--;
-                        return (Item) get_item (j);
-                    });
-                    _insert_item (item, (int) index);
+                    _insert_item (item_removed.item ().instantiate (), (int) item_removed.index ());
                 } else if (change is DataHistoryItemsSwapped) {
                     unowned var items_swapped = (DataHistoryItemsSwapped) change;
                     change_position (items_swapped.index2 (), items_swapped.index1 ());
@@ -1041,9 +1022,7 @@ namespace Graphs {
                     }
                 } else if (change is DataHistoryItemAdded) {
                     unowned var item_added = (DataHistoryItemAdded) change;
-                    _add_item (item_from_variant (item_added.item (), (i) => {
-                        return (Item) get_item (i);
-                    }));
+                    _add_item (item_added.item ().instantiate ());
                 } else if (change is DataHistoryItemRemoved) {
                     unowned var item_removed = (DataHistoryItemRemoved) change;
                     _remove_item (item_removed.index ());
@@ -1148,12 +1127,11 @@ namespace Graphs {
             if (spec.name == "visible") return;
 
             var item = (Item) object;
-            unowned string prop = spec.name;
             uint i = index (item);
 
-            Value old_val = _data_copy[i].lookup (prop);
+            Value old_val = _data_copy[i].get_value (spec);
             Value new_val = Value (spec.value_type);
-            item.get_property (prop, ref new_val);
+            item.get_property (spec.name, ref new_val);
 
             _current_batch.append (new DataHistoryPropertyChange (
                 i,

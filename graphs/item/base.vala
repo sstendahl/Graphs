@@ -29,9 +29,6 @@ namespace Graphs {
         unowned StylePropertyTransform transform;
     }
 
-    protected delegate uint ItemIndexFunction (Item item);
-    protected delegate Item ItemFindFunction (uint index);
-
     public Item? item_from_variant (Variant variant, ItemFindFunction callback) {
         Item item;
 
@@ -184,6 +181,10 @@ namespace Graphs {
             link_dependencies (builder, callback);
 
             return builder.end ();
+        }
+
+        public ItemCopy get_copy () {
+            return new ItemCopy (this);
         }
 
         internal virtual void link_dependencies (VariantBuilder builder, ItemIndexFunction callback) {

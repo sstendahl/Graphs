@@ -8,6 +8,10 @@ namespace Graphs {
         FIGURE_SETTINGS_CHANGED
     }
 
+    public errordomain SerializationError {
+        INVALID;
+    }
+
     private class History<T> {
         private const int HISTORY_SIZE = 100;
 
@@ -84,6 +88,91 @@ namespace Graphs {
         }
     }
 
+    protected delegate uint ItemIndexFunction (Item item);
+    protected delegate Item ItemFindFunction (uint index);
+
+    public class ItemCopy {
+        private unowned ObjectClass _type;
+        private HashTable<string, Value?> _data = new HashTable<string, Value?> (str_hash, str_equal);
+
+        public ItemCopy (Item item, ItemIndexFunction? callback) {
+            _type = item.get_class ();
+            foreach (var spec in _type.list_properties ()) {
+                unowned string prop = spec.name;
+                if (prop == "typename" || prop == "visible")
+                    continue;
+
+                Value val = Value (spec.value_type);
+                item.get_property (prop, ref val);
+                _data.set (prop, (owned) val);
+            }
+        }
+
+        private static Type item_type (string typename) throws SerializationError {
+            switch (typename) {
+                case "DataItem":
+                    return typeof (DataItem);
+                case "GeneratedDataItem":
+                    return typeof (GeneratedDataItem);
+                case "EquationItem":
+                    return typeof (EquationItem);
+                case "TextItem":
+                    return typeof (TextItem);
+                case "MarkerItem":
+                    return typeof (MarkerItem);
+                case "VariableItem":
+                    return typeof (VariableItem);
+                case "FillItem":
+                    return typeof (FillItem);
+                default:
+                    throw new SerializationError.INVALID (_("Invalid Item Type."));
+            }
+        }
+
+        public ItemCopy.deserialize (Variant variant, ItemIndexFunction? callback) throws SerializationError {
+            var type = variant.lookup_value ("type", VariantType.STRING);
+            if (type == null) throw new SerializationError.INVALID (_("Invalid Item Type."));
+            _type = (ObjectClass) item_type (type.get_string ()).class_peek ();
+
+            string prop;
+            Variant val;
+
+            var iter = variant.iterator ();
+            while (iter.next("{sv}", out prop, out value)) {
+                print("%s\n", key);
+                _data.@set (prop, Tools.variant_to_value (val, spec.value_type));
+            }
+
+            foreach (unowned var spec in _type.list_properties ()) {
+                unowned string prop = spec.name;
+                if (prop == "typename" || prop == "visible") continue;
+                var val = variant.lookup_value (prop, null);
+                if (val == null) continue;
+                _data.@set (prop, Tools.variant_to_value (val, spec.value_type));
+            }
+        }
+
+        public Item instantiate () {
+            var specs = _type.list_properties ();
+            int n_props = specs.length - 2;
+            var names = new string[n_props];
+            var values = new Value[n_props];
+            int i = 0;
+            foreach (unowned var spec in specs) {
+                string prop = spec.name;
+                if (prop == "typename" || prop == "visible") continue;
+                names[i] = prop;
+                values[i] = _data.lookup (prop);
+                i++;
+            }
+            return (Item) Object.new_with_properties (_type.get_type (), names, values);
+        }
+
+        public unowned Value get_value (ParamSpec spec) {
+            return _data.lookup (spec.name);
+        }
+    }
+
     public class DataHistoryState {
         private Limits _limits;
         private DataHistoryChange[] _changes;
@@ -153,27 +242,27 @@ namespace Graphs {
     }
 
     public class DataHistoryItemAdded : DataHistoryChange {
-        private Variant _item;
+        private ItemCopy _item;
 
-        public DataHistoryItemAdded (owned Variant item) {
+        public DataHistoryItemAdded (owned ItemCopy item) {
             this._item = (owned) item;
         }
 
-        public unowned Variant item () {
+        public unowned ItemCopy item () {
             return _item;
         }
     }
 
     public class DataHistoryItemRemoved : DataHistoryChange {
-        private Variant _item;
+        private ItemCopy _item;
         private uint _index;
 
-        public DataHistoryItemRemoved (owned Variant item, uint index) {
+        public DataHistoryItemRemoved (owned ItemCopy item, uint index) {
             this._item = (owned) item;
             this._index = index;
         }
 
-        public unowned Variant item () {
+        public unowned ItemCopy item () {
             return _item;
         }
 
