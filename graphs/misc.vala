@@ -75,7 +75,8 @@ namespace Graphs {
         CENTER_RIGHT,
         LOWER_CENTER,
         UPPER_CENTER,
-        CENTER;
+        CENTER,
+        MANUAL;
 
         public static LegendPosition from_string (string str) {
             EnumClass enumc = (EnumClass) typeof (LegendPosition).class_ref ();

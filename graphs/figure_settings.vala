@@ -40,6 +40,8 @@ namespace Graphs {
 
         public bool legend { get; set; default = true; }
         public LegendPosition legend_position { get; set; default = LegendPosition.BEST; }
+        public double legend_x { get; set; default = -1; }
+        public double legend_y { get; set; default = -1; }
         public bool use_custom_style { get; set; default = false; }
         public string custom_style { get; set; default = "Adwaita"; }
         public bool hide_unselected { get; set; default = false; }
@@ -79,6 +81,8 @@ namespace Graphs {
                 legend: settings.get_boolean ("legend"),
                 use_custom_style: settings.get_boolean ("use-custom-style"),
                 legend_position: settings.get_enum ("legend-position"),
+                legend_x: settings.get_double ("legend-x"),
+                legend_y: settings.get_double ("legend-y"),
                 custom_style: settings.get_string ("custom-style")
             );
         }

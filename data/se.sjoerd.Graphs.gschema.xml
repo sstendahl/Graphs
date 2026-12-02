@@ -55,6 +55,7 @@
     <value nick="Lower center" value="7"/>
     <value nick="Upper center" value="8"/>
     <value nick="Center" value="9"/>
+    <value nick="Manual" value="10"/>
   </enum>
 
   <enum id="se.sjoerd.Graphs.figure.scales">
@@ -163,6 +164,12 @@
     </key>
     <key name="legend-position" enum="se.sjoerd.Graphs.figure.legend-positions">
       <default>"Best"</default>
+    </key>
+    <key name="legend-x" type="d">
+      <default>-1</default>
+    </key>
+    <key name="legend-y" type="d">
+      <default>-1</default>
     </key>
     <key name="right-label" type="s">
       <default>"Y Value 2"</default>

@@ -12,5 +12,6 @@ namespace Graphs {
 
         public signal void edit_request (string id);
         public signal void view_changed ();
+        public signal void legend_moved ();
     }
 }
