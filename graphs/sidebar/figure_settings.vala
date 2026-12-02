@@ -116,6 +116,7 @@ namespace Graphs {
         private const string[] ENUMS = {
             "legend-position", "top-scale", "bottom-scale", "left-scale", "right-scale"
         };
+        private const string[] DOUBLES = {"legend-x", "legend-y"};
 
         [GtkCallback]
         private void set_as_default () {
@@ -135,6 +136,11 @@ namespace Graphs {
                 int val;
                 figure_settings.get (key.replace ("-", "_"), out val);
                 settings.set_enum (key, val);
+            }
+            foreach (unowned string key in DOUBLES) {
+                double val;
+                figure_settings.get (key.replace ("-", "_"), out val);
+                settings.set_double (key, val);
             }
             window.add_toast_string (_("Defaults Updated"));
         }

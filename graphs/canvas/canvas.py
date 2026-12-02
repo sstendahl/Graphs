@@ -515,8 +515,10 @@ class _DummyToolbar(NavigationToolbar2):
             return
         if mode == Graphs.Mode.PAN:
             if event.name == "button_press_event":
-                self.press_pan(event)
+                if not self._grab_legend(event):
+                    self.press_pan(event)
             elif event.name == "button_release_event":
+                self._drop_legend()
                 self.release_pan(event)
         elif mode == Graphs.Mode.ZOOM:
             if event.name == "button_press_event":
@@ -567,6 +569,36 @@ class _DummyToolbar(NavigationToolbar2):
             if not self.canvas.is_locked(ax, "y"):
                 ax.set_ylim(self._in_direction_of(points[:, 1], ax.get_ylim()))
         self.canvas.draw_idle()
+
+    _legend_drag = None
+
+    def _grab_legend(self, event) -> bool:
+        figure = self.canvas.figure
+        legend = figure.get_draggable_legend()
+        if legend is None or not legend.contains(event)[0]:
+            return False
+        x0, y0 = legend.get_window_extent().p0
+        dx, dy = event.x - x0, event.y - y0
+        motion_id = self.canvas.mpl_connect(
+            "motion_notify_event",
+            lambda e: figure.move_legend(e.x - dx, e.y - dy),
+        )
+        self._legend_drag = (
+            motion_id, figure.props.legend_x, figure.props.legend_y,
+        )
+        return True
+
+    def _drop_legend(self) -> None:
+        if self._legend_drag is None:
+            return
+        motion_id, x, y = self._legend_drag
+        self._legend_drag = None
+        self.canvas.mpl_disconnect(motion_id)
+        figure = self.canvas.figure
+        if (x, y) != (figure.props.legend_x, figure.props.legend_y):
+            figure.notify("legend-x")
+            figure.notify("legend-y")
+            self.canvas.emit("legend_moved")
 
     # Overwritten function - do not change name
     def draw_rubberband(self, _event, x0, y0, x1, y1) -> None:
