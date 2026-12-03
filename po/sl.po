@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
 "POT-Creation-Date: 2026-12-02 10:21+0000\n"
-"PO-Revision-Date: 2026-12-03 23:06+0100\n"
+"PO-Revision-Date: 2026-12-03 23:38+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -457,10 +457,8 @@ msgstr "Vse"
 
 #: data/ui/import/xrdml/main-group.blp:15
 #, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Select All"
 msgid "Select All Scans"
-msgstr "Izbere vse"
+msgstr "Izberi vse preglede/skene"
 
 #: data/ui/import/xrdml/main-group.blp:24
 msgctxt "select scans"
@@ -469,10 +467,8 @@ msgstr "Brez"
 
 #: data/ui/import/xrdml/main-group.blp:25
 #, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Select None"
 msgid "Select No Scans"
-msgstr "Ne izberi ničesar"
+msgstr "Ne izberi nobenega branja/skena"
 
 #: data/ui/import/xrdml/main-group.blp:36
 msgid "X-Axis"
@@ -2520,7 +2516,7 @@ msgstr "Projekt"
 #: graphs/python_helper.vala:49
 #, fuzzy
 msgid "Importing Legacy Projects is disallowed."
-msgstr "Uvoz zastarelih projektov ni omogočen."
+msgstr "Uvoz zastarelih vrst projektov ni omogočeno."
 
 #: graphs/python_helper.vala:51
 msgid "Importing Beta Projects is disallowed."
