@@ -384,7 +384,7 @@ namespace Graphs {
             for (uint i = 0; i < n_params; i++) {
                 try {
                     unowned string derivative_str = fit_result.derivatives[i];
-                    var derivative = ast_to_program (expression_to_ast(derivative_str), "x", true);
+                    var derivative = ast_to_program (expression_to_ast (derivative_str), "x", true);
                     derivative.set_parameters (free_vars, parameters);
                     derivatives[i] = (owned) derivative;
                 } catch (MathError e) { assert_not_reached (); }
