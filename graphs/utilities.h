@@ -16,7 +16,3 @@ gboolean create_equidistant_data (gdouble start, gdouble stop,
                                   GraphsScale scale, gdouble *out, gsize steps);
 
 gsize filter_nonfinite (gdouble *xdata, gdouble *ydata, gsize n);
-
-void array_sum (gdouble *out, gdouble *a, gdouble *b, gsize n);
-
-void array_diff (gdouble *out, gdouble *a, gdouble *b, gsize n);

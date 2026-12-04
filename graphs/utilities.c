@@ -271,19 +271,3 @@ filter_nonfinite (gdouble *xdata, gdouble *ydata, gsize n)
 
   return count;
 }
-
-void
-array_sum (gdouble *out, gdouble *a, gdouble *b, gsize n) {
-#pragma omp parallel for simd
-  for (gsize i = 0; i < n; i++) {
-    out[i] = a[i] + b[i];
-  }
-}
-
-void
-array_diff (gdouble *out, gdouble *a, gdouble *b, gsize n) {
-#pragma omp parallel for simd
-  for (gsize i = 0; i < n; i++) {
-    out[i] = a[i] - b[i];
-  }
-}
