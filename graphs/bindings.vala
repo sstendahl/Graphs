@@ -66,7 +66,9 @@ namespace Graphs.CUtilities {
     [CCode (cname = "fit_metrics", cheader_filename = "curve_fitting.h")]
     private extern void fit_metrics (
         [CCode (array_length = false)]
-        double[] ydata,
+        double[] ydata1,
+        [CCode (array_length = false)]
+        double[] ydata2,
         [CCode (array_length = false)]
         double[] residuals,
         size_t n,

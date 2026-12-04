@@ -372,8 +372,9 @@ namespace Graphs {
             unowned double[] parameters = fit_result.parameters;
             int conf_level = settings.get_enum ("confidence");
 
-            double[] residuals_data = MathTools.array_diff (ydata, program.eval (xdata));
-            CUtilities.fit_metrics (ydata, residuals_data, ydata.length, out r2, out rmse);
+            uint n = xdata.length;
+            double[] residuals_data = new double[n];
+            CUtilities.fit_metrics (ydata, program.eval (xdata), residuals_data, n, out r2, out rmse);
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
             fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
@@ -415,8 +416,7 @@ namespace Graphs {
 
             buffer.insert_with_tags_by_name (ref end_iter, _("Parameters") + "\n", -1, "bold");
 
-            int n = free_vars.length;
-            for (int i = 0; i < n; i++) {
+            for (int i = 0; i < n_params; i++) {
                 buffer.insert (ref end_iter, "%s: %.3g".printf (free_vars[i], parameters[i]), -1);
                 if (conf_level > 0) {
                     double err = Math.sqrt (diag_covars[i]) * conf_level;
