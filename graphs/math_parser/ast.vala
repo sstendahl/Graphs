@@ -256,10 +256,20 @@ namespace Graphs {
             } while (iter.next (out i));
         }
 
+        public void set_parameters (string[] names, double[] values) requires (names.length == values.length) {
+            for (uint i = 0; i < names.length; i++) {
+                set_parameter (names[i], values[i]);
+            }
+        }
+
         public double[] eval (double[] input) {
             double[] output = new double[input.length];
             MathParser.eval_array (_program, _data, _plen, input, output, input.length);
             return output;
+        }
+
+        public Bytes eval_b (double[] input) {
+            return new Bytes.take ((uint8[]) eval (input));
         }
     }
 }

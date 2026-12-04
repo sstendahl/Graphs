@@ -43,6 +43,7 @@ namespace Graphs {
         public DataHolder data;
         public string[] free_vars;
         public Ast expression;
+        public Program program;
         public Settings settings;
         public FittingParameter[] parameters;
         public Bytes x_fit;
@@ -54,7 +55,7 @@ namespace Graphs {
         public double r2;
         public double rmse;
         public DataHolder residuals;
-        public string fitted_equation_string;
+        public Ast fitted_equation;
         public DataHolder fit;
         public FillHolder confidence;
 
@@ -306,6 +307,9 @@ namespace Graphs {
             problem.data = data;
             problem.free_vars = free_vars;
             problem.expression = ast;
+            try {
+                problem.program = ast_to_program (ast, "x", true);
+            } catch (MathError e) { assert_not_reached (); }
             problem.settings = settings;
             problem.x_fit = x_fit;
 
@@ -357,7 +361,7 @@ namespace Graphs {
 
             residuals.data = fit_result.residuals;
             fitted_curve.data = fit_result.fit;
-            fitted_curve.name = "Y = " + fit_result.fitted_equation_string;
+            fitted_curve.name = "Y = " + ast_to_expression (fit_result.fitted_equation);
             fill.data = fit_result.confidence;
 
             double min_y, max_y;
@@ -550,14 +554,12 @@ namespace Graphs {
             settings.set_enum ("equation", (int) equation.get_selected ());
             settings.set_string ("custom-equation", custom_equation.get_text ());
 
-            try {
-                Ast ast = expression_to_ast (fit_result.fitted_equation_string);
-                Item item = new EquationItem (window.data.selected_style_params, ast) {
-                    name = "Y = " + fit_result.fitted_equation_string,
-                };
-                Item[] items = {item};
-                window.data.add_items (items);
-            } catch (MathError e) { assert_not_reached (); }
+            Ast ast = fit_result.fitted_equation;
+            Item item = new EquationItem (window.data.selected_style_params, ast) {
+                name = "Y = " + ast_to_expression (ast),
+            };
+            Item[] items = {item};
+            window.data.add_items (items);
 
             window.data.optimize_limits ();
             close ();

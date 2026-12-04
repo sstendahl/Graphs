@@ -33,7 +33,7 @@ namespace Graphs {
     /**
      * Convert an AST to a string
      */
-    public static string ast_to_expression (Ast expression) throws MathError {
+    public static string ast_to_expression (Ast expression) {
         return MathParser.Printer.instance ().print (expression);
     }
 
