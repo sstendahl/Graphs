@@ -44,7 +44,7 @@ namespace Graphs {
         private ManagedArray<DataHistoryChange> _current_batch = new ManagedArray<DataHistoryChange> ();
         private StyleParameters old_selected_style_params;
         private HashTable<string, Value?>[] _data_copy;
-        private HashTable <string, Variant> _figure_settings_copy;
+        private HashTable<string, Value?> _figure_settings_copy;
 
         public signal void style_changed ();
 
@@ -941,11 +941,11 @@ namespace Graphs {
                 _data_copy[i] = item_copy;
             }
 
-            _figure_settings_copy = new HashTable<string, Variant> (str_hash, str_equal);
+            _figure_settings_copy = new HashTable<string, Value?> (str_hash, str_equal);
             foreach (var spec in _figure_settings.get_class ().list_properties ()) {
                 Value val = Value (spec.value_type);
                 _figure_settings.get_property (spec.name, ref val);
-                _figure_settings_copy.set (spec.name, Tools.value_to_variant (val));
+                _figure_settings_copy.set (spec.name, val);
             }
         }
 
@@ -978,13 +978,13 @@ namespace Graphs {
                 if (change is DataHistoryPropertyChange) {
                     unowned var property_change = (DataHistoryPropertyChange) change;
                     uint index = property_change.index ();
-                    unowned string prop = property_change.prop ();
-                    unowned Variant val = property_change.old_value ();
+                    unowned string prop = property_change.spec ().name;
+                    unowned Value val = property_change.old_value ();
                     if (prop == "selected") {
                         mask.add (index);
                         if (val.get_boolean ()) selected.add (index);
                     } else {
-                        Tools.deserialize_property (get_item (index), prop, val);
+                        get_item (index).set_property (prop, val);
                     }
                 } else if (change is DataHistoryItemAdded) {
                     _remove_item (_items.length - 1);
@@ -1002,7 +1002,7 @@ namespace Graphs {
                     change_position (items_swapped.index2 (), items_swapped.index1 ());
                 } else if (change is DataHistoryFigureSettingsChange) {
                     unowned var figure_settings_change = (DataHistoryFigureSettingsChange) change;
-                    Tools.deserialize_property (figure_settings, figure_settings_change.prop (), figure_settings_change.old_value ());
+                    figure_settings.set_property (figure_settings_change.spec ().name, figure_settings_change.old_value ());
                 }
             }
 
@@ -1031,13 +1031,13 @@ namespace Graphs {
                 if (change is DataHistoryPropertyChange) {
                     unowned var property_change = (DataHistoryPropertyChange) change;
                     uint index = property_change.index ();
-                    unowned string prop = property_change.prop ();
-                    unowned Variant val = property_change.new_value ();
+                    unowned string prop = property_change.spec ().name;
+                    unowned Value val = property_change.new_value ();
                     if (prop == "selected") {
                         mask.add (index);
                         if (val.get_boolean ()) selected.add (index);
                     } else {
-                        Tools.deserialize_property (get_item (index), prop, val);
+                        get_item (index).set_property (prop, val);
                     }
                 } else if (change is DataHistoryItemAdded) {
                     unowned var item_added = (DataHistoryItemAdded) change;
@@ -1052,7 +1052,7 @@ namespace Graphs {
                     change_position (items_swapped.index1 (), items_swapped.index2 ());
                 } else if (change is DataHistoryFigureSettingsChange) {
                     unowned var figure_settings_change = (DataHistoryFigureSettingsChange) change;
-                    Tools.deserialize_property (figure_settings, figure_settings_change.prop (), figure_settings_change.new_value ());
+                    figure_settings.set_property (figure_settings_change.spec ().name, figure_settings_change.new_value ());
                 }
             }
 
@@ -1157,9 +1157,9 @@ namespace Graphs {
 
             _current_batch.append (new DataHistoryPropertyChange (
                 i,
-                prop,
-                Tools.value_to_variant (old_val),
-                Tools.value_to_variant (new_val)
+                spec,
+                old_val,
+                new_val
             ));
         }
 
@@ -1177,12 +1177,11 @@ namespace Graphs {
             if (prop == "min-selected" || prop == "max-selected") return;
             if (prop in LIMIT_NAMES) return;
 
-            Value val = Value (spec.value_type);
-            figure_settings.get_property (prop, ref val);
-            var new_value = Tools.value_to_variant (val);
+            Value new_value = Value (spec.value_type);
+            figure_settings.get_property (prop, ref new_value);
             var old_value = _figure_settings_copy.get (prop);
 
-            _current_batch.append (new DataHistoryFigureSettingsChange (prop, old_value, new_value));
+            _current_batch.append (new DataHistoryFigureSettingsChange (spec, old_value, new_value));
         }
 
         private void _update_visibility () {

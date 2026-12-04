@@ -319,14 +319,15 @@ class ProjectDeserializor:
                     assert old_value is not None
                     new_value = utilities.value_to_gvariant(new_value)
                     assert new_value is not None
+                    item = self.items[index]
                     Graphs.tools_deserialize_property(
-                        self.items[index],
+                        item,
                         prop,
                         new_value,
                     )
-                    new_change = Graphs.DataHistoryPropertyChange.new(
+                    new_change = Graphs.DataHistoryPropertyChange.deserialize(
                         index,
-                        prop,
+                        item.find_property(prop),
                         old_value,
                         new_value,
                     )
@@ -371,8 +372,9 @@ class ProjectDeserializor:
                         prop,
                         old_value,
                     )
-                    new_change = Graphs.DataHistoryFigureSettingsChange.new(
-                        prop,
+                    cls = Graphs.DataHistoryFigureSettingsChange
+                    new_change = cls.deserialize(
+                        self.figure_settings.find_property(prop),
                         old_value,
                         new_value,
                     )
@@ -453,9 +455,9 @@ class ProjectSerializor:
             if isinstance(change, Graphs.DataHistoryPropertyChange):
                 new_change = (
                     change.index(),
-                    change.prop(),
-                    change.old_value().unpack(),
-                    change.new_value().unpack(),
+                    change.spec().name,
+                    change.old_variant().unpack(),
+                    change.new_variant().unpack(),
                 )
                 change_type = Graphs.ChangeType.ITEM_PROPERTY_CHANGED
             elif isinstance(change, Graphs.DataHistoryItemAdded):
@@ -470,9 +472,9 @@ class ProjectSerializor:
                 change_type = Graphs.ChangeType.ITEMS_SWAPPED
             elif isinstance(change, Graphs.DataHistoryFigureSettingsChange):
                 new_change = (
-                    change.prop(),
-                    change.old_value().unpack(),
-                    change.new_value().unpack(),
+                    change.spec().name,
+                    change.old_variant().unpack(),
+                    change.new_variant().unpack(),
                 )
                 change_type = Graphs.ChangeType.FIGURE_SETTINGS_CHANGED
             changes.append((change_type, new_change))
