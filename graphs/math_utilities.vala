@@ -182,6 +182,20 @@ namespace Graphs.MathTools {
         return result;
     }
 
+    private double[] array_sum (double[] a, double[] b) requires (a.length == b.length) {
+        size_t n = a.length;
+        double[] result = new double[n];
+        CUtilities.array_sum (result, a, b, n);
+        return result;
+    }
+
+    private double[] array_diff (double[] a, double[] b) requires (a.length == b.length) {
+        size_t n = a.length;
+        double[] result = new double[n];
+        CUtilities.array_diff (result, a, b, n);
+        return result;
+    }
+
     public static bool validate_expression (Ast expression, bool allow_parameters = false) {
         try {
             ast_to_program (expression, "x", allow_parameters);

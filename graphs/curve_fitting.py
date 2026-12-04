@@ -35,10 +35,8 @@ def fit_curve(
             p0=p0,
             bounds=(lower_bounds, upper_bounds),
             nan_policy="omit",
-            method=problem.settings.get_string("optimization"),
+            method=problem.optimization,
         )
-    except (sympy.SympifyError, TypeError, SyntaxError):
-        return Graphs.CurveFittingError.EQUATION
     except (RuntimeError, _minpack.error):
         return Graphs.CurveFittingError.CONVERGENCE
     except (ValueError, ZeroDivisionError, OverflowError):
@@ -47,43 +45,16 @@ def fit_curve(
     if numpy.any(numpy.isinf(param_cov)):
         return Graphs.CurveFittingError.SINGULAR
 
-    program.set_parameters(free_vars, params)
-
-    # Calculate statistics
-    residuals = y_data - utilities.bytes_to_ndarray(program.eval_b(x_data))
-    ss_res = numpy.sum(residuals**2)
-    ss_tot = numpy.sum((y_data - numpy.mean(y_data))**2)
     result.set_parameters(params)
-    result.set_diag_covars(numpy.sqrt(numpy.diagonal(param_cov)))
-    result.r2 = 1 - (ss_res / ss_tot)
-    result.rmse = numpy.sqrt(ss_res / y_data.size)
-    result.residuals = Graphs.DataHolder.new(x_data, residuals, None, None)
+    result.set_diag_covars(numpy.diagonal(param_cov))
+    result.set_derivatives([
+        str(sympy.diff(symbolic, sympy.Symbol(name)))
+        for name in free_vars
+    ])
 
     # Substitute each free variables with the calculated value.
     values = dict(zip(free_vars, params))
     fitted_eq = str(sympy.simplify(symbolic.subs(values)))
     result.fitted_equation = Graphs.expression_to_ast(fitted_eq)
-
-    x_fit = utilities.bytes_to_ndarray(problem.x_fit)
-    y_fit = utilities.bytes_to_ndarray(program.eval_b(x_fit))
-    result.fit = Graphs.DataHolder.new(x_fit, y_fit, None, None)
-
-    # Calculate and update confidence band for error propagation.
-    jacobian = []
-    for name in free_vars:
-        diff = str(sympy.diff(symbolic, sympy.Symbol(name)))
-        diff = Graphs.ast_to_program(Graphs.expression_to_ast(diff), "x", True)
-        diff.set_parameters(free_vars, params)
-        jacobian.append(utilities.bytes_to_ndarray(diff.eval_b(x_fit)))
-
-    jacobian = numpy.column_stack(jacobian)
-    variance = numpy.sum(jacobian * (jacobian @ param_cov), axis=1)
-
-    std_dev_y = numpy.sqrt(numpy.abs(variance))
-    confidence_band = std_dev_y * problem.settings.get_enum("confidence")
-
-    y_upper = y_fit + confidence_band
-    y_lower = y_fit - confidence_band
-    result.confidence = Graphs.FillHolder.new(x_fit, y_lower, y_upper)
 
     return Graphs.CurveFittingError.NONE
