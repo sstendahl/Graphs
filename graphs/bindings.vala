@@ -75,13 +75,13 @@ namespace Graphs.CUtilities {
     );
 
     [CCode (cname = "calculate_confidence", cheader_filename = "curve_fitting.h")]
-    private extern void calculate_confidence (
+    private extern FillHolder calculate_confidence (
+        [CCode (array_length = false)]
         double[] x_fit,
+        double[] y_fit,
         [CCode (array_length = false)]
         double[] diag_covars,
         (unowned Program)[] derivatives,
-        double c,
-        [CCode (array_length = false)]
-        double[] confidence
+        double c
     );
 }

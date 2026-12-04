@@ -386,14 +386,7 @@ namespace Graphs {
                     derivatives[i] = (owned) derivative;
                 } catch (MathError e) { assert_not_reached (); }
             }
-
-            double[] confidence_band = new double[x_fit.length];
-            CUtilities.calculate_confidence (x_fit, diag_covars, derivatives, conf_level, confidence_band);
-            fill.data = new FillHolder (
-                x_fit,
-                MathTools.array_sum (y_fit, confidence_band),
-                MathTools.array_diff (y_fit, confidence_band)
-            );
+            fill.data = CUtilities.calculate_confidence (x_fit, y_fit, diag_covars, derivatives, conf_level);
 
             double min_y, max_y;
             double tmp_min_y, tmp_max_y;
