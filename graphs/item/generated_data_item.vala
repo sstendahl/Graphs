@@ -10,13 +10,10 @@ namespace Graphs {
         public Ast equation {
             get { return _equation; }
             set {
-                try {
-                    if (_equation != null && "Y = " + ast_to_expression (_equation) == name)
-                        name = "Y = " + ast_to_expression (value);
+                if (_equation != null && "Y = " + ast_to_expression (_equation) == name)
+                    name = "Y = " + ast_to_expression (value);
 
-                    _equation = value;
-                } catch (MathError e) { assert_not_reached (); }
-
+                _equation = value;
                 regenerate ();
             }
         }

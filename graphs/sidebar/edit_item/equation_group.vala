@@ -11,9 +11,7 @@ namespace Graphs {
 
         public void setup (EquationBasedItem item) {
             this.item = item;
-            try {
-                equation.set_text (ast_to_expression (item.equation));
-            } catch (MathError e) { assert_not_reached (); }
+            equation.set_text (ast_to_expression (item.equation));
         }
 
         [GtkCallback]

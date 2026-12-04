@@ -116,9 +116,7 @@ namespace Graphs {
             if (type == typeof (FillHolder))
                 return ((FillHolder) val).to_variant ();
             if (type == typeof (Ast)) {
-                try {
-                    return ast_to_expression ((Ast) val);
-                } catch (MathError e) { return null; }
+                return new Variant.string (ast_to_expression ((Ast) val));
             }
 
             if (type.is_enum ())
