@@ -54,7 +54,6 @@ def fit_curve(
 
     # Substitute each free variables with the calculated value.
     values = dict(zip(free_vars, params))
-    fitted_eq = str(sympy.simplify(symbolic.subs(values)))
-    result.fitted_equation = Graphs.expression_to_ast(fitted_eq)
+    result.fitted_equation = str(sympy.simplify(symbolic.subs(values)))
 
     return Graphs.CurveFittingError.NONE

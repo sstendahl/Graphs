@@ -51,7 +51,7 @@ namespace Graphs {
     public class FitResult {
         public double[] parameters;
         public double[] diag_covars;
-        public Ast fitted_equation;
+        public string fitted_equation;
         public string[] derivatives;
 
         // Python cannot mutate specific field types
@@ -149,6 +149,7 @@ namespace Graphs {
         private FigureSettings residuals_settings;
         private DataHolder data;
         private FitResult? fit_result;
+        private Ast fitted_equation;
         private ListStore main_canvas_items;
         private ListStore residuals_canvas_items;
 
@@ -358,10 +359,11 @@ namespace Graphs {
 
             unowned var xdata = data.get_xdata ();
             unowned var ydata = data.get_ydata ();
-            var fit = fit_result.fitted_equation;
+            unowned var fitted_equation_str = fit_result.fitted_equation;
             Program program;
             try {
-                program = ast_to_program (fit);
+                fitted_equation = expression_to_ast (fitted_equation_str);
+                program = ast_to_program (fitted_equation);
             } catch (MathError e) { assert_not_reached (); }
             var y_fit = program.eval (x_fit);
             double r2, rmse;
@@ -374,7 +376,7 @@ namespace Graphs {
             CUtilities.fit_metrics (ydata, residuals_data, ydata.length, out r2, out rmse);
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
-            fitted_curve.name = "Y = " + ast_to_expression (fit);
+            fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
 
             uint n_params = free_vars.length;
             Program[] derivatives = new Program[n_params];
@@ -574,9 +576,8 @@ namespace Graphs {
             settings.set_enum ("equation", (int) equation.get_selected ());
             settings.set_string ("custom-equation", custom_equation.get_text ());
 
-            Ast ast = fit_result.fitted_equation;
-            Item item = new EquationItem (window.data.selected_style_params, ast) {
-                name = "Y = " + ast_to_expression (ast),
+            Item item = new EquationItem (window.data.selected_style_params, fitted_equation) {
+                name = "Y = " + ast_to_expression (fitted_equation),
             };
             Item[] items = {item};
             window.data.add_items (items);
