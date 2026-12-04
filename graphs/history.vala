@@ -154,7 +154,7 @@ namespace Graphs {
             Variant val;
 
             var iter = variant.iterator ();
-            while (iter.next("{sv}", out prop, out val)) {
+            while (iter.next ("{sv}", out prop, out val)) {
                 var spec = cls.find_property (prop);
                 if (spec == null) continue;
                 _data.insert (prop, Tools.variant_to_value (val, spec.value_type));
