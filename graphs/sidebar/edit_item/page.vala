@@ -16,7 +16,8 @@ namespace Graphs {
                 return;
             }
 
-            edit_item_box.append (new EditItemBaseBox (item));
+            var window = (Window) get_root ();
+            edit_item_box.append (new EditItemBaseBox (item, window.data));
 
             if (item is GeneratedDataItem) {
                 edit_item_box.append (new EditItemGeneratedDataItemBox ((GeneratedDataItem) item));
@@ -30,7 +31,6 @@ namespace Graphs {
             } else if (item is EquationItem) {
                 edit_item_box.append (new EditItemEquationItemBox ((EquationItem) item));
             } else if (item is FillItem) {
-                var window = (Window) get_root ();
                 edit_item_box.append (new EditItemFillItemBox ((FillItem) item, window.data));
             }
         }

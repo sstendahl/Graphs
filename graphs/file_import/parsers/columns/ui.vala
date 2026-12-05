@@ -76,6 +76,8 @@ namespace Graphs {
         [GtkChild]
         public unowned Adw.ComboRow separator { get; }
         [GtkChild]
+        public unowned Adw.ComboRow date_format { get; }
+        [GtkChild]
         public unowned Adw.SpinRow skip_rows { get; }
 
         public ColumnsGroup (ImportSettings settings) {
@@ -95,6 +97,11 @@ namespace Graphs {
             separator.set_selected (ColumnsSeparator.parse (settings.get_string ("separator")));
             separator.notify["selected"].connect (() => {
                 settings.set_string ("separator", ((ColumnsSeparator) separator.get_selected ()).friendly_string ());
+            });
+
+            date_format.set_selected (ColumnsDateFormat.parse (settings.get_string ("date-format")));
+            date_format.notify["selected"].connect (() => {
+                settings.set_string ("date-format", ((ColumnsDateFormat) date_format.get_selected ()).friendly_string ());
             });
 
             skip_rows.set_value (settings.get_int ("skip-rows"));

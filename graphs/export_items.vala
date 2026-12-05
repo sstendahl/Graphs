@@ -53,6 +53,14 @@ namespace Graphs {
         private const char COLUMNS_DELIMITER = '\t';
         private const string COLUMNS_VALUE_FORMAT = "%.12e";
 
+        private static string format_value (double val, bool datetime) {
+            if (datetime) {
+                DateTime? date_time = Units.to_datetime (val);
+                if (date_time != null) return date_time.format_iso8601 ();
+            }
+            return COLUMNS_VALUE_FORMAT.printf (val);
+        }
+
         private void save_item_as_columns (Item item, File file, FigureSettings figure_settings) throws Error {
             DataHolder data;
             if (item is DataItem) {
@@ -93,10 +101,12 @@ namespace Graphs {
                 data_stream.put_byte ('\n');
             }
 
+            bool x_datetime = Units.is_datetime (item.xunit);
+            bool y_datetime = Units.is_datetime (item.yunit);
             for (uint i = 0; i < xdata.length; i++) {
-                data_stream.put_string (COLUMNS_VALUE_FORMAT.printf (xdata[i]));
+                data_stream.put_string (format_value (xdata[i], x_datetime));
                 data_stream.put_byte (COLUMNS_DELIMITER);
-                data_stream.put_string (COLUMNS_VALUE_FORMAT.printf (ydata[i]));
+                data_stream.put_string (format_value (ydata[i], y_datetime));
                 if (xerr != null) {
                     data_stream.put_byte (COLUMNS_DELIMITER);
                     data_stream.put_string (COLUMNS_VALUE_FORMAT.printf (xerr[i]));

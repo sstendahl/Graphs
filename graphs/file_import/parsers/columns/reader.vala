@@ -5,12 +5,28 @@ namespace Graphs {
         public double[] data = new double[64];
         public string header = "";
         public uint requests = 0;
+        public bool datetime = false;
 
         public double[] get_data () {
             if (requests == 0) assert_not_reached ();
             // If this is the last time the data is needed, transfer ownership
             if (requests-- == 1) return (owned) data;
             return data;
+        }
+
+        public bool parse_value (
+            string text, bool first, out double val,
+            DateOrder order = DateOrder.YEAR_MONTH_DAY, unichar separator = '.'
+        ) {
+            if (first) datetime = is_date (text, order, separator);
+            if (datetime) return PythonHelper.try_parse_date (text, order, out val);
+            return try_evaluate_string (text, out val, separator);
+        }
+
+        private static bool is_date (string text, DateOrder order, unichar separator) {
+            if (double.try_parse (text.strip ().replace (separator.to_string (), "."))) return false;
+            double val;
+            return PythonHelper.try_parse_date (text, order, out val);
         }
     }
 
@@ -20,6 +36,7 @@ namespace Graphs {
     private class ColumnsReader {
         private ImportSettings settings;
         private unichar separator;
+        private ColumnsDateFormat date_format;
         private Regex delimiter_regex;
 
         private ColumnsItemSettings[] items;
@@ -32,6 +49,7 @@ namespace Graphs {
             this.settings = settings;
             var separator = ColumnsSeparator.parse (settings.get_string ("separator"));
             this.separator = separator.as_unichar ();
+            this.date_format = ColumnsDateFormat.parse (settings.get_string ("date-format"));
 
             var iter = settings.get_value ("items").iterator ();
             items = new ColumnsItemSettings[iter.n_children ()];
@@ -95,6 +113,7 @@ namespace Graphs {
                 uint column_index;
                 uint column_rank;
                 double val;
+                DateOrder date_order = date_format.get_date_order ();
 
                 int array_size = columns[0].data.length;
 
@@ -122,7 +141,9 @@ namespace Graphs {
                     column_rank = 0;
                     do {
                         if (column_index >= str_values.length) break;
-                        if (try_evaluate_string (str_values[column_index], out val, separator) && value_size >= 0) {
+                        unowned string text = str_values[column_index];
+                        if (columns[column_rank].parse_value (text, value_size == 0, out val, date_order, separator)
+                            && value_size >= 0) {
                             columns[column_rank++].data[value_size] = val;
                             continue;
                         };
@@ -168,6 +189,7 @@ namespace Graphs {
                 double[]? yerr = item_settings.use_yerr ? columns[get_rank (item_settings.yerr_index)].get_data () : null;
 
                 string xlabel;
+                string xunit = "";
                 double[] xdata;
                 if (item_settings.single_column) {
                     xlabel = "";
@@ -181,11 +203,21 @@ namespace Graphs {
                     uint xrank = get_rank (item_settings.column_x);
                     xlabel = (owned) columns[xrank].header;
                     xdata = columns[xrank].get_data ();
+                    if (columns[xrank].datetime) {
+                        xunit = Units.DATETIME;
+                    } else if (date_format == ColumnsDateFormat.UNIX) {
+                        for (int i = 0; i < xdata.length; i++) {
+                            xdata[i] = Units.from_unix_time (xdata[i]);
+                        }
+                        xunit = Units.DATETIME;
+                    }
                 }
 
                 Item item = new DataItem (style, (owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr) {
                     xlabel = xlabel,
                     ylabel = ylabel,
+                    xunit = xunit,
+                    yunit = columns[yrank].datetime ? Units.DATETIME : "",
                     name = settings.filename,
                 };
                 itemlist.add (item);

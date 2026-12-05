@@ -63,6 +63,19 @@ template $GraphsColumnsGroup: Adw.PreferencesGroup {
     };
   }
 
+  Adw.ComboRow date_format {
+    title: _("Date Format");
+
+    model: StringList {
+      strings [
+        C_("date-format", "Year-Month-Day"),
+        C_("date-format", "Day-Month-Year"),
+        C_("date-format", "Month-Day-Year"),
+        C_("date-format", "UNIX Time in X Column"),
+      ]
+    };
+  }
+
   Adw.SpinRow skip_rows {
     title: _("Skip Rows");
     subtitle: _("Number of rows to skip at the beginning");
