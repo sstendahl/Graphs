@@ -12,6 +12,8 @@ namespace Graphs {
         [GtkChild]
         public unowned Adw.ComboRow column_y { get; }
         [GtkChild]
+        public unowned Adw.SwitchRow unix_time { get; }
+        [GtkChild]
         public unowned Adw.SwitchRow use_xerr { get; }
         [GtkChild]
         public unowned Adw.SwitchRow use_yerr { get; }
@@ -44,6 +46,7 @@ namespace Graphs {
             var table_model = new Gtk.StringList (tables);
             table_row.set_model (table_model);
             table_row.set_selected (table_model.find (table_name));
+            unix_time.set_active (settings.get_boolean ("unix-time"));
             use_xerr.set_active (settings.get_boolean ("use-xerr"));
             use_yerr.set_active (settings.get_boolean ("use-yerr"));
             update_columns ();
@@ -62,6 +65,12 @@ namespace Graphs {
             } catch (ParseError e) {
                 warning ("Could not update columns: %s", e.message);
             }
+        }
+
+        [GtkCallback]
+        private void on_unix_time_toggled () {
+            if (is_initial_setup) return;
+            settings.set_boolean ("unix-time", unix_time.get_active ());
         }
 
         [GtkCallback]

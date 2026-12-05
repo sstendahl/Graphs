@@ -323,6 +323,9 @@
     </key>
   </schema>
   <schema id="se.sjoerd.Graphs.import-params.sql">
+    <key name="unix-time" type="b">
+      <default>false</default>
+    </key>
     <key name="use-xerr" type="b">
       <default>false</default>
     </key>
