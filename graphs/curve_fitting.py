@@ -46,7 +46,7 @@ def fit_curve(
         return Graphs.CurveFittingError.SINGULAR
 
     result.set_parameters(params)
-    result.set_diag_covars(numpy.diagonal(param_cov))
+    result.set_covars(param_cov.flatten())
     result.set_derivatives([
         str(sympy.diff(symbolic, sympy.Symbol(name)))
         for name in free_vars

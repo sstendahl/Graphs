@@ -60,7 +60,7 @@ namespace Graphs.CUtilities {
         double[] x_fit,
         double[] y_fit,
         [CCode (array_length = false)]
-        double[] diag_covars,
+        double[] covars,
         (unowned Program)[] derivatives,
         double c
     );

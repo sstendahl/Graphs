@@ -8,6 +8,6 @@ void fit_metrics (const gdouble *restrict ydata1,
                   gdouble *r2, gdouble *rmse);
 
 GraphsFillHolder* calculate_confidence (gdouble *x_fit, gdouble *y_fit, gsize n,
-                                        const gdouble *restrict diag_covars,
+                                        const gdouble *restrict covars,
                                         GraphsProgram **derivatives,
                                         gsize n_vars,gdouble c);

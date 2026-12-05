@@ -50,7 +50,7 @@ namespace Graphs {
 
     public class FitResult {
         public double[] parameters;
-        public double[] diag_covars;
+        public double[] covars;
         public string fitted_equation;
         public string[] derivatives;
 
@@ -59,8 +59,8 @@ namespace Graphs {
             this.parameters = (owned) parameters;
         }
 
-        public void set_diag_covars (owned double[] diag_covars) {
-            this.diag_covars = (owned) diag_covars;
+        public void set_covars (owned double[] covars) {
+            this.covars = (owned) covars;
         }
 
         public void set_derivatives (owned string[] derivatives) {
@@ -351,7 +351,6 @@ namespace Graphs {
             }
 
             fitted_curve.visible = true;
-            fill.visible = true;
             residuals.visible = true;
 
             confirm_button.set_sensitive (true);
@@ -368,28 +367,33 @@ namespace Graphs {
             var y_fit = program.eval (x_fit);
             double r2, rmse;
 
-            unowned double[] diag_covars = fit_result.diag_covars;
+            unowned double[] covars = fit_result.covars;
             unowned double[] parameters = fit_result.parameters;
             int conf_level = settings.get_enum ("confidence");
 
             uint n = xdata.length;
+            uint n_params = free_vars.length;
             double[] residuals_data = new double[n];
             CUtilities.fit_metrics (ydata, program.eval (xdata), residuals_data, n, out r2, out rmse);
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
             fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
 
-            uint n_params = free_vars.length;
-            Program[] derivatives = new Program[n_params];
-            for (uint i = 0; i < n_params; i++) {
-                try {
-                    unowned string derivative_str = fit_result.derivatives[i];
-                    var derivative = ast_to_program (expression_to_ast (derivative_str), "x", true);
-                    derivative.set_parameters (free_vars, parameters);
-                    derivatives[i] = (owned) derivative;
-                } catch (MathError e) { assert_not_reached (); }
+            if (conf_level > 0) {
+                Program[] derivatives = new Program[n_params];
+                for (uint i = 0; i < n_params; i++) {
+                    try {
+                        unowned string derivative_str = fit_result.derivatives[i];
+                        var derivative = ast_to_program (expression_to_ast (derivative_str), "x", true);
+                        derivative.set_parameters (free_vars, parameters);
+                        derivatives[i] = (owned) derivative;
+                    } catch (MathError e) { assert_not_reached (); }
+                }
+                fill.data = CUtilities.calculate_confidence (x_fit, y_fit, covars, derivatives, conf_level);
+                fill.visible = true;
+            } else {
+                fill.visible = false;
             }
-            fill.data = CUtilities.calculate_confidence (x_fit, y_fit, diag_covars, derivatives, conf_level);
 
             double min_y, max_y;
             double tmp_min_y, tmp_max_y;
@@ -419,7 +423,7 @@ namespace Graphs {
             for (int i = 0; i < n_params; i++) {
                 buffer.insert (ref end_iter, "%s: %.3g".printf (free_vars[i], parameters[i]), -1);
                 if (conf_level > 0) {
-                    double err = Math.sqrt (diag_covars[i]) * conf_level;
+                    double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
                     buffer.insert (ref end_iter, " (± %.3g)".printf (err), -1);
                 }
                 buffer.insert (ref end_iter, "\n", -1);
