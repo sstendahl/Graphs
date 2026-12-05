@@ -262,13 +262,9 @@ namespace Graphs {
             }
         }
 
-        public void eval_into (double[] input, double[] output) {
-            MathParser.eval_array (_program, _data, _plen, input, output, input.length);
-        }
-
         public double[] eval (double[] input) {
             double[] output = new double[input.length];
-            eval_into (input, output);
+            MathParser.eval_array (_program, _data, _plen, input, output, input.length);
             return output;
         }
 
