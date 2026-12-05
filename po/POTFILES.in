@@ -136,6 +136,7 @@ graphs/style_io.py
 graphs/styles.py
 graphs/styles.vala
 graphs/transform.vala
+graphs/units.vala
 graphs/utilities.py
 graphs/utilities.vala
 graphs/variable_box.vala
