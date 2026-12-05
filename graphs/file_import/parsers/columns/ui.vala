@@ -99,9 +99,9 @@ namespace Graphs {
                 settings.set_string ("separator", ((ColumnsSeparator) separator.get_selected ()).friendly_string ());
             });
 
-            date_format.set_selected (ColumnsDateFormat.parse (settings.get_string ("date-format")));
+            date_format.set_selected (DateFormat.parse (settings.get_string ("date-format")));
             date_format.notify["selected"].connect (() => {
-                settings.set_string ("date-format", ((ColumnsDateFormat) date_format.get_selected ()).friendly_string ());
+                settings.set_string ("date-format", ((DateFormat) date_format.get_selected ()).friendly_string ());
             });
 
             skip_rows.set_value (settings.get_int ("skip-rows"));

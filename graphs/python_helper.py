@@ -55,13 +55,13 @@ FIGURE_IGNORELIST = (
 )
 
 
-def _parse_date(text: str, order: Graphs.DateOrder) -> datetime:
-    """Parse a date or time, taking missing fields from 1970-01-01."""
+def _parse_date(text: str, date_format: Graphs.DateFormat) -> datetime:
+    """Parse a date or time, taking missing fields from today."""
     with contextlib.suppress(ValueError):
         return datetime.fromisoformat(text)
     options = {
-        "dayfirst": order == Graphs.DateOrder.DAY_MONTH_YEAR,
-        "yearfirst": order == Graphs.DateOrder.YEAR_MONTH_DAY,
+        "dayfirst": date_format == Graphs.DateFormat.DAY_MONTH_YEAR,
+        "yearfirst": date_format == Graphs.DateFormat.YEAR_MONTH_DAY,
     }
     today = datetime.today().replace(hour=0, minute=0, second=0, microsecond=0)
     date = parser.parse(text, default=today, **options)
@@ -204,10 +204,10 @@ class PythonHelper(Graphs.PythonHelper):
     def _on_parse_date_request(
         self,
         text: str,
-        order: Graphs.DateOrder,
+        date_format: Graphs.DateFormat,
     ) -> float:
         try:
-            return dates.date2num(_parse_date(text, order))
+            return dates.date2num(_parse_date(text, date_format))
         except (ValueError, OverflowError):
             return math.nan
 
