@@ -33,6 +33,11 @@ namespace Graphs {
         public string top_label { get; set; default = ""; }
         public string right_label { get; set; default = ""; }
 
+        public string bottom_unit { get; set; default = ""; }
+        public string left_unit { get; set; default = ""; }
+        public string top_unit { get; set; default = ""; }
+        public string right_unit { get; set; default = ""; }
+
         public Scale bottom_scale { get; set; default = Scale.LINEAR; }
         public Scale left_scale { get; set; default = Scale.LINEAR; }
         public Scale top_scale { get; set; default = Scale.LINEAR; }

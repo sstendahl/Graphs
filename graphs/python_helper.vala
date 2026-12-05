@@ -56,6 +56,12 @@ namespace Graphs {
             return project;
         }
 
+        protected signal double parse_date_request (string text, DateOrder order);
+        public static bool try_parse_date (string text, DateOrder order, out double date) {
+            date = instance.parse_date_request.emit (text, order);
+            return !date.is_nan ();
+        }
+
         protected signal void perform_operation_request (Window window, string name);
         public static void perform_operation (Window window, string name) {
             instance.perform_operation_request.emit (window, name);

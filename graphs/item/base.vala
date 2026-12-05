@@ -117,6 +117,8 @@ namespace Graphs {
         public bool visible { get; set; default = true; }
         public string xlabel { get; set; default = ""; }
         public string ylabel { get; set; default = ""; }
+        public string xunit { get; set; default = ""; }
+        public string yunit { get; set; default = ""; }
         public XPosition xposition { get; set; default = XPosition.BOTTOM; }
         public YPosition yposition { get; set; default = YPosition.LEFT; }
 

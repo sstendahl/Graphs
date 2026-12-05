@@ -162,6 +162,7 @@ namespace Graphs {
             data.selection_changed.connect (on_selection_changed);
             data.notify["unsaved"].connect (on_unsaved_change);
             data.style_changed.connect (on_style_changed);
+            data.items_rejected.connect (on_items_rejected);
 
             on_items_changed ();
             on_unsaved_change ();
@@ -293,6 +294,23 @@ namespace Graphs {
             main_page.operations.set_cut_sensitivity (data_items_selected && mode == Mode.SELECT);
             main_page.operations.set_entry_sensitivity (items_selected);
             export_data_action.set_enabled (items_selected);
+        }
+
+        private void on_items_rejected (string[] names) {
+            if (names.length == 1) {
+                // Translators: Formatted with the item name
+                add_toast_string (
+                    _("Could not add %s, dates and numbers cannot share an axis").printf (names[0])
+                );
+            } else {
+                add_toast_string (
+                    ngettext (
+                        "Could not add %d item, dates and numbers cannot share an axis",
+                        "Could not add %d items, dates and numbers cannot share an axis",
+                        names.length
+                    ).printf (names.length)
+                );
+            }
         }
 
         private void on_style_changed () {
@@ -494,9 +512,10 @@ namespace Graphs {
         public void add_downsample_toasts (Item[] items) {
             int downsampled_count = 0;
             string? last_item_name = null;
+            Item[] data_items = data.get_items ();
 
             foreach (Item item in items) {
-                if (!(item is DataItem)) continue;
+                if (!(item is DataItem) || !(item in data_items)) continue;
                 if (!((DataItem) item).exceeds_downsample_threshold ()) continue;
                 downsampled_count++;
                 last_item_name = item.name;

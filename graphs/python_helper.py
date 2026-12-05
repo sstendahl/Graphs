@@ -1,7 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Python Helper - Python part."""
+import contextlib
 import io
 import logging
+import math
+from datetime import datetime
+
+from dateutil import parser
 
 from gi.repository import GLib, Gdk, Gio, Graphs
 
@@ -12,7 +17,7 @@ from graphs.canvas.canvas import Canvas
 from graphs.canvas.figure import Figure
 from graphs.window import PythonWindow
 
-from matplotlib import rcParams, rcParamsDefault
+from matplotlib import dates, rcParams, rcParamsDefault
 
 import sympy
 from sympy.abc import x
@@ -26,6 +31,7 @@ _REQUESTS = (
     "export-figure",
     "has-singularities",
     "load-project",
+    "parse-date",
     "perform-operation",
     "python-method",
     "save-project",
@@ -47,6 +53,21 @@ FIGURE_IGNORELIST = (
     "lock_min_right",
     "lock_max_right",
 )
+
+
+def _parse_date(text: str, order: Graphs.DateOrder) -> datetime:
+    """Parse a date or time, taking missing fields from 1970-01-01."""
+    with contextlib.suppress(ValueError):
+        return datetime.fromisoformat(text)
+    options = {
+        "dayfirst": order == Graphs.DateOrder.DAY_MONTH_YEAR,
+        "yearfirst": order == Graphs.DateOrder.YEAR_MONTH_DAY,
+    }
+    date = parser.parse(text, default=datetime(1970, 1, 1), **options)
+    other = parser.parse(text, default=datetime(1971, 1, 1, 1), **options)
+    if date.year != other.year and date.hour != other.hour:
+        raise ValueError(f"{text} has no year or time")
+    return date
 
 
 class PythonHelper(Graphs.PythonHelper):
@@ -176,6 +197,17 @@ class PythonHelper(Graphs.PythonHelper):
             if error.log:
                 logging.exception(error)
             self.props.load_project_error = error.message
+
+    @staticmethod
+    def _on_parse_date_request(
+        self,
+        text: str,
+        order: Graphs.DateOrder,
+    ) -> float:
+        try:
+            return dates.date2num(_parse_date(text, order))
+        except (ValueError, OverflowError):
+            return math.nan
 
     @staticmethod
     def _on_perform_operation_request(
