@@ -2,6 +2,9 @@
 namespace Graphs {
     private const string ODS_TABLE_NAMESPACE = "urn:oasis:names:tc:opendocument:xmlns:table:1.0";
     private const string XLSX_MAIN_NAMESPACE = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    private const double XLSX_UNIX_EPOCH = 25569;
+    private const double XLSX_1904_UNIX_EPOCH = 24107;
+    private const string[] XLSX_ELAPSED_TIMES = {"[h]", "[hh]", "[m]", "[mm]", "[s]", "[ss]"};
 
     private abstract class SpreadsheetParserInternal {
         protected Gsf.InfileZip input;
@@ -159,7 +162,7 @@ namespace Graphs {
                         repeat_count = repeat_str != null ? int.parse (repeat_str) : 1;
                         if (repeat_count <= 0) repeat_count = 1;
 
-                        cell_text = extract_cell_text (cell);
+                        cell_text = cell->get_prop ("date-value") ?? cell->get_prop ("value") ?? extract_cell_text (cell);
 
                         // Process repeated cells
                         for (int count = 0; count < repeat_count; count++) {
@@ -167,7 +170,7 @@ namespace Graphs {
 
                             if (columns.contains (current_col)) {
                                 column = columns.lookup (current_col);
-                                if (!try_evaluate_string (cell_text, out column.data[value_size])) {
+                                if (!column.parse_value (cell_text, value_size == 0, out column.data[value_size])) {
                                     if (value_size == 0) {
                                         column.header = cell_text.strip ();
                                         header = true;
@@ -196,6 +199,8 @@ namespace Graphs {
 
     private class XLSXParser : SpreadsheetParserInternal {
         string[] shared_strings;
+        bool[] date_styles;
+        double unix_epoch = XLSX_UNIX_EPOCH;
 
         public XLSXParser (File file) throws ParseError {
             base (file);
@@ -239,6 +244,10 @@ namespace Graphs {
                 for (int i = 0; i < n_nodes; i++) {
                     names[i] = nodes->item (i)->get_prop ("name");
                 }
+
+                delete result;
+                result = ctx->eval_expression ("boolean(//main:workbookPr[@date1904='1' or @date1904='true'])");
+                if (result != null && result->boolval != 0) unix_epoch = XLSX_1904_UNIX_EPOCH;
 
                 return (owned) names;
             } finally {
@@ -293,6 +302,60 @@ namespace Graphs {
             }
         }
 
+        private void load_date_styles () throws ParseError {
+            date_styles = {};
+            var styles_file = input.child_by_aname ({"xl", "styles.xml"});
+            if (styles_file == null) return;
+
+            char* data = styles_file.read ((size_t) styles_file.size, null);
+            if (data == null)
+                throw new ParseError.PARSE_ERROR ("Failed to read xl/styles.xml");
+
+            Xml.Doc* doc = Xml.Parser.parse_memory ((string) data, (int) styles_file.size);
+            if (doc == null)
+                throw new ParseError.INVALID ("xl/styles.xml is not valid xml");
+
+            int[] date_formats = {14, 15, 16, 17, 18, 19, 20, 21, 22};
+            for (Xml.Node* group = doc->get_root_element ()->children; group != null; group = group->next) {
+                for (Xml.Node* node = group->children; node != null; node = node->next) {
+                    if (node->name == "numFmt" && is_date_format (node->get_prop ("formatCode"))) {
+                        date_formats += int.parse (node->get_prop ("numFmtId"));
+                    } else if (node->name == "xf" && group->name == "cellXfs") {
+                        date_styles += int.parse (node->get_prop ("numFmtId")) in date_formats;
+                    }
+                }
+            }
+            delete doc;
+        }
+
+        private static bool is_date_format (string code) {
+            string format = code.down ();
+            foreach (unowned string elapsed in XLSX_ELAPSED_TIMES) {
+                if (elapsed in format) return false;
+            }
+            char closing = 0;
+            for (int i = 0; i < format.length; i++) {
+                if (closing != 0) {
+                    if (format[i] == closing) closing = 0;
+                } else if (format[i] == '"') {
+                    closing = '"';
+                } else if (format[i] == '[') {
+                    closing = ']';
+                } else if (format[i] == '\\') {
+                    i++;
+                } else if ("dyhs".index_of_char (format[i]) >= 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private bool is_date_style (string? style) {
+            if (style == null) return false;
+            int index = int.parse (style);
+            return index < date_styles.length && date_styles[index];
+        }
+
         public override void parse (int sheet_index, uint max_columns, HashTable<uint, Column> columns) throws ParseError {
             Xml.Doc* doc = null;
             Xml.XPath.Context* ctx = null;
@@ -300,6 +363,7 @@ namespace Graphs {
 
             try {
                 load_shared_strings (sheet_index);
+                load_date_styles ();
 
                 string sheet_name = "sheet%d.xml".printf (sheet_index + 1);
                 var worksheet = input.child_by_aname ({"xl", "worksheets", sheet_name});
@@ -367,7 +431,15 @@ namespace Graphs {
                         }
 
                         column = columns.lookup (current_col);
-                        if (!try_evaluate_string (cell_text, out column.data[value_size])) {
+                        if ((t == null || t == "n") && is_date_style (cell->get_prop ("s"))) {
+                            if (value_size == 0) column.datetime = true;
+                            double days = double.parse (cell_text);
+                            // Keep times without a date on 1970-01-01
+                            if (days >= 1) days -= unix_epoch;
+                            column.data[value_size] = Math.round (days * 86400000) / 86400000;
+                            continue;
+                        }
+                        if (!column.parse_value (cell_text, value_size == 0, out column.data[value_size])) {
                             if (value_size == 0) {
                                 column.header = cell_text.strip ();
                                 header = true;
@@ -448,6 +520,7 @@ namespace Graphs {
                 double[]? yerr = item_settings.use_yerr ? columns[item_settings.yerr_index].get_data () : null;
 
                 unowned string xlabel;
+                string xunit = "";
                 double[] xdata;
                 if (item_settings.single_column) {
                     xlabel = "";
@@ -460,11 +533,14 @@ namespace Graphs {
                 } else {
                     xlabel = columns[item_settings.column_x].header;
                     xdata = columns[item_settings.column_x].get_data ();
+                    if (columns[item_settings.column_x].datetime) xunit = Units.DATETIME;
                 }
 
                 Item item = new DataItem (style, (owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr) {
                     xlabel = xlabel,
                     ylabel = ylabel,
+                    xunit = xunit,
+                    yunit = columns[item_settings.column_y].datetime ? Units.DATETIME : "",
                     name = settings.filename,
                 };
                 itemlist.add (item);
