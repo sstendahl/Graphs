@@ -434,8 +434,13 @@ namespace Graphs {
                         if ((t == null || t == "n") && is_date_style (cell->get_prop ("s"))) {
                             if (value_size == 0) column.datetime = true;
                             double days = double.parse (cell_text);
-                            // Keep times without a date on 1970-01-01
-                            if (days >= 1) days -= unix_epoch;
+                            if (days < 1) {
+                                var now = new DateTime.now_local ();
+                                var today = new DateTime.utc (now.get_year (), now.get_month (), now.get_day_of_month (), 0, 0, 0);
+                                days += today.to_unix () / 86400;
+                            } else {
+                                days -= unix_epoch;
+                            }
                             column.data[value_size] = Math.round (days * 86400000) / 86400000;
                             continue;
                         }
