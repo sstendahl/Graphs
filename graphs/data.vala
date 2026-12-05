@@ -543,7 +543,7 @@ namespace Graphs {
             if (rejected.length > 0) items_rejected.emit (rejected);
         }
 
-        public string? get_axis_unit (bool x_axis, int position) {
+        private string? get_axis_unit (bool x_axis, int position) {
             foreach (Item item in _items) {
                 if (item is VariableItem) continue;
                 if (x_axis) {
