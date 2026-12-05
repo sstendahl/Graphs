@@ -133,12 +133,14 @@ namespace Graphs {
                 int current_col, repeat_count;
                 unowned Column column;
                 string cell_text;
+                bool header;
 
                 for (Xml.Node* row = sheet->children; row != null; row = row->next) {
                     if (row->type != Xml.ElementType.ELEMENT_NODE) continue;
                     if (row->name != "table-row") continue;
 
                     current_col = 0;
+                    header = false;
 
                     // if we reach capacity, grow the arrays.
                     if (value_size == array_size) {
@@ -168,6 +170,7 @@ namespace Graphs {
                                 if (!try_evaluate_string (cell_text, out column.data[value_size])) {
                                     if (value_size == 0) {
                                         column.header = cell_text.strip ();
+                                        header = true;
                                     } else {
                                         break;
                                     }
@@ -177,7 +180,7 @@ namespace Graphs {
                         }
                     }
 
-                    value_size++;
+                    if (!header) value_size++;
                 }
 
                 columns.for_each ((key, column) => {
@@ -326,9 +329,11 @@ namespace Graphs {
                 unowned Column column;
                 string? r;
                 unowned string cell_text = "";
+                bool header;
 
                 for (int i = 0; i < sheet->nodesetval->length (); i++) {
                     Xml.Node* row = sheet->nodesetval->item (i);
+                    header = false;
 
                     // if we reach capacity, grow the arrays.
                     if (value_size == array_size) {
@@ -365,13 +370,14 @@ namespace Graphs {
                         if (!try_evaluate_string (cell_text, out column.data[value_size])) {
                             if (value_size == 0) {
                                 column.header = cell_text.strip ();
+                                header = true;
                             } else {
                                 break;
                             }
                         }
                     }
 
-                    value_size++;
+                    if (!header) value_size++;
                 }
 
                 columns.for_each ((key, column) => {

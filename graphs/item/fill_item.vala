@@ -147,10 +147,7 @@ namespace Graphs {
                 return FillBoundSelection.CUSTOM;
             }
             if (equation == null) return FillBoundSelection.CUSTOM;
-            string expression;
-            try {
-                expression = ast_to_expression (equation);
-            } catch (MathError e) { return FillBoundSelection.CUSTOM; }
+            string expression = ast_to_expression (equation);
             switch (expression) {
                 case "inf": return FillBoundSelection.INF;
                 case "-inf": return FillBoundSelection.NEG_INF;
