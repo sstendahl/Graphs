@@ -147,10 +147,7 @@ namespace Graphs {
                 return FillBoundSelection.CUSTOM;
             }
             if (equation == null) return FillBoundSelection.CUSTOM;
-            string expression;
-            try {
-                expression = ast_to_expression (equation);
-            } catch (MathError e) { return FillBoundSelection.CUSTOM; }
+            string expression = ast_to_expression (equation);
             switch (expression) {
                 case "inf": return FillBoundSelection.INF;
                 case "-inf": return FillBoundSelection.NEG_INF;
@@ -371,19 +368,17 @@ namespace Graphs {
         }
 
         internal override void link_dependencies (VariantBuilder builder, ItemIndexFunction callback) {
-            try {
-                if (_upper.equation != null)
-                    builder.add ("{sv}", "upper_equation", new Variant.string (ast_to_expression (_upper.equation)));
+            if (_upper.equation != null)
+                builder.add ("{sv}", "upper_equation", new Variant.string (ast_to_expression (_upper.equation)));
 
-                if (_lower.equation != null)
-                    builder.add ("{sv}", "lower_equation", new Variant.string (ast_to_expression (_lower.equation)));
+            if (_lower.equation != null)
+                builder.add ("{sv}", "lower_equation", new Variant.string (ast_to_expression (_lower.equation)));
 
-                if (_upper.item != null)
-                    builder.add ("{sv}", "upper_source", new Variant.int32 ((int) callback (_upper.item)));
+            if (_upper.item != null)
+                builder.add ("{sv}", "upper_source", new Variant.int32 ((int) callback (_upper.item)));
 
-                if (_lower.item != null)
-                    builder.add ("{sv}", "lower_source", new Variant.int32 ((int) callback (_lower.item)));
-            } catch (MathError e) { assert_not_reached (); }
+            if (_lower.item != null)
+                builder.add ("{sv}", "lower_source", new Variant.int32 ((int) callback (_lower.item)));
         }
 
         internal override void resolve_dependencies (Variant variant, ItemFindFunction callback) {
