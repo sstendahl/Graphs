@@ -134,7 +134,7 @@ namespace Graphs {
                     val = stmt.column_double (0);
                 } else if (stmt.column_type (0) == Sqlite.TEXT) {
                     unowned string text = stmt.column_text (0);
-                    if (!PythonHelper.try_parse_date (text, DateOrder.YEAR_MONTH_DAY, out val)) {
+                    if (!PythonHelper.try_parse_date (text, DateFormat.YEAR_MONTH_DAY, out val)) {
                         throw new ParseError.INVALID (_("Could not read \"%s\" as a date").printf (text));
                     }
                 } else {

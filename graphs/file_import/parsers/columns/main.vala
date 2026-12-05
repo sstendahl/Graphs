@@ -62,33 +62,6 @@ namespace Graphs {
         }
     }
 
-    private enum ColumnsDateFormat {
-        YEAR_MONTH_DAY,
-        DAY_MONTH_YEAR,
-        MONTH_DAY_YEAR,
-        UNIX;
-
-        public unowned string friendly_string () {
-            EnumClass enumc = (EnumClass) typeof (ColumnsDateFormat).class_ref ();
-            unowned EnumValue? eval = enumc.get_value (this);
-            return eval.value_nick;
-        }
-
-        public DateOrder get_date_order () {
-            switch (this) {
-                case DAY_MONTH_YEAR: return DateOrder.DAY_MONTH_YEAR;
-                case MONTH_DAY_YEAR: return DateOrder.MONTH_DAY_YEAR;
-                default: return DateOrder.YEAR_MONTH_DAY;
-            }
-        }
-
-        public static ColumnsDateFormat parse (string date_format) {
-            EnumClass enumc = (EnumClass) typeof (ColumnsDateFormat).class_ref ();
-            unowned EnumValue? eval = enumc.get_value_by_nick (date_format);
-            return (ColumnsDateFormat) eval.value;
-        }
-    }
-
     private struct ColumnsItemSettings {
         public int column_x;
         public int column_y;

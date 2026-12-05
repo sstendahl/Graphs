@@ -16,17 +16,17 @@ namespace Graphs {
 
         public bool parse_value (
             string text, bool first, out double val,
-            DateOrder order = DateOrder.YEAR_MONTH_DAY, unichar separator = '.'
+            DateFormat date_format = DateFormat.YEAR_MONTH_DAY, unichar separator = '.'
         ) {
-            if (first) datetime = is_date (text, order, separator);
-            if (datetime) return PythonHelper.try_parse_date (text, order, out val);
+            if (first) datetime = is_date (text, date_format, separator);
+            if (datetime) return PythonHelper.try_parse_date (text, date_format, out val);
             return try_evaluate_string (text, out val, separator);
         }
 
-        private static bool is_date (string text, DateOrder order, unichar separator) {
+        private static bool is_date (string text, DateFormat date_format, unichar separator) {
             if (double.try_parse (text.strip ().replace (separator.to_string (), "."))) return false;
             double val;
-            return PythonHelper.try_parse_date (text, order, out val);
+            return PythonHelper.try_parse_date (text, date_format, out val);
         }
     }
 
@@ -36,7 +36,7 @@ namespace Graphs {
     private class ColumnsReader {
         private ImportSettings settings;
         private unichar separator;
-        private ColumnsDateFormat date_format;
+        private DateFormat date_format;
         private Regex delimiter_regex;
 
         private ColumnsItemSettings[] items;
@@ -49,7 +49,7 @@ namespace Graphs {
             this.settings = settings;
             var separator = ColumnsSeparator.parse (settings.get_string ("separator"));
             this.separator = separator.as_unichar ();
-            this.date_format = ColumnsDateFormat.parse (settings.get_string ("date-format"));
+            this.date_format = DateFormat.parse (settings.get_string ("date-format"));
 
             var iter = settings.get_value ("items").iterator ();
             items = new ColumnsItemSettings[iter.n_children ()];
@@ -113,7 +113,6 @@ namespace Graphs {
                 uint column_index;
                 uint column_rank;
                 double val;
-                DateOrder date_order = date_format.get_date_order ();
 
                 int array_size = columns[0].data.length;
 
@@ -142,7 +141,7 @@ namespace Graphs {
                     do {
                         if (column_index >= str_values.length) break;
                         unowned string text = str_values[column_index];
-                        if (columns[column_rank].parse_value (text, value_size == 0, out val, date_order, separator)
+                        if (columns[column_rank].parse_value (text, value_size == 0, out val, date_format, separator)
                             && value_size >= 0) {
                             columns[column_rank++].data[value_size] = val;
                             continue;
@@ -205,7 +204,7 @@ namespace Graphs {
                     xdata = columns[xrank].get_data ();
                     if (columns[xrank].datetime) {
                         xunit = Units.DATETIME;
-                    } else if (date_format == ColumnsDateFormat.UNIX) {
+                    } else if (date_format == DateFormat.UNIX) {
                         for (int i = 0; i < xdata.length; i++) {
                             xdata[i] = Units.from_unix_time (xdata[i]);
                         }

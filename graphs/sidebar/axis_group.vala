@@ -59,7 +59,7 @@ namespace Graphs {
         }
 
         private bool parse_limit (string text, out double val) {
-            if (datetime) return PythonHelper.try_parse_date (text, DateOrder.YEAR_MONTH_DAY, out val);
+            if (datetime) return PythonHelper.try_parse_date (text, DateFormat.YEAR_MONTH_DAY, out val);
             return try_evaluate_string (text, out val);
         }
 

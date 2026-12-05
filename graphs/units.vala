@@ -1,9 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace Graphs {
-    public enum DateOrder {
+    public enum DateFormat {
         YEAR_MONTH_DAY,
         DAY_MONTH_YEAR,
-        MONTH_DAY_YEAR
+        MONTH_DAY_YEAR,
+        UNIX;
+
+        public unowned string friendly_string () {
+            EnumClass enumc = (EnumClass) typeof (DateFormat).class_ref ();
+            unowned EnumValue? eval = enumc.get_value (this);
+            return eval.value_nick;
+        }
+
+        public static DateFormat parse (string date_format) {
+            EnumClass enumc = (EnumClass) typeof (DateFormat).class_ref ();
+            unowned EnumValue? eval = enumc.get_value_by_nick (date_format);
+            return (DateFormat) eval.value;
+        }
     }
 
     namespace Units {
