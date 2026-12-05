@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-01 16:03+0000\n"
-"PO-Revision-Date: 2026-12-01 18:32+0100\n"
+"POT-Creation-Date: 2026-12-04 15:17+0000\n"
+"PO-Revision-Date: 2026-12-05 06:44+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -495,7 +495,7 @@ msgstr "გამოცნობილ მნიშვნელობებზ�
 msgid "Import Mode"
 msgstr "შემოტანის რეჟიმი"
 
-#: data/ui/import/dialog.blp:118 data/ui/sidebar/figure-settings/settings-page.blp:102
+#: data/ui/import/dialog.blp:118 data/ui/sidebar/figure-settings/settings-page.blp:103
 msgid "Set as Default"
 msgstr "ნაგულისხმევად დაყენება"
 
@@ -978,11 +978,16 @@ msgctxt "legend-position"
 msgid "Center"
 msgstr "ცენტრი"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:79
+#: data/ui/sidebar/figure-settings/settings-page.blp:74
+msgctxt "legend-position"
+msgid "Manual"
+msgstr "ხელით"
+
+#: data/ui/sidebar/figure-settings/settings-page.blp:80
 msgid "Hide Unselected Items"
 msgstr "მოუნიშნავი ელემენტების დამალვა"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:83 data/ui/sidebar/figure-settings/style-page.blp:5 graphs/style_editor/window.vala:72
+#: data/ui/sidebar/figure-settings/settings-page.blp:84 data/ui/sidebar/figure-settings/style-page.blp:5 graphs/style_editor/window.vala:72
 msgid "Style"
 msgstr "სტილი"
 
@@ -1835,7 +1840,7 @@ msgstr "შემოსატანად აქ დააგდეთ"
 msgid "Show Sidebar"
 msgstr "გვერდითი ზოლის ჩვენება"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:543
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:546
 msgid "Undo"
 msgstr "დაბრუნება"
 
@@ -2217,7 +2222,7 @@ msgstr "X-ღერძი"
 msgid "Y Axis"
 msgstr "Y-ღერძი"
 
-#: graphs/sidebar/figure_settings.vala:139
+#: graphs/sidebar/figure_settings.vala:145
 msgid "Defaults Updated"
 msgstr "ნაგულისხმევები განახლდა"
 
@@ -2366,12 +2371,12 @@ msgstr "RMSE"
 msgid "Fitting Parameters for %s"
 msgstr "აპროქსიმაციის პარამეტრები %s-სთვის"
 
-#: graphs/data.vala:630
+#: graphs/data.vala:622
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
 
-#: graphs/data.vala:1316
+#: graphs/data.vala:1225
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
@@ -2453,23 +2458,23 @@ msgstr "პროექტის ფაილს მონაცემები 
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "პროექტი უფრო Graphs-ის უფრო ახალი, არათავსებადი ვერსიისაა"
 
-#: graphs/project.py:241 graphs/project.py:287 graphs/project.py:337 graphs/project.py:351
+#: graphs/project.py:241 graphs/project.py:287 graphs/project.py:338 graphs/project.py:352
 msgid "Invalid Item encountered."
 msgstr "აღმოჩენილია არასწორი ელემენტი."
 
-#: graphs/project.py:398
+#: graphs/project.py:400
 msgid "Failed to do legacy migration"
 msgstr "მოძველებული მიგრაცია ჩავარდა"
 
-#: graphs/project.py:400
+#: graphs/project.py:402
 msgid "Failed to parse project file"
 msgstr "პროექტის ფაილის დამუშავება ჩავარდა"
 
-#: graphs/project.py:406
+#: graphs/project.py:408
 msgid "Failed to migrate project"
 msgstr "პროექტის მიგრაცია ჩავარდა"
 
-#: graphs/project.py:412
+#: graphs/project.py:414
 msgid "Failed to validate project"
 msgstr "პროექტის გადამოწმება ჩავარდა"
 
@@ -2487,7 +2492,7 @@ msgstr "მოძველებული პროექტების შე�
 
 #: graphs/python_helper.vala:51
 msgid "Importing Beta Projects is disallowed."
-msgstr "ბეტა პროექტების "
+msgstr "ბეტა პროექტების შემოტანა აკრძალულია."
 
 #: graphs/style_io.py:111
 #, python-brace-format
@@ -2570,19 +2575,19 @@ msgid "Graphs — %s"
 msgstr "Graphs — %s"
 
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:505
+#: graphs/window.vala:508
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 
-#: graphs/window.vala:511
+#: graphs/window.vala:514
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "%d ელემენტი იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 msgstr[1] "%d ელემენტი იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 
-#: graphs/window.vala:533
+#: graphs/window.vala:536
 msgid "Open Location"
 msgstr "მდებარეობის გახსნა"
 
