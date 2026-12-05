@@ -122,7 +122,7 @@ namespace Graphs {
                     column_rank = 0;
                     do {
                         if (column_index >= str_values.length) break;
-                        if (try_evaluate_string (str_values[column_index], out val, separator)) {
+                        if (try_evaluate_string (str_values[column_index], out val, separator) && value_size >= 0) {
                             columns[column_rank++].data[value_size] = val;
                             continue;
                         };
@@ -147,6 +147,7 @@ namespace Graphs {
                 }
 
                 stream.close ();
+                if (value_size == 0) throw new ParseError.INVALID (_("The file does not contain any data points"));
             } catch (ParseError e) {
                 throw e;
             } catch (Error e) {
