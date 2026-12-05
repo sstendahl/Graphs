@@ -63,8 +63,10 @@ def _parse_date(text: str, order: Graphs.DateOrder) -> datetime:
         "dayfirst": order == Graphs.DateOrder.DAY_MONTH_YEAR,
         "yearfirst": order == Graphs.DateOrder.YEAR_MONTH_DAY,
     }
-    date = parser.parse(text, default=datetime(1970, 1, 1), **options)
-    other = parser.parse(text, default=datetime(1971, 1, 1, 1), **options)
+    today = datetime.today().replace(hour=0, minute=0, second=0, microsecond=0)
+    date = parser.parse(text, default=today, **options)
+    other_day = datetime(today.year + 1, 1, 1, 1)
+    other = parser.parse(text, default=other_day, **options)
     if date.year != other.year and date.hour != other.hour:
         raise ValueError(f"{text} has no year or time")
     return date
