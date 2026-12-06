@@ -925,7 +925,7 @@ namespace Graphs {
             _data_copy = new ItemCopy[n_items];
 
             for (int i = 0; i < n_items; i++) {
-                _data_copy[i] = new ItemCopy (_items[i], null);
+                _data_copy[i] = new ItemCopy (_items[i], index);
             }
 
             _figure_settings_copy = new HashTable<string, Value?> (str_hash, str_equal);
