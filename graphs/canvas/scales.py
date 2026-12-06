@@ -239,12 +239,13 @@ class DateLocator(dates.AutoDateLocator):
     """Locate dates, keeping the view within the years matplotlib supports."""
 
     def nonsingular(self, vmin, vmax):
-        """Expand a range of zero and limit it to the years 1 to 9999."""
-        limits = super().nonsingular(vmin, vmax)
+        """Expand a range of zero and keep it within the years 1 to 9999."""
+        vmin, vmax = super().nonsingular(vmin, vmax)
         first = dates.date2num(datetime(1, 1, 1))
         last = dates.date2num(datetime(9999, 12, 31))
-        return tuple(numpy.clip(limits, first, last))
-
+        width = min(vmax - vmin, last - first)
+        vmin = min(max(vmin, first), last - width)
+        return vmin, vmin + width
 
 def register_scales():
     """Register custom scales."""
