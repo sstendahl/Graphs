@@ -247,6 +247,7 @@ class DateLocator(dates.AutoDateLocator):
         vmin = min(max(vmin, first), last - width)
         return vmin, vmin + width
 
+
 def register_scales():
     """Register custom scales."""
     scale.register_scale(Log2Scale)
