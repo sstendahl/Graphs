@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-11-28 15:30+0000\n"
-"PO-Revision-Date: 2026-12-01 08:33+0800\n"
+"POT-Creation-Date: 2026-12-05 21:16+0000\n"
+"PO-Revision-Date: 2026-12-06 08:37+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -554,7 +554,7 @@ msgid "Import Mode"
 msgstr "导入模式"
 
 #: data/ui/import/dialog.blp:118
-#: data/ui/sidebar/figure-settings/settings-page.blp:102
+#: data/ui/sidebar/figure-settings/settings-page.blp:103
 msgid "Set as Default"
 msgstr "设为默认"
 
@@ -1092,11 +1092,16 @@ msgctxt "legend-position"
 msgid "Center"
 msgstr "中心"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:79
+#: data/ui/sidebar/figure-settings/settings-page.blp:74
+msgctxt "legend-position"
+msgid "Manual"
+msgstr "手动"
+
+#: data/ui/sidebar/figure-settings/settings-page.blp:80
 msgid "Hide Unselected Items"
 msgstr "隐藏未选中项目"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:83
+#: data/ui/sidebar/figure-settings/settings-page.blp:84
 #: data/ui/sidebar/figure-settings/style-page.blp:5
 #: graphs/style_editor/window.vala:72
 msgid "Style"
@@ -1957,7 +1962,7 @@ msgstr "拖放到这里来导入"
 msgid "Show Sidebar"
 msgstr "显示侧边栏"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:541
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:546
 msgid "Undo"
 msgstr "撤消"
 
@@ -2148,9 +2153,16 @@ msgstr "%1$s 中有索引错误，无法在第 %3$d 行访问索引 %2$d，仅�
 msgid "Cannot import from file, bad value on line %d"
 msgstr "无法从文件导入，在第 %d 行有坏值"
 
-#: graphs/file_import/parsers/columns/reader.vala:153
-msgid "Failed to parse file."
-msgstr "解析文件失败。"
+#: graphs/file_import/parsers/columns/reader.vala:150
+#: graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/xrdml/reader.vala:117
+msgid "The file does not contain any data points"
+msgstr "该文件未包含任何数据点"
+
+#: graphs/file_import/parsers/columns/reader.vala:155
+#, c-format
+msgid "Failed to parse file: %s"
+msgstr "解析文件失败：%s"
 
 #: graphs/file_import/parsers/columns/ui.vala:38
 #: graphs/file_import/parsers/spreadsheet/ui.vala:147
@@ -2158,12 +2170,12 @@ msgstr "解析文件失败。"
 msgid "Item %d"
 msgstr "项目 %d"
 
-#: graphs/file_import/parsers/project/__init__.py:20
+#: graphs/file_import/parsers/project/parser.vala:12
 msgctxt "import-mode"
 msgid "Project"
 msgstr "工程"
 
-#: graphs/file_import/parsers/project/__init__.py:21 graphs/project.vala:21
+#: graphs/file_import/parsers/project/parser.vala:13 graphs/project.vala:67
 msgctxt "file-filter"
 msgid "Graphs Project File"
 msgstr "Graphs 工程文件"
@@ -2216,11 +2228,6 @@ msgstr "PANalytical XRDML"
 #: graphs/file_import/parsers/xrdml/reader.vala:375
 msgid "The file is not a valid XRDML file"
 msgstr "该文件不是有效的 XRDML 文件"
-
-#: graphs/file_import/parsers/xrdml/reader.vala:34
-#: graphs/file_import/parsers/xrdml/reader.vala:117
-msgid "The file does not contain any data points"
-msgstr "该文件未包含任何数据点"
 
 #: graphs/file_import/parsers/xrdml/reader.vala:148
 msgid "Intensity (cps)"
@@ -2284,13 +2291,13 @@ msgstr "解析器初始化设置部件失败。"
 msgid "Defaults updated"
 msgstr "默认值已更新"
 
-#: graphs/file_import/file_import.vala:96
+#: graphs/file_import/file_import.vala:104
 msgctxt "file-filter"
 msgid "Supported files"
 msgstr "支持的文件"
 
 #. columns
-#: graphs/file_import/file_import.vala:100
+#: graphs/file_import/file_import.vala:108
 msgctxt "file-filter"
 msgid "ASCII files"
 msgstr "ASCII 文件"
@@ -2311,11 +2318,11 @@ msgstr "负无穷"
 msgid "Custom Equation…"
 msgstr "自定义方程式…"
 
-#: graphs/item/fill_item.vala:172
+#: graphs/item/fill_item.vala:169
 msgid "Fill"
 msgstr "填充"
 
-#: graphs/item/generated_data_item.vala:25
+#: graphs/item/generated_data_item.vala:22
 msgid "Generated Dataset"
 msgstr "生成的数据集"
 
@@ -2346,7 +2353,7 @@ msgstr "X 轴"
 msgid "Y Axis"
 msgstr "Y 轴"
 
-#: graphs/sidebar/figure_settings.vala:139
+#: graphs/sidebar/figure_settings.vala:145
 msgid "Defaults Updated"
 msgstr "默认值已更新"
 
@@ -2378,7 +2385,7 @@ msgstr "X 标签"
 msgid "Y Label"
 msgstr "Y 标签"
 
-#: graphs/__init__.py:40
+#: graphs/__init__.py:39
 #, python-brace-format
 msgid "Could not load {font}"
 msgstr "无法加载 {font}"
@@ -2497,16 +2504,12 @@ msgstr "RMSE"
 msgid "Fitting Parameters for %s"
 msgstr "%s 的拟合参数"
 
-#: graphs/data.py:175
-msgid "Failed to load project"
-msgstr "加载工程失败"
-
-#: graphs/data.vala:631
+#: graphs/data.vala:622
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "无法解析样式 %s，默认加载系统样式"
 
-#: graphs/data.vala:1292
+#: graphs/data.vala:1225
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "无法找到样式 %s，默认加载系统样式"
@@ -2580,41 +2583,50 @@ msgstr "{name}：执行该操作时出错"
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "高亮区域之外的数据已被丢弃"
 
-#: graphs/project.py:60
+#: graphs/project.py:59
 msgid "Project file is missing data"
 msgstr "工程文件缺失数据"
 
-#: graphs/project.py:81
+#: graphs/project.py:80
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "工程来自 Graphs 更新的不兼容版本"
 
-#: graphs/project.py:244 graphs/project.py:284 graphs/project.py:318
+#: graphs/project.py:241 graphs/project.py:287 graphs/project.py:338
+#: graphs/project.py:352
 msgid "Invalid Item encountered."
 msgstr "遇到了无效的项目。"
 
-#: graphs/project.py:346
+#: graphs/project.py:400
 msgid "Failed to do legacy migration"
 msgstr "旧版本文件迁移失败"
 
-#: graphs/project.py:348
+#: graphs/project.py:402
 msgid "Failed to parse project file"
 msgstr "解析工程文件失败"
 
-#: graphs/project.py:354
+#: graphs/project.py:408
 msgid "Failed to migrate project"
 msgstr "迁移工程失败"
 
-#: graphs/project.py:360
+#: graphs/project.py:414
 msgid "Failed to validate project"
 msgstr "校验工程失败"
 
-#: graphs/project.vala:28
+#: graphs/project.vala:74
 msgid "Saved Project"
 msgstr "保存的工程"
 
-#: graphs/project.vala:43
+#: graphs/project.vala:89
 msgid "Project"
 msgstr "工程"
+
+#: graphs/python_helper.vala:49
+msgid "Importing Legacy Projects is disallowed."
+msgstr "不允许导入过时的工程。"
+
+#: graphs/python_helper.vala:51
+msgid "Importing Beta Projects is disallowed."
+msgstr "不允许导入 Beta 版工程。"
 
 #: graphs/style_io.py:111
 #, python-brace-format
@@ -2662,11 +2674,11 @@ msgstr "文件 {file} 不包含名称标签"
 msgid "System"
 msgstr "系统"
 
-#: graphs/utilities.vala:352
+#: graphs/utilities.vala:350
 msgid "All Files"
 msgstr "所有文件"
 
-#: graphs/utilities.vala:394
+#: graphs/utilities.vala:392
 msgid "Document Portal"
 msgstr "文档门户"
 
@@ -2680,39 +2692,42 @@ msgstr "停止动画"
 msgid "%s = %s"
 msgstr "%s = %s"
 
-#: graphs/window.vala:170
+#: graphs/window.vala:172
 msgid "Graphs (Development)"
 msgstr "Graphs（开发版）"
 
-#: graphs/window.vala:197
+#: graphs/window.vala:199
 msgid "Untitled Project"
 msgstr "未命名工程"
 
-#: graphs/window.vala:198
+#: graphs/window.vala:200
 msgid "Draft"
 msgstr "草稿"
 
 #. Translators: Window title that will be formatted with the project name.
-#: graphs/window.vala:204
+#: graphs/window.vala:206
 #, c-format
 msgid "Graphs — %s"
 msgstr "Graphs — %s"
 
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:503
+#: graphs/window.vala:508
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s 是通过使用 %d 个点以减少详情的方式绘制的"
 
-#: graphs/window.vala:509
+#: graphs/window.vala:514
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "%d 个项目是通过使用 %d 个点以减少详情的方式绘制的"
 
-#: graphs/window.vala:531
+#: graphs/window.vala:536
 msgid "Open Location"
 msgstr "打开位置"
+
+#~ msgid "Failed to load project"
+#~ msgstr "加载工程失败"
 
 #~ msgid "Line and Markers"
 #~ msgstr "线条和标记"
