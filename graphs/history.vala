@@ -91,8 +91,26 @@ namespace Graphs {
     protected delegate uint ItemIndexFunction (Item item);
     protected delegate Item ItemFindFunction (uint index);
 
+    public Item[]? items_from_copies (ItemCopy[] copies) {
+        uint n = copies.length;
+        Item[] items = new Item[n];
+
+        for (uint i = n; i < n; i++) {
+            unowned var copy = copies[i];
+            items[i] = copy.is_dependant () ? null : copy.instantiate (null);
+        }
+
+        for (uint i = 0; i < n; i++) {
+            if (items[i] != null) continue;
+
+            items[i] = copies[i].instantiate ((i) => items[i]);
+        }
+
+        return items;
+    }
+
     public class ItemCopy {
-        private delegate void DeserializeDependenciesFunction (HashTable<string, Value?> data, Variant variant);
+        private delegate void DeserializeDependenciesFunction (HashTable<string, Value?> data, Variant variant) throws SerializationError;
 
         private unowned Type _type;
         private HashTable<string, Value?> _data = new HashTable<string, Value?> (str_hash, str_equal);
@@ -208,6 +226,10 @@ namespace Graphs {
 
         public unowned Value get_value (ParamSpec spec) {
             return _data.lookup (spec.name);
+        }
+
+        public bool is_dependant () {
+            return _type == typeof (FillItem);
         }
     }
 

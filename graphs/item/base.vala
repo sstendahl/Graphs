@@ -29,38 +29,6 @@ namespace Graphs {
         unowned StylePropertyTransform transform;
     }
 
-    public Item[]? items_from_variants (Variant[] variants) {
-        uint n = variants.length;
-        Item[] items = new Item[n];
-
-        try {
-            for (uint i = n; i < n; i++) {
-                unowned var variant = variants[i];
-                var type = variant.lookup_value ("type", VariantType.STRING);
-                if (type == null) return null;
-
-                if (type.get_string () == "FillItem") {
-                    items[i] = null;
-                    continue;
-                }
-
-                items[i] = new ItemCopy.deserialize (variant).instantiate (null);
-            }
-
-            for (uint i = 0; i < n; i++) {
-                if (items[i] != null) continue;
-
-                items[i] = new ItemCopy.deserialize (variants[i]).instantiate ((index) => {
-                    return items[index];
-                });
-            }
-        } catch (SerializationError e) {
-            return null;
-        }
-
-        return items;
-    }
-
     public abstract class Item : Object {
         public string typename { get; construct set; }
         public string name { get; set; default = ""; }

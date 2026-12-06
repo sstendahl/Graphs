@@ -232,12 +232,12 @@ class ProjectDeserializor:
         self.figure_settings = Graphs.FigureSettings(**figure_settings_dict)
 
         # Validate items
-        data = [
-            utilities.value_to_gvariant(item)
+        items = [
+            Graphs.ItemCopy.deserialize(utilities.value_to_gvariant(item))
             for item in self.project_dict["data"]
         ]
-        self.items = Graphs.items_from_variants(data)
-        if data and not self.items:
+        self.items = Graphs.items_from_copies(items)
+        if items and not self.items:
             raise ProjectParseError(_("Invalid Item encountered."))
 
         # Validate view history
@@ -301,7 +301,7 @@ class ProjectDeserializor:
 
         return Graphs.Project.new(
             Graphs.FigureSettings(**figure_settings_dict),
-            Graphs.items_from_variants(data),
+            items,
             self.data_history_states,
             self.data_history_pos,
             self.view_history_states,
@@ -429,7 +429,6 @@ class ProjectSerializor:
     def serialize(self) -> dict:
         """Serialize the project."""
         figure_settings = self.project.figure_settings()
-        items = self.project.items()
         return {
             "version": Graphs.get_version(),
             "project-version": CURRENT_PROJECT_VERSION,
@@ -438,7 +437,7 @@ class ProjectSerializor:
                 for key in dir(figure_settings.props)
             },
             "data": [
-                item.to_variant(items.index).unpack() for item in items
+                item.to_variant().unpack() for item in self.project.items()
             ],
             "history-states": [
                 self._serialize_history_state(state)

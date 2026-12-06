@@ -1096,7 +1096,7 @@ namespace Graphs {
 
             return new Project (
                 figure_settings,
-                get_items (),
+                _data_copy,
                 (owned) data_history,
                 data_history_pos,
                 (owned) view_history,
@@ -1112,7 +1112,7 @@ namespace Graphs {
 
         private void load_project (Project project) {
             figure_settings = project.figure_settings ();
-            set_items (project.items ());
+            set_items (items_from_copies (project.items ()));
 
             _data_history.set_history (project.data_history_pos (), project.data_history_states ());
             _view_history.set_history (project.view_history_pos (), project.view_history_states ());

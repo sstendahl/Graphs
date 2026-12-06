@@ -401,7 +401,28 @@ namespace Graphs {
                 _lower.item = callback ((uint) val);
         }
 
-        internal static void deserialize_dependencies (HashTable<string, Value?> data, Variant variant) {
+        internal static void deserialize_dependencies (HashTable<string, Value?> data, Variant variant) throws SerializationError {
+            Variant? val;
+
+            try {
+                val = variant.lookup_value ("upper_equation", VariantType.STRING);
+                if (val != null)
+                    data.insert ("upper_equation", expression_to_ast (val.get_string ()));
+
+                val = variant.lookup_value ("lower_equation", VariantType.STRING);
+                if (val != null)
+                    data.insert ("lower_equation", expression_to_ast (val.get_string ()));
+            } catch (MathError e) {
+                throw new SerializationError.INVALID (e.message);
+            }
+
+            val = variant.lookup_value ("upper_source", VariantType.INT32);
+            if (val != null)
+                data.insert ("upper_source", (uint) val.get_int32 ());
+
+            val = variant.lookup_value ("lower_source", VariantType.INT32);
+            if (val != null)
+                data.insert ("lower_source", (uint) val.get_int32 ());
         }
     }
 }
