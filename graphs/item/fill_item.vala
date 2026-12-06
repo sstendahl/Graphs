@@ -177,8 +177,6 @@ namespace Graphs {
             override (parameters);
         }
 
-        internal FillItem.empty () {}
-
         public FillBoundKind get_upper_kind () {
             return _upper.kind;
         }
