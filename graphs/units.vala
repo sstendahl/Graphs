@@ -31,6 +31,8 @@ namespace Graphs {
         }
 
         public DateTime? to_datetime (double days) {
+            // DateTime doesnt support years outside of 1 to 9999
+            if (days.is_nan () || days < -719162 || days >= 2932897) return null;
             return new DateTime.from_unix_utc (0).add ((TimeSpan) Math.round (days * TimeSpan.DAY));
         }
 

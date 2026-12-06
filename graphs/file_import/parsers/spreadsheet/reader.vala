@@ -2,7 +2,7 @@
 namespace Graphs {
     private const string ODS_TABLE_NAMESPACE = "urn:oasis:names:tc:opendocument:xmlns:table:1.0";
     private const string XLSX_MAIN_NAMESPACE = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
-    private const double XLSX_UNIX_EPOCH = 25569;
+    private const double XLSX_UNIX_EPOCH = 25569;  // Excel has offset from UNIX epoch as 0
     private const double XLSX_1904_UNIX_EPOCH = 24107;
     private const string[] XLSX_ELAPSED_TIMES = {"[h]", "[hh]", "[m]", "[mm]", "[s]", "[ss]"};
 
@@ -314,14 +314,14 @@ namespace Graphs {
             Xml.Doc* doc = Xml.Parser.parse_memory ((string) data, (int) styles_file.size);
             if (doc == null)
                 throw new ParseError.INVALID ("xl/styles.xml is not valid xml");
-
-            int[] date_formats = {14, 15, 16, 17, 18, 19, 20, 21, 22};
+            // See excel formats: https://learn.microsoft.com/dotnet/api/documentformat.openxml.spreadsheet.numberingformat
+            int[] date_formats = {14, 15, 16, 17, 18, 19, 20, 21, 22, 45, 47};
             for (Xml.Node* group = doc->get_root_element ()->children; group != null; group = group->next) {
                 for (Xml.Node* node = group->children; node != null; node = node->next) {
                     if (node->name == "numFmt" && is_date_format (node->get_prop ("formatCode"))) {
                         date_formats += int.parse (node->get_prop ("numFmtId"));
                     } else if (node->name == "xf" && group->name == "cellXfs") {
-                        date_styles += int.parse (node->get_prop ("numFmtId")) in date_formats;
+                        date_styles += int.parse (node->get_prop ("numFmtId") ?? "0") in date_formats;
                     }
                 }
             }
@@ -434,13 +434,7 @@ namespace Graphs {
                         if ((t == null || t == "n") && is_date_style (cell->get_prop ("s"))) {
                             if (value_size == 0) column.datetime = true;
                             double days = double.parse (cell_text);
-                            if (days < 1) {
-                                var now = new DateTime.now_local ();
-                                var today = new DateTime.utc (now.get_year (), now.get_month (), now.get_day_of_month (), 0, 0, 0);
-                                days += today.to_unix () / 86400;
-                            } else {
-                                days -= unix_epoch;
-                            }
+                            if (days >= 1) days -= unix_epoch;
                             column.data[value_size] = Math.round (days * 86400000) / 86400000;
                             continue;
                         }

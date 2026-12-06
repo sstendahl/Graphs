@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace Graphs {
+    private const double SQLITE_UNIX_EPOCH = 2440587.5;
+
     /**
      * Database reader class that handles all database operations
      */
@@ -35,7 +37,7 @@ namespace Graphs {
             return (owned) columns.data;
         }
 
-        public string[] get_numeric_columns (string table_name) throws ParseError {
+        public string[] get_numeric_columns (string table_name, bool datetime_only = false) throws ParseError {
             var columns = new Array<string> ();
             Sqlite.Statement stmt;
 
@@ -49,28 +51,7 @@ namespace Graphs {
                 unowned string col_name = stmt.column_text (1);
                 string col_type = stmt.column_text (2).ascii_up ();
 
-                if (is_numeric_type (col_type) || is_datetime_type (col_type)) {
-                    columns.append_val (col_name);
-                }
-            }
-            return (owned) columns.data;
-        }
-
-        private string[] get_datetime_columns (string table_name) throws ParseError {
-            var columns = new Array<string> ();
-            Sqlite.Statement stmt;
-
-            string sql = "PRAGMA table_info(`%s`)".printf (table_name);
-            if (db.prepare_v2 (sql, -1, out stmt) != Sqlite.OK) {
-                throw new ParseError.PARSE_ERROR (
-                    "Failed to retrieve SQL Column names: %s".printf (db.errmsg ())
-                );
-            }
-            while (stmt.step () == Sqlite.ROW) {
-                unowned string col_name = stmt.column_text (1);
-                string col_type = stmt.column_text (2).ascii_up ();
-
-                if (is_datetime_type (col_type)) {
+                if ((!datetime_only && is_numeric_type (col_type)) || is_datetime_type (col_type)) {
                     columns.append_val (col_name);
                 }
             }
@@ -112,7 +93,7 @@ namespace Graphs {
             }
         }
 
-        private double[] get_column_data (string table_name, string column_name, bool datetime = false) throws ParseError {
+        private double[] get_column_data (string table_name, string column_name, bool datetime = false, bool unix_time = false) throws ParseError {
             double[] result = new double[64];
             int n_results = 0;
             Sqlite.Statement stmt;
@@ -136,6 +117,11 @@ namespace Graphs {
                     unowned string text = stmt.column_text (0);
                     if (!PythonHelper.try_parse_date (text, DateFormat.YEAR_MONTH_DAY, out val)) {
                         throw new ParseError.INVALID (_("Could not read \"%s\" as a date").printf (text));
+                    }
+                } else if (stmt.column_type (0) == Sqlite.FLOAT && !unix_time) {
+                    val = stmt.column_double (0) - SQLITE_UNIX_EPOCH;
+                    if (Units.to_datetime (val) == null) {
+                        throw new ParseError.INVALID (_("Could not read \"%s\" as a date").printf (stmt.column_text (0)));
                     }
                 } else {
                     val = Units.from_unix_time (stmt.column_double (0));
@@ -172,10 +158,11 @@ namespace Graphs {
 
             string x_column = settings.get_string ("x-column");
             string y_column = settings.get_string ("y-column");
-            string[] datetime_columns = get_datetime_columns (table_name);
-            bool x_datetime = settings.get_boolean ("unix-time") || x_column in datetime_columns;
+            string[] datetime_columns = get_numeric_columns (table_name, true);
+            bool unix_time = settings.get_boolean ("unix-time");
+            bool x_datetime = unix_time || x_column in datetime_columns;
             bool y_datetime = y_column in datetime_columns;
-            double[] xdata = get_column_data (table_name, x_column, x_datetime);
+            double[] xdata = get_column_data (table_name, x_column, x_datetime, unix_time);
             double[] ydata = get_column_data (table_name, y_column, y_datetime);
 
             if (xdata.length == 0) throw new ParseError.INVALID (_("No data found in table column"));
