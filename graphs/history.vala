@@ -119,8 +119,7 @@ namespace Graphs {
             _type = item.get_type ();
             foreach (var spec in item.get_class ().list_properties ()) {
                 unowned string prop = spec.name;
-                if (prop == "typename" || prop == "visible")
-                    continue;
+                if (prop == "typename") continue;
 
                 Value val = Value (spec.value_type);
                 item.get_property (prop, ref val);
