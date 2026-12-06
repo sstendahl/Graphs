@@ -19,7 +19,7 @@ namespace Graphs {
             DateFormat date_format = DateFormat.YEAR_MONTH_DAY, unichar separator = '.'
         ) {
             if (first) datetime = is_date (text, date_format, separator);
-            if (datetime) return PythonHelper.try_parse_date (text, date_format, out val);
+            if (datetime) return PythonHelper.try_parse_date (text, date_format, out val, false);
             return try_evaluate_string (text, out val, separator);
         }
 

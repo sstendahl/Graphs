@@ -545,7 +545,7 @@ namespace Graphs {
 
         private string? get_axis_unit (bool x_axis, int position) {
             foreach (Item item in _items) {
-                if (item is VariableItem) continue;
+                if (!(item is DataItem) || item is EquationBasedItem) continue;
                 if (x_axis) {
                     if (item.xposition == position) return item.xunit;
                 } else {
