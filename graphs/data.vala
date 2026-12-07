@@ -536,11 +536,12 @@ namespace Graphs {
                 _connect_to_item (item);
                 _current_batch.append (new DataHistoryItemAdded (item.to_variant (index)));
             }
+            if (rejected.length > 0) items_rejected.emit (rejected);
+            if (_items.length == prev_size) return;
             _update_variable_values ();
             items_changed.emit (prev_size, 0, _items.length - prev_size);
             optimize_limits ();
             add_history_state ();
-            if (rejected.length > 0) items_rejected.emit (rejected);
         }
 
         private string? get_axis_unit (bool x_axis, int position) {
