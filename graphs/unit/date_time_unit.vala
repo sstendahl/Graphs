@@ -19,24 +19,20 @@ namespace Graphs {
         }
     }
 
-    namespace Units {
-        public const string DATETIME = "datetime";
+    public class DateTimeUnit : Unit {
+        public const string NAME = "datetime";
 
-        public bool is_datetime (string unit) {
-            return unit == DATETIME;
+        public DateTimeUnit () {
+            Object (name: NAME);
         }
 
-        public bool compatible (string unit, string other) {
-            return is_datetime (unit) == is_datetime (other);
-        }
-
-        public DateTime? to_datetime (double days) {
+        public static DateTime? to_datetime (double days) {
             // DateTime doesnt support years outside of 1 to 9999
             if (days.is_nan () || days < -719162 || days >= 2932897) return null;
             return new DateTime.from_unix_utc (0).add ((TimeSpan) Math.round (days * TimeSpan.DAY));
         }
 
-        public double from_unix_time (double seconds) throws ParseError {
+        public static double from_unix_time (double seconds) throws ParseError {
             double days = seconds / 86400;
             if (to_datetime (days) == null) {
                 throw new ParseError.INVALID (_("Could not read \"%s\" as UNIX time in seconds").printf (seconds.to_string ()));
@@ -44,10 +40,14 @@ namespace Graphs {
             return days;
         }
 
-        public string format_datetime (double days) {
+        public override string format (double days) {
             DateTime? date_time = to_datetime (days);
-            if (date_time == null) return MathTools.prettyprint_double (days);
+            if (date_time == null) return base.format (days);
             return date_time.format ("%Y-%m-%d %H:%M:%S");
+        }
+
+        public override bool try_parse (string text, out double days) {
+            return PythonHelper.try_parse_date (text, DateFormat.YEAR_MONTH_DAY, out days);
         }
     }
 }

@@ -84,9 +84,11 @@ def perform_operation(window: Graphs.Window, name: str) -> None:
 
 def _breaks_dates(item: Graphs.Item, changes_x: bool, changes_y: bool) -> bool:
     """Check whether changing x or y makes no sense for the dates of item."""
+    xunit = Graphs.Unit.from_name(item.get_xunit())
+    yunit = Graphs.Unit.from_name(item.get_yunit())
     return (
-        changes_x and Graphs.units_is_datetime(item.get_xunit())
-        or changes_y and Graphs.units_is_datetime(item.get_yunit())
+        changes_x and isinstance(xunit, Graphs.DateTimeUnit)
+        or changes_y and isinstance(yunit, Graphs.DateTimeUnit)
     )
 
 
