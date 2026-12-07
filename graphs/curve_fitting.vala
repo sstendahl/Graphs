@@ -308,7 +308,10 @@ namespace Graphs {
             problem.expression = ast;
             try {
                 problem.program = ast_to_program (ast, "x", true);
-            } catch (MathError e) { assert_not_reached (); }
+            } catch (MathError e) {
+                set_results (EQUATION);
+                return;
+            }
             problem.optimization = settings.get_string ("optimization");
 
             FittingParameter[] parameters = new FittingParameter[free_vars.length];
@@ -380,17 +383,19 @@ namespace Graphs {
             fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
 
             if (conf_level > 0) {
-                Program[] derivatives = new Program[n_params];
-                for (uint i = 0; i < n_params; i++) {
-                    try {
+                try {
+                    Program[] derivatives = new Program[n_params];
+                    for (uint i = 0; i < n_params; i++) {
                         unowned string derivative_str = fit_result.derivatives[i];
                         var derivative = ast_to_program (expression_to_ast (derivative_str), "x", true);
                         derivative.set_parameters (free_vars, parameters);
                         derivatives[i] = (owned) derivative;
-                    } catch (MathError e) { assert_not_reached (); }
+                    }
+                    fill.data = CUtilities.calculate_confidence (x_fit, y_fit, covars, derivatives, conf_level);
+                    fill.visible = true;
+                } catch (MathError e) {
+                    fill.visible = false;
                 }
-                fill.data = CUtilities.calculate_confidence (x_fit, y_fit, covars, derivatives, conf_level);
-                fill.visible = true;
             } else {
                 fill.visible = false;
             }
