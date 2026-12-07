@@ -95,7 +95,7 @@ namespace Graphs {
         uint n = copies.length;
         Item[] items = new Item[n];
 
-        for (uint i = n; i < n; i++) {
+        for (uint i = 0; i < n; i++) {
             unowned var copy = copies[i];
             items[i] = copy.is_dependant () ? null : copy.instantiate (null);
         }

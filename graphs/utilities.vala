@@ -129,6 +129,8 @@ namespace Graphs {
                     return new Variant.boolean (val.get_boolean ());
                 case Type.INT:
                     return new Variant.int32 (val.get_int ());
+                case Type.UINT:
+                    return new Variant.int32 ((int) val.get_uint ());
                 case Type.DOUBLE:
                     return new Variant.double (val.get_double ());
                 case Type.FLOAT:
@@ -166,6 +168,9 @@ namespace Graphs {
                         break;
                     case Type.INT:
                         val.set_int (variant.get_int32 ());
+                        break;
+                    case Type.UINT:
+                        val.set_uint ((uint) variant.get_int32 ());
                         break;
                     case Type.DOUBLE:
                         val.set_double (variant.get_double ());
