@@ -203,12 +203,12 @@ namespace Graphs {
                     xlabel = (owned) columns[xrank].header;
                     xdata = columns[xrank].get_data ();
                     if (columns[xrank].datetime) {
-                        xunit = Units.DATETIME;
+                        xunit = DateTimeUnit.NAME;
                     } else if (date_format == DateFormat.UNIX) {
                         for (int i = 0; i < xdata.length; i++) {
-                            xdata[i] = Units.from_unix_time (xdata[i]);
+                            xdata[i] = DateTimeUnit.from_unix_time (xdata[i]);
                         }
-                        xunit = Units.DATETIME;
+                        xunit = DateTimeUnit.NAME;
                     }
                 }
 
@@ -216,7 +216,7 @@ namespace Graphs {
                     xlabel = xlabel,
                     ylabel = ylabel,
                     xunit = xunit,
-                    yunit = columns[yrank].datetime ? Units.DATETIME : "",
+                    yunit = columns[yrank].datetime ? DateTimeUnit.NAME : "",
                     name = settings.filename,
                 };
                 itemlist.add (item);

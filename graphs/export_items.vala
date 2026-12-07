@@ -55,7 +55,7 @@ namespace Graphs {
 
         private static string format_value (double val, bool datetime) {
             if (datetime) {
-                DateTime? date_time = Units.to_datetime (val);
+                DateTime? date_time = DateTimeUnit.to_datetime (val);
                 if (date_time != null) return date_time.format_iso8601 ();
             }
             return COLUMNS_VALUE_FORMAT.printf (val);
@@ -101,8 +101,8 @@ namespace Graphs {
                 data_stream.put_byte ('\n');
             }
 
-            bool x_datetime = Units.is_datetime (item.xunit);
-            bool y_datetime = Units.is_datetime (item.yunit);
+            bool x_datetime = Unit.from_name (item.xunit) is DateTimeUnit;
+            bool y_datetime = Unit.from_name (item.yunit) is DateTimeUnit;
             for (uint i = 0; i < xdata.length; i++) {
                 data_stream.put_string (format_value (xdata[i], x_datetime));
                 data_stream.put_byte (COLUMNS_DELIMITER);

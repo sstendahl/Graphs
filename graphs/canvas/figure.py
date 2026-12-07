@@ -207,7 +207,8 @@ class Figure(GObject.Object, figure.Figure):
                 ticks, set_scale, set_lim = \
                     axis.yaxis, axis.set_yscale, axis.set_ylim
             set_scale(scale)
-            if Graphs.units_is_datetime(self._units[direction]):
+            unit = Graphs.Unit.from_name(self._units[direction])
+            if isinstance(unit, Graphs.DateTimeUnit):
                 locator = scales.DateLocator()
                 ticks.set_major_locator(locator)
                 ticks.set_major_formatter(dates.ConciseDateFormatter(locator))

@@ -19,22 +19,23 @@ namespace Graphs {
         public double max { get; set; }
         public bool min_locked { get; set; }
         public bool max_locked { get; set; }
-        public bool datetime { get; set; }
+        public Unit unit { get; set; }
 
         public signal void applied ();
 
         construct {
-            bind_property ("min", min_row, "text", BindingFlags.SYNC_CREATE, prettyprint_transform);
-            bind_property ("max", max_row, "text", BindingFlags.SYNC_CREATE, prettyprint_transform);
-            bind_property ("datetime", scale_row, "sensitive", BindingFlags.SYNC_CREATE | BindingFlags.INVERT_BOOLEAN);
-            notify["datetime"].connect (() => {
+            unit = Unit.from_name ("");
+            bind_property ("min", min_row, "text", BindingFlags.SYNC_CREATE, format_transform);
+            bind_property ("max", max_row, "text", BindingFlags.SYNC_CREATE, format_transform);
+            notify["unit"].connect (() => {
+                scale_row.sensitive = !(unit is DateTimeUnit);
                 notify_property ("min");
                 notify_property ("max");
             });
         }
 
         public void bind (FigureSettings figure_settings, string direction) {
-            figure_settings.bind_property (direction + "-unit", this, "datetime", SYNC, datetime_transform);
+            figure_settings.bind_property (direction + "-unit", this, "unit", SYNC, unit_transform);
             figure_settings.bind_property (direction + "-label", label_row, "text", SYNC);
             figure_settings.bind_property (direction + "-scale", scale_row, "selected", SYNC);
             figure_settings.bind_property ("min-" + direction, this, "min", SYNC);
@@ -47,20 +48,14 @@ namespace Graphs {
             (name == "label" ? label_row : name == "min" ? min_row : max_row).grab_focus ();
         }
 
-        private bool prettyprint_transform (Binding binding, Value source, ref Value target) {
-            double val = source.get_double ();
-            target.set_string (datetime ? Units.format_datetime (val) : MathTools.prettyprint_double (val));
+        private bool format_transform (Binding binding, Value source, ref Value target) {
+            target.set_string (unit.format (source.get_double ()));
             return true;
         }
 
-        private static bool datetime_transform (Binding binding, Value source, ref Value target) {
-            target.set_boolean (Units.is_datetime (source.get_string ()));
+        private static bool unit_transform (Binding binding, Value source, ref Value target) {
+            target.set_object (Unit.from_name (source.get_string ()));
             return true;
-        }
-
-        private bool parse_limit (string text, out double val) {
-            if (datetime) return PythonHelper.try_parse_date (text, DateFormat.YEAR_MONTH_DAY, out val);
-            return try_evaluate_string (text, out val);
         }
 
         [GtkCallback]
@@ -73,7 +68,7 @@ namespace Graphs {
         [GtkCallback]
         private void on_apply (Adw.EntryRow row) {
             double val;
-            if (!parse_limit (row.text, out val)) return;
+            if (!unit.try_parse (row.text, out val)) return;
             if (row == min_row) min = val;
             else max = val;
             applied ();
@@ -87,7 +82,7 @@ namespace Graphs {
         private void on_text_changed (Object object, ParamSpec spec) {
             var row = (Adw.EntryRow) object;
             double val;
-            if (parse_limit (row.text, out val)) {
+            if (unit.try_parse (row.text, out val)) {
                 row.remove_css_class ("error");
             } else {
                 row.add_css_class ("error");

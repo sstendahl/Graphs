@@ -120,11 +120,11 @@ namespace Graphs {
                     }
                 } else if (stmt.column_type (0) == Sqlite.FLOAT && !unix_time) {
                     val = stmt.column_double (0) - SQLITE_UNIX_EPOCH;
-                    if (Units.to_datetime (val) == null) {
+                    if (DateTimeUnit.to_datetime (val) == null) {
                         throw new ParseError.INVALID (_("Could not read \"%s\" as a date").printf (stmt.column_text (0)));
                     }
                 } else {
-                    val = Units.from_unix_time (stmt.column_double (0));
+                    val = DateTimeUnit.from_unix_time (stmt.column_double (0));
                 }
                 result[n_results++] = val;
             }
@@ -178,8 +178,8 @@ namespace Graphs {
             DataItem item = new DataItem (style, (owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr) {
                 xlabel = x_column,
                 ylabel = y_column,
-                xunit = x_datetime ? Units.DATETIME : "",
-                yunit = y_datetime ? Units.DATETIME : "",
+                xunit = x_datetime ? DateTimeUnit.NAME : "",
+                yunit = y_datetime ? DateTimeUnit.NAME : "",
                 name = x_column + " vs " + y_column,
             };
             items.add (item);

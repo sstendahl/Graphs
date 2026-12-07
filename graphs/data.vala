@@ -558,7 +558,7 @@ namespace Graphs {
 
         public bool axis_accepts (bool x_axis, int position, string unit) {
             string? axis_unit = get_axis_unit (x_axis, position);
-            return axis_unit == null || Units.compatible (axis_unit, unit);
+            return axis_unit == null || Unit.from_name (axis_unit).compatible (Unit.from_name (unit));
         }
 
         private bool move_to_matching_axes (Item item) {
@@ -580,7 +580,7 @@ namespace Graphs {
                 if (unit == old_unit) continue;
 
                 figure_settings.set (directions[i] + "_unit", unit);
-                if (Units.is_datetime (unit)) figure_settings.set (directions[i] + "_scale", Scale.LINEAR);
+                if (Unit.from_name (unit) is DateTimeUnit) figure_settings.set (directions[i] + "_scale", Scale.LINEAR);
             }
         }
 
