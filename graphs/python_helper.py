@@ -127,6 +127,7 @@ class PythonHelper(Graphs.PythonHelper):
             ]),
         )
 
+    @staticmethod
     def _on_export_figure_request(
         self,
         file: Gio.File,
