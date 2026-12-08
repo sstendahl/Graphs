@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-02 10:21+0000\n"
-"PO-Revision-Date: 2026-12-03 19:51+0200\n"
+"POT-Creation-Date: 2026-12-08 10:09+0000\n"
+"PO-Revision-Date: 2026-12-08 15:31+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -2184,9 +2184,14 @@ msgstr ""
 msgid "Cannot import from file, bad value on line %d"
 msgstr "Не вдалося імпортувати дані з файла, помилкове значення у рядку %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:154
+#: graphs/file_import/parsers/columns/reader.vala:150
+#: graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/xrdml/reader.vala:117
+msgid "The file does not contain any data points"
+msgstr "У файлі не міститься точок даних"
+
+#: graphs/file_import/parsers/columns/reader.vala:155
 #, c-format
-#| msgid "Failed to parse file."
 msgid "Failed to parse file: %s"
 msgstr "Не вдалося обробити файл: %s"
 
@@ -2256,11 +2261,6 @@ msgstr "XRDML PANalytical"
 #: graphs/file_import/parsers/xrdml/reader.vala:375
 msgid "The file is not a valid XRDML file"
 msgstr "Цей файл не є коректним файлом XRDML"
-
-#: graphs/file_import/parsers/xrdml/reader.vala:34
-#: graphs/file_import/parsers/xrdml/reader.vala:117
-msgid "The file does not contain any data points"
-msgstr "У файлі не міститься точок даних"
 
 #: graphs/file_import/parsers/xrdml/reader.vala:148
 msgid "Intensity (cps)"
@@ -2351,11 +2351,11 @@ msgstr "Від'ємна нескінченність"
 msgid "Custom Equation…"
 msgstr "Нетипове рівняння…"
 
-#: graphs/item/fill_item.vala:172
+#: graphs/item/fill_item.vala:169
 msgid "Fill"
 msgstr "Заповнення"
 
-#: graphs/item/generated_data_item.vala:25
+#: graphs/item/generated_data_item.vala:22
 msgid "Generated Dataset"
 msgstr "Створений набір даних"
 
@@ -2514,23 +2514,23 @@ msgstr ""
 msgid "Residuals"
 msgstr "Лишки"
 
-#: graphs/curve_fitting.vala:386
+#: graphs/curve_fitting.vala:426
 msgid "Parameters"
 msgstr "Параметри"
 
-#: graphs/curve_fitting.vala:402
+#: graphs/curve_fitting.vala:437
 msgid "Statistics"
 msgstr "Статистика"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:438
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:438
 msgid "RMSE"
 msgstr "КСКП"
 
-#: graphs/curve_fitting.vala:586
+#: graphs/curve_fitting.vala:618
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "Параметри апроксимації для %s"
@@ -2542,7 +2542,7 @@ msgstr ""
 "Не вдалося обробити стиль %s — повертаємося до типового загальносистемного "
 "стилю"
 
-#: graphs/data.vala:1226
+#: graphs/data.vala:1215
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr ""
@@ -2570,6 +2570,11 @@ msgstr "Експортовані дані"
 msgctxt "file-filter"
 msgid "Text Files"
 msgstr "текстові файли"
+
+#: graphs/history.vala:158 graphs/history.vala:164
+#| msgid "Invalid Item encountered."
+msgid "Invalid Item Type."
+msgstr "Некоректний тип запису."
 
 #: graphs/misc.vala:7
 msgctxt "file-filter"
@@ -2629,24 +2634,24 @@ msgstr "У файлі проєкту не вистачає даних"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "Проєкт походить з нової несумісної версії «Графіків»"
 
-#: graphs/project.py:241 graphs/project.py:287 graphs/project.py:337
-#: graphs/project.py:351
+#: graphs/project.py:241 graphs/project.py:286 graphs/project.py:339
+#: graphs/project.py:355
 msgid "Invalid Item encountered."
 msgstr "Виявлено некоректний запис."
 
-#: graphs/project.py:398
+#: graphs/project.py:403
 msgid "Failed to do legacy migration"
 msgstr "Не вдалося перенести дані зі старої версії"
 
-#: graphs/project.py:400
+#: graphs/project.py:405
 msgid "Failed to parse project file"
 msgstr "Не вдалося обробити файл проєкту"
 
-#: graphs/project.py:406
+#: graphs/project.py:411
 msgid "Failed to migrate project"
 msgstr "Не вдалося перенести проєкт"
 
-#: graphs/project.py:412
+#: graphs/project.py:417
 msgid "Failed to validate project"
 msgstr "Не вдалося перевірити проєкт"
 
@@ -2714,11 +2719,11 @@ msgstr "У файлі {file} не міститься теґу name"
 msgid "System"
 msgstr "Система"
 
-#: graphs/utilities.vala:352
+#: graphs/utilities.vala:355
 msgid "All Files"
 msgstr "усі файли"
 
-#: graphs/utilities.vala:394
+#: graphs/utilities.vala:397
 msgid "Document Portal"
 msgstr "Портал документів"
 
