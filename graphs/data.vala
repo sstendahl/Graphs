@@ -774,7 +774,11 @@ namespace Graphs {
             public unowned double[] get_xdata () {
                 if (xdata == null) {
                     xdata = new double[5000];
-                    CUtilities.create_equidistant_data (min_value, max_value, scale, xdata);
+                    double start = min_value;
+                    if (scale == Scale.INVERSE && start <= 0 && max_value > 0) {
+                        start = max_value / 10;
+                    }
+                    CUtilities.create_equidistant_data (start, max_value, scale, xdata);
                 }
 
                 return xdata;

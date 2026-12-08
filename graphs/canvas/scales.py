@@ -96,15 +96,15 @@ class InverseScale(scale.ScaleBase):
 
     def set_default_locators_and_formatters(self, axis):
         """Handle locators and formatters."""
-        axis.set_major_locator(CustomScaleLocator())
-        axis.set_minor_locator(CustomScaleLocator(is_minor=True))
+        axis.set_major_locator(InverseLocator())
+        axis.set_minor_locator(InverseLocator(is_minor=True))
         axis.set_major_formatter(ticker.ScalarFormatter())
         axis.set_minor_formatter(ticker.NullFormatter())
 
     def limit_range_for_scale(self, vmin, vmax, minpos):
         """Limit scale range."""
         if not numpy.isfinite(minpos):
-            minpos = 1e-300
+            minpos = max(vmin, vmax) / 10 if max(vmin, vmax) > 0 else 1e-300
         return (
             minpos if vmin <= 0 else vmin,
             minpos if vmax <= 0 else vmax,
@@ -131,6 +131,82 @@ class InverseScale(scale.ScaleBase):
             # Don't spam about invalid divide by zero errors
             with numpy.errstate(divide="ignore", invalid="ignore"):
                 return 1 / numpy.array(a)
+
+
+def _round_step(n: int) -> float:
+    """Get the nth value of the 1, 2, 5, 10, ... sequence."""
+    exponent, index = divmod(n, 3)
+    return (1, 2, 5)[index] * 10.0**exponent
+
+
+def _round_up(value: float) -> float:
+    """Round up to one significant digit."""
+    power = 10.0**numpy.floor(numpy.log10(value))
+    return numpy.ceil(value / power * (1 - 1e-12)) * power
+
+
+class InverseLocator(ticker.Locator):
+    """Find tick positions with round values on the inverse scale."""
+
+    def __init__(self, is_minor: bool = False):
+        self.is_minor = is_minor
+
+    def __call__(self):
+        """Get tick values."""
+        vmin, vmax = self.axis.get_view_interval()
+        return self.tick_values(vmin, vmax)
+
+    def tick_values(self, vmin, vmax):
+        """Get tick values."""
+        vmin, vmax = sorted((vmin, vmax))
+        if not 0 < vmin < vmax < numpy.inf:
+            return []
+        numticks = 9 if self.axis is None else self.axis.get_tick_space()
+        spacing = (1 / vmin - 1 / vmax) / numpy.clip(numticks, 2, 9)
+
+        # Close to infinity, steps get larger than x itself
+        far = 1 / (4 * spacing)
+        if vmax < far / 4:
+            ticks = self._stepped_ticks(vmin, vmax, spacing)
+        else:
+            ticks = self._stepped_ticks(min(vmin, far / 4), far, spacing)
+        if vmax >= far / 4 and ticks and not self.is_minor:
+            reciprocal = 1 / ticks[-1] - spacing
+            while reciprocal > 0 and ticks[-1] < vmax:
+                ticks.append(_round_up(1 / reciprocal))
+                reciprocal = 1 / ticks[-1] - spacing
+
+        ticks = numpy.array(ticks)
+        return self.raise_if_exceeds(ticks[(ticks >= vmin) & (ticks <= vmax)])
+
+    def _stepped_ticks(self, low, high, spacing) -> list:
+        """Get ticks at multiples of round steps that grow with x**2."""
+        target = spacing * low**2
+        if not 0 < target < numpy.inf:
+            return []
+        n = 3 * int(numpy.floor(numpy.log10(target)))
+        while _round_step(n) < target:
+            n += 1
+        while _round_step(n - 1) >= target:
+            n -= 1
+
+        ticks = []
+        while True:
+            previous_step, step = _round_step(n - 1), _round_step(n)
+            start = numpy.sqrt(previous_step / spacing)
+            end = min(numpy.sqrt(step / spacing), high)
+            if start > high:
+                return ticks
+            if self.is_minor:
+                step /= 4 if n % 3 == 1 else 5
+            else:
+                # Avoid e.g. 14 and 15 where steps of 2 change to 5
+                start = (start // previous_step + 1) * previous_step
+            start = max(start, low)
+            ticks.extend(
+                numpy.arange(numpy.ceil(start / step), end // step + 1) * step,
+            )
+            n += 1
 
 
 class CustomScaleLocator(ticker.MaxNLocator):

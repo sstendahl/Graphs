@@ -22,6 +22,25 @@ from matplotlib.backends.backend_gtk4cairo import FigureCanvas
 from matplotlib.widgets import SpanSelector
 
 _SCROLL_SCALE = 1.08
+_INFINITY_MARGIN = 1e-3
+
+
+def _stop_at_infinity(current, new, keep_length: bool) -> tuple:
+    """Prevent limits on an inverse scale from passing infinity."""
+    if None in new:
+        return tuple(current)
+    old = [1 / value for value in current]
+    reciprocals = [1 / value for value in new]
+    lowest = min(reciprocals)
+    floor = min(min(old), _INFINITY_MARGIN * abs(old[0] - old[1]))
+    if lowest < floor and keep_length:
+        reciprocals = [value - lowest + floor for value in reciprocals]
+    elif lowest < floor:
+        reciprocals = [max(value, floor) for value in reciprocals]
+    limits = tuple(1 / value for value in reciprocals)
+    if not all(map(math.isfinite, limits)):
+        return tuple(current)
+    return limits
 
 
 class Canvas(Graphs.Canvas, FigureCanvas):
@@ -374,7 +393,11 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         )
 
         if scale == Graphs.Scale.INVERSE:
-            value1, value2 = value2, value1
+            return _stop_at_infinity(
+                (current_min, current_max),
+                (value2, value1),
+                keep_length=True,
+            )
 
         return value1, value2
 
@@ -405,7 +428,9 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             scale,
         )
         if scale == Graphs.Scale.INVERSE:
-            value1, value2 = value2, value1
+            return _stop_at_infinity(
+                limit, (value2, value1), keep_length=False,
+            )
         return value1, value2
 
     def _on_resize(self, widget, width, height) -> None:
@@ -543,8 +568,10 @@ class _DummyToolbar(NavigationToolbar2):
             self._last_cursor = tools.Cursors.POINTER
 
     @staticmethod
-    def _in_direction_of(limits, current) -> list:
+    def _in_direction_of(limits, current, scale) -> list:
         """Sort limits, descending if the current limits are."""
+        if scale == "inverse":
+            limits = _stop_at_infinity(current, limits, keep_length=True)
         return sorted(limits, reverse=current[0] > current[1])
 
     # Overwritten function - do not change name
@@ -565,9 +592,13 @@ class _DummyToolbar(NavigationToolbar2):
                 continue
             # Sort limits so this works with inverted scaling
             if not self.canvas.is_locked(ax, "x"):
-                ax.set_xlim(self._in_direction_of(points[:, 0], ax.get_xlim()))
+                ax.set_xlim(self._in_direction_of(
+                    points[:, 0], ax.get_xlim(), ax.get_xscale(),
+                ))
             if not self.canvas.is_locked(ax, "y"):
-                ax.set_ylim(self._in_direction_of(points[:, 1], ax.get_ylim()))
+                ax.set_ylim(self._in_direction_of(
+                    points[:, 1], ax.get_ylim(), ax.get_yscale(),
+                ))
         self.canvas.draw_idle()
 
     _legend_drag = None
