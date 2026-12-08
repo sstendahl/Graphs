@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-02 10:21+0000\n"
-"PO-Revision-Date: 2026-12-03 23:38+0100\n"
+"POT-Creation-Date: 2026-12-08 08:36+0000\n"
+"PO-Revision-Date: 2026-12-08 10:41+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -2055,7 +2055,12 @@ msgstr "Napaka indeksa v %s, ni mogoče dostopati do indeksa %d v vrstici %d, na
 msgid "Cannot import from file, bad value on line %d"
 msgstr "Ni mogoče uvoziti iz datoteke, slaba vrednost v vrstici %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:154
+#: graphs/file_import/parsers/columns/reader.vala:150 graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/xrdml/reader.vala:117
+msgid "The file does not contain any data points"
+msgstr "Datoteka ne vsebuje podatkovnih točk"
+
+#: graphs/file_import/parsers/columns/reader.vala:155
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "Razčlenjevanje datoteke ni uspelo: %s"
@@ -2121,10 +2126,6 @@ msgstr "PANalitični XRDML"
 #: graphs/file_import/parsers/xrdml/reader.vala:21 graphs/file_import/parsers/xrdml/reader.vala:375
 msgid "The file is not a valid XRDML file"
 msgstr "Datoteka ni veljavna datoteka XRDML"
-
-#: graphs/file_import/parsers/xrdml/reader.vala:34 graphs/file_import/parsers/xrdml/reader.vala:117
-msgid "The file does not contain any data points"
-msgstr "Datoteka ne vsebuje podatkovnih točk"
 
 #: graphs/file_import/parsers/xrdml/reader.vala:148
 msgid "Intensity (cps)"
@@ -2214,11 +2215,11 @@ msgstr "Negativna neskončnost"
 msgid "Custom Equation…"
 msgstr "Enačba po meri ..."
 
-#: graphs/item/fill_item.vala:172
+#: graphs/item/fill_item.vala:169
 msgid "Fill"
 msgstr "Polnilo"
 
-#: graphs/item/generated_data_item.vala:25
+#: graphs/item/generated_data_item.vala:22
 msgid "Generated Dataset"
 msgstr "Ustvarjen nabor podatkov"
 
@@ -2377,23 +2378,23 @@ msgstr ""
 msgid "Residuals"
 msgstr "Ostanki"
 
-#: graphs/curve_fitting.vala:386
+#: graphs/curve_fitting.vala:426
 msgid "Parameters"
 msgstr "Parametri"
 
-#: graphs/curve_fitting.vala:402
+#: graphs/curve_fitting.vala:437
 msgid "Statistics"
 msgstr "Statistika"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:438
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:438
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:586
+#: graphs/curve_fitting.vala:618
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "Parametri prileganja za %s"
@@ -2403,7 +2404,7 @@ msgstr "Parametri prileganja za %s"
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "Ni bilo mogoče razčleniti sloga %s; povrnitev na privzeti sistemski slog"
 
-#: graphs/data.vala:1226
+#: graphs/data.vala:1211
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "Ni bilo mogoče najti sloga %s; povrnitev na privzeti sistemski slog"
@@ -2429,6 +2430,10 @@ msgstr "Izvoženi podatki"
 msgctxt "file-filter"
 msgid "Text Files"
 msgstr "Besedilne datoteke"
+
+#: graphs/history.vala:158 graphs/history.vala:164
+msgid "Invalid Item Type."
+msgstr "Neveljavna vrsta elementa."
 
 #: graphs/misc.vala:7
 msgctxt "file-filter"
@@ -2485,23 +2490,23 @@ msgstr "V datoteki projekta manjkajo podatki"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "Project je iz novejše nezdružljive različice Grafov"
 
-#: graphs/project.py:241 graphs/project.py:287 graphs/project.py:337 graphs/project.py:351
+#: graphs/project.py:241 graphs/project.py:286 graphs/project.py:339 graphs/project.py:355
 msgid "Invalid Item encountered."
 msgstr "Najden neveljaven element."
 
-#: graphs/project.py:398
+#: graphs/project.py:403
 msgid "Failed to do legacy migration"
 msgstr "Migracija opuščenega je spodletela"
 
-#: graphs/project.py:400
+#: graphs/project.py:405
 msgid "Failed to parse project file"
 msgstr "Razčlenjevanje projektne datoteke ni uspelo"
 
-#: graphs/project.py:406
+#: graphs/project.py:411
 msgid "Failed to migrate project"
 msgstr "Migriranje projekta ni uspelo"
 
-#: graphs/project.py:412
+#: graphs/project.py:417
 msgid "Failed to validate project"
 msgstr "Preverjanje projekta ni uspelo"
 
@@ -2514,9 +2519,8 @@ msgid "Project"
 msgstr "Projekt"
 
 #: graphs/python_helper.vala:49
-#, fuzzy
 msgid "Importing Legacy Projects is disallowed."
-msgstr "Uvoz zastarelih vrst projektov ni omogočeno."
+msgstr "Uvoz zastarelih vrst projektov ni omogočen."
 
 #: graphs/python_helper.vala:51
 msgid "Importing Beta Projects is disallowed."
@@ -2566,11 +2570,11 @@ msgstr "Datoteka {file} ne vsebuje oznake z imenom"
 msgid "System"
 msgstr "Sistem"
 
-#: graphs/utilities.vala:352
+#: graphs/utilities.vala:355
 msgid "All Files"
 msgstr "Vse datoteke"
 
-#: graphs/utilities.vala:394
+#: graphs/utilities.vala:397
 msgid "Document Portal"
 msgstr "Portal dokumentov"
 
