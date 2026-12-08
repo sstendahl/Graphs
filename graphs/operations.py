@@ -361,16 +361,24 @@ class CommonOperations():
         settings = data.get_figure_settings()
         scales = settings.get_left_scale(), settings.get_right_scale()
         groups = ([], [])  # (items on left axes, items on right axis)
+        skipped_dates = False
         for item in data:
             if item.get_selected() and isinstance(
                 item, (Graphs.EquationItem, Graphs.DataItem),
             ):
+                if _breaks_dates(item, changes_x=False, changes_y=True):
+                    skipped_dates = True
+                    continue
                 y = int(item.get_yposition())
                 y_range = _get_y_range(item, settings, mode, scales[y])
                 if y_range is not None:
                     groups[y].append(y_range)
+        if skipped_dates:
+            window.add_toast_string(
+                _("Operation not supported for dates and times"),
+            )
         if not any(groups):
-            if mode == Graphs.Mode.SELECT:
+            if mode == Graphs.Mode.SELECT and not skipped_dates:
                 msg = _("No data found within the highlighted area")
                 window.add_toast_string(msg)
             return False

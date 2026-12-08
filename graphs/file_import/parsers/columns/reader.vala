@@ -17,16 +17,12 @@ namespace Graphs {
         public bool parse_value (
             string text, bool first, out double val,
             DateFormat date_format = DateFormat.YEAR_MONTH_DAY, unichar separator = '.'
-        ) {
-            if (first) datetime = is_date (text, date_format, separator);
-            if (datetime) return PythonHelper.try_parse_date (text, date_format, out val, false);
-            return try_evaluate_string (text, out val, separator);
-        }
-
-        private static bool is_date (string text, DateFormat date_format, unichar separator) {
-            if (double.try_parse (text.strip ().replace (separator.to_string (), "."))) return false;
-            double val;
-            return PythonHelper.try_parse_date (text, date_format, out val);
+        ) throws ParseError {
+            if (first) datetime = DateTimeUnit.looks_like_date (text);
+            if (!datetime) return try_evaluate_string (text, out val, separator);
+            if (DateTimeUnit.parse_date (text, date_format, out val)) return true;
+            if (!DateTimeUnit.looks_like_date (text)) return false;
+            throw new ParseError.INVALID (_("Could not read \"%s\" as a date").printf (text.strip ()));
         }
     }
 

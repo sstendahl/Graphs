@@ -315,7 +315,11 @@ namespace Graphs {
             if (doc == null)
                 throw new ParseError.INVALID ("xl/styles.xml is not valid xml");
             // See excel formats: https://learn.microsoft.com/dotnet/api/documentformat.openxml.spreadsheet.numberingformat
-            int[] date_formats = {14, 15, 16, 17, 18, 19, 20, 21, 22, 45, 47};
+            int[] date_formats = {
+                14, 15, 16, 17, 18, 19, 20, 21, 22, 45, 47,
+                // East Asian locales
+                27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 50, 51, 52, 53, 54, 55, 56, 57, 58
+            };
             for (Xml.Node* group = doc->get_root_element ()->children; group != null; group = group->next) {
                 for (Xml.Node* node = group->children; node != null; node = node->next) {
                     if (node->name == "numFmt" && is_date_format (node->get_prop ("formatCode"))) {

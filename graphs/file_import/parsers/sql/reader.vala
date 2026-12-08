@@ -51,11 +51,21 @@ namespace Graphs {
                 unowned string col_name = stmt.column_text (1);
                 string col_type = stmt.column_text (2).ascii_up ();
 
-                if ((!datetime_only && is_numeric_type (col_type)) || is_datetime_type (col_type)) {
+                if ((!datetime_only && is_numeric_type (col_type))
+                    || is_datetime_type (col_type) || holds_dates (table_name, col_name)) {
                     columns.append_val (col_name);
                 }
             }
             return (owned) columns.data;
+        }
+
+        private bool holds_dates (string table_name, string column_name) {
+            Sqlite.Statement stmt;
+            string sql = "SELECT `%s` FROM `%s` WHERE `%s` IS NOT NULL LIMIT 1".printf (column_name, table_name, column_name);
+            if (db.prepare_v2 (sql, -1, out stmt) != Sqlite.OK || stmt.step () != Sqlite.ROW) return false;
+            double days;
+            return stmt.column_type (0) == Sqlite.TEXT
+                && DateTimeUnit.parse_date (stmt.column_text (0), DateFormat.YEAR_MONTH_DAY, out days);
         }
 
         private bool is_numeric_type (string type) {
@@ -115,7 +125,7 @@ namespace Graphs {
                     val = stmt.column_double (0);
                 } else if (stmt.column_type (0) == Sqlite.TEXT) {
                     unowned string text = stmt.column_text (0);
-                    if (!PythonHelper.try_parse_date (text, DateFormat.YEAR_MONTH_DAY, out val)) {
+                    if (!DateTimeUnit.parse_date (text, DateFormat.YEAR_MONTH_DAY, out val)) {
                         throw new ParseError.INVALID (_("Could not read \"%s\" as a date").printf (text));
                     }
                 } else if (stmt.column_type (0) == Sqlite.FLOAT && !unix_time) {
