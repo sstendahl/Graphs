@@ -43,28 +43,28 @@ namespace Graphs {
         public DataHolder data;
         public string[] free_vars;
         public Ast expression;
-        public Settings settings;
+        public Program program;
+        public string optimization;
         public FittingParameter[] parameters;
-        public Bytes x_fit;
     }
 
     public class FitResult {
         public double[] parameters;
-        public double[] diag_covars;
-        public double r2;
-        public double rmse;
-        public DataHolder residuals;
-        public string fitted_equation_string;
-        public DataHolder fit;
-        public FillHolder confidence;
+        public double[] covars;
+        public string fitted_equation;
+        public string[] derivatives;
 
         // Python cannot mutate specific field types
         public void set_parameters (owned double[] parameters) {
             this.parameters = (owned) parameters;
         }
 
-        public void set_diag_covars (owned double[] diag_covars) {
-            this.diag_covars = (owned) diag_covars;
+        public void set_covars (owned double[] covars) {
+            this.covars = (owned) covars;
+        }
+
+        public void set_derivatives (owned string[] derivatives) {
+            this.derivatives = (owned) derivatives;
         }
     }
 
@@ -142,13 +142,14 @@ namespace Graphs {
         private Window window;
         private Settings settings;
         private Ast ast;
-        private Bytes x_fit;
+        private double[] x_fit;
         private HashTable<string, FittingParameter> fitting_parameters;
         private string[] free_vars = {};
         private FigureSettings canvas_settings;
         private FigureSettings residuals_settings;
         private DataHolder data;
         private FitResult? fit_result;
+        private Ast fitted_equation;
         private ListStore main_canvas_items;
         private ListStore residuals_canvas_items;
 
@@ -230,9 +231,8 @@ namespace Graphs {
             x_min -= padding;
             x_max += padding;
 
-            var xdata = new double[5000];
-            CUtilities.create_equidistant_data (x_min, x_max, Scale.LINEAR, xdata);
-            x_fit = new Bytes ((uint8[]) xdata);
+            x_fit = new double[5000];
+            CUtilities.create_equidistant_data (x_min, x_max, Scale.LINEAR, x_fit);
 
             var data_curve = new DataItem (style, item.get_xdata (), item.get_ydata ());
             data_curve.name = item.name;
@@ -306,8 +306,13 @@ namespace Graphs {
             problem.data = data;
             problem.free_vars = free_vars;
             problem.expression = ast;
-            problem.settings = settings;
-            problem.x_fit = x_fit;
+            try {
+                problem.program = ast_to_program (ast, "x", true);
+            } catch (MathError e) {
+                set_results (EQUATION);
+                return;
+            }
+            problem.optimization = settings.get_string ("optimization");
 
             FittingParameter[] parameters = new FittingParameter[free_vars.length];
             for (int i = 0; i < free_vars.length; i++) {
@@ -349,16 +354,51 @@ namespace Graphs {
             }
 
             fitted_curve.visible = true;
-            fill.visible = true;
             residuals.visible = true;
 
             confirm_button.set_sensitive (true);
             if (fit_result == null) return;
 
-            residuals.data = fit_result.residuals;
-            fitted_curve.data = fit_result.fit;
-            fitted_curve.name = "Y = " + fit_result.fitted_equation_string;
-            fill.data = fit_result.confidence;
+            unowned var xdata = data.get_xdata ();
+            unowned var ydata = data.get_ydata ();
+            unowned var fitted_equation_str = fit_result.fitted_equation;
+            Program program;
+            try {
+                fitted_equation = expression_to_ast (fitted_equation_str);
+                program = ast_to_program (fitted_equation);
+            } catch (MathError e) { assert_not_reached (); }
+            var y_fit = program.eval (x_fit);
+            double r2, rmse;
+
+            unowned double[] covars = fit_result.covars;
+            unowned double[] parameters = fit_result.parameters;
+            int conf_level = settings.get_enum ("confidence");
+
+            uint n = xdata.length;
+            uint n_params = free_vars.length;
+            double[] residuals_data = new double[n];
+            CUtilities.fit_metrics (ydata, program.eval (xdata), residuals_data, n, out r2, out rmse);
+            residuals.data = new DataHolder (xdata, residuals_data, null, null);
+            fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
+            fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
+
+            if (conf_level > 0) {
+                try {
+                    Program[] derivatives = new Program[n_params];
+                    for (uint i = 0; i < n_params; i++) {
+                        unowned string derivative_str = fit_result.derivatives[i];
+                        var derivative = ast_to_program (expression_to_ast (derivative_str), "x", true);
+                        derivative.set_parameters (free_vars, parameters);
+                        derivatives[i] = (owned) derivative;
+                    }
+                    fill.data = CUtilities.calculate_confidence (x_fit, y_fit, covars, derivatives, conf_level);
+                    fill.visible = true;
+                } catch (MathError e) {
+                    fill.visible = false;
+                }
+            } else {
+                fill.visible = false;
+            }
 
             double min_y, max_y;
             double tmp_min_y, tmp_max_y;
@@ -385,22 +425,17 @@ namespace Graphs {
 
             buffer.insert_with_tags_by_name (ref end_iter, _("Parameters") + "\n", -1, "bold");
 
-            unowned double[] diag_covars = fit_result.diag_covars;
-            unowned double[] parameters = fit_result.parameters;
-            int conf_level = settings.get_enum ("confidence");
-
-            int n = free_vars.length;
-            for (int i = 0; i < n; i++) {
+            for (int i = 0; i < n_params; i++) {
                 buffer.insert (ref end_iter, "%s: %.3g".printf (free_vars[i], parameters[i]), -1);
                 if (conf_level > 0) {
-                    double err = diag_covars[i] * conf_level;
+                    double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
                     buffer.insert (ref end_iter, " (± %.3g)".printf (err), -1);
                 }
                 buffer.insert (ref end_iter, "\n", -1);
             }
 
             buffer.insert_with_tags_by_name (ref end_iter, "\n" + _("Statistics") + "\n", -1, "bold");
-            string r2_rmse = "%s: %.3g\n%s: %.3g".printf (_("R²"), fit_result.r2, _("RMSE"), fit_result.rmse);
+            string r2_rmse = "%s: %.3g\n%s: %.3g".printf (_("R²"), r2, _("RMSE"), rmse);
             buffer.insert (ref end_iter, r2_rmse, -1);
         }
 
@@ -550,14 +585,11 @@ namespace Graphs {
             settings.set_enum ("equation", (int) equation.get_selected ());
             settings.set_string ("custom-equation", custom_equation.get_text ());
 
-            try {
-                Ast ast = expression_to_ast (fit_result.fitted_equation_string);
-                Item item = new EquationItem (window.data.selected_style_params, ast) {
-                    name = "Y = " + fit_result.fitted_equation_string,
-                };
-                Item[] items = {item};
-                window.data.add_items (items);
-            } catch (MathError e) { assert_not_reached (); }
+            Item item = new EquationItem (window.data.selected_style_params, fitted_equation) {
+                name = "Y = " + ast_to_expression (fitted_equation),
+            };
+            Item[] items = {item};
+            window.data.add_items (items);
 
             window.data.optimize_limits ();
             close ();
