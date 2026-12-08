@@ -235,8 +235,6 @@ namespace Graphs {
             override (parameters);
         }
 
-        internal DataItem.empty () {}
-
         private static StylePropertyBinding[] bindings = {
             {"linestyle", (s) => s.linestyle},
             {"linewidth", (s) => s.linewidth},

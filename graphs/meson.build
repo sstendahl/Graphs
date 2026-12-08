@@ -112,6 +112,7 @@ graphs_lib = shared_library('graphs',
     'window.vala',
     # C helpers
     'math_parser/array_evaluator.c',
+    'curve_fitting.c',
     'utilities.c',
   ), gresource_xml, gresource, config_file, dependencies: [
     openmp_dep,

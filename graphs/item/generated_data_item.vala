@@ -38,10 +38,6 @@ namespace Graphs {
             override (parameters);
         }
 
-        internal GeneratedDataItem.empty () {
-            base.empty ();
-        }
-
         private void regenerate () {
             if (_equation == null) return;
             try {
