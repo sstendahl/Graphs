@@ -177,8 +177,6 @@ namespace Graphs {
             override (parameters);
         }
 
-        internal FillItem.empty () {}
-
         public FillBoundKind get_upper_kind () {
             return _upper.kind;
         }
@@ -367,40 +365,62 @@ namespace Graphs {
             bounds_changed ();
         }
 
-        internal override void link_dependencies (VariantBuilder builder, ItemIndexFunction callback) {
+        internal override void link_dependencies (HashTable<string, Value?> data, ItemIndexFunction callback) {
             if (_upper.equation != null)
-                builder.add ("{sv}", "upper_equation", new Variant.string (ast_to_expression (_upper.equation)));
+                data.insert ("upper_equation", _upper.equation);
 
             if (_lower.equation != null)
-                builder.add ("{sv}", "lower_equation", new Variant.string (ast_to_expression (_lower.equation)));
+                data.insert ("lower_equation", _lower.equation);
 
             if (_upper.item != null)
-                builder.add ("{sv}", "upper_source", new Variant.int32 ((int) callback (_upper.item)));
+                data.insert ("upper_source", callback (_upper.item));
 
             if (_lower.item != null)
-                builder.add ("{sv}", "lower_source", new Variant.int32 ((int) callback (_lower.item)));
+                data.insert ("lower_source", callback (_lower.item));
         }
 
-        internal override void resolve_dependencies (Variant variant, ItemFindFunction callback) {
-            try {
-                Variant? val;
+        internal override void resolve_dependencies (HashTable<string, Value?> data, ItemFindFunction callback) {
+            Value? val;
 
+            val = data.lookup ("upper_equation");
+            if (val != null)
+                _upper.equation = (Ast) val;
+
+            val = data.lookup ("lower_equation");
+            if (val != null)
+                _lower.equation = (Ast) val;
+
+            val = data.lookup ("upper_source");
+            if (val != null)
+                _upper.item = callback ((uint) val);
+
+            val = data.lookup ("lower_source");
+            if (val != null)
+                _lower.item = callback ((uint) val);
+        }
+
+        internal static void deserialize_dependencies (HashTable<string, Value?> data, Variant variant) throws SerializationError {
+            Variant? val;
+
+            try {
                 val = variant.lookup_value ("upper_equation", VariantType.STRING);
                 if (val != null)
-                    _upper.equation = expression_to_ast (val.get_string ());
+                    data.insert ("upper_equation", expression_to_ast (val.get_string ()));
 
                 val = variant.lookup_value ("lower_equation", VariantType.STRING);
                 if (val != null)
-                    _lower.equation = expression_to_ast (val.get_string ());
+                    data.insert ("lower_equation", expression_to_ast (val.get_string ()));
+            } catch (MathError e) {
+                throw new SerializationError.INVALID (e.message);
+            }
 
-                val = variant.lookup_value ("upper_source", VariantType.INT32);
-                if (val != null)
-                    _upper.item = callback ((uint) val.get_int32 ());
+            val = variant.lookup_value ("upper_source", VariantType.INT32);
+            if (val != null)
+                data.insert ("upper_source", (uint) val.get_int32 ());
 
-                val = variant.lookup_value ("lower_source", VariantType.INT32);
-                if (val != null)
-                    _lower.item = callback ((uint) val.get_int32 ());
-            } catch (MathError e) { assert_not_reached (); }
+            val = variant.lookup_value ("lower_source", VariantType.INT32);
+            if (val != null)
+                data.insert ("lower_source", (uint) val.get_int32 ());
         }
     }
 }

@@ -8,6 +8,10 @@ namespace Graphs {
         FIGURE_SETTINGS_CHANGED
     }
 
+    public errordomain SerializationError {
+        INVALID;
+    }
+
     private class History<T> {
         private const int HISTORY_SIZE = 100;
 
@@ -84,6 +88,150 @@ namespace Graphs {
         }
     }
 
+    protected delegate uint ItemIndexFunction (Item item);
+    protected delegate Item ItemFindFunction (uint index);
+
+    public Item[]? items_from_copies (ItemCopy[] copies) {
+        uint n = copies.length;
+        Item[] items = new Item[n];
+
+        for (uint i = 0; i < n; i++) {
+            unowned var copy = copies[i];
+            items[i] = copy.is_dependant () ? null : copy.instantiate (null);
+        }
+
+        for (uint i = 0; i < n; i++) {
+            if (items[i] != null) continue;
+
+            items[i] = copies[i].instantiate ((i) => items[i]);
+        }
+
+        return items;
+    }
+
+    public class ItemCopy {
+        private delegate void DeserializeDependenciesFunction (HashTable<string, Value?> data, Variant variant) throws SerializationError;
+
+        private unowned Type _type;
+        private HashTable<string, Value?> _data = new HashTable<string, Value?> (str_hash, str_equal);
+
+        public ItemCopy (Item item, ItemIndexFunction? callback) {
+            _type = item.get_type ();
+            foreach (var spec in item.get_class ().list_properties ()) {
+                unowned string prop = spec.name;
+                if (prop == "typename") continue;
+
+                Value val = Value (spec.value_type);
+                item.get_property (prop, ref val);
+                _data.insert (prop, (owned) val);
+            }
+
+            if (callback != null)
+                item.link_dependencies (_data, callback);
+        }
+
+        // static methods cannot be overridden, so fetch it in the same switch
+        private static unowned Type item_type (string typename, out DeserializeDependenciesFunction callback) throws SerializationError {
+            switch (typename) {
+                case "DataItem":
+                    callback = null;
+                    return typeof (DataItem);
+                case "GeneratedDataItem":
+                    callback = null;
+                    return typeof (GeneratedDataItem);
+                case "EquationItem":
+                    callback = null;
+                    return typeof (EquationItem);
+                case "TextItem":
+                    callback = null;
+                    return typeof (TextItem);
+                case "MarkerItem":
+                    callback = null;
+                    return typeof (MarkerItem);
+                case "VariableItem":
+                    callback = null;
+                    return typeof (VariableItem);
+                case "FillItem":
+                    callback = FillItem.deserialize_dependencies;
+                    return typeof (FillItem);
+                default:
+                    throw new SerializationError.INVALID (_("Invalid Item Type."));
+            }
+        }
+
+        public ItemCopy.deserialize (Variant variant) throws SerializationError {
+            var typename = variant.lookup_value ("type", VariantType.STRING);
+            if (typename == null) throw new SerializationError.INVALID (_("Invalid Item Type."));
+
+            DeserializeDependenciesFunction callback;
+            _type = item_type (typename.get_string (), out callback);
+            var cls = (ObjectClass) _type.class_ref ();
+
+            string prop;
+            Variant val;
+
+            var iter = variant.iterator ();
+            while (iter.next ("{sv}", out prop, out val)) {
+                var spec = cls.find_property (prop);
+                if (spec == null) continue;
+                _data.insert (prop, Tools.variant_to_value (val, spec.value_type));
+            }
+
+            if (callback != null)
+                callback (_data, variant);
+        }
+
+        public Variant to_variant () {
+            var builder = new VariantBuilder (new VariantType ("a{sv}"));
+
+            _data.foreach ((prop, val) => {
+                if (prop == "typename" || prop == "visible")
+                    return;
+
+                builder.add ("{sv}", prop, Tools.value_to_variant (val));
+            });
+
+            string typename = _type.name ().substring (6);
+            builder.add ("{sv}", "type", new Variant.string (typename));
+
+            return builder.end ();
+        }
+
+        public Item instantiate (ItemFindFunction? callback) {
+            var cls = (ObjectClass) _type.class_ref ();
+            var specs = cls.list_properties ();
+            int n_props = specs.length - 2;
+            var names = new string[n_props];
+            var values = new Value[n_props];
+            int i = 0;
+            foreach (unowned var spec in specs) {
+                string prop = spec.name;
+                if (prop == "typename" || prop == "visible") continue;
+                var val = _data.lookup (prop);
+                if (val == null) continue;
+                names[i] = prop;
+                values[i] = val;
+                i++;
+            }
+            if (i < n_props) {
+                names.resize (i);
+                values.resize (i);
+            }
+            var item = (Item) Object.new_with_properties (_type, names, values);
+            if (callback != null)
+                item.resolve_dependencies (_data, callback);
+            return item;
+        }
+
+        public unowned Value get_value (ParamSpec spec) {
+            return _data.lookup (spec.name);
+        }
+
+        public bool is_dependant () {
+            return _type == typeof (FillItem);
+        }
+    }
+
     public class DataHistoryState {
         private Limits _limits;
         private DataHistoryChange[] _changes;
@@ -153,27 +301,27 @@ namespace Graphs {
     }
 
     public class DataHistoryItemAdded : DataHistoryChange {
-        private Variant _item;
+        private ItemCopy _item;
 
-        public DataHistoryItemAdded (owned Variant item) {
+        public DataHistoryItemAdded (owned ItemCopy item) {
             this._item = (owned) item;
         }
 
-        public unowned Variant item () {
+        public unowned ItemCopy item () {
             return _item;
         }
     }
 
     public class DataHistoryItemRemoved : DataHistoryChange {
-        private Variant _item;
+        private ItemCopy _item;
         private uint _index;
 
-        public DataHistoryItemRemoved (owned Variant item, uint index) {
+        public DataHistoryItemRemoved (owned ItemCopy item, uint index) {
             this._item = (owned) item;
             this._index = index;
         }
 
-        public unowned Variant item () {
+        public unowned ItemCopy item () {
             return _item;
         }
 

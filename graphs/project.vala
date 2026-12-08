@@ -16,7 +16,7 @@ namespace Graphs {
 
     public class Project {
         private FigureSettings _figure_settings;
-        private Item[] _items;
+        private ItemCopy[] _items;
         private DataHistoryState[] _data_history_states;
         private int _data_history_pos;
         private Limits[] _view_history_states;
@@ -24,7 +24,7 @@ namespace Graphs {
 
         public Project (
             FigureSettings figure_settings,
-            owned Item[] items,
+            owned ItemCopy[] items,
             owned DataHistoryState[] data_history_states,
             int data_history_pos,
             owned Limits[] view_history_states,
@@ -42,7 +42,7 @@ namespace Graphs {
             return _figure_settings;
         }
 
-        public unowned Item[] items () {
+        public unowned ItemCopy[] items () {
             return _items;
         }
 
