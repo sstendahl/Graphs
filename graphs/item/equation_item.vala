@@ -62,8 +62,6 @@ namespace Graphs {
             override (parameters);
         }
 
-        internal EquationItem.empty () {}
-
         private static StylePropertyBinding[] bindings = {
             {"linestyle", (s) => s.linestyle - 1},
             {"linewidth", (s) => s.linewidth}

@@ -18,7 +18,7 @@ namespace Graphs {
         public override ItemList parse (ImportSettings settings, StyleParameters style) throws ParseError {
             try {
                 var project = PythonHelper.load_project (settings.file);
-                return new ItemList.take (project.items ());
+                return new ItemList.take (items_from_copies (project.items ()));
             } catch (ProjectParseError e) {
                 throw new ParseError.INVALID (e.message);
             }
