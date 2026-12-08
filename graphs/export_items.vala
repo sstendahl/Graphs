@@ -101,8 +101,8 @@ namespace Graphs {
                 data_stream.put_byte ('\n');
             }
 
-            bool x_datetime = Unit.from_name (item.xunit) is DateTimeUnit;
-            bool y_datetime = Unit.from_name (item.yunit) is DateTimeUnit;
+            bool x_datetime = item.xunit is DateTimeUnit;
+            bool y_datetime = item.yunit is DateTimeUnit;
             for (uint i = 0; i < xdata.length; i++) {
                 data_stream.put_string (format_value (xdata[i], x_datetime));
                 data_stream.put_byte (COLUMNS_DELIMITER);

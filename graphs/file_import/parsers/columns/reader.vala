@@ -184,7 +184,7 @@ namespace Graphs {
                 double[]? yerr = item_settings.use_yerr ? columns[get_rank (item_settings.yerr_index)].get_data () : null;
 
                 string xlabel;
-                string xunit = "";
+                Unit xunit = Unit.from_name ("");
                 double[] xdata;
                 if (item_settings.single_column) {
                     xlabel = "";
@@ -199,12 +199,12 @@ namespace Graphs {
                     xlabel = (owned) columns[xrank].header;
                     xdata = columns[xrank].get_data ();
                     if (columns[xrank].datetime) {
-                        xunit = DateTimeUnit.NAME;
+                        xunit = Unit.from_name (DateTimeUnit.NAME);
                     } else if (date_format == DateFormat.UNIX) {
                         for (int i = 0; i < xdata.length; i++) {
                             xdata[i] = DateTimeUnit.from_unix_time (xdata[i]);
                         }
-                        xunit = DateTimeUnit.NAME;
+                        xunit = Unit.from_name (DateTimeUnit.NAME);
                     }
                 }
 
@@ -212,7 +212,7 @@ namespace Graphs {
                     xlabel = xlabel,
                     ylabel = ylabel,
                     xunit = xunit,
-                    yunit = columns[yrank].datetime ? DateTimeUnit.NAME : "",
+                    yunit = Unit.from_name (columns[yrank].datetime ? DateTimeUnit.NAME : ""),
                     name = settings.filename,
                 };
                 itemlist.add (item);

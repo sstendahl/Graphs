@@ -468,8 +468,8 @@ namespace Graphs {
                         continue;
                     }
                 } else {
-                    item.xunit = get_axis_unit (true, item.xposition) ?? "";
-                    item.yunit = get_axis_unit (false, item.yposition) ?? "";
+                    item.xunit = get_axis_unit (true, item.xposition) ?? Unit.from_name ("");
+                    item.yunit = get_axis_unit (false, item.yposition) ?? Unit.from_name ("");
                 }
 
                 _items.append (item);
@@ -544,7 +544,7 @@ namespace Graphs {
             add_history_state ();
         }
 
-        private string? get_axis_unit (bool x_axis, int position) {
+        private Unit? get_axis_unit (bool x_axis, int position) {
             foreach (Item item in _items) {
                 if (!(item is DataItem) || item is EquationBasedItem) continue;
                 if (x_axis) {
@@ -556,9 +556,9 @@ namespace Graphs {
             return null;
         }
 
-        public bool axis_accepts (bool x_axis, int position, string unit) {
-            string? axis_unit = get_axis_unit (x_axis, position);
-            return axis_unit == null || Unit.from_name (axis_unit).compatible (Unit.from_name (unit));
+        public bool axis_accepts (bool x_axis, int position, Unit unit) {
+            Unit? axis_unit = get_axis_unit (x_axis, position);
+            return axis_unit == null || axis_unit.compatible (unit);
         }
 
         private bool move_to_matching_axes (Item item) {
@@ -574,13 +574,14 @@ namespace Graphs {
         private void _update_axis_units () {
             string[] directions = {"bottom", "top", "left", "right"};
             for (int i = 0; i < directions.length; i++) {
-                string unit = get_axis_unit (i < 2, i % 2) ?? "";
-                string old_unit;
-                figure_settings.get (directions[i] + "_unit", out old_unit);
-                if (unit == old_unit) continue;
+                Unit? unit = get_axis_unit (i < 2, i % 2);
+                string name = unit != null ? unit.name : "";
+                string old_name;
+                figure_settings.get (directions[i] + "_unit", out old_name);
+                if (name == old_name) continue;
 
-                figure_settings.set (directions[i] + "_unit", unit);
-                if (Unit.from_name (unit) is DateTimeUnit) figure_settings.set (directions[i] + "_scale", Scale.LINEAR);
+                figure_settings.set (directions[i] + "_unit", name);
+                if (unit is DateTimeUnit) figure_settings.set (directions[i] + "_scale", Scale.LINEAR);
             }
         }
 

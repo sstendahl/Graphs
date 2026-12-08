@@ -38,10 +38,15 @@ namespace Graphs {
         public bool visible { get; set; default = true; }
         public string xlabel { get; set; default = ""; }
         public string ylabel { get; set; default = ""; }
-        public string xunit { get; set; default = ""; }
-        public string yunit { get; set; default = ""; }
+        public Unit xunit { get; set; }
+        public Unit yunit { get; set; }
         public XPosition xposition { get; set; default = XPosition.BOTTOM; }
         public YPosition yposition { get; set; default = YPosition.LEFT; }
+
+        construct {
+            xunit = Unit.from_name ("");
+            yunit = Unit.from_name ("");
+        }
 
         public Gdk.RGBA get_rgba () {
             Gdk.RGBA rgba = Tools.hex_to_rgba (color);
