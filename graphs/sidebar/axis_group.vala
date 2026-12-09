@@ -24,7 +24,7 @@ namespace Graphs {
         public signal void applied ();
 
         construct {
-            unit = Unit.from_name ("");
+            unit = Unit.get_default ();
             bind_property ("min", min_row, "text", BindingFlags.SYNC_CREATE, format_transform);
             bind_property ("max", max_row, "text", BindingFlags.SYNC_CREATE, format_transform);
             notify["unit"].connect (() => {
@@ -35,7 +35,7 @@ namespace Graphs {
         }
 
         public void bind (FigureSettings figure_settings, string direction) {
-            figure_settings.bind_property (direction + "-unit", this, "unit", SYNC, unit_transform);
+            figure_settings.bind_property (direction + "-unit", this, "unit", SYNC);
             figure_settings.bind_property (direction + "-label", label_row, "text", SYNC);
             figure_settings.bind_property (direction + "-scale", scale_row, "selected", SYNC);
             figure_settings.bind_property ("min-" + direction, this, "min", SYNC);
@@ -50,11 +50,6 @@ namespace Graphs {
 
         private bool format_transform (Binding binding, Value source, ref Value target) {
             target.set_string (unit.format (source.get_double ()));
-            return true;
-        }
-
-        private static bool unit_transform (Binding binding, Value source, ref Value target) {
-            target.set_object (Unit.from_name (source.get_string ()));
             return true;
         }
 

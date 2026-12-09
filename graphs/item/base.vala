@@ -44,8 +44,8 @@ namespace Graphs {
         public YPosition yposition { get; set; default = YPosition.LEFT; }
 
         construct {
-            xunit = Unit.from_name ("");
-            yunit = Unit.from_name ("");
+            xunit = Unit.get_default ();
+            yunit = Unit.get_default ();
         }
 
         public Gdk.RGBA get_rgba () {

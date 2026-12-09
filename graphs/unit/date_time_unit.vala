@@ -22,8 +22,14 @@ namespace Graphs {
     public class DateTimeUnit : Unit {
         public const string NAME = "datetime";
 
+        private static Once<DateTimeUnit> _default;
+
         public DateTimeUnit () {
             Object (name: NAME);
+        }
+
+        public static new unowned DateTimeUnit get_default () {
+            return _default.once (() => { return new DateTimeUnit (); });
         }
 
         public static DateTime? to_datetime (double days) {

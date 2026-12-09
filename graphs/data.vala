@@ -468,8 +468,8 @@ namespace Graphs {
                         continue;
                     }
                 } else {
-                    item.xunit = get_axis_unit (true, item.xposition) ?? Unit.from_name ("");
-                    item.yunit = get_axis_unit (false, item.yposition) ?? Unit.from_name ("");
+                    item.xunit = get_axis_unit (true, item.xposition) ?? Unit.get_default ();
+                    item.yunit = get_axis_unit (false, item.yposition) ?? Unit.get_default ();
                 }
 
                 _items.append (item);
@@ -574,13 +574,12 @@ namespace Graphs {
         private void _update_axis_units () {
             string[] directions = {"bottom", "top", "left", "right"};
             for (int i = 0; i < directions.length; i++) {
-                Unit? unit = get_axis_unit (i < 2, i % 2);
-                string name = unit != null ? unit.name : "";
-                string old_name;
-                figure_settings.get (directions[i] + "_unit", out old_name);
-                if (name == old_name) continue;
+                Unit unit = get_axis_unit (i < 2, i % 2) ?? Unit.get_default ();
+                Unit old_unit;
+                figure_settings.get (directions[i] + "_unit", out old_unit);
+                if (unit == old_unit) continue;
 
-                figure_settings.set (directions[i] + "_unit", name);
+                figure_settings.set (directions[i] + "_unit", unit);
                 if (unit is DateTimeUnit) figure_settings.set (directions[i] + "_scale", Scale.LINEAR);
             }
         }

@@ -188,8 +188,8 @@ namespace Graphs {
             DataItem item = new DataItem (style, (owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr) {
                 xlabel = x_column,
                 ylabel = y_column,
-                xunit = Unit.from_name (x_datetime ? DateTimeUnit.NAME : ""),
-                yunit = Unit.from_name (y_datetime ? DateTimeUnit.NAME : ""),
+                xunit = x_datetime ? DateTimeUnit.get_default () : Unit.get_default (),
+                yunit = y_datetime ? DateTimeUnit.get_default () : Unit.get_default (),
                 name = x_column + " vs " + y_column,
             };
             items.add (item);

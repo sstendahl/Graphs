@@ -33,10 +33,10 @@ namespace Graphs {
         public string top_label { get; set; default = ""; }
         public string right_label { get; set; default = ""; }
 
-        public string bottom_unit { get; set; default = ""; }
-        public string left_unit { get; set; default = ""; }
-        public string top_unit { get; set; default = ""; }
-        public string right_unit { get; set; default = ""; }
+        public Unit bottom_unit { get; set; }
+        public Unit left_unit { get; set; }
+        public Unit top_unit { get; set; }
+        public Unit right_unit { get; set; }
 
         public Scale bottom_scale { get; set; default = Scale.LINEAR; }
         public Scale left_scale { get; set; default = Scale.LINEAR; }
@@ -71,6 +71,13 @@ namespace Graphs {
 
         public double min_selected { get; set; default = 0; }
         public double max_selected { get; set; default = 0; }
+
+        construct {
+            bottom_unit = Unit.get_default ();
+            left_unit = Unit.get_default ();
+            top_unit = Unit.get_default ();
+            right_unit = Unit.get_default ();
+        }
 
         public FigureSettings (Settings settings) {
             Object (

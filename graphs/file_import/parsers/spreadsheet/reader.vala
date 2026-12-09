@@ -523,7 +523,7 @@ namespace Graphs {
                 double[]? yerr = item_settings.use_yerr ? columns[item_settings.yerr_index].get_data () : null;
 
                 unowned string xlabel;
-                Unit xunit = Unit.from_name ("");
+                Unit xunit = Unit.get_default ();
                 double[] xdata;
                 if (item_settings.single_column) {
                     xlabel = "";
@@ -536,14 +536,14 @@ namespace Graphs {
                 } else {
                     xlabel = columns[item_settings.column_x].header;
                     xdata = columns[item_settings.column_x].get_data ();
-                    if (columns[item_settings.column_x].datetime) xunit = Unit.from_name (DateTimeUnit.NAME);
+                    if (columns[item_settings.column_x].datetime) xunit = DateTimeUnit.get_default ();
                 }
 
                 Item item = new DataItem (style, (owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr) {
                     xlabel = xlabel,
                     ylabel = ylabel,
                     xunit = xunit,
-                    yunit = Unit.from_name (columns[item_settings.column_y].datetime ? DateTimeUnit.NAME : ""),
+                    yunit = columns[item_settings.column_y].datetime ? DateTimeUnit.get_default () : Unit.get_default (),
                     name = settings.filename,
                 };
                 itemlist.add (item);
