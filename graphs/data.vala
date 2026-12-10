@@ -1188,6 +1188,9 @@ namespace Graphs {
 
         public void load (File file, ProjectParseFlags flags = ProjectParseFlags.NONE) throws ProjectParseError {
             load_project (PythonHelper.load_project (file, flags));
+            this.file = file;
+            this.unsaved = false;
+            notify_property ("unsaved");
         }
 
         // End section save & load
