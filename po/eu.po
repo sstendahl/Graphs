@@ -5,8 +5,8 @@
 #
 msgid ""
 msgstr "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-11-17 08:50+0000\n"
-"PO-Revision-Date: 2026-11-18 10:00+0000\n"
+"POT-Creation-Date: 2026-12-10 16:23+0000\n"
+"PO-Revision-Date: 2026-12-10 10:00+0000\n"
 "Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <eu@li.org>\n"
 "Language: eu\n"
@@ -140,7 +140,7 @@ msgstr "Marraztea;Grafikoa;Grafikoak;Zientzia;Matematikak;Mateak;Ekuazioak;Datua
 msgid "New Window"
 msgstr "Leiho berria"
 
-#: data/se.sjoerd.Graphs.desktop.in:20 data/ui/sidebar/main.blp:140
+#: data/se.sjoerd.Graphs.desktop.in:20 data/ui/sidebar/main.blp:141
 #: graphs/application.vala:15
 msgid "Style Editor"
 msgstr "Estilo-editorea"
@@ -308,25 +308,25 @@ msgstr "<b>X balioaren kalkulua</b>\n"
 "• <b>n*10+100</b> → 100, 110, 120, 130…"
 
 #: data/ui/import/columns/item-group.blp:93
-#: data/ui/import/sql/main-group.blp:28
+#: data/ui/import/sql/main-group.blp:33
 #: data/ui/import/spreadsheet/item-group.blp:93
 msgid "X Error Bars"
 msgstr "X errore-barrak"
 
 #: data/ui/import/columns/item-group.blp:97
-#: data/ui/import/sql/main-group.blp:33
+#: data/ui/import/sql/main-group.blp:38
 #: data/ui/import/spreadsheet/item-group.blp:97
 msgid "Y Error Bars"
 msgstr "Y errore-barrak"
 
 #: data/ui/import/columns/item-group.blp:110
-#: data/ui/import/sql/main-group.blp:40
+#: data/ui/import/sql/main-group.blp:45
 #: data/ui/import/spreadsheet/item-group.blp:110
 msgid "X Error Column"
 msgstr "X errore-zutabeak"
 
 #: data/ui/import/columns/item-group.blp:122
-#: data/ui/import/sql/main-group.blp:46
+#: data/ui/import/sql/main-group.blp:51
 #: data/ui/import/spreadsheet/item-group.blp:122
 msgid "Y Error Column"
 msgstr "Y errore-zutabeak"
@@ -351,7 +351,7 @@ msgstr "Zuriunea"
 #: data/ui/import/columns/main-group.blp:14
 msgctxt "delimiter"
 msgid "Tab"
-msgstr "Tab"
+msgstr "Tabuladorea"
 
 #: data/ui/import/columns/main-group.blp:15
 msgctxt "delimiter"
@@ -406,7 +406,7 @@ msgstr "<b>Adierazpen erregularrak erabiltzen ditu</b>\n"
 "Karaktere horiek modu literalean erabiltzeko, egin ihes <b>\\</b> erabiliz.\n"
 "\n"
 "<b>Adibideak:</b>\n"
-"• <b>\\.</b> puntu bat idatzeko\n"
+"• <b>\\.</b> puntu bat idazteko\n"
 "• <b>\\*</b> asterisko bat idazteko\n"
 "• <b>\\|</b> kanalizazio-karaktere bat idazteko\n"
 "\n"
@@ -427,10 +427,34 @@ msgid "Decimal point (.)"
 msgstr "Puntu dezimala (.)"
 
 #: data/ui/import/columns/main-group.blp:67
+msgid "Date Format"
+msgstr "Data-formatua"
+
+#: data/ui/import/columns/main-group.blp:71
+msgctxt "date-format"
+msgid "Year-Month-Day"
+msgstr "Urtea-Hila-Eguna"
+
+#: data/ui/import/columns/main-group.blp:72
+msgctxt "date-format"
+msgid "Day-Month-Year"
+msgstr "Eguna-Hila-Urtea"
+
+#: data/ui/import/columns/main-group.blp:73
+msgctxt "date-format"
+msgid "Month-Day-Year"
+msgstr "Hila-Eguna-Urtea"
+
+#: data/ui/import/columns/main-group.blp:74
+msgctxt "date-format"
+msgid "UNIX Time in X Column"
+msgstr "UNIX ordua X zutabean"
+
+#: data/ui/import/columns/main-group.blp:80
 msgid "Skip Rows"
 msgstr "Saltatu errenkadak"
 
-#: data/ui/import/columns/main-group.blp:68
+#: data/ui/import/columns/main-group.blp:81
 msgid "Number of rows to skip at the beginning"
 msgstr "Hasieratik saltatuko den errenkada kopurua"
 
@@ -446,7 +470,11 @@ msgstr "X zutabea"
 msgid "Column Y"
 msgstr "Y zutabea"
 
-#: data/ui/import/sql/main-group.blp:54
+#: data/ui/import/sql/main-group.blp:21
+msgid "UNIX Time in Column X"
+msgstr "UNIX ordua Y zutabean"
+
+#: data/ui/import/sql/main-group.blp:59
 msgid "This table contains no numeric columns"
 msgstr "Taula honek zenbakizkoak ez diren zutabeak ditu"
 
@@ -470,6 +498,52 @@ msgstr "Zutabe bakarra"
 msgid "X Value Equation"
 msgstr "X balioaren ekuazioa"
 
+#: data/ui/import/xrdml/main-group.blp:6
+msgid "Scans"
+msgstr "Eskaneatzeak"
+
+#: data/ui/import/xrdml/main-group.blp:14
+msgctxt "select scans"
+msgid "All"
+msgstr "Denak"
+
+#: data/ui/import/xrdml/main-group.blp:15
+msgid "Select All Scans"
+msgstr "Hautatu eskaneatze guztiak"
+
+#: data/ui/import/xrdml/main-group.blp:24
+msgctxt "select scans"
+msgid "None"
+msgstr "Bat ere ez"
+
+#: data/ui/import/xrdml/main-group.blp:25
+msgid "Select No Scans"
+msgstr "Ez hautatu eskaneatzerik"
+
+#: data/ui/import/xrdml/main-group.blp:36
+msgid "X-Axis"
+msgstr "X ardatza"
+
+#: data/ui/import/xrdml/main-group.blp:40
+msgid "Scan Angle"
+msgstr "Eskaneatu angelua"
+
+#: data/ui/import/xrdml/main-group.blp:41
+msgid "q (Reciprocal Space)"
+msgstr "q (espazio erreziprokoa)"
+
+#: data/ui/import/xrdml/main-group.blp:47
+msgid "Intensity"
+msgstr "Intentsitatea"
+
+#: data/ui/import/xrdml/main-group.blp:51
+msgid "Counts per Second"
+msgstr "Zenbaketak segundoko"
+
+#: data/ui/import/xrdml/main-group.blp:52
+msgid "Counts"
+msgstr "Zenbaketak"
+
 #: data/ui/import/dialog.blp:21
 msgid "Import Parameters"
 msgstr "Inportatu parametroak"
@@ -491,7 +565,7 @@ msgid "Import Mode"
 msgstr "Inportatze modua"
 
 #: data/ui/import/dialog.blp:118
-#: data/ui/sidebar/figure-settings/settings-page.blp:102
+#: data/ui/sidebar/figure-settings/settings-page.blp:103
 msgid "Set as Default"
 msgstr "Ezarri lehenetsi gisa"
 
@@ -529,208 +603,285 @@ msgstr "Y ardatzaren posizioa"
 
 #: data/ui/sidebar/edit-item/base.blp:34
 msgid "Left"
-msgstr "Ezkerrera"
+msgstr "Ezkerrean"
 
 #: data/ui/sidebar/edit-item/base.blp:35
 msgid "Right"
-msgstr "Eskuinera"
+msgstr "Eskuinean"
 
 #: data/ui/sidebar/edit-item/data.blp:9
-msgid "Line and Markers"
-msgstr "Marra eta markatzaileak"
+#: data/ui/sidebar/figure-settings/settings-page.blp:52
+msgid "Appearance"
+msgstr "Itxura"
 
-#: data/ui/sidebar/edit-item/data.blp:12
+#: data/ui/sidebar/edit-item/data.blp:12 data/ui/style-editor/editor-box.blp:66
+msgid "Plot Type"
+msgstr "Trazu mota"
+
+#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+msgctxt "plottype"
+msgid "Line"
+msgstr "Lerroa"
+
+#: data/ui/sidebar/edit-item/data.blp:18 data/ui/style-editor/editor-box.blp:72
+msgctxt "plottype"
+msgid "Stairs"
+msgstr "Eskailerak"
+
+#: data/ui/sidebar/edit-item/data.blp:19 data/ui/style-editor/editor-box.blp:73
+msgctxt "plottype"
+msgid "Bars"
+msgstr "Barrak"
+
+#: data/ui/sidebar/edit-item/data.blp:20 data/ui/style-editor/editor-box.blp:74
+msgctxt "plottype"
+msgid "Stems"
+msgstr "Erroak"
+
+#: data/ui/sidebar/edit-item/data.blp:26
+msgid "Step Position"
+msgstr "Urrats-kokapena"
+
+#: data/ui/sidebar/edit-item/data.blp:31 data/ui/style-editor/editor-box.blp:85
+msgctxt "stepposition"
+msgid "At Point"
+msgstr "Puntuan"
+
+#: data/ui/sidebar/edit-item/data.blp:32 data/ui/style-editor/editor-box.blp:86
+msgctxt "stepposition"
+msgid "Halfway"
+msgstr "Erdi bidean"
+
+#: data/ui/sidebar/edit-item/data.blp:33 data/ui/style-editor/editor-box.blp:87
+msgctxt "stepposition"
+msgid "At Next Point"
+msgstr "Hurrengo puntuan"
+
+#: data/ui/sidebar/edit-item/data.blp:39 data/ui/style-editor/editor-box.blp:93
+msgid "Bar Width"
+msgstr "Barra-zabalera"
+
+#: data/ui/sidebar/edit-item/data.blp:55
+msgid "Bar Alignment"
+msgstr "Barra-lerrokatzea"
+
+#: data/ui/sidebar/edit-item/data.blp:60
+msgctxt "baralign"
+msgid "Center"
+msgstr "Erdian"
+
+#: data/ui/sidebar/edit-item/data.blp:61
+msgctxt "baralign"
+msgid "Left Edge"
+msgstr "Ezkerreko ertzean"
+
+#: data/ui/sidebar/edit-item/data.blp:62
+msgctxt "baralign"
+msgid "Right Edge"
+msgstr "Eskuineko ertzean"
+
+#: data/ui/sidebar/edit-item/data.blp:68
+msgid "Edge Width"
+msgstr "Ertz-zabalera"
+
+#: data/ui/sidebar/edit-item/data.blp:84
+msgid "Edge Color"
+msgstr "Ertz-kolorea"
+
+#: data/ui/sidebar/edit-item/data.blp:90
 #: data/ui/sidebar/edit-item/equation.blp:14
-#: data/ui/style-editor/editor-box.blp:66
+#: data/ui/style-editor/editor-box.blp:114
 msgid "Linestyle"
 msgstr "Marra-estiloa"
 
-#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/style-editor/editor-box.blp:119
 msgctxt "linestyle"
 msgid "None"
 msgstr "Bat ere ez"
 
-#: data/ui/sidebar/edit-item/data.blp:18
+#: data/ui/sidebar/edit-item/data.blp:96
 #: data/ui/sidebar/edit-item/equation.blp:18
-#: data/ui/style-editor/editor-box.blp:72
+#: data/ui/style-editor/editor-box.blp:120
 msgctxt "linestyle"
 msgid "Solid"
 msgstr "Solidoa"
 
-#: data/ui/sidebar/edit-item/data.blp:19
+#: data/ui/sidebar/edit-item/data.blp:97
 #: data/ui/sidebar/edit-item/equation.blp:19
-#: data/ui/style-editor/editor-box.blp:73
+#: data/ui/style-editor/editor-box.blp:121
 msgctxt "linestyle"
 msgid "Dotted"
 msgstr "Puntuak"
 
-#: data/ui/sidebar/edit-item/data.blp:20
+#: data/ui/sidebar/edit-item/data.blp:98
 #: data/ui/sidebar/edit-item/equation.blp:20
-#: data/ui/style-editor/editor-box.blp:74
+#: data/ui/style-editor/editor-box.blp:122
 msgctxt "linestyle"
 msgid "Dashed"
 msgstr "Marratxoduna"
 
-#: data/ui/sidebar/edit-item/data.blp:21
+#: data/ui/sidebar/edit-item/data.blp:99
 #: data/ui/sidebar/edit-item/equation.blp:21
-#: data/ui/style-editor/editor-box.blp:75
+#: data/ui/style-editor/editor-box.blp:123
 msgctxt "linestyle"
 msgid "Dashdot"
 msgstr "Marratxoak eta puntuak"
 
-#: data/ui/sidebar/edit-item/data.blp:27
+#: data/ui/sidebar/edit-item/data.blp:105
 #: data/ui/sidebar/edit-item/equation.blp:27
 msgid "Linewidth"
 msgstr "Lerro-zabalera"
 
-#: data/ui/sidebar/edit-item/data.blp:42 data/ui/style-editor/editor-box.blp:99
+#: data/ui/sidebar/edit-item/data.blp:120
+#: data/ui/style-editor/editor-box.blp:147
 msgid "Markers"
 msgstr "Markatzaileak"
 
-#: data/ui/sidebar/edit-item/data.blp:47
-#: data/ui/style-editor/editor-box.blp:104
+#: data/ui/sidebar/edit-item/data.blp:125
+#: data/ui/style-editor/editor-box.blp:152
 msgctxt "markerstyle"
 msgid "None"
 msgstr "Bat ere ez"
 
-#: data/ui/sidebar/edit-item/data.blp:48
-#: data/ui/style-editor/editor-box.blp:105
+#: data/ui/sidebar/edit-item/data.blp:126
+#: data/ui/style-editor/editor-box.blp:153
 msgctxt "markerstyle"
 msgid "Point"
 msgstr "Puntua"
 
-#: data/ui/sidebar/edit-item/data.blp:49
-#: data/ui/style-editor/editor-box.blp:106
+#: data/ui/sidebar/edit-item/data.blp:127
+#: data/ui/style-editor/editor-box.blp:154
 msgctxt "markerstyle"
 msgid "Pixel"
 msgstr "Pixel"
 
-#: data/ui/sidebar/edit-item/data.blp:50
-#: data/ui/style-editor/editor-box.blp:107
+#: data/ui/sidebar/edit-item/data.blp:128
+#: data/ui/style-editor/editor-box.blp:155
 msgctxt "markerstyle"
 msgid "Circle"
 msgstr "Zirkulua"
 
-#: data/ui/sidebar/edit-item/data.blp:51
-#: data/ui/style-editor/editor-box.blp:108
+#: data/ui/sidebar/edit-item/data.blp:129
+#: data/ui/style-editor/editor-box.blp:156
 msgctxt "markerstyle"
 msgid "Triangle Down"
 msgstr "Beheranzko triangelua"
 
-#: data/ui/sidebar/edit-item/data.blp:52
-#: data/ui/style-editor/editor-box.blp:109
+#: data/ui/sidebar/edit-item/data.blp:130
+#: data/ui/style-editor/editor-box.blp:157
 msgctxt "markerstyle"
 msgid "Triangle Up"
 msgstr "Goranzko triangelua"
 
-#: data/ui/sidebar/edit-item/data.blp:53
-#: data/ui/style-editor/editor-box.blp:110
+#: data/ui/sidebar/edit-item/data.blp:131
+#: data/ui/style-editor/editor-box.blp:158
 msgctxt "markerstyle"
 msgid "Triangle Left"
 msgstr "Ezkerreranzko triangelua"
 
-#: data/ui/sidebar/edit-item/data.blp:54
-#: data/ui/style-editor/editor-box.blp:111
+#: data/ui/sidebar/edit-item/data.blp:132
+#: data/ui/style-editor/editor-box.blp:159
 msgctxt "markerstyle"
 msgid "Triangle Right"
 msgstr "Eskuineranzko triangelua"
 
-#: data/ui/sidebar/edit-item/data.blp:55
-#: data/ui/style-editor/editor-box.blp:112
+#: data/ui/sidebar/edit-item/data.blp:133
+#: data/ui/style-editor/editor-box.blp:160
 msgctxt "markerstyle"
 msgid "Octagon"
 msgstr "Oktogonoa"
 
-#: data/ui/sidebar/edit-item/data.blp:56
-#: data/ui/style-editor/editor-box.blp:113
+#: data/ui/sidebar/edit-item/data.blp:134
+#: data/ui/style-editor/editor-box.blp:161
 msgctxt "markerstyle"
 msgid "Square"
 msgstr "Karratua"
 
-#: data/ui/sidebar/edit-item/data.blp:57
-#: data/ui/style-editor/editor-box.blp:114
+#: data/ui/sidebar/edit-item/data.blp:135
+#: data/ui/style-editor/editor-box.blp:162
 msgctxt "markerstyle"
 msgid "Pentagon"
 msgstr "Pentagonoa"
 
-#: data/ui/sidebar/edit-item/data.blp:58
-#: data/ui/style-editor/editor-box.blp:115
+#: data/ui/sidebar/edit-item/data.blp:136
+#: data/ui/style-editor/editor-box.blp:163
 msgctxt "markerstyle"
 msgid "Star"
 msgstr "Eman izarra"
 
-#: data/ui/sidebar/edit-item/data.blp:59
-#: data/ui/style-editor/editor-box.blp:116
+#: data/ui/sidebar/edit-item/data.blp:137
+#: data/ui/style-editor/editor-box.blp:164
 msgctxt "markerstyle"
 msgid "Hexagon 1"
 msgstr "Hexagonoa 1"
 
-#: data/ui/sidebar/edit-item/data.blp:60
-#: data/ui/style-editor/editor-box.blp:117
+#: data/ui/sidebar/edit-item/data.blp:138
+#: data/ui/style-editor/editor-box.blp:165
 msgctxt "markerstyle"
 msgid "Hexagon 2"
 msgstr "Hexagonoa 2"
 
-#: data/ui/sidebar/edit-item/data.blp:61
-#: data/ui/style-editor/editor-box.blp:118
+#: data/ui/sidebar/edit-item/data.blp:139
+#: data/ui/style-editor/editor-box.blp:166
 msgctxt "markerstyle"
 msgid "Plus"
 msgstr "Plus"
 
-#: data/ui/sidebar/edit-item/data.blp:62
-#: data/ui/style-editor/editor-box.blp:119
+#: data/ui/sidebar/edit-item/data.blp:140
+#: data/ui/style-editor/editor-box.blp:167
 msgctxt "markerstyle"
 msgid "X"
 msgstr "X"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:64
-#: data/ui/style-editor/editor-box.blp:121
+#: data/ui/sidebar/edit-item/data.blp:142
+#: data/ui/style-editor/editor-box.blp:169
 msgctxt "markerstyle"
 msgid "Diamond"
 msgstr "Diamantea"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:66
-#: data/ui/style-editor/editor-box.blp:123
+#: data/ui/sidebar/edit-item/data.blp:144
+#: data/ui/style-editor/editor-box.blp:171
 msgctxt "markerstyle"
 msgid "Thin Diamond"
 msgstr "Diamante mehea"
 
-#: data/ui/sidebar/edit-item/data.blp:67
-#: data/ui/style-editor/editor-box.blp:124
+#: data/ui/sidebar/edit-item/data.blp:145
+#: data/ui/style-editor/editor-box.blp:172
 msgctxt "markerstyle"
 msgid "Vertical Line"
 msgstr "Marra bertikala"
 
-#: data/ui/sidebar/edit-item/data.blp:68
-#: data/ui/style-editor/editor-box.blp:125
+#: data/ui/sidebar/edit-item/data.blp:146
+#: data/ui/style-editor/editor-box.blp:173
 msgctxt "markerstyle"
 msgid "Horizontal Line"
 msgstr "Marra horizontala"
 
-#: data/ui/sidebar/edit-item/data.blp:69
-#: data/ui/style-editor/editor-box.blp:126
+#: data/ui/sidebar/edit-item/data.blp:147
+#: data/ui/style-editor/editor-box.blp:174
 msgctxt "markerstyle"
 msgid "Filled Plus"
 msgstr "Plus betea"
 
-#: data/ui/sidebar/edit-item/data.blp:70
-#: data/ui/style-editor/editor-box.blp:127
+#: data/ui/sidebar/edit-item/data.blp:148
+#: data/ui/style-editor/editor-box.blp:175
 msgctxt "markerstyle"
 msgid "Filled X"
 msgstr "X betea"
 
-#: data/ui/sidebar/edit-item/data.blp:76
-#: data/ui/style-editor/editor-box.blp:133
+#: data/ui/sidebar/edit-item/data.blp:154
+#: data/ui/style-editor/editor-box.blp:181
 msgid "Marker Size"
 msgstr "Markatzaile-tamaina"
 
-#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/sidebar/edit-item/data.blp:173
 msgid "Reduce Detail"
 msgstr "Murriztu xehetasuna"
 
-#: data/ui/sidebar/edit-item/data.blp:96
+#: data/ui/sidebar/edit-item/data.blp:174
 msgid "Draw fewer data points to improve performance"
 msgstr "Marraztu datu-puntu gutxiago errendimendua hobetzeko"
 
@@ -749,7 +900,7 @@ msgid "Simplify"
 msgstr "Sinplifikatu"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:9
-#: data/ui/style-editor/editor-box.blp:152
+#: data/ui/style-editor/editor-box.blp:200
 msgid "Error Bars"
 msgstr "Errore-barrak"
 
@@ -762,7 +913,7 @@ msgid "Show Vertical"
 msgstr "Erakutsi bertikala"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:22
-#: data/ui/style-editor/editor-box.blp:203
+#: data/ui/style-editor/editor-box.blp:251
 msgid "Draw Above Data"
 msgstr "Marraztu datuen gainean"
 
@@ -771,17 +922,17 @@ msgid "Color"
 msgstr "Kolorea"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:30
-#: data/ui/style-editor/editor-box.blp:155
+#: data/ui/style-editor/editor-box.blp:203
 msgid "Cap Length"
 msgstr "Estalki-luzera"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:44
-#: data/ui/style-editor/editor-box.blp:171
+#: data/ui/style-editor/editor-box.blp:219
 msgid "Cap Thickness"
 msgstr "Estalki-lodiera"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:58
-#: data/ui/style-editor/editor-box.blp:187
+#: data/ui/style-editor/editor-box.blp:235
 msgid "Line Width"
 msgstr "Marra-zabalera"
 
@@ -894,10 +1045,6 @@ msgstr "Ezkerreko Y ardatza"
 msgid "Right Y Axis"
 msgstr "Eskuineko Y ardatza"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:52
-msgid "Appearance"
-msgstr "Itxura"
-
 #: data/ui/sidebar/figure-settings/settings-page.blp:55
 msgid "Show Legend"
 msgstr "Erakutsi legenda"
@@ -956,11 +1103,16 @@ msgctxt "legend-position"
 msgid "Center"
 msgstr "Erdian"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:79
+#: data/ui/sidebar/figure-settings/settings-page.blp:74
+msgctxt "legend-position"
+msgid "Manual"
+msgstr "Eskuz"
+
+#: data/ui/sidebar/figure-settings/settings-page.blp:80
 msgid "Hide Unselected Items"
 msgstr "Ezkutatu hautatu gabeko elementuak"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:83
+#: data/ui/sidebar/figure-settings/settings-page.blp:84
 #: data/ui/sidebar/figure-settings/style-page.blp:5
 #: graphs/style_editor/window.vala:72
 msgid "Style"
@@ -1027,34 +1179,38 @@ msgstr "Esportatu datuak…"
 msgid "Export Figure…"
 msgstr "Esportatu irudia…"
 
-#: data/ui/sidebar/main.blp:144 data/ui/style-editor/window.blp:293
+#: data/ui/sidebar/main.blp:137
+msgid "Copy Figure to Clipboard"
+msgstr "Kopiatu irudia arbelean"
+
+#: data/ui/sidebar/main.blp:145 data/ui/style-editor/window.blp:293
 #: data/ui/style-editor/window.blp:305
 msgid "Keyboard Shortcuts"
 msgstr "Laster-teklak"
 
-#: data/ui/sidebar/main.blp:145 data/ui/style-editor/window.blp:294
+#: data/ui/sidebar/main.blp:146 data/ui/style-editor/window.blp:294
 #: data/ui/style-editor/window.blp:306
 msgid "Help"
 msgstr "Laguntza"
 
-#: data/ui/sidebar/main.blp:146 data/ui/style-editor/window.blp:295
+#: data/ui/sidebar/main.blp:147 data/ui/style-editor/window.blp:295
 #: data/ui/style-editor/window.blp:307
 msgid "About Graphs"
 msgstr "Grafikoak aplikazioari buruz"
 
-#: data/ui/sidebar/main.blp:152
+#: data/ui/sidebar/main.blp:153
 msgid "Add Data from File…"
 msgstr "Gehitu datuak fitxategitik…"
 
-#: data/ui/sidebar/main.blp:153
+#: data/ui/sidebar/main.blp:154
 msgid "Add Equation…"
 msgstr "Gehitu ekuazioa…"
 
-#: data/ui/sidebar/main.blp:154
+#: data/ui/sidebar/main.blp:155
 msgid "Add Fill…"
 msgstr "Gehitu betegarria…"
 
-#: data/ui/sidebar/main.blp:155
+#: data/ui/sidebar/main.blp:156
 msgid "Generate Data…"
 msgstr "Sortu datuak…"
 
@@ -1070,127 +1226,127 @@ msgstr "Konbinatu hautatutako datu guztiak"
 msgid "Combine"
 msgstr "Konbinatu"
 
-#: data/ui/sidebar/operations.blp:46
+#: data/ui/sidebar/operations.blp:47
 msgid "Cut selected data"
 msgstr "Ebaki hautatutako datuak"
 
-#: data/ui/sidebar/operations.blp:57
+#: data/ui/sidebar/operations.blp:58
 msgid "Cut"
 msgstr "Ebaki"
 
-#: data/ui/sidebar/operations.blp:62
+#: data/ui/sidebar/operations.blp:64
 msgid "Shift all data vertically with respect to each other"
 msgstr "Desplazatu datu guztiak bertikalean elkarrekiko"
 
-#: data/ui/sidebar/operations.blp:73
+#: data/ui/sidebar/operations.blp:75
 msgid "Shift"
-msgstr "Shift"
+msgstr "Desplazatu"
 
-#: data/ui/sidebar/operations.blp:79
+#: data/ui/sidebar/operations.blp:82
 msgid "Normalize data"
 msgstr "Normalizatu datuak"
 
-#: data/ui/sidebar/operations.blp:90
+#: data/ui/sidebar/operations.blp:93
 msgid "Normalize"
 msgstr "Normalizatu"
 
-#: data/ui/sidebar/operations.blp:96
+#: data/ui/sidebar/operations.blp:99
 msgid "Smoothen data"
 msgstr "Leundu datuak"
 
-#: data/ui/sidebar/operations.blp:110
+#: data/ui/sidebar/operations.blp:111
 msgid "Smoothen"
 msgstr "Leundu"
 
-#: data/ui/sidebar/operations.blp:116
+#: data/ui/sidebar/operations.blp:118
 msgid "Center data"
 msgstr "Zentratu datuak"
 
-#: data/ui/sidebar/operations.blp:129
+#: data/ui/sidebar/operations.blp:131
 msgid "Center"
-msgstr "Erdian"
+msgstr "Zentratu"
 
-#: data/ui/sidebar/operations.blp:137 data/ui/transform.blp:23
+#: data/ui/sidebar/operations.blp:140 data/ui/transform.blp:23
 msgid "Transform"
 msgstr "Eraldatu"
 
-#: data/ui/sidebar/operations.blp:147
+#: data/ui/sidebar/operations.blp:150
 msgid "Get the derivative of the data"
 msgstr "Eskuratu datuen deribatua"
 
-#: data/ui/sidebar/operations.blp:158
+#: data/ui/sidebar/operations.blp:161
 msgid "Derivative"
 msgstr "Deribatua"
 
-#: data/ui/sidebar/operations.blp:164
+#: data/ui/sidebar/operations.blp:168
 msgid "Get the indefinite integral of the data"
-msgstr "Ezkuratu datuen integral mugagabea"
+msgstr "Eskuratu datuen integral mugagabea"
 
-#: data/ui/sidebar/operations.blp:175
+#: data/ui/sidebar/operations.blp:179
 msgid "Integral"
 msgstr "Integrala"
 
-#: data/ui/sidebar/operations.blp:181
+#: data/ui/sidebar/operations.blp:186
 msgid "Get the Fast Fourier Transform of the data"
 msgstr "Eskuratu datuen Fourierren Transformatu Azkarra"
 
-#: data/ui/sidebar/operations.blp:193
+#: data/ui/sidebar/operations.blp:198
 msgid "FFT"
 msgstr "FTA"
 
-#: data/ui/sidebar/operations.blp:199
+#: data/ui/sidebar/operations.blp:205
 msgid "Get the Inverse Fast Fourier Transform of the data"
 msgstr "Eskuratu datuen Fourierren Transformatu Azkarraren alderantzizkoa"
 
-#: data/ui/sidebar/operations.blp:211
+#: data/ui/sidebar/operations.blp:217
 msgid "Inverse FFT"
 msgstr "Alderantzizko FTA"
 
-#: data/ui/sidebar/operations.blp:217
+#: data/ui/sidebar/operations.blp:224
 msgid "Perform custom transformations on the data"
-msgstr "Egin datuen transformatu pertsonalizatua"
+msgstr "Egin datuen transformazio pertsonalizatua"
 
-#: data/ui/sidebar/operations.blp:229
+#: data/ui/sidebar/operations.blp:236
 msgid "Custom Transformation"
 msgstr "Transformazio pertsonalizatua"
 
-#: data/ui/sidebar/operations.blp:237
+#: data/ui/sidebar/operations.blp:245
 msgid "Modify"
 msgstr "Aldatu"
 
-#: data/ui/sidebar/operations.blp:267
+#: data/ui/sidebar/operations.blp:275
 msgid "Translate X"
 msgstr "Desplazatu X"
 
-#: data/ui/sidebar/operations.blp:294
+#: data/ui/sidebar/operations.blp:303
 msgid "Translate Y"
 msgstr "Desplazatu Y"
 
-#: data/ui/sidebar/operations.blp:321
+#: data/ui/sidebar/operations.blp:331
 msgid "Multiply X"
 msgstr "Biderkatu X"
 
-#: data/ui/sidebar/operations.blp:348
+#: data/ui/sidebar/operations.blp:359
 msgid "Multiply Y"
 msgstr "Biderkatu Y"
 
-#: data/ui/sidebar/operations.blp:359
+#: data/ui/sidebar/operations.blp:371
 msgid "At Maximum Y Value"
 msgstr "Gehieneko Y balioan"
 
-#: data/ui/sidebar/operations.blp:365
+#: data/ui/sidebar/operations.blp:377
 msgid "At Middle X Value"
 msgstr "Erdiko X balioan"
 
-#: data/ui/sidebar/operations.blp:374 data/ui/smoothen-settings.blp:35
+#: data/ui/sidebar/operations.blp:386 data/ui/smoothen-settings.blp:35
 msgid "Savitzky–Golay Filter"
 msgstr "Savitzky–Golay iragazkia"
 
-#: data/ui/sidebar/operations.blp:380 data/ui/smoothen-settings.blp:58
+#: data/ui/sidebar/operations.blp:392 data/ui/smoothen-settings.blp:58
 msgid "Moving Average"
 msgstr "Batezbesteko mugikorra"
 
-#: data/ui/sidebar/operations.blp:388
+#: data/ui/sidebar/operations.blp:400
 msgid "Advanced Settings"
 msgstr "Ezarpen aurreratuak"
 
@@ -1235,170 +1391,178 @@ msgid "Label size in relation to text size"
 msgstr "Etiketa-tamaina testu-tamainarekiko"
 
 #: data/ui/style-editor/editor-box.blp:63
+msgid "Datasets"
+msgstr "Datu multzoak"
+
+#: data/ui/style-editor/editor-box.blp:80
+msgid "Stair Step Position"
+msgstr "Eskailerako urrats-kokalekua"
+
+#: data/ui/style-editor/editor-box.blp:111
 msgid "Lines"
 msgstr "Lerroak"
 
-#: data/ui/style-editor/editor-box.blp:81
+#: data/ui/style-editor/editor-box.blp:129
 msgid "Line width"
 msgstr "Lerro-zabalera"
 
-#: data/ui/style-editor/editor-box.blp:209
+#: data/ui/style-editor/editor-box.blp:257
 msgid "Axes"
 msgstr "Ardatzak"
 
-#: data/ui/style-editor/editor-box.blp:212
+#: data/ui/style-editor/editor-box.blp:260
 msgid "Axis Width"
 msgstr "Ardatz-zabalera"
 
-#: data/ui/style-editor/editor-box.blp:227
+#: data/ui/style-editor/editor-box.blp:275
 msgid "Draw Frame"
 msgstr "Marraztu markoa"
 
-#: data/ui/style-editor/editor-box.blp:233
+#: data/ui/style-editor/editor-box.blp:281
 msgid "Ticks"
 msgstr "Markak"
 
-#: data/ui/style-editor/editor-box.blp:236
+#: data/ui/style-editor/editor-box.blp:284
 msgid "Tick Directions"
 msgstr "Marken norabidea"
 
-#: data/ui/style-editor/editor-box.blp:241
+#: data/ui/style-editor/editor-box.blp:289
 msgid "Inwards"
 msgstr "Barrurantz"
 
-#: data/ui/style-editor/editor-box.blp:242
+#: data/ui/style-editor/editor-box.blp:290
 msgid "Outwards"
 msgstr "Kanporantz"
 
-#: data/ui/style-editor/editor-box.blp:248
+#: data/ui/style-editor/editor-box.blp:296
 msgid "Minor Ticks"
 msgstr "Bigarren mailako markak"
 
-#: data/ui/style-editor/editor-box.blp:253
+#: data/ui/style-editor/editor-box.blp:301
 msgid "Major Tick Width"
 msgstr "Marka nagusien zabalera"
 
-#: data/ui/style-editor/editor-box.blp:269
+#: data/ui/style-editor/editor-box.blp:317
 msgid "Minor Tick Width"
 msgstr "Bigarren mailako marken zabalera"
 
-#: data/ui/style-editor/editor-box.blp:286
+#: data/ui/style-editor/editor-box.blp:334
 msgid "Major Tick Length"
 msgstr "Marka nagusien luzera"
 
-#: data/ui/style-editor/editor-box.blp:302
+#: data/ui/style-editor/editor-box.blp:350
 msgid "Minor Tick Length"
 msgstr "Bigarren mailako marken luzera"
 
-#: data/ui/style-editor/editor-box.blp:319
+#: data/ui/style-editor/editor-box.blp:367
 msgid "Show Tick Labels on all Axes"
 msgstr "Erakutsi marken etiketak ardatz guztietan"
 
-#: data/ui/style-editor/editor-box.blp:324
+#: data/ui/style-editor/editor-box.blp:372
 msgid "Ticks on Bottom Axis"
 msgstr "Markak beheko ardatzean"
 
-#: data/ui/style-editor/editor-box.blp:329
+#: data/ui/style-editor/editor-box.blp:377
 msgid "Ticks on Left Axis"
 msgstr "Markak ezkerreko ardatzean"
 
-#: data/ui/style-editor/editor-box.blp:334
+#: data/ui/style-editor/editor-box.blp:382
 msgid "Ticks on Right Axis"
 msgstr "Markak eskuineko ardatzean"
 
-#: data/ui/style-editor/editor-box.blp:339
+#: data/ui/style-editor/editor-box.blp:387
 msgid "Ticks on Top Axis"
 msgstr "Markak goiko ardatzean"
 
-#: data/ui/style-editor/editor-box.blp:345
+#: data/ui/style-editor/editor-box.blp:393
 msgid "Grid"
 msgstr "Sareta"
 
-#: data/ui/style-editor/editor-box.blp:348
+#: data/ui/style-editor/editor-box.blp:396
 msgid "Show Grid"
 msgstr "Erakutsi sareta"
 
-#: data/ui/style-editor/editor-box.blp:353
+#: data/ui/style-editor/editor-box.blp:401
 msgid "Grid Width"
 msgstr "Saretaren zabalera"
 
-#: data/ui/style-editor/editor-box.blp:370
+#: data/ui/style-editor/editor-box.blp:418
 msgid "Grid Opacity"
 msgstr "Saretaren opakutasuna"
 
-#: data/ui/style-editor/editor-box.blp:388
+#: data/ui/style-editor/editor-box.blp:436
 msgid "Padding"
 msgstr "Tarte betegarria"
 
-#: data/ui/style-editor/editor-box.blp:389
+#: data/ui/style-editor/editor-box.blp:437
 msgid "Padding for different parts of the figure"
 msgstr "Irudiaren atal bakoitzaren betegarriak"
 
-#: data/ui/style-editor/editor-box.blp:392
+#: data/ui/style-editor/editor-box.blp:440
 msgid "Value Padding"
 msgstr "Balioen betegarria"
 
-#: data/ui/style-editor/editor-box.blp:393
+#: data/ui/style-editor/editor-box.blp:441
 msgid "Padding between axes and values"
 msgstr "Ardatzen eta balioen arteko betegarria"
 
-#: data/ui/style-editor/editor-box.blp:409
+#: data/ui/style-editor/editor-box.blp:457
 msgid "Label Padding"
 msgstr "Etiketen betegarria"
 
-#: data/ui/style-editor/editor-box.blp:410
+#: data/ui/style-editor/editor-box.blp:458
 msgid "Padding between axes and labels"
 msgstr "Ardatzen eta etiketen arteko betegarria"
 
-#: data/ui/style-editor/editor-box.blp:426
+#: data/ui/style-editor/editor-box.blp:474
 msgid "Title Padding"
 msgstr "Tituluaren betegarria"
 
-#: data/ui/style-editor/editor-box.blp:427
+#: data/ui/style-editor/editor-box.blp:475
 msgid "Padding between axes and the title"
 msgstr "Ardatzen eta tituluaren arteko betegarria"
 
-#: data/ui/style-editor/editor-box.blp:444
+#: data/ui/style-editor/editor-box.blp:492
 msgid "Colors"
 msgstr "Koloreak"
 
-#: data/ui/style-editor/editor-box.blp:448
+#: data/ui/style-editor/editor-box.blp:496
 msgid "Label text might be hard to read"
 msgstr "Etiketaren testua irakurtzeko zaila izan daiteke"
 
-#: data/ui/style-editor/editor-box.blp:460
+#: data/ui/style-editor/editor-box.blp:508
 msgid "Poor Contrast"
 msgstr "Kontraste gutxi"
 
-#: data/ui/style-editor/editor-box.blp:476
+#: data/ui/style-editor/editor-box.blp:524
 msgid "Text Color"
 msgstr "Testuaren kolorea"
 
-#: data/ui/style-editor/editor-box.blp:488
+#: data/ui/style-editor/editor-box.blp:536
 msgid "Tick Color"
 msgstr "Marken kolorea"
 
-#: data/ui/style-editor/editor-box.blp:500
+#: data/ui/style-editor/editor-box.blp:548
 msgid "Axis Color"
 msgstr "Ardatzen kolorea"
 
-#: data/ui/style-editor/editor-box.blp:512
+#: data/ui/style-editor/editor-box.blp:560
 msgid "Grid Color"
 msgstr "Saretaren kolorea"
 
-#: data/ui/style-editor/editor-box.blp:524
+#: data/ui/style-editor/editor-box.blp:572
 msgid "Background Color"
 msgstr "Atzeko planoaren kolorea"
 
-#: data/ui/style-editor/editor-box.blp:536
+#: data/ui/style-editor/editor-box.blp:584
 msgid "Outline Color"
 msgstr "Ingeradaren kolorea"
 
-#: data/ui/style-editor/editor-box.blp:544
+#: data/ui/style-editor/editor-box.blp:592
 msgid "Line Colors"
 msgstr "Marren kolorea"
 
-#: data/ui/style-editor/editor-box.blp:549
+#: data/ui/style-editor/editor-box.blp:597
 msgid "Error Bar Colors"
 msgstr "Errore-barraren koloreak"
 
@@ -1454,7 +1618,7 @@ msgstr "Estilo-editorea"
 
 #: data/ui/style-editor/window.blp:105 data/ui/style-editor/window.blp:314
 msgid "Import File…"
-msgstr "Inportau fitxategia…"
+msgstr "Inportatu fitxategia…"
 
 #: data/ui/style-editor/window.blp:116 data/ui/style-editor/window.blp:313
 msgid "Create Style…"
@@ -1469,7 +1633,7 @@ msgid "Open Preview"
 msgstr "Ireki aurrebista"
 
 #: data/ui/style-editor/window.blp:272 data/ui/curve-fitting.blp:176
-#: data/ui/window.blp:349
+#: data/ui/window.blp:354
 msgid "Canvas Failed to Load"
 msgstr "Oihalaren kargak huts egin du"
 
@@ -1550,7 +1714,7 @@ msgstr "Sigmoide logistikoa"
 #: data/ui/curve-fitting.blp:82
 msgctxt "regression-type"
 msgid "Gaussian"
-msgstr "Gauss-en lausotzea"
+msgstr "Gaussiarra"
 
 #: data/ui/curve-fitting.blp:83
 msgctxt "regression-type"
@@ -1579,7 +1743,7 @@ msgstr "Levenberg-Marquardt"
 #: data/ui/curve-fitting.blp:206
 msgctxt "optimization"
 msgid "Trust Region Reflective"
-msgstr "Kofiantza-eskualde islatzailea"
+msgstr "Konfiantza-eskualde islatzailea"
 
 #. Translators: see https://help.gnome.org/graphs/curve_fitting.html#algorithms
 #: data/ui/curve-fitting.blp:213
@@ -1782,7 +1946,7 @@ msgstr "<b>Aldagai erabilgarriak</b>\n"
 " y_std, y_sum - desbideratze estandarra eta batuketa\n"
 "\n"
 "Funtzio trigonometrikoek radianak erabiltzen dituzte modu lehenetsian.\n"
-"Erantsi d graduak erabiltzeko, adibidez sind(x) or cosd(x)."
+"Erantsi d graduak erabiltzeko, adibidez sind(x) edo cosd(x)."
 
 #: data/ui/transform.blp:66
 msgid "X ="
@@ -1800,31 +1964,31 @@ msgstr "Aldatu balioa"
 msgid "Animate"
 msgstr "Animatu"
 
-#: data/ui/window.blp:220
+#: data/ui/window.blp:225
 msgid "Drop Here to Import"
 msgstr "Jaregin hemen inportatzeko"
 
-#: data/ui/window.blp:253
+#: data/ui/window.blp:258
 msgid "Show Sidebar"
 msgstr "Erakutsi alboko barra"
 
-#: data/ui/window.blp:262 data/ui/window.blp:308 graphs/window.vala:541
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:565
 msgid "Undo"
 msgstr "Desegin"
 
-#: data/ui/window.blp:269 data/ui/window.blp:316
+#: data/ui/window.blp:274 data/ui/window.blp:321
 msgid "Redo"
 msgstr "Berregin"
 
-#: data/ui/window.blp:277 data/ui/window.blp:324
+#: data/ui/window.blp:282 data/ui/window.blp:329
 msgid "Optimize View Limits"
 msgstr "Optimizatu ikuspegiaren mugak"
 
-#: data/ui/window.blp:285 data/ui/window.blp:331
+#: data/ui/window.blp:290 data/ui/window.blp:336
 msgid "Next View"
 msgstr "Hurrengo ikuspegia"
 
-#: data/ui/window.blp:293 data/ui/window.blp:339
+#: data/ui/window.blp:298 data/ui/window.blp:344
 msgid "Previous View"
 msgstr "Aurreko ikuspegia"
 
@@ -1905,70 +2069,75 @@ msgstr "Esportatu irudia"
 
 #: data/ui/window-shortcuts.blp:101
 msgctxt "shortcut window"
+msgid "Copy Figure to Clipboard"
+msgstr "Kopiatu irudia arbelean"
+
+#: data/ui/window-shortcuts.blp:106
+msgctxt "shortcut window"
 msgid "Save Project"
 msgstr "Gorde proiektua"
 
-#: data/ui/window-shortcuts.blp:106
+#: data/ui/window-shortcuts.blp:111
 msgctxt "shortcut window"
 msgid "Save Project As"
 msgstr "Gorde proiektua honela"
 
-#: data/ui/window-shortcuts.blp:112
+#: data/ui/window-shortcuts.blp:117
 msgctxt "shortcut window"
 msgid "View"
 msgstr "Ikusi"
 
-#: data/ui/window-shortcuts.blp:115
+#: data/ui/window-shortcuts.blp:120
 msgctxt "shortcut window"
 msgid "Previous View"
 msgstr "Aurreko ikuspegia"
 
-#: data/ui/window-shortcuts.blp:120
+#: data/ui/window-shortcuts.blp:125
 msgctxt "shortcut window"
 msgid "Next View"
 msgstr "Hurrengo ikuspegia"
 
-#: data/ui/window-shortcuts.blp:125
+#: data/ui/window-shortcuts.blp:130
 msgctxt "shortcut window"
 msgid "Optimize limits"
 msgstr "Optimizatu mugak"
 
-#: data/ui/window-shortcuts.blp:130
+#: data/ui/window-shortcuts.blp:135
 msgctxt "shortcut window"
 msgid "Zoom in"
 msgstr "Handiagotu"
 
-#: data/ui/window-shortcuts.blp:135
+#: data/ui/window-shortcuts.blp:140
 msgctxt "shortcut window"
 msgid "Zoom out"
 msgstr "Txikiagotu"
 
-#: data/ui/window-shortcuts.blp:140 data/ui/window-shortcuts.blp:159
+#: data/ui/window-shortcuts.blp:145 data/ui/window-shortcuts.blp:164
 msgctxt "shortcut window"
 msgid "Select None"
 msgstr "Ez hautatu ezer"
 
-#: data/ui/window-shortcuts.blp:145
+#: data/ui/window-shortcuts.blp:150
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Txandakatu alboko barra"
 
-#: data/ui/window-shortcuts.blp:151
+#: data/ui/window-shortcuts.blp:156
 msgctxt "shortcut window"
 msgid "Actions"
 msgstr "Ekintzak"
 
-#: data/ui/window-shortcuts.blp:154
+#: data/ui/window-shortcuts.blp:159
 msgctxt "shortcut window"
 msgid "Select All"
 msgstr "Hautatu dena"
 
-#: data/ui/window-shortcuts.blp:164
+#: data/ui/window-shortcuts.blp:169
 msgctxt "shortcut window"
 msgid "Undo Action"
 msgstr "Desegin ekintza"
 
-#: data/ui/window-shortcuts.blp:169
+#: data/ui/window-shortcuts.blp:174
 msgctxt "shortcut window"
 msgid "Redo Action"
 msgstr "Berregin ekintza"
@@ -1982,21 +2151,35 @@ msgctxt "import-mode"
 msgid "Columns"
 msgstr "Zutabeak"
 
-#: graphs/file_import/parsers/columns/reader.vala:107
+#: graphs/file_import/parsers/columns/reader.vala:25
+#: graphs/file_import/parsers/sql/reader.vala:129
+#: graphs/file_import/parsers/sql/reader.vala:134
+#, c-format
+msgid "Could not read \"%s\" as a date"
+msgstr "Ez da \"%s\" data gisa irakurri"
+
+#: graphs/file_import/parsers/columns/reader.vala:121
 #, c-format
 msgid ""
 "Index error in %s, cannot access index %d on line %d, only %d columns were "
 "found"
 msgstr "Indize-errorea hemen: %s. Ezin da atzitu %d indizea %d lerroan, %d zutabe soilik aurkitu da"
 
-#: graphs/file_import/parsers/columns/reader.vala:134
+#: graphs/file_import/parsers/columns/reader.vala:150
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "Ezin da inportatu fitxategitik, balio okerra %d lerroan"
 
-#: graphs/file_import/parsers/columns/reader.vala:153
-msgid "Failed to parse file."
-msgstr "Fitxategiaren analisiak huts egin du."
+#: graphs/file_import/parsers/columns/reader.vala:166
+#: graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/xrdml/reader.vala:117
+msgid "The file does not contain any data points"
+msgstr "Fitxategiak ez du datu-punturik"
+
+#: graphs/file_import/parsers/columns/reader.vala:171
+#, c-format
+msgid "Failed to parse file: %s"
+msgstr "Fitxategiaren analisiak huts egin du: %s"
 
 #: graphs/file_import/parsers/columns/ui.vala:38
 #: graphs/file_import/parsers/spreadsheet/ui.vala:147
@@ -2004,12 +2187,12 @@ msgstr "Fitxategiaren analisiak huts egin du."
 msgid "Item %d"
 msgstr "%d. elementua"
 
-#: graphs/file_import/parsers/project/__init__.py:21
+#: graphs/file_import/parsers/project/parser.vala:12
 msgctxt "import-mode"
 msgid "Project"
 msgstr "Proiektua"
 
-#: graphs/file_import/parsers/project/__init__.py:22 graphs/project.vala:21
+#: graphs/file_import/parsers/project/parser.vala:13 graphs/project.vala:67
 msgctxt "file-filter"
 msgid "Graphs Project File"
 msgstr "Grafikoen proiektu-fitxategia"
@@ -2024,7 +2207,8 @@ msgctxt "file-filter"
 msgid "Spreadsheet"
 msgstr "Kalkulu-orria"
 
-#: graphs/file_import/parsers/spreadsheet/reader.vala:13
+#: graphs/file_import/parsers/spreadsheet/reader.vala:16
+#: graphs/file_import/parsers/xrdml/reader.vala:15
 msgid "Failed to open File."
 msgstr "Fitxategia irekitzeak huts egin du."
 
@@ -2038,32 +2222,56 @@ msgctxt "file-filter"
 msgid "SQLite Database"
 msgstr "SQLite datu-basea"
 
-#: graphs/file_import/parsers/sql/reader.vala:133
+#: graphs/file_import/parsers/sql/reader.vala:165
 #, c-format
 msgid "Could not import data from table \"%s\", no numeric columns were found"
 msgstr "Ezin dira datuak inportatu \"%s\" taulatik, ez da zenbakizko zutaberik aurkitu"
 
-#: graphs/file_import/parsers/sql/reader.vala:142
+#: graphs/file_import/parsers/sql/reader.vala:178
 msgid "No data found in table column"
 msgstr "Ez da daturik aurkitu taula-zutabean"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:24
+#: graphs/file_import/parsers/xrdml/main.vala:9
 msgctxt "import-mode"
 msgid "xrdml"
 msgstr "xrdml"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:25
+#: graphs/file_import/parsers/xrdml/main.vala:10
 msgctxt "file-filter"
 msgid "PANalytical XRDML"
 msgstr "PANalytical XRDML"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:69
+#: graphs/file_import/parsers/xrdml/reader.vala:21
+#: graphs/file_import/parsers/xrdml/reader.vala:375
+msgid "The file is not a valid XRDML file"
+msgstr "Fitxategia ez da baliozko XRDML fitxategia"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:148
+msgid "Intensity (cps)"
+msgstr "Intentsitatea (cps)"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:148
+msgid "Intensity (counts)"
+msgstr "Intentsitatea (zenbaketa)"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:160
+#: graphs/file_import/parsers/xrdml/reader.vala:168
+msgid "The file does not contain any intensities"
+msgstr "Fitxategiak ez du intentsitaterik"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:190
 msgid "No positions found for the scan axis"
 msgstr "Ez da posiziorik aurkitu eskaneatze-ardatzean"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:79
-msgid "Intensity (cps)"
-msgstr "Intentsitatea (cps)"
+#: graphs/file_import/parsers/xrdml/ui.vala:34
+#, c-format
+msgid "Scan %d"
+msgstr "Eskaneatu %d"
+
+#: graphs/file_import/parsers/xrdml/ui.vala:67
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d / %d hautatuta"
 
 #: graphs/file_import/parsers/xry/parser.vala:23
 msgctxt "import-mode"
@@ -2100,38 +2308,38 @@ msgstr "analizatzaileak huts egin du ezarpenen trepetak hasieratzean"
 msgid "Defaults updated"
 msgstr "Lehenespenak eguneratu dira"
 
-#: graphs/file_import/file_import.vala:96
+#: graphs/file_import/file_import.vala:104
 msgctxt "file-filter"
 msgid "Supported files"
 msgstr "Onartutako fitxategiak"
 
 #. columns
-#: graphs/file_import/file_import.vala:100
+#: graphs/file_import/file_import.vala:108
 msgctxt "file-filter"
 msgid "ASCII files"
 msgstr "ASCII fitxategiak"
 
-#: graphs/item/data_item.vala:131
+#: graphs/item/data_item.vala:228
 msgid "Dataset"
 msgstr "Datu multzoa"
 
-#: graphs/item/fill_item.vala:79
+#: graphs/item/fill_item.vala:117
 msgid "Positive Infinity"
 msgstr "Infinitu positiboa"
 
-#: graphs/item/fill_item.vala:80
+#: graphs/item/fill_item.vala:118
 msgid "Negative Infinity"
 msgstr "Infinitu negatiboa"
 
-#: graphs/item/fill_item.vala:81
+#: graphs/item/fill_item.vala:119
 msgid "Custom Equation…"
 msgstr "Ekuazio pertsonalizatua…"
 
-#: graphs/item/fill_item.vala:134
+#: graphs/item/fill_item.vala:169
 msgid "Fill"
 msgstr "Bete"
 
-#: graphs/item/generated_data_item.vala:25
+#: graphs/item/generated_data_item.vala:22
 msgid "Generated Dataset"
 msgstr "Sortu datu multzoa"
 
@@ -2162,7 +2370,7 @@ msgstr "X ardatza"
 msgid "Y Axis"
 msgstr "Y ardatza"
 
-#: graphs/sidebar/figure_settings.vala:139
+#: graphs/sidebar/figure_settings.vala:145
 msgid "Defaults Updated"
 msgstr "Lehenespenak eguneratu dira"
 
@@ -2186,15 +2394,20 @@ msgstr "Ziur zaude %s ezabatu nahi duzula?"
 msgid "Graphs Style Editor — %s"
 msgstr "Grafikoen estilo-editorea — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:247
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
 msgid "X Label"
 msgstr "X etiketa"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:248
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
 msgid "Y Label"
 msgstr "Y etiketa"
 
-#: graphs/__init__.py:41
+#: graphs/unit/date_time_unit.vala:44
+#, c-format
+msgid "Could not read \"%s\" as UNIX time in seconds"
+msgstr "Ezin izan da \"%s\" irakurri UNIXen denbora gisa segundotan"
+
+#: graphs/__init__.py:39
 #, python-brace-format
 msgid "Could not load {font}"
 msgstr "Ezin da {font} kargatu"
@@ -2207,6 +2420,10 @@ msgstr "Asier Saratsua Garmendia <asiersarasua@ni.eus>"
 #, c-format
 msgid "Deleted %s"
 msgstr "%s ezabatu da"
+
+#: graphs/actions.vala:281
+msgid "Copied figure to clipboard"
+msgstr "Irudia arbelean kopiatu da"
 
 #: graphs/add_equation.vala:97
 msgid "Shared with other equations"
@@ -2275,41 +2492,37 @@ msgid ""
 msgstr "Errorea konfiantza-bandan:\n"
 "Kobariantza-matrizea desegonkorra da."
 
-#: graphs/curve_fitting.vala:280
+#: graphs/curve_fitting.vala:286
 msgid "Residuals"
 msgstr "Hondarrak"
 
-#: graphs/curve_fitting.vala:383
+#: graphs/curve_fitting.vala:429
 msgid "Parameters"
 msgstr "Parametroak"
 
-#: graphs/curve_fitting.vala:399
+#: graphs/curve_fitting.vala:440
 msgid "Statistics"
 msgstr "Estatistikak"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:441
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:400
+#: graphs/curve_fitting.vala:441
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:583
+#: graphs/curve_fitting.vala:621
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "Doitze-parametroak %s(e)rako"
 
-#: graphs/data.py:340
-msgid "Failed to load project"
-msgstr "Huts egin du proiektua kargatzeak"
-
-#: graphs/data.vala:629
+#: graphs/data.vala:682
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "Ezin da %s estiloa analizatu, sistemaren estilo lehenetsia erabiliko da"
 
-#: graphs/data.vala:1071
+#: graphs/data.vala:1274
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "Ezin da %s estiloa aurkitu, sistemaren estilo lehenetsia erabiliko da"
@@ -2336,136 +2549,161 @@ msgctxt "file-filter"
 msgid "Text Files"
 msgstr "Testu-fitxategiak"
 
+#: graphs/history.vala:158 graphs/history.vala:164
+msgid "Invalid Item Type."
+msgstr "Elementu mota baliogabea."
+
 #: graphs/misc.vala:7
 msgctxt "file-filter"
 msgid "Matplotlib Style File"
 msgstr "Matplotlib estilo-fitxategia"
 
-#: graphs/operations.py:218
+#: graphs/operations.py:78 graphs/operations.py:260 graphs/operations.py:376
+msgid "Operation not supported for dates and times"
+msgstr "Eragiketa ez da onartzen data eta orduetarako"
+
+#: graphs/operations.py:252
 msgid "Unable to perform transformation, make sure the syntax is correct"
 msgstr "Ezin da transformazioa gauzatu, ziurtatu sintaxia zuzena dela"
 
-#: graphs/operations.py:287
+#: graphs/operations.py:327
 msgid "No data found in highlighted area"
 msgstr "Ez da daturik aurkitu nabarmendutako arean"
 
-#: graphs/operations.py:291
+#: graphs/operations.py:331
+msgid "Dates and numbers cannot be combined"
+msgstr "Datak eta zenbakiak ezin dira konbinatu"
+
+#: graphs/operations.py:335
 msgid "Some items lack error bars; they will be discarded"
 msgstr "Elementu batzuek ez dituzte errore-barrak: baztertu egingo dira"
 
-#: graphs/operations.py:303
+#: graphs/operations.py:347
 msgid "Combined Data"
 msgstr "Konbinatutako datuak"
 
-#: graphs/operations.py:325 graphs/operations.py:629 graphs/operations.py:633
+#: graphs/operations.py:380 graphs/operations.py:683 graphs/operations.py:687
 msgid "No data found within the highlighted area"
 msgstr "Ez da daturik aurkitu nabarmendutako arean"
 
-#: graphs/operations.py:440
+#: graphs/operations.py:494
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "{name} elementuaren eragiketak ez du eman marraztu daitekeen ekuaziorik"
 
-#: graphs/operations.py:449
+#: graphs/operations.py:503
 msgid "Operation not supported for equations."
 msgstr "Eragiketa ez da onartzen ekuazioetarako."
 
-#: graphs/operations.py:642
+#: graphs/operations.py:696
 msgid "Operation not supported for data items"
 msgstr "Eragiketa ez da onartzen datu-elementuetarako"
 
-#: graphs/operations.py:645
+#: graphs/operations.py:699
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}: Errorea eragiketa gauzatzean"
 
-#: graphs/operations.py:652
+#: graphs/operations.py:708
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "Nabarmendutako areatik kanpo dauden datuak baztertu dira"
 
-#: graphs/project.py:61
+#: graphs/project.py:59
 msgid "Project file is missing data"
 msgstr "Proiektu-fitxategiari datuak falta zaizkio"
 
-#: graphs/project.py:82
+#: graphs/project.py:80
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "Proiektua Grafikoak aplikazioaren bertsio bateraezin berriago batena da"
 
-#: graphs/project.py:313
+#: graphs/project.py:242 graphs/project.py:287 graphs/project.py:344
+#: graphs/project.py:360
+msgid "Invalid Item encountered."
+msgstr "Elementu baliogabea aurkitu da."
+
+#: graphs/project.py:408
 msgid "Failed to do legacy migration"
 msgstr "Huts egin du zaharraren migrazioak"
 
-#: graphs/project.py:315
+#: graphs/project.py:410
 msgid "Failed to parse project file"
 msgstr "Huts egin du proiektu-fitxategiaren analisiak"
 
-#: graphs/project.py:321
+#: graphs/project.py:416
 msgid "Failed to migrate project"
 msgstr "Ezin izan da proiektua migratu"
 
-#: graphs/project.py:327
+#: graphs/project.py:422
 msgid "Failed to validate project"
 msgstr "Ezin izan da proiektua balioztatu"
 
-#: graphs/project.vala:28
+#: graphs/project.vala:74
 msgid "Saved Project"
 msgstr "Gordetako proiektua"
 
-#: graphs/project.vala:43
+#: graphs/project.vala:89
 msgid "Project"
 msgstr "Proiektua"
 
-#: graphs/style_io.py:108
+#: graphs/python_helper.vala:57
+msgid "Importing Legacy Projects is disallowed."
+msgstr "Ez da onartzen proiektu zaharrak inportatzea."
+
+#: graphs/python_helper.vala:59
+msgid "Importing Beta Projects is disallowed."
+msgstr "Ez da onartzen beta proiektuak inportatzea."
+
+#: graphs/style_io.py:111
 #, python-brace-format
 msgid "Missing colon in file {file}, line {line}"
 msgstr "Bi puntu falta dira {file} fitxategiko {line} lerroan"
 
-#: graphs/style_io.py:116
+#: graphs/style_io.py:119
 #, python-brace-format
 msgid "Non-style related parameter {param} in file {file}"
 msgstr "{file} fitxategiko {param} parametroak ez du zerikusirik estiloarekin"
 
-#: graphs/style_io.py:119
+#: graphs/style_io.py:122
 #, python-brace-format
 msgid "Ignoring parameter {param} in file {file}"
 msgstr "{file} fitxategiko {param} parametroari ez ikusiarena egingo zaio"
 
-#: graphs/style_io.py:123
+#: graphs/style_io.py:126
 #, python-brace-format
 msgid "Duplicate key in file {file}, on line {line}"
 msgstr "Gako bikoiztua {file} fitxategiko {line} lerroan"
 
-#: graphs/style_io.py:141
+#: graphs/style_io.py:144
 #, python-brace-format
 msgid ""
 "Bad value in file {file} on line {line}, custom parameter {key} is not "
 "supported"
 msgstr "Balio okerra {file} fitxategiko {line} lerroan, {key} parametro pertsonalizatua ez da onartzen"
 
-#: graphs/style_io.py:165
+#: graphs/style_io.py:168
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}"
 msgstr "Balio okerra {file} fitxategiko {line} lerroan"
 
-#: graphs/style_io.py:170
+#: graphs/style_io.py:173
 #, python-brace-format
 msgid "Could not parse {filename}"
 msgstr "Ezin da {filename} analizatu"
 
-#: graphs/style_io.py:180
+#: graphs/style_io.py:183
 #, python-brace-format
 msgid "File {file}, does not contain name tag"
 msgstr "{file} fitxategiak ez du izen-etiketarik"
 
-#: graphs/styles.vala:160
+#: graphs/styles.vala:163
 msgid "System"
 msgstr "Sistema"
 
-#: graphs/utilities.vala:247
+#: graphs/utilities.vala:359
 msgid "All Files"
 msgstr "Fitxategi guztiak"
 
-#: graphs/utilities.vala:289
+#: graphs/utilities.vala:401
 msgid "Document Portal"
 msgstr "Dokumentu-ataria"
 
@@ -2479,40 +2717,59 @@ msgstr "Gelditu animazioa"
 msgid "%s = %s"
 msgstr "%s = %s"
 
-#: graphs/window.vala:170
+#: graphs/window.vala:173
 msgid "Graphs (Development)"
 msgstr "Grafikoak (garapena)"
 
-#: graphs/window.vala:197
+#: graphs/window.vala:200
 msgid "Untitled Project"
 msgstr "Izenik gabeko proiektua"
 
-#: graphs/window.vala:198
+#: graphs/window.vala:201
 msgid "Draft"
 msgstr "Zirriborroa"
 
 #. Translators: Window title that will be formatted with the project name.
-#: graphs/window.vala:204
+#: graphs/window.vala:207
 #, c-format
 msgid "Graphs — %s"
 msgstr "Grafikoak — %s"
 
+#. Translators: Formatted with the item name
+#: graphs/window.vala:303
+#, c-format
+msgid "Could not add %s, dates and numbers cannot share an axis"
+msgstr "Ezin da %s gehitu, datek eta zenbakiek ez dute ardatz bat partekatzen"
+
+#: graphs/window.vala:308
+#, c-format
+msgid "Could not add %d item, dates and numbers cannot share an axis"
+msgid_plural "Could not add %d items, dates and numbers cannot share an axis"
+msgstr[0] "Ezin da elementu %d gehitu, datek eta zenbakiek ez dute ardatz bat partekatzen"
+msgstr[1] "Ezin dira %d elementu gehitu, datek eta zenbakiek ez dute ardatz bat partekatzen"
+
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:503
+#: graphs/window.vala:527
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s xehetasun gutxiagorekin marraztu da %d puntu erabiliz"
 
-#: graphs/window.vala:509
+#: graphs/window.vala:533
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "Elementu %d xehetasun gutxiagorekin marraztu da %d puntu erabiliz"
 msgstr[1] "%d elementu xehetasun gutxiagorekin marraztu dira %d puntu erabiliz"
 
-#: graphs/window.vala:531
+#: graphs/window.vala:555
 msgid "Open Location"
 msgstr "Ireki kokalekua"
+
+#~ msgid "Line and Markers"
+#~ msgstr "Marra eta markatzaileak"
+
+#~ msgid "Failed to load project"
+#~ msgstr "Huts egin du proiektua kargatzeak"
 
 #~ msgid "Labels"
 #~ msgstr "Etiketak"
