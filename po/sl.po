@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-08 08:36+0000\n"
-"PO-Revision-Date: 2026-12-08 10:41+0100\n"
+"POT-Creation-Date: 2026-12-10 16:23+0000\n"
+"PO-Revision-Date: 2026-12-10 22:46+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -290,19 +290,19 @@ msgstr ""
 "• <b>2^n</b> → 1, 2, 4, 8, 16 ...\n"
 "• <b>n*10+100</b> → 100, 110, 120, 130 ..."
 
-#: data/ui/import/columns/item-group.blp:93 data/ui/import/sql/main-group.blp:28 data/ui/import/spreadsheet/item-group.blp:93
+#: data/ui/import/columns/item-group.blp:93 data/ui/import/sql/main-group.blp:33 data/ui/import/spreadsheet/item-group.blp:93
 msgid "X Error Bars"
 msgstr "Stolpci napake X"
 
-#: data/ui/import/columns/item-group.blp:97 data/ui/import/sql/main-group.blp:33 data/ui/import/spreadsheet/item-group.blp:97
+#: data/ui/import/columns/item-group.blp:97 data/ui/import/sql/main-group.blp:38 data/ui/import/spreadsheet/item-group.blp:97
 msgid "Y Error Bars"
 msgstr "Stolpci napake Y"
 
-#: data/ui/import/columns/item-group.blp:110 data/ui/import/sql/main-group.blp:40 data/ui/import/spreadsheet/item-group.blp:110
+#: data/ui/import/columns/item-group.blp:110 data/ui/import/sql/main-group.blp:45 data/ui/import/spreadsheet/item-group.blp:110
 msgid "X Error Column"
 msgstr "Stolpec napake X"
 
-#: data/ui/import/columns/item-group.blp:122 data/ui/import/sql/main-group.blp:46 data/ui/import/spreadsheet/item-group.blp:122
+#: data/ui/import/columns/item-group.blp:122 data/ui/import/sql/main-group.blp:51 data/ui/import/spreadsheet/item-group.blp:122
 msgid "Y Error Column"
 msgstr "Stolpec napake Y"
 
@@ -402,10 +402,34 @@ msgid "Decimal point (.)"
 msgstr "Decimalna pika (.) "
 
 #: data/ui/import/columns/main-group.blp:67
+msgid "Date Format"
+msgstr "Zapis datuma"
+
+#: data/ui/import/columns/main-group.blp:71
+msgctxt "date-format"
+msgid "Year-Month-Day"
+msgstr "Leto-mesec-dan"
+
+#: data/ui/import/columns/main-group.blp:72
+msgctxt "date-format"
+msgid "Day-Month-Year"
+msgstr "Dan-mesec-leto"
+
+#: data/ui/import/columns/main-group.blp:73
+msgctxt "date-format"
+msgid "Month-Day-Year"
+msgstr "Mesec-dan-leto"
+
+#: data/ui/import/columns/main-group.blp:74
+msgctxt "date-format"
+msgid "UNIX Time in X Column"
+msgstr "Čas UNIX v stolpcu X"
+
+#: data/ui/import/columns/main-group.blp:80
 msgid "Skip Rows"
 msgstr "Preskoči vrstice"
 
-#: data/ui/import/columns/main-group.blp:68
+#: data/ui/import/columns/main-group.blp:81
 msgid "Number of rows to skip at the beginning"
 msgstr "Število vrstic, ki jih želite preskočiti na začetku"
 
@@ -421,7 +445,11 @@ msgstr "Stolpec X"
 msgid "Column Y"
 msgstr "Stolpec Y"
 
-#: data/ui/import/sql/main-group.blp:54
+#: data/ui/import/sql/main-group.blp:21
+msgid "UNIX Time in Column X"
+msgstr "Čas UNIX v stolpcu X"
+
+#: data/ui/import/sql/main-group.blp:59
 msgid "This table contains no numeric columns"
 msgstr "Ta tabela ne vsebuje številskih stolpcev"
 
@@ -1866,7 +1894,7 @@ msgstr "Spustite tukaj za uvoz"
 msgid "Show Sidebar"
 msgstr "Pokaži stransko vrstico"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:546
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:565
 msgid "Undo"
 msgstr "Razveljavi"
 
@@ -2045,22 +2073,28 @@ msgctxt "import-mode"
 msgid "Columns"
 msgstr "Stolpci"
 
-#: graphs/file_import/parsers/columns/reader.vala:107
+#: graphs/file_import/parsers/columns/reader.vala:25 graphs/file_import/parsers/sql/reader.vala:129
+#: graphs/file_import/parsers/sql/reader.vala:134
+#, c-format
+msgid "Could not read \"%s\" as a date"
+msgstr "Ni mogoče prebrati »%s« kot datuma"
+
+#: graphs/file_import/parsers/columns/reader.vala:121
 #, c-format
 msgid "Index error in %s, cannot access index %d on line %d, only %d columns were found"
 msgstr "Napaka indeksa v %s, ni mogoče dostopati do indeksa %d v vrstici %d, najdenih je bilo le %d stolpcev"
 
-#: graphs/file_import/parsers/columns/reader.vala:134
+#: graphs/file_import/parsers/columns/reader.vala:150
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "Ni mogoče uvoziti iz datoteke, slaba vrednost v vrstici %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:150 graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/columns/reader.vala:166 graphs/file_import/parsers/xrdml/reader.vala:34
 #: graphs/file_import/parsers/xrdml/reader.vala:117
 msgid "The file does not contain any data points"
 msgstr "Datoteka ne vsebuje podatkovnih točk"
 
-#: graphs/file_import/parsers/columns/reader.vala:155
+#: graphs/file_import/parsers/columns/reader.vala:171
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "Razčlenjevanje datoteke ni uspelo: %s"
@@ -2090,7 +2124,7 @@ msgctxt "file-filter"
 msgid "Spreadsheet"
 msgstr "Preglednica"
 
-#: graphs/file_import/parsers/spreadsheet/reader.vala:13 graphs/file_import/parsers/xrdml/reader.vala:15
+#: graphs/file_import/parsers/spreadsheet/reader.vala:16 graphs/file_import/parsers/xrdml/reader.vala:15
 msgid "Failed to open File."
 msgstr "Odpiranje datoteke ni uspelo."
 
@@ -2104,12 +2138,12 @@ msgctxt "file-filter"
 msgid "SQLite Database"
 msgstr "Zbirka podatkov SQLite"
 
-#: graphs/file_import/parsers/sql/reader.vala:133
+#: graphs/file_import/parsers/sql/reader.vala:165
 #, c-format
 msgid "Could not import data from table \"%s\", no numeric columns were found"
 msgstr "Ni mogoče uvoziti podatkov iz tabele »%s«, številskih stolpcev ni možno najti"
 
-#: graphs/file_import/parsers/sql/reader.vala:142
+#: graphs/file_import/parsers/sql/reader.vala:178
 msgid "No data found in table column"
 msgstr "V stolpcu tabele ni podatkov"
 
@@ -2282,6 +2316,11 @@ msgstr "Oznaka X"
 msgid "Y Label"
 msgstr "Oznaka Y"
 
+#: graphs/unit/date_time_unit.vala:44
+#, c-format
+msgid "Could not read \"%s\" as UNIX time in seconds"
+msgstr "Ni mogoče prebrati »%s« kot časa UNIX v sekundah"
+
 #: graphs/__init__.py:39
 #, python-brace-format
 msgid "Could not load {font}"
@@ -2374,37 +2413,37 @@ msgstr ""
 "Napaka pasu zaupanja: \n"
 "matrika kovariance ni stabilna."
 
-#: graphs/curve_fitting.vala:283
+#: graphs/curve_fitting.vala:286
 msgid "Residuals"
 msgstr "Ostanki"
 
-#: graphs/curve_fitting.vala:426
+#: graphs/curve_fitting.vala:429
 msgid "Parameters"
 msgstr "Parametri"
 
-#: graphs/curve_fitting.vala:437
+#: graphs/curve_fitting.vala:440
 msgid "Statistics"
 msgstr "Statistika"
 
-#: graphs/curve_fitting.vala:438
+#: graphs/curve_fitting.vala:441
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:438
+#: graphs/curve_fitting.vala:441
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:618
+#: graphs/curve_fitting.vala:621
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "Parametri prileganja za %s"
 
-#: graphs/data.vala:622
+#: graphs/data.vala:682
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "Ni bilo mogoče razčleniti sloga %s; povrnitev na privzeti sistemski slog"
 
-#: graphs/data.vala:1211
+#: graphs/data.vala:1274
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "Ni bilo mogoče najti sloga %s; povrnitev na privzeti sistemski slog"
@@ -2440,45 +2479,53 @@ msgctxt "file-filter"
 msgid "Matplotlib Style File"
 msgstr "Datoteka sloga Matplotlib"
 
-#: graphs/operations.py:218
+#: graphs/operations.py:78 graphs/operations.py:260 graphs/operations.py:376
+msgid "Operation not supported for dates and times"
+msgstr "Operacija ni podprta za datume in čase"
+
+#: graphs/operations.py:252
 msgid "Unable to perform transformation, make sure the syntax is correct"
 msgstr "Pretvorbe ni mogoče izvesti, preverite, ali je skladnja pravilna"
 
-#: graphs/operations.py:287
+#: graphs/operations.py:327
 msgid "No data found in highlighted area"
 msgstr "Znotraj poudarjenega območja ni najdenih podatkov"
 
-#: graphs/operations.py:291
+#: graphs/operations.py:331
+msgid "Dates and numbers cannot be combined"
+msgstr "Datumov in številk ni možno kombinirati"
+
+#: graphs/operations.py:335
 msgid "Some items lack error bars; they will be discarded"
 msgstr "Nekateri elementi so brez stolpcev napake; ti bodo opuščeni"
 
-#: graphs/operations.py:303
+#: graphs/operations.py:347
 msgid "Combined Data"
 msgstr "Združeni podatki"
 
-#: graphs/operations.py:325 graphs/operations.py:628 graphs/operations.py:632
+#: graphs/operations.py:380 graphs/operations.py:683 graphs/operations.py:687
 msgid "No data found within the highlighted area"
 msgstr "Znotraj poudarjenega območja ni najdenih podatkov"
 
-#: graphs/operations.py:439
+#: graphs/operations.py:494
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "Operacija na {name} ni rezultirala v enačbi, ki jo je možno izrisati"
 
-#: graphs/operations.py:448
+#: graphs/operations.py:503
 msgid "Operation not supported for equations."
 msgstr "Operacija ni podprta za enačbe."
 
-#: graphs/operations.py:641
+#: graphs/operations.py:696
 msgid "Operation not supported for data items"
 msgstr "Operacija ni podprta za podatkovne elemente"
 
-#: graphs/operations.py:644
+#: graphs/operations.py:699
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}: Napaka pri izvajanju operacije"
 
-#: graphs/operations.py:653
+#: graphs/operations.py:708
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "Podatki zunaj poudarjenega območja so bili zavrženi"
 
@@ -2490,23 +2537,23 @@ msgstr "V datoteki projekta manjkajo podatki"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "Project je iz novejše nezdružljive različice Grafov"
 
-#: graphs/project.py:241 graphs/project.py:286 graphs/project.py:339 graphs/project.py:355
+#: graphs/project.py:242 graphs/project.py:287 graphs/project.py:344 graphs/project.py:360
 msgid "Invalid Item encountered."
 msgstr "Najden neveljaven element."
 
-#: graphs/project.py:403
+#: graphs/project.py:408
 msgid "Failed to do legacy migration"
 msgstr "Migracija opuščenega je spodletela"
 
-#: graphs/project.py:405
+#: graphs/project.py:410
 msgid "Failed to parse project file"
 msgstr "Razčlenjevanje projektne datoteke ni uspelo"
 
-#: graphs/project.py:411
+#: graphs/project.py:416
 msgid "Failed to migrate project"
 msgstr "Migriranje projekta ni uspelo"
 
-#: graphs/project.py:417
+#: graphs/project.py:422
 msgid "Failed to validate project"
 msgstr "Preverjanje projekta ni uspelo"
 
@@ -2518,11 +2565,11 @@ msgstr "Shranjeni projekt"
 msgid "Project"
 msgstr "Projekt"
 
-#: graphs/python_helper.vala:49
+#: graphs/python_helper.vala:57
 msgid "Importing Legacy Projects is disallowed."
 msgstr "Uvoz zastarelih vrst projektov ni omogočen."
 
-#: graphs/python_helper.vala:51
+#: graphs/python_helper.vala:59
 msgid "Importing Beta Projects is disallowed."
 msgstr "Uvažanje projektov beta je onemogočeno."
 
@@ -2570,11 +2617,11 @@ msgstr "Datoteka {file} ne vsebuje oznake z imenom"
 msgid "System"
 msgstr "Sistem"
 
-#: graphs/utilities.vala:355
+#: graphs/utilities.vala:359
 msgid "All Files"
 msgstr "Vse datoteke"
 
-#: graphs/utilities.vala:397
+#: graphs/utilities.vala:401
 msgid "Document Portal"
 msgstr "Portal dokumentov"
 
@@ -2588,31 +2635,46 @@ msgstr "Ustavi animacijo"
 msgid "%s = %s"
 msgstr "%s = %s"
 
-#: graphs/window.vala:172
+#: graphs/window.vala:173
 msgid "Graphs (Development)"
 msgstr "Grafikoni (razvojni)"
 
-#: graphs/window.vala:199
+#: graphs/window.vala:200
 msgid "Untitled Project"
 msgstr "Neimenovan projekt"
 
-#: graphs/window.vala:200
+#: graphs/window.vala:201
 msgid "Draft"
 msgstr "Osnutek"
 
 #. Translators: Window title that will be formatted with the project name.
-#: graphs/window.vala:206
+#: graphs/window.vala:207
 #, c-format
 msgid "Graphs — %s"
 msgstr "Grafi — %s"
 
+#. Translators: Formatted with the item name
+#: graphs/window.vala:303
+#, c-format
+msgid "Could not add %s, dates and numbers cannot share an axis"
+msgstr "%s ni bilo mogoče dodati, datumi in številke ne morejo biti prikazani na isti osi"
+
+#: graphs/window.vala:308
+#, c-format
+msgid "Could not add %d item, dates and numbers cannot share an axis"
+msgid_plural "Could not add %d items, dates and numbers cannot share an axis"
+msgstr[0] "Ni možno dodati %d elementov, datumi in števila si ne morejo deliti iste osi"
+msgstr[1] "Ni možno dodati %d elementa, datumi in števila si ne morejo deliti iste osi"
+msgstr[2] "Ni možno dodati %d elementov, datumi in števila si ne morejo deliti iste osi"
+msgstr[3] "Ni možno dodati %d elementov, datumi in števila si ne morejo deliti iste osi"
+
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:508
+#: graphs/window.vala:527
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s je izrisan z manj podrobnostmi, s/z %d točkami"
 
-#: graphs/window.vala:514
+#: graphs/window.vala:533
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
@@ -2621,6 +2683,6 @@ msgstr[1] "%d element je izrisan z manj podrobnostmi, s/z %d točkami"
 msgstr[2] "%d elementa sta izrisana z manj podrobnostmi, s/z %d točkami"
 msgstr[3] "%d elementi so izrisani z manj podrobnostmi, s/z %d točkami"
 
-#: graphs/window.vala:536
+#: graphs/window.vala:555
 msgid "Open Location"
 msgstr "Odpri mesto"
