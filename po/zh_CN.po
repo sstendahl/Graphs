@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-08 14:42+0000\n"
-"PO-Revision-Date: 2026-12-10 08:25+0800\n"
+"POT-Creation-Date: 2026-12-10 09:58+0000\n"
+"PO-Revision-Date: 2026-12-10 18:08+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -323,25 +323,25 @@ msgstr ""
 "• <b>n*10+100</b> → 100, 110, 120, 130..."
 
 #: data/ui/import/columns/item-group.blp:93
-#: data/ui/import/sql/main-group.blp:28
+#: data/ui/import/sql/main-group.blp:33
 #: data/ui/import/spreadsheet/item-group.blp:93
 msgid "X Error Bars"
 msgstr "X 误差棒"
 
 #: data/ui/import/columns/item-group.blp:97
-#: data/ui/import/sql/main-group.blp:33
+#: data/ui/import/sql/main-group.blp:38
 #: data/ui/import/spreadsheet/item-group.blp:97
 msgid "Y Error Bars"
 msgstr "Y 误差棒"
 
 #: data/ui/import/columns/item-group.blp:110
-#: data/ui/import/sql/main-group.blp:40
+#: data/ui/import/sql/main-group.blp:45
 #: data/ui/import/spreadsheet/item-group.blp:110
 msgid "X Error Column"
 msgstr "X 误差栏"
 
 #: data/ui/import/columns/item-group.blp:122
-#: data/ui/import/sql/main-group.blp:46
+#: data/ui/import/sql/main-group.blp:51
 #: data/ui/import/spreadsheet/item-group.blp:122
 msgid "Y Error Column"
 msgstr "Y 误差栏"
@@ -444,10 +444,34 @@ msgid "Decimal point (.)"
 msgstr "小数点（.）"
 
 #: data/ui/import/columns/main-group.blp:67
+msgid "Date Format"
+msgstr "日期格式"
+
+#: data/ui/import/columns/main-group.blp:71
+msgctxt "date-format"
+msgid "Year-Month-Day"
+msgstr "年-月-日"
+
+#: data/ui/import/columns/main-group.blp:72
+msgctxt "date-format"
+msgid "Day-Month-Year"
+msgstr "日-月-年"
+
+#: data/ui/import/columns/main-group.blp:73
+msgctxt "date-format"
+msgid "Month-Day-Year"
+msgstr "月-日-年"
+
+#: data/ui/import/columns/main-group.blp:74
+msgctxt "date-format"
+msgid "UNIX Time in X Column"
+msgstr "X 栏中的 UNIX 时间"
+
+#: data/ui/import/columns/main-group.blp:80
 msgid "Skip Rows"
 msgstr "跳过行"
 
-#: data/ui/import/columns/main-group.blp:68
+#: data/ui/import/columns/main-group.blp:81
 msgid "Number of rows to skip at the beginning"
 msgstr "起始位置要跳过的行数"
 
@@ -463,7 +487,11 @@ msgstr "X 栏"
 msgid "Column Y"
 msgstr "Y 栏"
 
-#: data/ui/import/sql/main-group.blp:54
+#: data/ui/import/sql/main-group.blp:21
+msgid "UNIX Time in Column X"
+msgstr "X 栏中的 UNIX 时间"
+
+#: data/ui/import/sql/main-group.blp:59
 msgid "This table contains no numeric columns"
 msgstr "此表格未包含数字栏"
 
@@ -1962,7 +1990,7 @@ msgstr "拖放到这里来导入"
 msgid "Show Sidebar"
 msgstr "显示侧边栏"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:546
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:565
 msgid "Undo"
 msgstr "撤消"
 
@@ -2141,25 +2169,32 @@ msgctxt "import-mode"
 msgid "Columns"
 msgstr "列"
 
-#: graphs/file_import/parsers/columns/reader.vala:107
+#: graphs/file_import/parsers/columns/reader.vala:25
+#: graphs/file_import/parsers/sql/reader.vala:129
+#: graphs/file_import/parsers/sql/reader.vala:134
+#, c-format
+msgid "Could not read \"%s\" as a date"
+msgstr "无法将“%s”读取为日期"
+
+#: graphs/file_import/parsers/columns/reader.vala:121
 #, c-format
 msgid ""
 "Index error in %s, cannot access index %d on line %d, only %d columns were "
 "found"
 msgstr "%1$s 中有索引错误，无法在第 %3$d 行访问索引 %2$d，仅找到 %4$d 栏"
 
-#: graphs/file_import/parsers/columns/reader.vala:134
+#: graphs/file_import/parsers/columns/reader.vala:150
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "无法从文件导入，在第 %d 行有坏值"
 
-#: graphs/file_import/parsers/columns/reader.vala:150
+#: graphs/file_import/parsers/columns/reader.vala:166
 #: graphs/file_import/parsers/xrdml/reader.vala:34
 #: graphs/file_import/parsers/xrdml/reader.vala:117
 msgid "The file does not contain any data points"
 msgstr "该文件未包含任何数据点"
 
-#: graphs/file_import/parsers/columns/reader.vala:155
+#: graphs/file_import/parsers/columns/reader.vala:171
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "解析文件失败：%s"
@@ -2190,7 +2225,7 @@ msgctxt "file-filter"
 msgid "Spreadsheet"
 msgstr "电子表格"
 
-#: graphs/file_import/parsers/spreadsheet/reader.vala:13
+#: graphs/file_import/parsers/spreadsheet/reader.vala:16
 #: graphs/file_import/parsers/xrdml/reader.vala:15
 msgid "Failed to open File."
 msgstr "打开文件失败。"
@@ -2205,12 +2240,12 @@ msgctxt "file-filter"
 msgid "SQLite Database"
 msgstr "SQLite 数据库"
 
-#: graphs/file_import/parsers/sql/reader.vala:133
+#: graphs/file_import/parsers/sql/reader.vala:165
 #, c-format
 msgid "Could not import data from table \"%s\", no numeric columns were found"
 msgstr "无法从表格“%s”导入数据，未发现数字栏"
 
-#: graphs/file_import/parsers/sql/reader.vala:142
+#: graphs/file_import/parsers/sql/reader.vala:178
 msgid "No data found in table column"
 msgstr "表格栏内未发现数据"
 
@@ -2385,6 +2420,11 @@ msgstr "X 标签"
 msgid "Y Label"
 msgstr "Y 标签"
 
+#: graphs/unit/date_time_unit.vala:44
+#, c-format
+msgid "Could not read \"%s\" as UNIX time in seconds"
+msgstr "无法将“%s”读取为 UNIX 时间（秒）"
+
 #: graphs/__init__.py:39
 #, python-brace-format
 msgid "Could not load {font}"
@@ -2479,37 +2519,37 @@ msgstr ""
 "置信带错误：\n"
 "协方差矩阵不稳定。"
 
-#: graphs/curve_fitting.vala:283
+#: graphs/curve_fitting.vala:286
 msgid "Residuals"
 msgstr "残差"
 
-#: graphs/curve_fitting.vala:426
+#: graphs/curve_fitting.vala:429
 msgid "Parameters"
 msgstr "参数"
 
-#: graphs/curve_fitting.vala:437
+#: graphs/curve_fitting.vala:440
 msgid "Statistics"
 msgstr "统计"
 
-#: graphs/curve_fitting.vala:438
+#: graphs/curve_fitting.vala:441
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:438
+#: graphs/curve_fitting.vala:441
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:618
+#: graphs/curve_fitting.vala:621
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "%s 的拟合参数"
 
-#: graphs/data.vala:622
+#: graphs/data.vala:681
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "无法解析样式 %s，默认加载系统样式"
 
-#: graphs/data.vala:1215
+#: graphs/data.vala:1275
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "无法找到样式 %s，默认加载系统样式"
@@ -2545,45 +2585,53 @@ msgctxt "file-filter"
 msgid "Matplotlib Style File"
 msgstr "Matplotlib 样式文件"
 
-#: graphs/operations.py:218
+#: graphs/operations.py:78 graphs/operations.py:260 graphs/operations.py:376
+msgid "Operation not supported for dates and times"
+msgstr "日期和时间不支持该操作"
+
+#: graphs/operations.py:252
 msgid "Unable to perform transformation, make sure the syntax is correct"
 msgstr "无法执行变换，请确保语法正确"
 
-#: graphs/operations.py:287
+#: graphs/operations.py:327
 msgid "No data found in highlighted area"
 msgstr "高亮区域内未发现数据"
 
-#: graphs/operations.py:291
+#: graphs/operations.py:331
+msgid "Dates and numbers cannot be combined"
+msgstr "日期和数字无法组合"
+
+#: graphs/operations.py:335
 msgid "Some items lack error bars; they will be discarded"
 msgstr "一些项目缺少误差棒，它们将被丢弃"
 
-#: graphs/operations.py:303
+#: graphs/operations.py:347
 msgid "Combined Data"
 msgstr "组合的数据"
 
-#: graphs/operations.py:325 graphs/operations.py:628 graphs/operations.py:632
+#: graphs/operations.py:380 graphs/operations.py:683 graphs/operations.py:687
 msgid "No data found within the highlighted area"
 msgstr "高亮区域内未发现数据"
 
-#: graphs/operations.py:439
+#: graphs/operations.py:494
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "对 {name} 的操作未产生可绘图方程式的结果"
 
-#: graphs/operations.py:448
+#: graphs/operations.py:503
 msgid "Operation not supported for equations."
 msgstr "方程式不支持该操作。"
 
-#: graphs/operations.py:641
+#: graphs/operations.py:696
 msgid "Operation not supported for data items"
 msgstr "数据项目不支持该操作"
 
-#: graphs/operations.py:644
+#: graphs/operations.py:699
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}：执行该操作时出错"
 
-#: graphs/operations.py:653
+#: graphs/operations.py:708
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "高亮区域之外的数据已被丢弃"
 
@@ -2595,24 +2643,24 @@ msgstr "工程文件缺失数据"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "工程来自 Graphs 更新的不兼容版本"
 
-#: graphs/project.py:241 graphs/project.py:286 graphs/project.py:339
-#: graphs/project.py:355
+#: graphs/project.py:242 graphs/project.py:287 graphs/project.py:344
+#: graphs/project.py:360
 msgid "Invalid Item encountered."
 msgstr "遇到了无效的项目。"
 
-#: graphs/project.py:403
+#: graphs/project.py:408
 msgid "Failed to do legacy migration"
 msgstr "旧版本文件迁移失败"
 
-#: graphs/project.py:405
+#: graphs/project.py:410
 msgid "Failed to parse project file"
 msgstr "解析工程文件失败"
 
-#: graphs/project.py:411
+#: graphs/project.py:416
 msgid "Failed to migrate project"
 msgstr "迁移工程失败"
 
-#: graphs/project.py:417
+#: graphs/project.py:422
 msgid "Failed to validate project"
 msgstr "校验工程失败"
 
@@ -2678,11 +2726,11 @@ msgstr "文件 {file} 不包含名称标签"
 msgid "System"
 msgstr "系统"
 
-#: graphs/utilities.vala:355
+#: graphs/utilities.vala:359
 msgid "All Files"
 msgstr "所有文件"
 
-#: graphs/utilities.vala:397
+#: graphs/utilities.vala:401
 msgid "Document Portal"
 msgstr "文档门户"
 
@@ -2696,37 +2744,49 @@ msgstr "停止动画"
 msgid "%s = %s"
 msgstr "%s = %s"
 
-#: graphs/window.vala:172
+#: graphs/window.vala:173
 msgid "Graphs (Development)"
 msgstr "Graphs（开发版）"
 
-#: graphs/window.vala:199
+#: graphs/window.vala:200
 msgid "Untitled Project"
 msgstr "未命名工程"
 
-#: graphs/window.vala:200
+#: graphs/window.vala:201
 msgid "Draft"
 msgstr "草稿"
 
 #. Translators: Window title that will be formatted with the project name.
-#: graphs/window.vala:206
+#: graphs/window.vala:207
 #, c-format
 msgid "Graphs — %s"
 msgstr "Graphs — %s"
 
+#. Translators: Formatted with the item name
+#: graphs/window.vala:303
+#, c-format
+msgid "Could not add %s, dates and numbers cannot share an axis"
+msgstr "无法添加 %s，日期和数字不能共享坐标轴"
+
+#: graphs/window.vala:308
+#, c-format
+msgid "Could not add %d item, dates and numbers cannot share an axis"
+msgid_plural "Could not add %d items, dates and numbers cannot share an axis"
+msgstr[0] "无法添加 %d 个项目，日期和数字不能共享坐标轴"
+
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:508
+#: graphs/window.vala:527
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s 是通过使用 %d 个点以减少详情的方式绘制的"
 
-#: graphs/window.vala:514
+#: graphs/window.vala:533
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "%d 个项目是通过使用 %d 个点以减少详情的方式绘制的"
 
-#: graphs/window.vala:536
+#: graphs/window.vala:555
 msgid "Open Location"
 msgstr "打开位置"
 
