@@ -10,7 +10,7 @@ from gi.repository import Gio, Graphs
 
 import gio_pyio
 
-from graphs import migrate, utilities
+from graphs import utilities
 
 CURRENT_PROJECT_VERSION = 2
 
@@ -399,13 +399,6 @@ def read_project_file(
     try:
         with gio_pyio.open(file, "rb") as wrapper:
             project_dict = json.load(wrapper)
-    except UnicodeDecodeError:
-        if not parse_flags & Graphs.ProjectParseFlags.ALLOW_LEGACY_MIGRATION:
-            raise ProjectParseError("LEGACY_MIGRATION_DISALLOWED", False)
-        try:
-            project_dict = migrate.migrate_project(file)
-        except Exception as e:
-            raise ProjectParseError(_("Failed to do legacy migration")) from e
     except Exception as e:
         raise ProjectParseError(_("Failed to parse project file")) from e
     try:

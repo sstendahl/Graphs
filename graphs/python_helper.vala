@@ -53,8 +53,6 @@ namespace Graphs {
             if (project == null) {
                 var error = instance.load_project_error;
                 switch (error) {
-                    case "LEGACY_MIGRATION_DISALLOWED":
-                        throw new ProjectParseError.LEGACY_MIGRATION_DISALLOWED (_("Importing Legacy Projects is disallowed."));
                     case "BETA_DISALLOWED":
                         throw new ProjectParseError.BETA_DISALLOWED (_("Importing Beta Projects is disallowed."));
                     default:

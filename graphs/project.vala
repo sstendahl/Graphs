@@ -3,15 +3,13 @@ namespace Graphs {
 
     public errordomain ProjectParseError {
         INVALID_PROJECT,
-        LEGACY_MIGRATION_DISALLOWED,
         BETA_DISALLOWED
     }
 
     [Flags]
     public enum ProjectParseFlags {
         NONE = 0,
-        ALLOW_LEGACY_MIGRATION = 1 << 0,
-        ALLOW_BETA = 1 << 1
+        ALLOW_BETA = 1 << 0
     }
 
     public class Project {
@@ -107,10 +105,6 @@ namespace Graphs {
                 unowned string dialog_name;
                 ProjectParseFlags new_flags;
                 switch (e.code) {
-                    case ProjectParseError.LEGACY_MIGRATION_DISALLOWED:
-                        dialog_name = "legacy_migration_disallowed";
-                        new_flags = flags | ProjectParseFlags.ALLOW_LEGACY_MIGRATION;
-                        break;
                     case ProjectParseError.BETA_DISALLOWED:
                         dialog_name = "beta_disallowed";
                         new_flags = flags | ProjectParseFlags.ALLOW_BETA;

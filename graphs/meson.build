@@ -9,7 +9,6 @@ python.install_sources(
     '__init__.py',
     'ast.py',
     'curve_fitting.py',
-    'migrate.py',
     'operations.py',
     'project.py',
     'python_helper.py',
