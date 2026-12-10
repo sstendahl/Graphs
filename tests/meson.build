@@ -23,6 +23,7 @@ test_env = [
 
 tests = {
   'Test Math Evaluation': 'test_math_evaluation',
+  'Test Date Parsing': 'test_date_parsing',
 }
 
 foreach name, test : tests

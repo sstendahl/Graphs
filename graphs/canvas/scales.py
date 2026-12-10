@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Scales Module."""
-from matplotlib import scale, ticker, transforms
+from datetime import datetime
+
+from matplotlib import dates, scale, ticker, transforms
 
 import numpy
 
@@ -307,6 +309,19 @@ class RadianLocator(ticker.MultipleLocator):
             result = 2**exponent  # Return distance as a power of 2
             return distance * result
         return distance
+
+
+class DateLocator(dates.AutoDateLocator):
+    """Locate dates, keeping the view within the years matplotlib supports."""
+
+    def nonsingular(self, vmin, vmax):
+        """Expand a range of zero and keep it within the years 1 to 9999."""
+        vmin, vmax = super().nonsingular(vmin, vmax)
+        first = dates.date2num(datetime(1, 1, 1))
+        last = dates.date2num(datetime(9999, 12, 31))
+        width = min(vmax - vmin, last - first)
+        vmin = min(max(vmin, first), last - width)
+        return vmin, vmin + width
 
 
 def register_scales():

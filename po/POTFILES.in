@@ -105,6 +105,7 @@ graphs/style_editor/color_group.vala
 graphs/style_editor/editor_box.vala
 graphs/style_editor/item_color_row.vala
 graphs/style_editor/window.vala
+graphs/unit/date_time_unit.vala
 graphs/__init__.py
 graphs/actions.vala
 graphs/add_equation.vala

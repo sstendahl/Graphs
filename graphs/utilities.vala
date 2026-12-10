@@ -118,6 +118,8 @@ namespace Graphs {
             if (type == typeof (Ast)) {
                 return new Variant.string (ast_to_expression ((Ast) val));
             }
+            if (type == typeof (Unit))
+                return new Variant.string (((Unit) val.get_object ()).name);
 
             if (type.is_enum ())
                 return new Variant.int32 (val.get_enum ());
@@ -155,6 +157,8 @@ namespace Graphs {
                     return expression_to_ast (variant.get_string ());
                 } catch (MathError e) { return null; }
             }
+            if (type == typeof (Unit))
+                return Unit.from_name (variant.get_string ());
 
             if (type.is_enum ()) {
                 val.set_enum (variant.get_int32 ());

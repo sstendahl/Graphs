@@ -19,15 +19,23 @@ namespace Graphs {
         public double max { get; set; }
         public bool min_locked { get; set; }
         public bool max_locked { get; set; }
+        public Unit unit { get; set; }
 
         public signal void applied ();
 
         construct {
-            bind_property ("min", min_row, "text", BindingFlags.SYNC_CREATE, prettyprint_transform);
-            bind_property ("max", max_row, "text", BindingFlags.SYNC_CREATE, prettyprint_transform);
+            unit = Unit.get_default ();
+            bind_property ("min", min_row, "text", BindingFlags.SYNC_CREATE, format_transform);
+            bind_property ("max", max_row, "text", BindingFlags.SYNC_CREATE, format_transform);
+            notify["unit"].connect (() => {
+                scale_row.sensitive = !(unit is DateTimeUnit);
+                notify_property ("min");
+                notify_property ("max");
+            });
         }
 
         public void bind (FigureSettings figure_settings, string direction) {
+            figure_settings.bind_property (direction + "-unit", this, "unit", SYNC);
             figure_settings.bind_property (direction + "-label", label_row, "text", SYNC);
             figure_settings.bind_property (direction + "-scale", scale_row, "selected", SYNC);
             figure_settings.bind_property ("min-" + direction, this, "min", SYNC);
@@ -40,8 +48,8 @@ namespace Graphs {
             (name == "label" ? label_row : name == "min" ? min_row : max_row).grab_focus ();
         }
 
-        private static bool prettyprint_transform (Binding binding, Value source, ref Value target) {
-            target.set_string (MathTools.prettyprint_double (source.get_double ()));
+        private bool format_transform (Binding binding, Value source, ref Value target) {
+            target.set_string (unit.format (source.get_double ()));
             return true;
         }
 
@@ -55,7 +63,7 @@ namespace Graphs {
         [GtkCallback]
         private void on_apply (Adw.EntryRow row) {
             double val;
-            if (!try_evaluate_string (row.text, out val)) return;
+            if (!unit.try_parse (row.text, out val)) return;
             if (row == min_row) min = val;
             else max = val;
             applied ();
@@ -68,7 +76,8 @@ namespace Graphs {
         [GtkCallback]
         private void on_text_changed (Object object, ParamSpec spec) {
             var row = (Adw.EntryRow) object;
-            if (try_evaluate_string (row.text)) {
+            double val;
+            if (unit.try_parse (row.text, out val)) {
                 row.remove_css_class ("error");
             } else {
                 row.add_css_class ("error");
