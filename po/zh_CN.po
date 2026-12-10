@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-05 21:16+0000\n"
-"PO-Revision-Date: 2026-12-06 08:37+0800\n"
+"POT-Creation-Date: 2026-12-08 14:42+0000\n"
+"PO-Revision-Date: 2026-12-10 08:25+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -2483,23 +2483,23 @@ msgstr ""
 msgid "Residuals"
 msgstr "残差"
 
-#: graphs/curve_fitting.vala:386
+#: graphs/curve_fitting.vala:426
 msgid "Parameters"
 msgstr "参数"
 
-#: graphs/curve_fitting.vala:402
+#: graphs/curve_fitting.vala:437
 msgid "Statistics"
 msgstr "统计"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:438
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:438
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:586
+#: graphs/curve_fitting.vala:618
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "%s 的拟合参数"
@@ -2509,7 +2509,7 @@ msgstr "%s 的拟合参数"
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "无法解析样式 %s，默认加载系统样式"
 
-#: graphs/data.vala:1225
+#: graphs/data.vala:1215
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "无法找到样式 %s，默认加载系统样式"
@@ -2535,6 +2535,10 @@ msgstr "已导出数据"
 msgctxt "file-filter"
 msgid "Text Files"
 msgstr "文本文件"
+
+#: graphs/history.vala:158 graphs/history.vala:164
+msgid "Invalid Item Type."
+msgstr "无效的项目类型。"
 
 #: graphs/misc.vala:7
 msgctxt "file-filter"
@@ -2591,24 +2595,24 @@ msgstr "工程文件缺失数据"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "工程来自 Graphs 更新的不兼容版本"
 
-#: graphs/project.py:241 graphs/project.py:287 graphs/project.py:338
-#: graphs/project.py:352
+#: graphs/project.py:241 graphs/project.py:286 graphs/project.py:339
+#: graphs/project.py:355
 msgid "Invalid Item encountered."
 msgstr "遇到了无效的项目。"
 
-#: graphs/project.py:400
+#: graphs/project.py:403
 msgid "Failed to do legacy migration"
 msgstr "旧版本文件迁移失败"
 
-#: graphs/project.py:402
+#: graphs/project.py:405
 msgid "Failed to parse project file"
 msgstr "解析工程文件失败"
 
-#: graphs/project.py:408
+#: graphs/project.py:411
 msgid "Failed to migrate project"
 msgstr "迁移工程失败"
 
-#: graphs/project.py:414
+#: graphs/project.py:417
 msgid "Failed to validate project"
 msgstr "校验工程失败"
 
@@ -2674,11 +2678,11 @@ msgstr "文件 {file} 不包含名称标签"
 msgid "System"
 msgstr "系统"
 
-#: graphs/utilities.vala:350
+#: graphs/utilities.vala:355
 msgid "All Files"
 msgstr "所有文件"
 
-#: graphs/utilities.vala:392
+#: graphs/utilities.vala:397
 msgid "Document Portal"
 msgstr "文档门户"
 
