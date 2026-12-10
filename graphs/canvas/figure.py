@@ -6,12 +6,13 @@ Acts as an interface between matplotlib and GObject.
 """
 import contextlib
 import logging
+from enum import IntEnum
 
 from gi.repository import GObject, Gio, Graphs
 
-from graphs.canvas import artist
+from graphs.canvas import artist, scales
 
-from matplotlib import figure, pyplot
+from matplotlib import dates, figure, pyplot
 
 
 DIRECTIONS = ["bottom", "top", "left", "right"]
@@ -20,6 +21,21 @@ AXES_DIRECTIONS = (
     ("top", "left"),  # top_left_axis
     ("bottom", "right"),  # right_axis
     ("top", "right"),  # top_right_axis
+)
+
+
+class Direction(IntEnum):
+    """Axis direction, indexes DIRECTIONS."""
+
+    BOTTOM = 0
+    TOP = 1
+    LEFT = 2
+    RIGHT = 3
+
+
+DIRECTION_AXES = tuple(
+    tuple(i for i, axes in enumerate(AXES_DIRECTIONS) if name in axes)
+    for name in DIRECTIONS
 )
 
 
@@ -56,23 +72,17 @@ class Figure(GObject.Object, figure.Figure):
         self._legend_hold_id = None
         self._artists = []
 
+        self._scales = ["linear"] * len(Direction)
+        self._units = [Graphs.Unit.get_default()] * len(Direction)
         if figure_settings is not None:
-            bottom_scale = \
-                Graphs.scale_to_string(figure_settings.get_bottom_scale())
-            top_scale = \
-                Graphs.scale_to_string(figure_settings.get_top_scale())
-            left_scale = \
-                Graphs.scale_to_string(figure_settings.get_left_scale())
-            right_scale = \
-                Graphs.scale_to_string(figure_settings.get_right_scale())
-            self.axis.set_xscale(bottom_scale)
-            self.axis.set_yscale(left_scale)
-            self.top_left_axis.set_xscale(top_scale)
-            self.top_left_axis.set_yscale(left_scale)
-            self.right_axis.set_xscale(bottom_scale)
-            self.right_axis.set_yscale(right_scale)
-            self.top_right_axis.set_xscale(top_scale)
-            self.top_right_axis.set_yscale(right_scale)
+            for direction in Direction:
+                name = DIRECTIONS[direction]
+                self._scales[direction] = Graphs.scale_to_string(
+                    figure_settings.get_property(f"{name}_scale"),
+                )
+                self._units[direction] = \
+                    figure_settings.get_property(f"{name}_unit")
+                self._apply_scale(direction)
 
             limits = figure_settings.get_limits().values()
             self.axis.set_xlim(limits[0], limits[1])
@@ -202,6 +212,36 @@ class Figure(GObject.Object, figure.Figure):
             if not isinstance(item, Graphs.VariableItem)
         ]
         self.update_legend()
+
+    def _apply_scale(self, direction: Direction) -> None:
+        target = DIRECTIONS[direction]
+        scale = self._scales[direction]
+        affected_axes = (
+            axis for directions, axis in zip(AXES_DIRECTIONS, self.axes)
+            if target in directions
+        )
+
+        for axis in affected_axes:
+            if direction in (Direction.BOTTOM, Direction.TOP):
+                target_ax = axis.xaxis
+                set_scale = axis.set_xscale
+                set_lim = axis.set_xlim
+            else:
+                target_ax = axis.yaxis
+                set_scale = axis.set_yscale
+                set_lim = axis.set_ylim
+
+            set_scale(scale)
+
+            if isinstance(self._units[direction], Graphs.DateTimeUnit):
+                locator = scales.DateLocator()
+                target_ax.set_major_locator(locator)
+                formatter = dates.ConciseDateFormatter(locator)
+                target_ax.set_major_formatter(formatter)
+
+            set_lim(None, None)
+
+        self.queue_draw()
 
     def update_legend(self, *_args) -> None:
         """Update the legend or hide if not used."""
@@ -412,11 +452,8 @@ class Figure(GObject.Object, figure.Figure):
 
     @bottom_scale.setter
     def bottom_scale(self, scale: int) -> None:
-        scale = Graphs.scale_to_string(scale)
-        for axis in (self.axis, self.right_axis):
-            axis.set_xscale(scale)
-            axis.set_xlim(None, None)
-        self.queue_draw()
+        self._scales[Direction.BOTTOM] = Graphs.scale_to_string(scale)
+        self._apply_scale(Direction.BOTTOM)
 
     @GObject.Property(type=int)
     def left_scale(self) -> int:
@@ -425,11 +462,8 @@ class Figure(GObject.Object, figure.Figure):
 
     @left_scale.setter
     def left_scale(self, scale: int) -> None:
-        scale = Graphs.scale_to_string(scale)
-        for axis in (self.axis, self.top_left_axis):
-            axis.set_yscale(scale)
-            axis.set_ylim(None, None)
-        self.queue_draw()
+        self._scales[Direction.LEFT] = Graphs.scale_to_string(scale)
+        self._apply_scale(Direction.LEFT)
 
     @GObject.Property(type=int)
     def top_scale(self) -> int:
@@ -438,11 +472,8 @@ class Figure(GObject.Object, figure.Figure):
 
     @top_scale.setter
     def top_scale(self, scale: int) -> None:
-        scale = Graphs.scale_to_string(scale)
-        for axis in (self.top_right_axis, self.top_left_axis):
-            axis.set_xscale(scale)
-            axis.set_xlim(None, None)
-        self.queue_draw()
+        self._scales[Direction.TOP] = Graphs.scale_to_string(scale)
+        self._apply_scale(Direction.TOP)
 
     @GObject.Property(type=int)
     def right_scale(self) -> int:
@@ -451,11 +482,48 @@ class Figure(GObject.Object, figure.Figure):
 
     @right_scale.setter
     def right_scale(self, scale: int) -> None:
-        scale = Graphs.scale_to_string(scale)
-        for axis in (self.top_right_axis, self.right_axis):
-            axis.set_yscale(scale)
-            axis.set_ylim(None, None)
-        self.queue_draw()
+        self._scales[Direction.RIGHT] = Graphs.scale_to_string(scale)
+        self._apply_scale(Direction.RIGHT)
+
+    @GObject.Property(type=Graphs.Unit)
+    def bottom_unit(self) -> Graphs.Unit:
+        """Units of the bottom axis."""
+        return self._units[Direction.BOTTOM]
+
+    @bottom_unit.setter
+    def bottom_unit(self, unit: Graphs.Unit) -> None:
+        self._units[Direction.BOTTOM] = unit
+        self._apply_scale(Direction.BOTTOM)
+
+    @GObject.Property(type=Graphs.Unit)
+    def left_unit(self) -> Graphs.Unit:
+        """Units of the left axis."""
+        return self._units[Direction.LEFT]
+
+    @left_unit.setter
+    def left_unit(self, unit: Graphs.Unit) -> None:
+        self._units[Direction.LEFT] = unit
+        self._apply_scale(Direction.LEFT)
+
+    @GObject.Property(type=Graphs.Unit)
+    def top_unit(self) -> Graphs.Unit:
+        """Units of the top axis."""
+        return self._units[Direction.TOP]
+
+    @top_unit.setter
+    def top_unit(self, unit: Graphs.Unit) -> None:
+        self._units[Direction.TOP] = unit
+        self._apply_scale(Direction.TOP)
+
+    @GObject.Property(type=Graphs.Unit)
+    def right_unit(self) -> Graphs.Unit:
+        """Units of the right axis."""
+        return self._units[Direction.RIGHT]
+
+    @right_unit.setter
+    def right_unit(self, unit: Graphs.Unit) -> None:
+        self._units[Direction.RIGHT] = unit
+        self._apply_scale(Direction.RIGHT)
 
     @GObject.Property(type=float)
     def min_bottom(self) -> float:

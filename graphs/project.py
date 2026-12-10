@@ -226,7 +226,8 @@ class ProjectDeserializor:
         """Walk through the history states and construct a Project."""
         # Validate Figure Settings
         figure_settings_dict = {
-            key.replace("-", "_"): val
+            key.replace("-", "_"):
+            Graphs.Unit.from_name(val) if key.endswith("_unit") else val
             for (key, val) in self.project_dict["figure-settings"].items()
         }
         self.figure_settings = Graphs.FigureSettings(**figure_settings_dict)
@@ -293,7 +294,11 @@ class ProjectDeserializor:
                     case Graphs.ChangeType.ITEMS_SWAPPED:
                         self.items.insert(change[1], self.items.pop(change[0]))
                     case Graphs.ChangeType.FIGURE_SETTINGS_CHANGED:
-                        self.figure_settings.set_property(change[0], change[2])
+                        Graphs.tools_deserialize_property(
+                            self.figure_settings,
+                            change[0],
+                            utilities.value_to_gvariant(change[2]),
+                        )
 
         # Verify and deserialize all history states
         for history_state in reversed(history_states):
@@ -433,8 +438,10 @@ class ProjectSerializor:
             "version": Graphs.get_version(),
             "project-version": CURRENT_PROJECT_VERSION,
             "figure-settings": {
-                key.replace("_", "-"): figure_settings.get_property(key)
-                for key in dir(figure_settings.props)
+                spec.name: Graphs.tools_serialize_property(
+                    figure_settings, spec.name,
+                ).unpack()
+                for spec in figure_settings.list_properties()
             },
             "data": [
                 item.to_variant().unpack() for item in self.project.items()
