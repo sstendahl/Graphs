@@ -38,10 +38,18 @@ namespace Graphs {
             return instance.has_singularities_request.emit (item, xstart, xstop);
         }
 
-        public signal Project load_project_request (File file, ProjectParseFlags flags);
+        public signal void load_project_request (File file, ProjectParseFlags flags);
         public string load_project_error { private get; public set; }
+        private Project? _loaded_project = null;
+
+        public void set_loaded_project (Project project) {
+            _loaded_project = project;
+        }
+
         public static Project load_project (File file, ProjectParseFlags flags = NONE) throws ProjectParseError {
-            var project = instance.load_project_request (file, flags);
+            instance._loaded_project = null;
+            instance.load_project_request.emit (file, flags);
+            Project? project = (owned) instance._loaded_project;
             if (project == null) {
                 var error = instance.load_project_error;
                 switch (error) {

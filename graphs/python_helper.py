@@ -170,9 +170,9 @@ class PythonHelper(Graphs.PythonHelper):
         self,
         file: Gio.File,
         flags: Graphs.ProjectParseFlags,
-    ) -> Graphs.Project:
+    ) -> None:
         try:
-            return project.read_project_file(file, flags)
+            self.set_loaded_project(project.read_project_file(file, flags))
         except project.ProjectParseError as error:
             if error.log:
                 logging.exception(error)

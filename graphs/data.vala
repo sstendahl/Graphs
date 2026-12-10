@@ -615,7 +615,8 @@ namespace Graphs {
                 to_remove.append (item);
             }
 
-            foreach (Item item in to_remove) {
+            for (int i = to_remove.length - 1; i >= 0; i--) {
+                Item item = to_remove[i];
                 int position = _items.index (item);
                 if (position < 0) continue;
                 uint index = (uint) position;

@@ -227,7 +227,7 @@ class ProjectDeserializor:
         # Validate Figure Settings
         figure_settings_dict = {
             key.replace("-", "_"):
-            Graphs.Unit.from_name(val) if key.endswith("_unit") else val
+            Graphs.Unit.from_name(val) if key.endswith("-unit") else val
             for (key, val) in self.project_dict["figure-settings"].items()
         }
         self.figure_settings = Graphs.FigureSettings(**figure_settings_dict)
