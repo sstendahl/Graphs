@@ -16,6 +16,11 @@ import scipy
 import sympy
 from sympy.abc import k, x, y
 
+_CHANGES_X = ("multiply_x", "center", "fft", "inverse_fft")
+_CHANGES_Y = (
+    "multiply_y", "normalize", "derivative", "integral", "fft", "inverse_fft",
+)
+
 
 def perform_operation(window: Graphs.Window, name: str) -> None:
     """Perform an operation."""
@@ -38,6 +43,7 @@ def perform_operation(window: Graphs.Window, name: str) -> None:
         all_success = getattr(CommonOperations, name)(window)
     else:
         all_success = False
+        skipped_dates = False
         for item in list(data):
             if not item.get_selected():
                 continue
@@ -46,6 +52,9 @@ def perform_operation(window: Graphs.Window, name: str) -> None:
             elif isinstance(item, Graphs.DataItem):
                 operations_class = DataOperations
             else:
+                continue
+            if _breaks_dates(item, name in _CHANGES_X, name in _CHANGES_Y):
+                skipped_dates = True
                 continue
             kwargs = {}
             if operations_class is EquationOperations:
@@ -64,9 +73,29 @@ def perform_operation(window: Graphs.Window, name: str) -> None:
             if message:
                 window.add_toast_string(message)
             all_success = success or all_success
+        if skipped_dates:
+            window.add_toast_string(
+                _("Operation not supported for dates and times"),
+            )
     if all_success:
         data.optimize_limits()
         data.add_history_state()
+
+
+def _breaks_dates(item: Graphs.Item, changes_x: bool, changes_y: bool) -> bool:
+    """Check whether changing x or y makes no sense for the dates of item."""
+    return (
+        changes_x and isinstance(item.get_xunit(), Graphs.DateTimeUnit)
+        or changes_y and isinstance(item.get_yunit(), Graphs.DateTimeUnit)
+    )
+
+
+def _changes(expression: str, symbol: sympy.Symbol) -> bool:
+    """Check whether a transformation changes the given variable."""
+    try:
+        return ast.sympify(Graphs.expression_to_ast(expression)) != symbol
+    except GLib.Error:
+        return False
 
 
 def get_selected_limits(
@@ -194,6 +223,8 @@ class CommonOperations():
         def on_accept(_dialog, input_x, input_y, discard):
             data = window.get_data()
             figure_settings = data.get_figure_settings()
+            changes_x, changes_y = _changes(input_x, x), _changes(input_y, y)
+            skipped_dates = False
 
             for item in list(data):
                 if not item.get_selected():
@@ -203,6 +234,9 @@ class CommonOperations():
                 elif isinstance(item, Graphs.DataItem):
                     operations_class = DataOperations
                 else:
+                    continue
+                if _breaks_dates(item, changes_x, changes_y):
+                    skipped_dates = True
                     continue
                 success, message = operations_class.execute(
                     item,
@@ -221,6 +255,10 @@ class CommonOperations():
                     toast = message if success else fail_message
                     window.add_toast_string(toast)
 
+            if skipped_dates:
+                window.add_toast_string(
+                    _("Operation not supported for dates and times"),
+                )
             data.optimize_limits()
             data.add_history_state()
 
@@ -237,6 +275,7 @@ class CommonOperations():
 
         new_xdata, new_ydata, new_xerr, new_yerr = [], [], [], []
         some_x, some_y = False, False
+        units = set()
 
         for item in data:
             if not item.get_selected():
@@ -282,9 +321,14 @@ class CommonOperations():
 
             new_xdata.append(xdata)
             new_ydata.append(ydata)
+            units.add((item.get_xunit(), item.get_yunit()))
 
         if not new_xdata or not new_ydata:
             window.add_toast_string(_("No data found in highlighted area"))
+            return False
+
+        if len(units) > 1:
+            window.add_toast_string(_("Dates and numbers cannot be combined"))
             return False
 
         if (some_x and new_xerr is None) or (some_y and new_yerr is None):
@@ -301,6 +345,9 @@ class CommonOperations():
             None if new_yerr is None else numpy.concatenate(new_yerr)[idx],
         )
         new_item.set_name(_("Combined Data"))
+        xunit, yunit = units.pop()
+        new_item.set_xunit(xunit)
+        new_item.set_yunit(yunit)
         data.add_items([new_item])
         return True
 
@@ -312,16 +359,24 @@ class CommonOperations():
         settings = data.get_figure_settings()
         scales = settings.get_left_scale(), settings.get_right_scale()
         groups = ([], [])  # (items on left axes, items on right axis)
+        skipped_dates = False
         for item in data:
             if item.get_selected() and isinstance(
                 item, (Graphs.EquationItem, Graphs.DataItem),
             ):
+                if _breaks_dates(item, changes_x=False, changes_y=True):
+                    skipped_dates = True
+                    continue
                 y = int(item.get_yposition())
                 y_range = _get_y_range(item, settings, mode, scales[y])
                 if y_range is not None:
                     groups[y].append(y_range)
+        if skipped_dates:
+            window.add_toast_string(
+                _("Operation not supported for dates and times"),
+            )
         if not any(groups):
-            if mode == Graphs.Mode.SELECT:
+            if mode == Graphs.Mode.SELECT and not skipped_dates:
                 msg = _("No data found within the highlighted area")
                 window.add_toast_string(msg)
             return False

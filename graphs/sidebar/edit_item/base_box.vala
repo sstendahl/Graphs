@@ -11,7 +11,7 @@ namespace Graphs {
         [GtkChild]
         private unowned Adw.SwitchRow legend { get; }
 
-        public EditItemBaseBox (Item item) {
+        public EditItemBaseBox (Item item, Data data) {
             item.bind_property (
                 "name",
                 name_entry,
@@ -30,6 +30,12 @@ namespace Graphs {
                 "selected",
                 BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL
             );
+
+            var other_x = item.xposition == XPosition.BOTTOM ? XPosition.TOP : XPosition.BOTTOM;
+            var other_y = item.yposition == YPosition.LEFT ? YPosition.RIGHT : YPosition.LEFT;
+            xposition.set_sensitive (data.axis_accepts (true, other_x, item.xunit));
+            yposition.set_sensitive (data.axis_accepts (false, other_y, item.yunit));
+
             if (item is LegendableItem) {
                 item.bind_property (
                     "legend",

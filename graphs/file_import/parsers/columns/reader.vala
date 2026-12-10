@@ -5,12 +5,24 @@ namespace Graphs {
         public double[] data = new double[64];
         public string header = "";
         public uint requests = 0;
+        public bool datetime = false;
 
         public double[] get_data () {
             if (requests == 0) assert_not_reached ();
             // If this is the last time the data is needed, transfer ownership
             if (requests-- == 1) return (owned) data;
             return data;
+        }
+
+        public bool parse_value (
+            string text, bool first, out double val,
+            DateFormat date_format = DateFormat.YEAR_MONTH_DAY, unichar separator = '.'
+        ) throws ParseError {
+            if (first) datetime = DateTimeUnit.looks_like_date (text);
+            if (!datetime) return try_evaluate_string (text, out val, separator);
+            if (DateTimeUnit.parse_date (text, date_format, out val)) return true;
+            if (!DateTimeUnit.looks_like_date (text)) return false;
+            throw new ParseError.INVALID (_("Could not read \"%s\" as a date").printf (text.strip ()));
         }
     }
 
@@ -20,6 +32,7 @@ namespace Graphs {
     private class ColumnsReader {
         private ImportSettings settings;
         private unichar separator;
+        private DateFormat date_format;
         private Regex delimiter_regex;
 
         private ColumnsItemSettings[] items;
@@ -32,6 +45,7 @@ namespace Graphs {
             this.settings = settings;
             var separator = ColumnsSeparator.parse (settings.get_string ("separator"));
             this.separator = separator.as_unichar ();
+            this.date_format = DateFormat.parse (settings.get_string ("date-format"));
 
             var iter = settings.get_value ("items").iterator ();
             items = new ColumnsItemSettings[iter.n_children ()];
@@ -122,7 +136,9 @@ namespace Graphs {
                     column_rank = 0;
                     do {
                         if (column_index >= str_values.length) break;
-                        if (try_evaluate_string (str_values[column_index], out val, separator) && value_size >= 0) {
+                        unowned string text = str_values[column_index];
+                        if (columns[column_rank].parse_value (text, value_size == 0, out val, date_format, separator)
+                            && value_size >= 0) {
                             columns[column_rank++].data[value_size] = val;
                             continue;
                         };
@@ -168,6 +184,7 @@ namespace Graphs {
                 double[]? yerr = item_settings.use_yerr ? columns[get_rank (item_settings.yerr_index)].get_data () : null;
 
                 string xlabel;
+                Unit xunit = Unit.get_default ();
                 double[] xdata;
                 if (item_settings.single_column) {
                     xlabel = "";
@@ -181,11 +198,21 @@ namespace Graphs {
                     uint xrank = get_rank (item_settings.column_x);
                     xlabel = (owned) columns[xrank].header;
                     xdata = columns[xrank].get_data ();
+                    if (columns[xrank].datetime) {
+                        xunit = DateTimeUnit.get_default ();
+                    } else if (date_format == DateFormat.UNIX) {
+                        for (int i = 0; i < xdata.length; i++) {
+                            xdata[i] = DateTimeUnit.from_unix_time (xdata[i]);
+                        }
+                        xunit = DateTimeUnit.get_default ();
+                    }
                 }
 
                 Item item = new DataItem (style, (owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr) {
                     xlabel = xlabel,
                     ylabel = ylabel,
+                    xunit = xunit,
+                    yunit = columns[yrank].datetime ? DateTimeUnit.get_default () : Unit.get_default (),
                     name = settings.filename,
                 };
                 itemlist.add (item);

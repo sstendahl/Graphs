@@ -47,9 +47,11 @@ namespace Graphs {
         private HashTable<string, Value?> _figure_settings_copy;
 
         public signal void style_changed ();
+        public signal void items_rejected (string[] names);
 
         construct {
             items_changed.connect (_update_used_positions);
+            items_changed.connect (_update_axis_units);
             this._settings = Application.get_settings_child ("figure");
             this.style_selection_model = new Gtk.SingleSelection (StyleManager.style_model);
             this.figure_settings = new FigureSettings (_settings);
@@ -424,6 +426,8 @@ namespace Graphs {
          * New Items with a x- or y-label change the figures current labels if
          * they are still the default. If they are already modified and do not
          * match the items label, they get moved to another axis.
+         * Items are moved to another axis if their units do not fit, and are
+         * rejected if neither axis fits.
          */
         public void add_items (Item[] items) {
             _used_colors = {};
@@ -438,6 +442,7 @@ namespace Graphs {
                 }
             }
             string[] used_names = get_names ();
+            string[] rejected = {};
             uint prev_size = _items.length;
 
             Item[] all_items = items;
@@ -455,6 +460,16 @@ namespace Graphs {
                     _connect_to_item (item);
                     _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
                     continue;
+                }
+
+                if (item is DataItem && !(item is EquationBasedItem)) {
+                    if (!move_to_matching_axes (item)) {
+                        rejected += item.name;
+                        continue;
+                    }
+                } else {
+                    item.xunit = get_axis_unit (true, item.xposition) ?? Unit.get_default ();
+                    item.yunit = get_axis_unit (false, item.yposition) ?? Unit.get_default ();
                 }
 
                 _items.append (item);
@@ -486,7 +501,8 @@ namespace Graphs {
                     if (original_position == XPosition.BOTTOM) {
                         if (is_default ("bottom-label") | is_empty ()) {
                             figure_settings.bottom_label = item.xlabel;
-                        } else if (item.xlabel != figure_settings.bottom_label) {
+                        } else if (item.xlabel != figure_settings.bottom_label
+                            && axis_accepts (true, XPosition.TOP, item.xunit)) {
                             item.xposition = XPosition.TOP;
                         }
                     }
@@ -503,7 +519,8 @@ namespace Graphs {
                     if (original_position == YPosition.LEFT) {
                         if (is_default ("left-label") | is_empty ()) {
                             figure_settings.left_label = item.ylabel;
-                        } else if (item.ylabel != figure_settings.left_label) {
+                        } else if (item.ylabel != figure_settings.left_label
+                            && axis_accepts (false, YPosition.RIGHT, item.yunit)) {
                             item.yposition = YPosition.RIGHT;
                         }
                     }
@@ -519,10 +536,52 @@ namespace Graphs {
                 _connect_to_item (item);
                 _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
             }
+            if (rejected.length > 0) items_rejected.emit (rejected);
+            if (_items.length == prev_size) return;
             _update_variable_values ();
             items_changed.emit (prev_size, 0, _items.length - prev_size);
             optimize_limits ();
             add_history_state ();
+        }
+
+        private Unit? get_axis_unit (bool x_axis, int position) {
+            foreach (Item item in _items) {
+                if (!(item is DataItem) || item is EquationBasedItem) continue;
+                if (x_axis) {
+                    if (item.xposition == position) return item.xunit;
+                } else {
+                    if (item.yposition == position) return item.yunit;
+                }
+            }
+            return null;
+        }
+
+        public bool axis_accepts (bool x_axis, int position, Unit unit) {
+            Unit? axis_unit = get_axis_unit (x_axis, position);
+            return axis_unit == null || axis_unit.compatible (unit);
+        }
+
+        private bool move_to_matching_axes (Item item) {
+            if (!axis_accepts (true, item.xposition, item.xunit)) {
+                item.xposition = item.xposition == XPosition.BOTTOM ? XPosition.TOP : XPosition.BOTTOM;
+            }
+            if (!axis_accepts (false, item.yposition, item.yunit)) {
+                item.yposition = item.yposition == YPosition.LEFT ? YPosition.RIGHT : YPosition.LEFT;
+            }
+            return axis_accepts (true, item.xposition, item.xunit) && axis_accepts (false, item.yposition, item.yunit);
+        }
+
+        private void _update_axis_units () {
+            string[] directions = {"bottom", "top", "left", "right"};
+            for (int i = 0; i < directions.length; i++) {
+                Unit unit = get_axis_unit (i < 2, i % 2) ?? Unit.get_default ();
+                Unit old_unit;
+                figure_settings.get (directions[i] + "_unit", out old_unit);
+                if (unit == old_unit) continue;
+
+                figure_settings.set (directions[i] + "_unit", unit);
+                if (unit is DateTimeUnit) figure_settings.set (directions[i] + "_scale", Scale.LINEAR);
+            }
         }
 
         public void set_items (owned Item[] items) {
@@ -1187,6 +1246,7 @@ namespace Graphs {
         }
 
         private void _on_item_position_change () {
+            _update_axis_units ();
             optimize_limits ();
             _update_used_positions ();
             items_changed.emit (0, 0, 0);

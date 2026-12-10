@@ -17,6 +17,11 @@ template $GraphsSqlGroup: Adw.PreferencesGroup {
     notify::selected => $on_columns_changed();
   }
 
+  Adw.SwitchRow unix_time {
+    title: _("UNIX Time in Column X");
+    notify::active => $on_unix_time_toggled();
+  }
+
   Adw.PreferencesRow {
     activatable: false;
 
