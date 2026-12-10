@@ -226,12 +226,9 @@ class ProjectDeserializor:
         """Walk through the history states and construct a Project."""
         # Validate Figure Settings
         figure_settings_dict = {
-            key.replace("-", "_"): val
+            key.replace("-", "_"): Graphs.Unit.from_name(val) if key.endswith("_unit") else val
             for (key, val) in self.project_dict["figure-settings"].items()
         }
-        for key, val in figure_settings_dict.items():
-            if key.endswith("_unit"):
-                figure_settings_dict[key] = Graphs.Unit.from_name(val)
         self.figure_settings = Graphs.FigureSettings(**figure_settings_dict)
 
         # Validate items
