@@ -206,14 +206,14 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/curve-fitting.page:86
 msgid "Results"
-msgstr ""
+msgstr "Emaitzak"
 
 #. (itstool) path: section/p
 #: C/curve-fitting.page:87
 msgid ""
 "After a successful fit the results panel shows two sections: Parameters and "
 "Statistics."
-msgstr ""
+msgstr "Doitzea ongi egiten bada, emaitzen panelak bi atal erakutsiko ditu: 'Parametroak' eta 'Estatistikak'."
 
 #. (itstool) path: section/p
 #: C/curve-fitting.page:88
@@ -231,22 +231,22 @@ msgstr ""
 #. (itstool) path: item/p
 #: C/curve-fitting.page:91
 msgid "<em>None</em>: no margin shown."
-msgstr ""
+msgstr "<em>Bat ere ez</em>: Ez da marjinarik erakutsiko."
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:94
 msgid "<em>1σ: 68% Confidence</em>"
-msgstr ""
+msgstr "<em>1σ: % 68ko konfiantza</em>"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:98
 msgid "<em>2σ: 95% Confidence</em>"
-msgstr ""
+msgstr "<em>2σ: % 95eko konfiantza</em>"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:102
 msgid "<em>3σ: 99.7% Confidence</em>"
-msgstr ""
+msgstr "<em>3σ: % 99,7ko konfiantza</em>"
 
 #. (itstool) path: section/p
 #: C/curve-fitting.page:106
@@ -294,7 +294,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/curve-fitting.page:113
 msgid "Residuals"
-msgstr ""
+msgstr "Hondarrak"
 
 #. (itstool) path: section/p
 #: C/curve-fitting.page:114
@@ -316,7 +316,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/curve-fitting.page:118
 msgid "Error Messages"
-msgstr ""
+msgstr "Errore-mezuak"
 
 #. (itstool) path: section/p
 #: C/curve-fitting.page:119
@@ -328,19 +328,19 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/curve-fitting.page:122
 msgid "Invalid equation"
-msgstr ""
+msgstr "Ekuazio baliogabea"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:123
 msgid ""
 "The equation contains a syntax error or uses unsupported variables. Check "
 "that the expression is valid."
-msgstr ""
+msgstr "Ekuazioak sintaxi-errore bat du edo onartzen ez diren aldagaiak ditu. Egiaztatu adierazpena baliozkoa dela."
 
 #. (itstool) path: item/title
 #: C/curve-fitting.page:126
 msgid "Constraint error"
-msgstr ""
+msgstr "Murrizketa-errorea"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:127
@@ -353,7 +353,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/curve-fitting.page:130
 msgid "Domain error"
-msgstr ""
+msgstr "Domeinu-errorea"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:131
@@ -378,7 +378,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/curve-fitting.page:138
 msgid "Matrix error"
-msgstr ""
+msgstr "Matrize-errorea"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:139
@@ -428,7 +428,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/curve-fitting.page:156
 msgid "Trust Region Reflective"
-msgstr ""
+msgstr "Konfiantza-eskualde islatzailea"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:157
@@ -440,7 +440,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/curve-fitting.page:160
 msgid "Dogbox"
-msgstr ""
+msgstr "Txakur-kutxa"
 
 #. (itstool) path: item/p
 #: C/curve-fitting.page:161
@@ -452,7 +452,7 @@ msgstr ""
 #. (itstool) path: page/title
 #: C/edit-item.page:7
 msgid "Editing Items"
-msgstr ""
+msgstr "Elementuak editatzea"
 
 #. (itstool) path: page/p
 #: C/edit-item.page:8
@@ -465,7 +465,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-item.page:10
 msgid "Name and Position"
-msgstr ""
+msgstr "Izena eta posizioa"
 
 #. (itstool) path: section/p
 #: C/edit-item.page:11
@@ -482,7 +482,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-item.page:14
 msgid "Datasets: Line and Markers"
-msgstr ""
+msgstr "Datu multzoak: Marra eta markatzaileak"
 
 #. (itstool) path: section/p
 #: C/edit-item.page:15
@@ -494,7 +494,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:18 C/edit-style.page:52
 msgid "Linestyle"
-msgstr ""
+msgstr "Marra-estiloa"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:19
@@ -507,19 +507,19 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:22
 msgid "Linewidth"
-msgstr ""
+msgstr "Marra-zabalera"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:23
 msgid ""
 "The thickness of the line. Only enabled when a linestyle other than None is "
 "selected."
-msgstr ""
+msgstr "Marraren lodiera. Marra-estiloa ezarri behar da honek gaituta egoteko."
 
 #. (itstool) path: item/title
 #: C/edit-item.page:26 C/edit-style.page:60
 msgid "Markers"
-msgstr ""
+msgstr "Markatzaileak"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:27
@@ -532,7 +532,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:30 C/edit-style.page:64
 msgid "Marker Size"
-msgstr ""
+msgstr "Markatzaile-tamaina"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:31
@@ -576,7 +576,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-item.page:44 C/edit-style.page:70 C/import.page:45
 msgid "Error Bars"
-msgstr ""
+msgstr "Errore-barrak"
 
 #. (itstool) path: section/p
 #: C/edit-item.page:45
@@ -588,7 +588,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:48
 msgid "Show Horizontal / Show Vertical"
-msgstr ""
+msgstr "Erakutsi horizontala / Erakutsi bertikala"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:49
@@ -600,7 +600,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:52 C/edit-style.page:86
 msgid "Draw Above Data"
-msgstr ""
+msgstr "Marraztu datuen gainean"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:53 C/edit-style.page:87
@@ -612,7 +612,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:56
 msgid "Color"
-msgstr ""
+msgstr "Kolorea"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:57
@@ -622,7 +622,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:60 C/edit-style.page:74
 msgid "Cap Length"
-msgstr ""
+msgstr "Estalki-luzera"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:61 C/edit-style.page:75
@@ -632,27 +632,27 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-item.page:64 C/edit-style.page:78
 msgid "Cap Thickness"
-msgstr ""
+msgstr "Estalki-lodiera"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:65 C/edit-style.page:79
 msgid "The thickness of the cap lines."
-msgstr ""
+msgstr "Estalki-marren lodiera."
 
 #. (itstool) path: item/title
 #: C/edit-item.page:68 C/edit-style.page:56 C/edit-style.page:82
 msgid "Line Width"
-msgstr ""
+msgstr "Marra-zabalera"
 
 #. (itstool) path: item/p
 #: C/edit-item.page:69 C/edit-style.page:83
 msgid "The thickness of the error bar lines."
-msgstr ""
+msgstr "Errore-barren marren lodiera."
 
 #. (itstool) path: page/title
 #: C/edit-style.page:7
 msgid "Styles"
-msgstr ""
+msgstr "Estiloak"
 
 #. (itstool) path: page/p
 #: C/edit-style.page:8
@@ -666,7 +666,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:10
 msgid "Applying a Style"
-msgstr ""
+msgstr "Estilo bat aplikatzea"
 
 #. (itstool) path: section/p
 #: C/edit-style.page:11
@@ -684,7 +684,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:15
 msgid "Creating and Managing Styles"
-msgstr ""
+msgstr "Estiloak sortzea eta kudeatzea"
 
 #. (itstool) path: section/p
 #: C/edit-style.page:16
@@ -706,7 +706,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:20
 msgid "Importing and Exporting Styles"
-msgstr ""
+msgstr "Estiloak inportatzea eta esportatzea"
 
 #. (itstool) path: section/p
 #: C/edit-style.page:21
@@ -721,32 +721,32 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:24
 msgid "Changing a Style"
-msgstr ""
+msgstr "Estilo bat aldatzea"
 
 #. (itstool) path: section/p
 #: C/edit-style.page:25
 msgid "When changing a style, the following options can be set:"
-msgstr ""
+msgstr "Estilo bat aldatzean, honako aukerak ezarri daitezke:"
 
 #. (itstool) path: section/title
 #: C/edit-style.page:27
 msgid "General"
-msgstr ""
+msgstr "Orokorra"
 
 #. (itstool) path: item/title
 #: C/edit-style.page:30
 msgid "Style Name"
-msgstr ""
+msgstr "Estilo-izena"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:31
 msgid "The name of the style as it appears in the style picker."
-msgstr ""
+msgstr "Estiloaren izena, estilo-aukeratzailean agertuko dena."
 
 #. (itstool) path: item/title
 #: C/edit-style.page:34
 msgid "Font"
-msgstr ""
+msgstr "Letra-tipoa"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:35
@@ -758,7 +758,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-style.page:38
 msgid "Title Size"
-msgstr ""
+msgstr "Titulu-tamaina"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:39
@@ -768,7 +768,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-style.page:42
 msgid "Label Size"
-msgstr ""
+msgstr "Etiketa-tamaina"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:43
@@ -778,7 +778,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:48
 msgid "Lines"
-msgstr ""
+msgstr "Marrak"
 
 #. (itstool) path: section/p
 #: C/edit-style.page:49
@@ -798,7 +798,7 @@ msgstr ""
 #. (itstool) path: item/p
 #: C/edit-style.page:57
 msgid "The default thickness of lines."
-msgstr ""
+msgstr "Marren lodiera lehenetsia."
 
 #. (itstool) path: item/p
 #: C/edit-style.page:61
@@ -823,22 +823,22 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:92
 msgid "Axes"
-msgstr ""
+msgstr "Ardatzak"
 
 #. (itstool) path: item/title
 #: C/edit-style.page:95
 msgid "Axis Width"
-msgstr ""
+msgstr "Ardatz-zabalera"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:96
 msgid "The thickness of the axis lines."
-msgstr ""
+msgstr "Ardatz-marren lodiera."
 
 #. (itstool) path: item/title
 #: C/edit-style.page:99
 msgid "Draw Frame"
-msgstr ""
+msgstr "Marraztu markoa"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:100
@@ -850,22 +850,22 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:105
 msgid "Ticks"
-msgstr ""
+msgstr "Markak"
 
 #. (itstool) path: item/title
 #: C/edit-style.page:108
 msgid "Tick Direction"
-msgstr ""
+msgstr "Marken norabideak"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:109
 msgid "Whether tick marks point inwards or outwards."
-msgstr ""
+msgstr "Markak barrurantz edo kanporantz zuzenduta egongo diren."
 
 #. (itstool) path: item/title
 #: C/edit-style.page:112
 msgid "Minor Ticks"
-msgstr ""
+msgstr "Bigarren mailako markak"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:113
@@ -877,7 +877,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-style.page:116
 msgid "Major Tick Width / Length"
-msgstr ""
+msgstr "Marka nagusien zabalera / luzera"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:117
@@ -887,7 +887,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-style.page:120
 msgid "Minor Tick Width / Length"
-msgstr ""
+msgstr "Bigarren mailako marken zabalera / luzera"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:121
@@ -897,7 +897,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-style.page:124
 msgid "Show Tick Labels on all Axes"
-msgstr ""
+msgstr "Erakutsi marken etiketak ardatz guztietan"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:125
@@ -920,33 +920,33 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:134
 msgid "Grid"
-msgstr ""
+msgstr "Sareta"
 
 #. (itstool) path: item/title
 #: C/edit-style.page:137
 msgid "Show Grid"
-msgstr ""
+msgstr "Erakutsi sareta"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:138
 msgid "Toggles the visibility of the background grid."
-msgstr ""
+msgstr "Atzeko planoko saretaren ikusgaitasuna aktibatzen/desaktibatzen du."
 
 #. (itstool) path: item/title
 #: C/edit-style.page:141
 msgid "Grid Width"
-msgstr ""
+msgstr "Saretaren zabalera"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:142
 msgid ""
 "The thickness of grid lines. Only configurable when the grid is enabled."
-msgstr ""
+msgstr "Sareta-marren lodiera. Sareta gaituta dagoenean soilik konfiguratu daiteke."
 
 #. (itstool) path: item/title
 #: C/edit-style.page:145
 msgid "Grid Opacity"
-msgstr ""
+msgstr "Saretaren opakutasuna"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:146
@@ -956,22 +956,22 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:151
 msgid "Padding"
-msgstr ""
+msgstr "Tarte betegarria"
 
 #. (itstool) path: item/title
 #: C/edit-style.page:154
 msgid "Value Padding"
-msgstr ""
+msgstr "Balioen betegarria"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:155
 msgid "The spacing between the axes and the tick value labels."
-msgstr ""
+msgstr "Ardatzen eta marken balio-etiketen arteko tartea."
 
 #. (itstool) path: item/title
 #: C/edit-style.page:158
 msgid "Label Padding"
-msgstr ""
+msgstr "Etiketen betegarria"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:159
@@ -981,7 +981,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/edit-style.page:162
 msgid "Title Padding"
-msgstr ""
+msgstr "Tituluaren betegarria"
 
 #. (itstool) path: item/p
 #: C/edit-style.page:163
@@ -991,7 +991,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/edit-style.page:168
 msgid "Colors"
-msgstr ""
+msgstr "Koloreak"
 
 #. (itstool) path: section/p
 #: C/edit-style.page:169
@@ -1017,7 +1017,7 @@ msgstr ""
 #. (itstool) path: page/title
 #: C/export.page:7
 msgid "Exporting"
-msgstr ""
+msgstr "Esportatzea"
 
 #. (itstool) path: page/p
 #: C/export.page:8
@@ -1029,7 +1029,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/export.page:10
 msgid "Exporting the Figure"
-msgstr ""
+msgstr "Irudia esportatzea"
 
 #. (itstool) path: section/p
 #: C/export.page:11
@@ -1041,7 +1041,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/export.page:14
 msgid "File Format"
-msgstr ""
+msgstr "Fitxategi-formatua"
 
 #. (itstool) path: item/p
 #: C/export.page:15
@@ -1056,7 +1056,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/export.page:18
 msgid "Transparent Background"
-msgstr ""
+msgstr "Atzeko plano gardena"
 
 #. (itstool) path: item/p
 #: C/export.page:19
@@ -1069,7 +1069,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/export.page:22
 msgid "Width and Height"
-msgstr ""
+msgstr "Zabalera eta altuera"
 
 #. (itstool) path: item/p
 #: C/export.page:23
@@ -1082,7 +1082,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/export.page:29
 msgid "Exporting Data"
-msgstr ""
+msgstr "Datuak esportatzea"
 
 #. (itstool) path: section/p
 #: C/export.page:30
@@ -1096,7 +1096,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/figure-settings.page:7 C/window.page:68
 msgid "Figure Settings"
-msgstr ""
+msgstr "Irudi-ezarpenak"
 
 #. (itstool) path: page/p
 #: C/figure-settings.page:8
@@ -1111,7 +1111,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/figure-settings.page:10
 msgid "Labels"
-msgstr ""
+msgstr "Etiketak"
 
 #. (itstool) path: section/p
 #: C/figure-settings.page:11
@@ -1125,7 +1125,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/figure-settings.page:14
 msgid "Axis Limits"
-msgstr ""
+msgstr "Ardatz-mugak"
 
 #. (itstool) path: section/p
 #: C/figure-settings.page:15
@@ -1140,7 +1140,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/figure-settings.page:18
 msgid "Scaling"
-msgstr ""
+msgstr "Eskalatzea"
 
 #. (itstool) path: section/p
 #: C/figure-settings.page:19
@@ -1155,7 +1155,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/figure-settings.page:26
 msgid "Logarithmic (Base 10)"
-msgstr ""
+msgstr "Logaritmikoa (10 oinarria)"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:27
@@ -1167,7 +1167,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/figure-settings.page:30
 msgid "Logarithmic (Base 2)"
-msgstr ""
+msgstr "Logaritmikoa (2 oinarria)"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:31
@@ -1177,7 +1177,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/figure-settings.page:34
 msgid "Radians"
-msgstr ""
+msgstr "Radianak"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:35
@@ -1187,7 +1187,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/figure-settings.page:38
 msgid "Square Root"
-msgstr ""
+msgstr "Erro karratua"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:39
@@ -1197,7 +1197,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/figure-settings.page:42
 msgid "Inverse"
-msgstr ""
+msgstr "Alderantzizkoa"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:43
@@ -1207,12 +1207,12 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/figure-settings.page:48
 msgid "Appearance"
-msgstr ""
+msgstr "Itxura"
 
 #. (itstool) path: item/title
 #: C/figure-settings.page:51
 msgid "Show Legend"
-msgstr ""
+msgstr "Erakutsi legenda"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:52
@@ -1225,7 +1225,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/figure-settings.page:55
 msgid "Hide Unselected Items"
-msgstr ""
+msgstr "Ezkutatu hautatu gabeko elementuak"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:56
@@ -1238,7 +1238,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/figure-settings.page:59
 msgid "Style"
-msgstr ""
+msgstr "Estiloa"
 
 #. (itstool) path: item/p
 #: C/figure-settings.page:60
@@ -1250,12 +1250,12 @@ msgstr ""
 #. (itstool) path: page/title
 #: C/import.page:7
 msgid "Adding Data"
-msgstr ""
+msgstr "Datuak gehitzea"
 
 #. (itstool) path: page/p
 #: C/import.page:8
 msgid "There are three different types of data items in Graphs:"
-msgstr ""
+msgstr "Grafikoetan datu-elementuen hiru mota desberdin daude:"
 
 #. (itstool) path: item/p
 #: C/import.page:11
@@ -1281,7 +1281,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/import.page:27
 msgid "Dataset"
-msgstr ""
+msgstr "Datu multzoa"
 
 #. (itstool) path: section/p
 #: C/import.page:28
@@ -1316,7 +1316,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/import.page:32
 msgid "Column-based Files"
-msgstr ""
+msgstr "Zutabetan oinarritutako fitxategiak"
 
 #. (itstool) path: section/p
 #: C/import.page:33
@@ -1343,7 +1343,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/import.page:37
 msgid "Spreadsheets"
-msgstr ""
+msgstr "Kalkulu-orriak"
 
 #. (itstool) path: section/p
 #: C/import.page:38
@@ -1360,7 +1360,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/import.page:41
 msgid "Databases"
-msgstr ""
+msgstr "Datu-baseak"
 
 #. (itstool) path: section/p
 #: C/import.page:42
@@ -1392,7 +1392,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/import.page:51
 msgid "Generated Datasets"
-msgstr ""
+msgstr "Sortutako datu multzoak"
 
 #. (itstool) path: section/p
 #: C/import.page:52
@@ -1406,7 +1406,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/import.page:55 C/import.page:74
 msgid "Equation"
-msgstr ""
+msgstr "Ekuazioa"
 
 #. (itstool) path: item/p
 #: C/import.page:56
@@ -1428,7 +1428,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/import.page:63
 msgid "Steps"
-msgstr ""
+msgstr "Urratsak"
 
 #. (itstool) path: item/p
 #: C/import.page:64
@@ -1438,7 +1438,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/import.page:67
 msgid "Scale"
-msgstr ""
+msgstr "Eskala"
 
 #. (itstool) path: item/p
 #: C/import.page:68
@@ -1491,12 +1491,12 @@ msgstr ""
 #. (itstool) path: info/desc
 #: C/index.page:5
 msgid "Plot and manipulate data"
-msgstr ""
+msgstr "Marraztu grafikoetan eta manipulatu datuak"
 
 #. (itstool) path: page/title
 #: C/index.page:7
 msgid "<_:media-1/>Graphs"
-msgstr ""
+msgstr "<_:media-1/>Grafikoak"
 
 #. (itstool) path: page/p
 #: C/index.page:9
@@ -1510,17 +1510,17 @@ msgstr ""
 #. (itstool) path: page/p
 #: C/index.page:10
 msgid "Use the topics below to learn how to use Graphs."
-msgstr ""
+msgstr "Erabili beheko gaiak Grafikoak aplikazioa nola erabili ikasteko."
 
 #. (itstool) path: section/title
 #: C/index.page:12
 msgid "Topics"
-msgstr ""
+msgstr "Gaiak"
 
 #. (itstool) path: page/title
 #: C/manipulate.page:7
 msgid "Manipulating Data"
-msgstr ""
+msgstr "Datuak manipulatzea"
 
 #. (itstool) path: page/p
 #: C/manipulate.page:8
@@ -1608,7 +1608,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:60
 msgid "Translate"
-msgstr ""
+msgstr "Lekuz aldatu"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:61
@@ -1620,7 +1620,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:64
 msgid "Multiply"
-msgstr ""
+msgstr "Biderkatu"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:65
@@ -1633,7 +1633,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:68
 msgid "Normalize"
-msgstr ""
+msgstr "Normalizatu"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:69
@@ -1645,7 +1645,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:72
 msgid "Center"
-msgstr ""
+msgstr "Zentratu"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:73
@@ -1659,7 +1659,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:76
 msgid "Smoothen"
-msgstr ""
+msgstr "Leundu"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:77
@@ -1688,7 +1688,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:82
 msgid "Derivative"
-msgstr ""
+msgstr "Deribatua"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:83
@@ -1701,7 +1701,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:86
 msgid "Integral"
-msgstr ""
+msgstr "Integrala"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:87
@@ -1714,7 +1714,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:90
 msgid "Fourier Transform"
-msgstr ""
+msgstr "Fourier-en transformatua"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:91
@@ -1727,7 +1727,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:94
 msgid "Combine"
-msgstr ""
+msgstr "Konbinatu"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:95
@@ -1740,7 +1740,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:98
 msgid "Shift"
-msgstr ""
+msgstr "Desplazatu"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:99
@@ -1754,7 +1754,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:102
 msgid "Cut"
-msgstr ""
+msgstr "Ebaki"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:103
@@ -1767,7 +1767,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/manipulate.page:106
 msgid "Custom Transformations"
-msgstr ""
+msgstr "Transformazio pertsonalizatuak"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:107
@@ -1788,7 +1788,7 @@ msgstr ""
 #. (itstool) path: section/p
 #: C/manipulate.page:111
 msgid "<b>General:</b>"
-msgstr ""
+msgstr "<b>Orokorra:</b>"
 
 #. (itstool) path: section/p
 #: C/manipulate.page:113
@@ -1850,7 +1850,7 @@ msgstr ""
 #. (itstool) path: page/title
 #: C/projects.page:7
 msgid "Projects"
-msgstr ""
+msgstr "Proiektuak"
 
 #. (itstool) path: page/p
 #: C/projects.page:8
@@ -1863,7 +1863,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/projects.page:10
 msgid "What Is Saved"
-msgstr ""
+msgstr "Zer gordetzen da"
 
 #. (itstool) path: section/p
 #: C/projects.page:11
@@ -1878,7 +1878,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/projects.page:14
 msgid "Saving a Project"
-msgstr ""
+msgstr "Proiektu bat gordetzea"
 
 #. (itstool) path: section/p
 #: C/projects.page:15
@@ -1892,7 +1892,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/projects.page:18
 msgid "Opening a Project"
-msgstr ""
+msgstr "Proiektu bat irekitzea"
 
 #. (itstool) path: section/p
 #: C/projects.page:19
@@ -1916,7 +1916,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/projects.page:23
 msgid "Closing a Project"
-msgstr ""
+msgstr "Proiektu bat ixtea"
 
 #. (itstool) path: section/p
 #: C/projects.page:24
@@ -1928,7 +1928,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/projects.page:28
 msgid "Version Compatibility"
-msgstr ""
+msgstr "Bertsioen bateragarritasuna"
 
 #. (itstool) path: section/p
 #: C/projects.page:29
@@ -1941,7 +1941,7 @@ msgstr ""
 #. (itstool) path: page/title
 #: C/window.page:7
 msgid "Main Window"
-msgstr ""
+msgstr "Leiho nagusia"
 
 #. (itstool) path: page/p
 #: C/window.page:8
@@ -1954,7 +1954,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/window.page:10
 msgid "Sidebar"
-msgstr ""
+msgstr "Alboko barra"
 
 #. (itstool) path: section/p
 #: C/window.page:11
@@ -1979,7 +1979,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:17
 msgid "Add Data from File…"
-msgstr ""
+msgstr "Gehitu datuak fitxategitik…"
 
 #. (itstool) path: item/p
 #: C/window.page:18
@@ -1991,7 +1991,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:22
 msgid "Add Equation…"
-msgstr ""
+msgstr "Gehitu ekuazioa…"
 
 #. (itstool) path: item/p
 #: C/window.page:23
@@ -2003,7 +2003,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:26
 msgid "Generate Data…"
-msgstr ""
+msgstr "Sortu datuak…"
 
 #. (itstool) path: item/p
 #: C/window.page:27
@@ -2015,7 +2015,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/window.page:32
 msgid "Primary Menu"
-msgstr ""
+msgstr "Menu nagusia"
 
 #. (itstool) path: section/p
 #: C/window.page:33
@@ -2026,12 +2026,12 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:36
 msgid "New Project"
-msgstr ""
+msgstr "Proiektu berria"
 
 #. (itstool) path: item/p
 #: C/window.page:37
 msgid "Opens a new empty project in a new window."
-msgstr ""
+msgstr "Hutsik dagoen proiektu berria sortzen du leiho berri batean."
 
 #. (itstool) path: item/title
 #: C/window.page:40
@@ -2048,47 +2048,47 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:44
 msgid "Open Project…"
-msgstr ""
+msgstr "Ireki proiektua…"
 
 #. (itstool) path: item/p
 #: C/window.page:45
 msgid "Opens a previously saved project file."
-msgstr ""
+msgstr "Lehenago gordetako proiektu-fitxategi bat irekitzen du."
 
 #. (itstool) path: item/title
 #: C/window.page:48
 msgid "Close Project"
-msgstr ""
+msgstr "Itxi proiektua"
 
 #. (itstool) path: item/p
 #: C/window.page:49
 msgid "Closes the current project and returns to an empty state."
-msgstr ""
+msgstr "Uneko proiektua ixten du eta hutsik dagoen leiho batera itzultzen da."
 
 #. (itstool) path: item/title
 #: C/window.page:52
 msgid "Export Data…"
-msgstr ""
+msgstr "Esportatu datuak…"
 
 #. (itstool) path: item/p
 #: C/window.page:53
 msgid "Exports the current datasets to a file."
-msgstr ""
+msgstr "Uneko datu multzoak fitxategi batera esportatzen ditu."
 
 #. (itstool) path: item/title
 #: C/window.page:56
 msgid "Export Figure…"
-msgstr ""
+msgstr "Esportatu irudia…"
 
 #. (itstool) path: item/p
 #: C/window.page:57
 msgid "Exports the figure as an image."
-msgstr ""
+msgstr "Irudia esportatzen du."
 
 #. (itstool) path: item/title
 #: C/window.page:60
 msgid "Style Editor"
-msgstr ""
+msgstr "Estilo-editorea"
 
 #. (itstool) path: item/p
 #: C/window.page:61
@@ -2121,7 +2121,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/window.page:72
 msgid "Canvas Modes"
-msgstr ""
+msgstr "Oihal-moduak"
 
 #. (itstool) path: section/p
 #: C/window.page:73
@@ -2131,7 +2131,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:76
 msgid "Pan"
-msgstr ""
+msgstr "Desplazatu"
 
 #. (itstool) path: item/p
 #: C/window.page:77
@@ -2141,7 +2141,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:80
 msgid "Zoom"
-msgstr ""
+msgstr "Zooma"
 
 #. (itstool) path: item/p
 #: C/window.page:81
@@ -2152,7 +2152,7 @@ msgstr ""
 #. (itstool) path: item/title
 #: C/window.page:84
 msgid "Select"
-msgstr ""
+msgstr "Hautatu"
 
 #. (itstool) path: item/p
 #: C/window.page:85
@@ -2164,7 +2164,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/window.page:90
 msgid "Operations"
-msgstr ""
+msgstr "Eragiketak"
 
 #. (itstool) path: section/p
 #: C/window.page:91
@@ -2177,7 +2177,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/window.page:96
 msgid "Canvas"
-msgstr ""
+msgstr "Oihala"
 
 #. (itstool) path: section/p
 #: C/window.page:97
@@ -2202,9 +2202,9 @@ msgstr ""
 #. (itstool) path: p/link
 #: C/legal.xml:3
 msgid "Creative Commons Attribution-ShareAlike 4.0 International License"
-msgstr ""
+msgstr "Creative Commons Attribution-ShareAlike 4.0 Unported lizentzia"
 
 #. (itstool) path: license/p
 #: C/legal.xml:2
 msgid "This work is licensed under a <_:link-1/>."
-msgstr ""
+msgstr "Lan honen lizentzia <_:link-1/> da."
