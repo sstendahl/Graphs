@@ -384,19 +384,19 @@ namespace Graphs {
 
             val = data.lookup ("upper_equation");
             if (val != null)
-                _upper.equation = (Ast) val;
+                set_equation (_upper, (Ast) val);
 
             val = data.lookup ("lower_equation");
             if (val != null)
-                _lower.equation = (Ast) val;
+                set_equation (_lower, (Ast) val);
 
             val = data.lookup ("upper_source");
             if (val != null)
-                _upper.item = callback ((uint) val);
+                set_source (_upper, callback ((uint) val));
 
             val = data.lookup ("lower_source");
             if (val != null)
-                _lower.item = callback ((uint) val);
+                set_source (_lower, callback ((uint) val));
         }
 
         internal static void deserialize_dependencies (HashTable<string, Value?> data, Variant variant) throws SerializationError {
