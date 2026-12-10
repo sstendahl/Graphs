@@ -41,7 +41,7 @@ namespace Graphs {
         private bool _restoring = false;
         private History<Limits> _view_history = new History<Limits> ();
         private History<DataHistoryState> _data_history = new History<DataHistoryState> ();
-        private ManagedArray<DataHistoryChange> _current_batch = new ManagedArray<DataHistoryChange> ();
+        private ChangeBatch _current_batch = new ChangeBatch ();
         private StyleParameters old_selected_style_params;
         private ItemCopy[] _data_copy;
         private HashTable<string, Value?> _figure_settings_copy;
@@ -408,11 +408,11 @@ namespace Graphs {
             if (!_restoring) {
                 foreach (VariableItem item in _create_missing_variables (equation_item, {})) {
                     _add_item (item);
-                    _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
+                    _current_batch.item_added (item, index);
                 }
                 foreach (VariableItem item in _get_unused_variables ()) {
                     uint index = (uint) _items.index (item);
-                    _current_batch.append (new DataHistoryItemRemoved (new ItemCopy (item, this.index), index));
+                    _current_batch.item_removed (index, item, this.index);
                     _remove_item (index);
                 }
             }
@@ -458,7 +458,7 @@ namespace Graphs {
                     if (get_variable_item (((VariableItem) item).variable) != null) continue;
                     _items.append (item);
                     _connect_to_item (item);
-                    _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
+                    _current_batch.item_added (item, index);
                     continue;
                 }
 
@@ -534,7 +534,7 @@ namespace Graphs {
                 }
                 item.visible = !figure_settings.hide_unselected || item.selected;
                 _connect_to_item (item);
-                _current_batch.append (new DataHistoryItemAdded (new ItemCopy (item, index)));
+                _current_batch.item_added (item, index);
             }
             if (rejected.length > 0) items_rejected.emit (rejected);
             if (_items.length == prev_size) return;
@@ -620,7 +620,7 @@ namespace Graphs {
                 int position = _items.index (item);
                 if (position < 0) continue;
                 uint index = (uint) position;
-                _current_batch.append (new DataHistoryItemRemoved (new ItemCopy (item, this.index), index));
+                _current_batch.item_removed (index, item, this.index);
                 _remove_item (index);
 
                 string axis_label;
@@ -737,7 +737,7 @@ namespace Graphs {
             uint position = uint.min (index1, index2);
             uint changed = uint.max (index1, index2) - position + 1;
             items_changed.emit (position, changed, changed);
-            _current_batch.append (new DataHistoryItemsSwapped (index1, index2));
+            _current_batch.items_swapped (index1, index2);
         }
 
         [Compact]
@@ -1001,7 +1001,7 @@ namespace Graphs {
         }
 
         public void add_history_state () {
-            var change = new DataHistoryState (figure_settings.get_limits (), _current_batch.steal ());
+            var change = new DataHistoryState (figure_settings.get_limits (), _current_batch.@get ());
             _data_history.add (change);
 
             _set_data_copy ();
@@ -1208,12 +1208,7 @@ namespace Graphs {
             Value new_val = Value (spec.value_type);
             item.get_property (spec.name, ref new_val);
 
-            _current_batch.append (new DataHistoryPropertyChange (
-                i,
-                spec,
-                old_val,
-                new_val
-            ));
+            _current_batch.property_changed (i, spec, (owned) old_val, (owned) new_val);
         }
 
         private void _on_item_selected (Object object, ParamSpec spec) {
@@ -1234,7 +1229,7 @@ namespace Graphs {
             figure_settings.get_property (prop, ref new_value);
             var old_value = _figure_settings_copy.get (prop);
 
-            _current_batch.append (new DataHistoryFigureSettingsChange (spec, old_value, new_value));
+            _current_batch.figure_settings_changed (spec, (owned) old_value, (owned) new_value);
         }
 
         private void _update_visibility () {

@@ -250,6 +250,38 @@ namespace Graphs {
         }
     }
 
+    public class ChangeBatch {
+        private ManagedArray<DataHistoryChange> _batch = new ManagedArray<DataHistoryChange> ();
+
+        public void property_changed (uint index, owned ParamSpec spec, owned Value old_value, owned Value new_value) {
+            _batch.append (new DataHistoryPropertyChange (index, (owned) spec, (owned) old_value, (owned) new_value));
+        }
+
+        public void item_added (Item item, ItemIndexFunction callback) {
+            _batch.append (new DataHistoryItemAdded (new ItemCopy (item, callback)));
+        }
+
+        public void item_removed (uint index, Item item, ItemIndexFunction callback) {
+            _batch.append (new DataHistoryItemRemoved (new ItemCopy (item, callback), index));
+        }
+
+        public void items_swapped (uint index1, uint index2) {
+            _batch.append (new DataHistoryItemsSwapped (index1, index2));
+        }
+
+        public void figure_settings_changed (owned ParamSpec spec, owned Value old_value, owned Value new_value) {
+            _batch.append (new DataHistoryFigureSettingsChange ((owned) spec, (owned) old_value, (owned) new_value));
+        }
+
+        public DataHistoryChange[] @get () {
+            return _batch.steal ();
+        }
+
+        public void clear () {
+            _batch.clear ();
+        }
+    }
+
     public class DataHistoryChange {
     }
 
