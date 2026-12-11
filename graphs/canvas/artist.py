@@ -174,15 +174,17 @@ class ItemArtistWrapper(GObject.Object):
     legend = False
     _covered = None
 
-    def _wait_for_gesture(self) -> bool:
-        """Whether to update the data only once the gesture ends."""
-        if not self._axis.figure.interacting:
+    def _left_drawn_range(self) -> bool:
+        """Whether a gesture moved the view past the drawn data."""
+        if not self._axis.figure.interacting or self._covered is None:
             return False
-        if self._covered is None:
-            return True
         low, high = sorted(self._covered)
         view = self._axis.get_xlim()
-        return low <= min(view) and max(view) <= high
+        return min(view) < low or max(view) > high
+
+    def _wait_for_gesture(self) -> bool:
+        """Whether to update the data only once the gesture ends."""
+        return self._axis.figure.interacting and not self._left_drawn_range()
 
     def get_artist(self) -> artist:
         """Get underlying mpl artist."""
@@ -285,6 +287,8 @@ class DataItemArtistWrapper(ItemArtistWrapper):
             100,
             self._lod_timeout_callback,
         )
+        if self._left_drawn_range():
+            self.flush_view_change()
 
     def flush_view_change(self) -> None:
         """Apply a pending level of detail update now."""
@@ -830,6 +834,8 @@ class EquationItemArtistWrapper(ItemArtistWrapper):
             GObject.source_remove(self._view_change_timeout_id)
         self._view_change_timeout_id = \
             GObject.timeout_add(100, self._timeout_callback)
+        if self._left_drawn_range():
+            self.flush_view_change()
 
     # We cannot have a Property of type Graphs.Ast
     def _on_equation_change(self, item, _pspec) -> None:
@@ -1209,3 +1215,5 @@ class FillItemArtistWrapper(ItemArtistWrapper):
             GObject.source_remove(self._view_change_timeout_id)
         self._view_change_timeout_id = \
             GObject.timeout_add(100, self._timeout_callback)
+        if self._left_drawn_range():
+            self.flush_view_change()
