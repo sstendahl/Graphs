@@ -35,8 +35,8 @@ namespace Graphs {
                 double sqrt_start = Math.fmax (0d, Math.sqrt (start));
                 double sqrt_end = Math.sqrt (end);
                 double sqrt_range = sqrt_end - sqrt_start;
-                // Square root value does not really work for negative fractions
-                double sqrt_value = sqrt_start + sqrt_range * Math.fmax (0d, fraction);
+                // Stop at zero, as squaring would mirror negative values
+                double sqrt_value = Math.fmax (0d, sqrt_start + sqrt_range * fraction);
                 return sqrt_value * sqrt_value;
             }
             case Scale.INVERSE: {

@@ -23,6 +23,7 @@ from matplotlib.widgets import SpanSelector
 
 _SCROLL_SCALE = 1.08
 _INFINITY_MARGIN = 1e-3
+_PAN_SCALE = 0.003
 
 
 def _stop_at_infinity(current, new, keep_length: bool) -> tuple:
@@ -218,7 +219,9 @@ class Canvas(Graphs.Canvas, FigureCanvas):
                     continue
                 xmin, xmax = ax.get_xlim()
                 scale = Graphs.scale_from_string(ax.get_xscale())
-                xmin, xmax = self._calculate_pan_values(xmin, xmax, scale, dx)
+                xmin, xmax = self._calculate_pan_values(
+                    xmin, xmax, scale, dx * _PAN_SCALE,
+                )
                 ax.set_xlim(xmin, xmax)
 
             for ax in [
@@ -230,7 +233,9 @@ class Canvas(Graphs.Canvas, FigureCanvas):
                     continue
                 ymin, ymax = ax.get_ylim()
                 scale = Graphs.scale_from_string(ax.get_yscale())
-                ymin, ymax = self._calculate_pan_values(ymin, ymax, scale, -dy)
+                ymin, ymax = self._calculate_pan_values(
+                    ymin, ymax, scale, -dy * _PAN_SCALE,
+                )
                 ax.set_ylim(ymin, ymax)
         self._on_scroll_change()
 
@@ -380,19 +385,24 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         current_min: float,
         current_max: float,
         scale: Graphs.Scale,
-        panspeed: float,
+        fraction: float,
     ) -> tuple[float, float]:
         """Calculate axis values required for panning."""
-        pan_scale = 0.003
+        if scale == Graphs.Scale.SQUAREROOT:
+            # Stop at zero, keeping the length
+            low, high = (math.sqrt(max(0, value))
+                         for value in (current_min, current_max))
+            shift = max(fraction * (high - low), -min(low, high))
+            return (low + shift)**2, (high + shift)**2
 
         value1 = Graphs.get_value_at_fraction(
-            panspeed * pan_scale,
+            fraction,
             current_min,
             current_max,
             scale,
         )
         value2 = Graphs.get_value_at_fraction(
-            1 + panspeed * pan_scale,
+            1 + fraction,
             current_min,
             current_max,
             scale,
@@ -579,11 +589,26 @@ class _DummyToolbar(NavigationToolbar2):
             self.canvas.set_cursor(tools.Cursors.POINTER)
             self._last_cursor = tools.Cursors.POINTER
 
-    @staticmethod
-    def _in_direction_of(limits, current, scale) -> list:
-        """Sort limits, descending if the current limits are."""
+    def _pan_limits(self, ax, dim: str, limits, event) -> list:
+        """Get the limits of a pan, sorted like the current ones."""
+        if dim == "x":
+            current, scale = ax.get_xlim(), ax.get_xscale()
+        else:
+            current, scale = ax.get_ylim(), ax.get_yscale()
         if scale == "inverse":
             limits = _stop_at_infinity(current, limits, keep_length=True)
+        elif scale == "squareroot":
+            # The inverse transform mirrors values past zero
+            start = ax._pan_start
+            if dim == "x":
+                lim = start.lim.intervalx
+                moved = (event.x - start.x) / start.bbox.width
+            else:
+                lim = start.lim.intervaly
+                moved = (event.y - start.y) / start.bbox.height
+            limits = self.canvas._calculate_pan_values(
+                *lim, Graphs.Scale.SQUAREROOT, -moved,
+            )
         return sorted(limits, reverse=current[0] > current[1])
 
     # Overwritten function - do not change name
@@ -604,13 +629,9 @@ class _DummyToolbar(NavigationToolbar2):
                 continue
             # Sort limits so this works with inverted scaling
             if not self.canvas.is_locked(ax, "x"):
-                ax.set_xlim(self._in_direction_of(
-                    points[:, 0], ax.get_xlim(), ax.get_xscale(),
-                ))
+                ax.set_xlim(self._pan_limits(ax, "x", points[:, 0], event))
             if not self.canvas.is_locked(ax, "y"):
-                ax.set_ylim(self._in_direction_of(
-                    points[:, 1], ax.get_ylim(), ax.get_yscale(),
-                ))
+                ax.set_ylim(self._pan_limits(ax, "y", points[:, 1], event))
         self.canvas.draw_idle()
 
     _legend_drag = None
