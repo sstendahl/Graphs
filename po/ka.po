@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-04 15:17+0000\n"
-"PO-Revision-Date: 2026-12-05 06:44+0100\n"
+"POT-Creation-Date: 2026-12-10 16:23+0000\n"
+"PO-Revision-Date: 2026-12-11 07:19+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -274,19 +274,19 @@ msgstr ""
 "• <b>2^n</b> → 1, 2, 4, 8, 16...\n"
 "• <b>n*10+100</b> → 100, 110, 120, 130…"
 
-#: data/ui/import/columns/item-group.blp:93 data/ui/import/sql/main-group.blp:28 data/ui/import/spreadsheet/item-group.blp:93
+#: data/ui/import/columns/item-group.blp:93 data/ui/import/sql/main-group.blp:33 data/ui/import/spreadsheet/item-group.blp:93
 msgid "X Error Bars"
 msgstr "X აცდენის ზოლები"
 
-#: data/ui/import/columns/item-group.blp:97 data/ui/import/sql/main-group.blp:33 data/ui/import/spreadsheet/item-group.blp:97
+#: data/ui/import/columns/item-group.blp:97 data/ui/import/sql/main-group.blp:38 data/ui/import/spreadsheet/item-group.blp:97
 msgid "Y Error Bars"
 msgstr "Y აცდენის ზოლები"
 
-#: data/ui/import/columns/item-group.blp:110 data/ui/import/sql/main-group.blp:40 data/ui/import/spreadsheet/item-group.blp:110
+#: data/ui/import/columns/item-group.blp:110 data/ui/import/sql/main-group.blp:45 data/ui/import/spreadsheet/item-group.blp:110
 msgid "X Error Column"
 msgstr "X შეცდომის სვეტი"
 
-#: data/ui/import/columns/item-group.blp:122 data/ui/import/sql/main-group.blp:46 data/ui/import/spreadsheet/item-group.blp:122
+#: data/ui/import/columns/item-group.blp:122 data/ui/import/sql/main-group.blp:51 data/ui/import/spreadsheet/item-group.blp:122
 msgid "Y Error Column"
 msgstr "Y შეცდომის სვეტი"
 
@@ -386,10 +386,34 @@ msgid "Decimal point (.)"
 msgstr "წილადი წერტილი (.)"
 
 #: data/ui/import/columns/main-group.blp:67
+msgid "Date Format"
+msgstr "თარიღის ფორმატი"
+
+#: data/ui/import/columns/main-group.blp:71
+msgctxt "date-format"
+msgid "Year-Month-Day"
+msgstr "წელი-თვე-დღე"
+
+#: data/ui/import/columns/main-group.blp:72
+msgctxt "date-format"
+msgid "Day-Month-Year"
+msgstr "დღე-თვე-წელი"
+
+#: data/ui/import/columns/main-group.blp:73
+msgctxt "date-format"
+msgid "Month-Day-Year"
+msgstr "თვე-დღე-წელი"
+
+#: data/ui/import/columns/main-group.blp:74
+msgctxt "date-format"
+msgid "UNIX Time in X Column"
+msgstr "UNIX დრო X სვეტში"
+
+#: data/ui/import/columns/main-group.blp:80
 msgid "Skip Rows"
 msgstr "მწკრივების გამოტოვება"
 
-#: data/ui/import/columns/main-group.blp:68
+#: data/ui/import/columns/main-group.blp:81
 msgid "Number of rows to skip at the beginning"
 msgstr "დასაწყისში გამოსატოვებელი მწკრივების რაოდენობა"
 
@@ -405,7 +429,11 @@ msgstr "სვეტი X"
 msgid "Column Y"
 msgstr "სვეტი Y"
 
-#: data/ui/import/sql/main-group.blp:54
+#: data/ui/import/sql/main-group.blp:21
+msgid "UNIX Time in Column X"
+msgstr "UNIX დრო X სვეტში"
+
+#: data/ui/import/sql/main-group.blp:59
 msgid "This table contains no numeric columns"
 msgstr "ეს ცხრილი რიცხვით სვეტებს არ შეიცავს"
 
@@ -1840,7 +1868,7 @@ msgstr "შემოსატანად აქ დააგდეთ"
 msgid "Show Sidebar"
 msgstr "გვერდითი ზოლის ჩვენება"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:546
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:565
 msgid "Undo"
 msgstr "დაბრუნება"
 
@@ -2019,17 +2047,26 @@ msgctxt "import-mode"
 msgid "Columns"
 msgstr "სვეტები"
 
-#: graphs/file_import/parsers/columns/reader.vala:107
+#: graphs/file_import/parsers/columns/reader.vala:25 graphs/file_import/parsers/sql/reader.vala:129 graphs/file_import/parsers/sql/reader.vala:134
+#, c-format
+msgid "Could not read \"%s\" as a date"
+msgstr "\"%s\"-ის თარიღის სახით წაკითხვა შეუძლებელია"
+
+#: graphs/file_import/parsers/columns/reader.vala:121
 #, c-format
 msgid "Index error in %s, cannot access index %d on line %d, only %d columns were found"
 msgstr "ინდექსის შეცდომა %s-ში. წვდომის შეცდომა ინდექსისთვის %d ხაზზე %d. აღმოჩენილია, მხოლოდ, %d სვეტი"
 
-#: graphs/file_import/parsers/columns/reader.vala:134
+#: graphs/file_import/parsers/columns/reader.vala:150
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "ფაილიდან შემოტანა შეუძლებელია. არასწორი მნიშვნელობა ხაზზე %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:154
+#: graphs/file_import/parsers/columns/reader.vala:166 graphs/file_import/parsers/xrdml/reader.vala:34 graphs/file_import/parsers/xrdml/reader.vala:117
+msgid "The file does not contain any data points"
+msgstr "ფაილი მონაცემთა წერტილებს არ შეიცავს"
+
+#: graphs/file_import/parsers/columns/reader.vala:171
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "ფაილის დამუშავების შეცდომა: %s"
@@ -2059,7 +2096,7 @@ msgctxt "file-filter"
 msgid "Spreadsheet"
 msgstr "ელცხრილი"
 
-#: graphs/file_import/parsers/spreadsheet/reader.vala:13 graphs/file_import/parsers/xrdml/reader.vala:15
+#: graphs/file_import/parsers/spreadsheet/reader.vala:16 graphs/file_import/parsers/xrdml/reader.vala:15
 msgid "Failed to open File."
 msgstr "ფაილის გახსნის შეცდომა."
 
@@ -2073,12 +2110,12 @@ msgctxt "file-filter"
 msgid "SQLite Database"
 msgstr "SQLite მონაცემთა ბაზა"
 
-#: graphs/file_import/parsers/sql/reader.vala:133
+#: graphs/file_import/parsers/sql/reader.vala:165
 #, c-format
 msgid "Could not import data from table \"%s\", no numeric columns were found"
 msgstr "მონაცემების შემოტანა ცხრილიდან \"%s\" შეუძლებელია, რადგან რიცხვითი სვეტები აღმოჩენილი არაა"
 
-#: graphs/file_import/parsers/sql/reader.vala:142
+#: graphs/file_import/parsers/sql/reader.vala:178
 msgid "No data found in table column"
 msgstr "ცხრილის სვეტში მონაცემები აღმოჩენილი არაა"
 
@@ -2095,10 +2132,6 @@ msgstr "PANalytical XRDML"
 #: graphs/file_import/parsers/xrdml/reader.vala:21 graphs/file_import/parsers/xrdml/reader.vala:375
 msgid "The file is not a valid XRDML file"
 msgstr "ფაილი სწორი XRDML ფაილი არაა"
-
-#: graphs/file_import/parsers/xrdml/reader.vala:34 graphs/file_import/parsers/xrdml/reader.vala:117
-msgid "The file does not contain any data points"
-msgstr "ფაილი მონაცემთა წერტილებს არ შეიცავს"
 
 #: graphs/file_import/parsers/xrdml/reader.vala:148
 msgid "Intensity (cps)"
@@ -2187,11 +2220,11 @@ msgstr "უარყოფითი უსასრულობა"
 msgid "Custom Equation…"
 msgstr "მორგებული განტოლება…"
 
-#: graphs/item/fill_item.vala:172
+#: graphs/item/fill_item.vala:169
 msgid "Fill"
 msgstr "შევსება"
 
-#: graphs/item/generated_data_item.vala:25
+#: graphs/item/generated_data_item.vala:22
 msgid "Generated Dataset"
 msgstr "გენერირებული მონაცემების ნაკრები"
 
@@ -2253,6 +2286,11 @@ msgstr "X ჭდე"
 #: graphs/style_editor/window.vala:322 graphs/style_io.py:251
 msgid "Y Label"
 msgstr "Y ჭდე"
+
+#: graphs/unit/date_time_unit.vala:44
+#, c-format
+msgid "Could not read \"%s\" as UNIX time in seconds"
+msgstr "\"%s\"-ის წაკითხვა UNIX დროის სახით, წამებში, შეუძლებელია"
 
 #: graphs/__init__.py:39
 #, python-brace-format
@@ -2346,37 +2384,37 @@ msgstr ""
 "ნდობის ზოლის შეცდომა: \n"
 "კოვარიანტული მატრიცა არასტაბილურია."
 
-#: graphs/curve_fitting.vala:283
+#: graphs/curve_fitting.vala:286
 msgid "Residuals"
 msgstr "ნაშთები"
 
-#: graphs/curve_fitting.vala:386
+#: graphs/curve_fitting.vala:429
 msgid "Parameters"
 msgstr "პარამეტრები"
 
-#: graphs/curve_fitting.vala:402
+#: graphs/curve_fitting.vala:440
 msgid "Statistics"
 msgstr "სტატისტიკა"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:441
 msgid "R²"
 msgstr "R²"
 
-#: graphs/curve_fitting.vala:403
+#: graphs/curve_fitting.vala:441
 msgid "RMSE"
 msgstr "RMSE"
 
-#: graphs/curve_fitting.vala:586
+#: graphs/curve_fitting.vala:621
 #, c-format
 msgid "Fitting Parameters for %s"
 msgstr "აპროქსიმაციის პარამეტრები %s-სთვის"
 
-#: graphs/data.vala:622
+#: graphs/data.vala:682
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
 
-#: graphs/data.vala:1225
+#: graphs/data.vala:1274
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
@@ -2403,50 +2441,62 @@ msgctxt "file-filter"
 msgid "Text Files"
 msgstr "ტექსტური ფაილები"
 
+#: graphs/history.vala:158 graphs/history.vala:164
+msgid "Invalid Item Type."
+msgstr "არასწორი ელემენტის ტიპი."
+
 #: graphs/misc.vala:7
 msgctxt "file-filter"
 msgid "Matplotlib Style File"
 msgstr "Matplotlib სტილის ფაილი"
 
-#: graphs/operations.py:218
+#: graphs/operations.py:78 graphs/operations.py:260 graphs/operations.py:376
+msgid "Operation not supported for dates and times"
+msgstr "ოპერაცია თარიღებისა და დროებისთვის მხარდაჭერილი არაა"
+
+#: graphs/operations.py:252
 msgid "Unable to perform transformation, make sure the syntax is correct"
 msgstr "{name}: გარდაქმნის შესრულება შეუძლებელია. დარწმუნდით, რომ სინტაქსი სწორია"
 
-#: graphs/operations.py:287
+#: graphs/operations.py:327
 msgid "No data found in highlighted area"
 msgstr "გამოკვეთილ ადგილში მონაცემები აღმოჩენილი არაა"
 
-#: graphs/operations.py:291
+#: graphs/operations.py:331
+msgid "Dates and numbers cannot be combined"
+msgstr "დროისა და რიცხვების კომბინაცია შეუძლებელია"
+
+#: graphs/operations.py:335
 msgid "Some items lack error bars; they will be discarded"
 msgstr "ზოგიერთ ელემენტს, შეიძლება, აცდენის ზოლები არ ჰქონდეთ. ისინი მოცილებული იქნება"
 
-#: graphs/operations.py:303
+#: graphs/operations.py:347
 msgid "Combined Data"
 msgstr "კომბინირებული მონაცემები"
 
-#: graphs/operations.py:325 graphs/operations.py:628 graphs/operations.py:632
+#: graphs/operations.py:380 graphs/operations.py:683 graphs/operations.py:687
 msgid "No data found within the highlighted area"
 msgstr "მონიშნულ ადგილში მონაცემები აღმოჩენილი არაა"
 
-#: graphs/operations.py:439
+#: graphs/operations.py:494
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "{name}-ზე ოპერაციის შედეგი დახატვადი ტოლობა არაა"
 
-#: graphs/operations.py:448
+#: graphs/operations.py:503
 msgid "Operation not supported for equations."
 msgstr "ოპერაცია განტოლებებისთვის მხარდაჭერილი არაა."
 
-#: graphs/operations.py:641
+#: graphs/operations.py:696
 msgid "Operation not supported for data items"
 msgstr "ოპერაცია მონაცემის ელემენტებისთვის მხარდაჭერილი არაა"
 
-#: graphs/operations.py:644
+#: graphs/operations.py:699
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}: ოპერაციის ჩატარების შეცდომა"
 
-#: graphs/operations.py:653
+#: graphs/operations.py:708
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "მონაცემები, რომლებიც მონიშნული ადგილის გარეთ იყო, მოცილებულია"
 
@@ -2458,23 +2508,23 @@ msgstr "პროექტის ფაილს მონაცემები 
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "პროექტი უფრო Graphs-ის უფრო ახალი, არათავსებადი ვერსიისაა"
 
-#: graphs/project.py:241 graphs/project.py:287 graphs/project.py:338 graphs/project.py:352
+#: graphs/project.py:242 graphs/project.py:287 graphs/project.py:344 graphs/project.py:360
 msgid "Invalid Item encountered."
 msgstr "აღმოჩენილია არასწორი ელემენტი."
 
-#: graphs/project.py:400
+#: graphs/project.py:408
 msgid "Failed to do legacy migration"
 msgstr "მოძველებული მიგრაცია ჩავარდა"
 
-#: graphs/project.py:402
+#: graphs/project.py:410
 msgid "Failed to parse project file"
 msgstr "პროექტის ფაილის დამუშავება ჩავარდა"
 
-#: graphs/project.py:408
+#: graphs/project.py:416
 msgid "Failed to migrate project"
 msgstr "პროექტის მიგრაცია ჩავარდა"
 
-#: graphs/project.py:414
+#: graphs/project.py:422
 msgid "Failed to validate project"
 msgstr "პროექტის გადამოწმება ჩავარდა"
 
@@ -2486,11 +2536,11 @@ msgstr "შენახული პროექტი"
 msgid "Project"
 msgstr "პროექტი"
 
-#: graphs/python_helper.vala:49
+#: graphs/python_helper.vala:57
 msgid "Importing Legacy Projects is disallowed."
 msgstr "მოძველებული პროექტების შემოტანა აკრძალულია."
 
-#: graphs/python_helper.vala:51
+#: graphs/python_helper.vala:59
 msgid "Importing Beta Projects is disallowed."
 msgstr "ბეტა პროექტების შემოტანა აკრძალულია."
 
@@ -2538,11 +2588,11 @@ msgstr "ფაილი {file} სახელის ჭდე არ შეი�
 msgid "System"
 msgstr "სისტემური"
 
-#: graphs/utilities.vala:352
+#: graphs/utilities.vala:359
 msgid "All Files"
 msgstr "ყველა ფაილი"
 
-#: graphs/utilities.vala:394
+#: graphs/utilities.vala:401
 msgid "Document Portal"
 msgstr "დოკუმენტის პორტალი"
 
@@ -2556,38 +2606,51 @@ msgstr "ანიმაციის გაჩერება"
 msgid "%s = %s"
 msgstr "%s = %s"
 
-#: graphs/window.vala:172
+#: graphs/window.vala:173
 msgid "Graphs (Development)"
 msgstr "Graphs (Development)"
 
-#: graphs/window.vala:199
+#: graphs/window.vala:200
 msgid "Untitled Project"
 msgstr "უსახელო პროექტი"
 
-#: graphs/window.vala:200
+#: graphs/window.vala:201
 msgid "Draft"
 msgstr "მონახაზი"
 
 #. Translators: Window title that will be formatted with the project name.
-#: graphs/window.vala:206
+#: graphs/window.vala:207
 #, c-format
 msgid "Graphs — %s"
 msgstr "Graphs — %s"
 
+#. Translators: Formatted with the item name
+#: graphs/window.vala:303
+#, c-format
+msgid "Could not add %s, dates and numbers cannot share an axis"
+msgstr "%s-ისა და თარიღების დამატება შეუძლებელია და რიცხვებს არ შეუძლიათ ღერძის გაზიარება"
+
+#: graphs/window.vala:308
+#, c-format
+msgid "Could not add %d item, dates and numbers cannot share an axis"
+msgid_plural "Could not add %d items, dates and numbers cannot share an axis"
+msgstr[0] "%d ელემენტისა და თარიღების დამატება შეუძლებელია და რიცხვებს არ შეუძლიათ ღერძის გაზიარება"
+msgstr[1] "%d ელემენტისა და თარიღების დამატება შეუძლებელია და რიცხვებს არ შეუძლიათ ღერძის გაზიარება"
+
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:508
+#: graphs/window.vala:527
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 
-#: graphs/window.vala:514
+#: graphs/window.vala:533
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "%d ელემენტი იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 msgstr[1] "%d ელემენტი იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 
-#: graphs/window.vala:536
+#: graphs/window.vala:555
 msgid "Open Location"
 msgstr "მდებარეობის გახსნა"
 
