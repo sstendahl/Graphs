@@ -236,6 +236,7 @@ namespace Graphs {
             this.can_view_forward = false;
             this.figure_settings = new FigureSettings (_settings);
             _clear_history ();
+            _set_data_copy ();
             this.file = null;
             this.unsaved = false;
             notify_property ("unsaved");
