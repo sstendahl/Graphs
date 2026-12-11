@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-10 16:23+0000\n"
-"PO-Revision-Date: 2026-12-10 22:46+0100\n"
+"POT-Creation-Date: 2026-12-11 15:02+0000\n"
+"PO-Revision-Date: 2026-12-11 17:41+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -613,7 +613,6 @@ msgid "Bars"
 msgstr "Stolpci"
 
 #: data/ui/sidebar/edit-item/data.blp:20 data/ui/style-editor/editor-box.blp:74
-#, fuzzy
 msgctxt "plottype"
 msgid "Stems"
 msgstr "Stebla"
@@ -1894,7 +1893,7 @@ msgstr "Spustite tukaj za uvoz"
 msgid "Show Sidebar"
 msgstr "Pokaži stransko vrstico"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:565
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:560
 msgid "Undo"
 msgstr "Razveljavi"
 
@@ -2079,22 +2078,22 @@ msgstr "Stolpci"
 msgid "Could not read \"%s\" as a date"
 msgstr "Ni mogoče prebrati »%s« kot datuma"
 
-#: graphs/file_import/parsers/columns/reader.vala:121
+#: graphs/file_import/parsers/columns/reader.vala:124
 #, c-format
 msgid "Index error in %s, cannot access index %d on line %d, only %d columns were found"
 msgstr "Napaka indeksa v %s, ni mogoče dostopati do indeksa %d v vrstici %d, najdenih je bilo le %d stolpcev"
 
-#: graphs/file_import/parsers/columns/reader.vala:150
+#: graphs/file_import/parsers/columns/reader.vala:153
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "Ni mogoče uvoziti iz datoteke, slaba vrednost v vrstici %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:166 graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/columns/reader.vala:169 graphs/file_import/parsers/xrdml/reader.vala:34
 #: graphs/file_import/parsers/xrdml/reader.vala:117
 msgid "The file does not contain any data points"
 msgstr "Datoteka ne vsebuje podatkovnih točk"
 
-#: graphs/file_import/parsers/columns/reader.vala:171
+#: graphs/file_import/parsers/columns/reader.vala:174
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "Razčlenjevanje datoteke ni uspelo: %s"
@@ -2438,12 +2437,12 @@ msgstr "RMSE"
 msgid "Fitting Parameters for %s"
 msgstr "Parametri prileganja za %s"
 
-#: graphs/data.vala:682
+#: graphs/data.vala:683
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "Ni bilo mogoče razčleniti sloga %s; povrnitev na privzeti sistemski slog"
 
-#: graphs/data.vala:1274
+#: graphs/data.vala:1275
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "Ni bilo mogoče najti sloga %s; povrnitev na privzeti sistemski slog"
@@ -2503,29 +2502,29 @@ msgstr "Nekateri elementi so brez stolpcev napake; ti bodo opuščeni"
 msgid "Combined Data"
 msgstr "Združeni podatki"
 
-#: graphs/operations.py:380 graphs/operations.py:683 graphs/operations.py:687
+#: graphs/operations.py:380 graphs/operations.py:705 graphs/operations.py:709
 msgid "No data found within the highlighted area"
 msgstr "Znotraj poudarjenega območja ni najdenih podatkov"
 
-#: graphs/operations.py:494
+#: graphs/operations.py:504
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "Operacija na {name} ni rezultirala v enačbi, ki jo je možno izrisati"
 
-#: graphs/operations.py:503
+#: graphs/operations.py:516
 msgid "Operation not supported for equations."
 msgstr "Operacija ni podprta za enačbe."
 
-#: graphs/operations.py:696
+#: graphs/operations.py:718
 msgid "Operation not supported for data items"
 msgstr "Operacija ni podprta za podatkovne elemente"
 
-#: graphs/operations.py:699
+#: graphs/operations.py:721
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}: Napaka pri izvajanju operacije"
 
-#: graphs/operations.py:708
+#: graphs/operations.py:730
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "Podatki zunaj poudarjenega območja so bili zavrženi"
 
@@ -2669,12 +2668,12 @@ msgstr[2] "Ni možno dodati %d elementov, datumi in števila si ne morejo deliti
 msgstr[3] "Ni možno dodati %d elementov, datumi in števila si ne morejo deliti iste osi"
 
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:527
+#: graphs/window.vala:522
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s je izrisan z manj podrobnostmi, s/z %d točkami"
 
-#: graphs/window.vala:533
+#: graphs/window.vala:528
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
@@ -2683,6 +2682,6 @@ msgstr[1] "%d element je izrisan z manj podrobnostmi, s/z %d točkami"
 msgstr[2] "%d elementa sta izrisana z manj podrobnostmi, s/z %d točkami"
 msgstr[3] "%d elementi so izrisani z manj podrobnostmi, s/z %d točkami"
 
-#: graphs/window.vala:555
+#: graphs/window.vala:550
 msgid "Open Location"
 msgstr "Odpri mesto"
