@@ -172,6 +172,17 @@ class ItemArtistWrapper(GObject.Object):
 
     __gtype_name__ = "GraphsItemArtistWrapper"
     legend = False
+    _covered = None
+
+    def _wait_for_gesture(self) -> bool:
+        """Whether to update the data only once the gesture ends."""
+        if not self._axis.figure.interacting:
+            return False
+        if self._covered is None:
+            return True
+        low, high = sorted(self._covered)
+        view = self._axis.get_xlim()
+        return low <= min(view) and max(view) <= high
 
     def get_artist(self) -> artist:
         """Get underlying mpl artist."""
@@ -267,7 +278,15 @@ class DataItemArtistWrapper(ItemArtistWrapper):
             self._lod_timeout_callback,
         )
 
+    def flush_view_change(self) -> None:
+        """Apply a pending level of detail update now."""
+        if self._lod_timeout_id is not None:
+            GObject.source_remove(self._lod_timeout_id)
+            self._lod_timeout_callback()
+
     def _lod_timeout_callback(self) -> bool:
+        if self._wait_for_gesture():
+            return True
         self._lod_timeout_id = None
         self._apply_lod()
         if self._axis.figure.parent is not None:
@@ -295,6 +314,7 @@ class DataItemArtistWrapper(ItemArtistWrapper):
             )
         else:
             indices = None
+        self._covered = None if indices is None else (lower, upper)
         if indices is not None:
             xdata, ydata = xdata[indices], ydata[indices]
             xerr = None if xerr is None else xerr[indices]
@@ -782,7 +802,15 @@ class EquationItemArtistWrapper(ItemArtistWrapper):
         self._item.disconnect(self._equation_handler)
         self._item.disconnect(self._variable_handler)
 
+    def flush_view_change(self) -> None:
+        """Generate pending data now."""
+        if self._view_change_timeout_id is not None:
+            GObject.source_remove(self._view_change_timeout_id)
+            self._timeout_callback()
+
     def _timeout_callback(self) -> bool:
+        if self._wait_for_gesture():
+            return True
         self._view_change_timeout_id = None
         self._generate_data()
         return False
@@ -861,6 +889,7 @@ class EquationItemArtistWrapper(ItemArtistWrapper):
             scale,
         )
         data = utilities.get_xydata(holder)
+        self._covered = (lower, upper)
         if exact:
             singularities = self._find_singularities(lower, upper)
             if singularities:
@@ -1140,6 +1169,7 @@ class FillItemArtistWrapper(ItemArtistWrapper):
             ])
             self._view_key = key
 
+        self._covered = self._view_xdata[0], self._view_xdata[-1]
         lower, upper = self._item.evaluate_bounds(self._view_xdata)
         self._set_paths(self._view_xdata, lower, upper)
 
@@ -1148,9 +1178,18 @@ class FillItemArtistWrapper(ItemArtistWrapper):
         if self._item.is_view_based():
             self._generate_from_view()
         else:
+            self._covered = None
             self._set_paths(*self._as_tuple(self._item.get_data()))
 
+    def flush_view_change(self) -> None:
+        """Generate pending data now."""
+        if self._view_change_timeout_id is not None:
+            GObject.source_remove(self._view_change_timeout_id)
+            self._timeout_callback()
+
     def _timeout_callback(self) -> bool:
+        if self._wait_for_gesture():
+            return True
         self._view_change_timeout_id = None
         self._on_bounds_changed()
         return False

@@ -96,6 +96,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         click.connect("pressed", self.button_press_event)
         click.connect("update", self.handle_touch_update)
         click.connect("released", self.button_release_event)
+        click.connect("cancel", lambda *_args: self.figure.end_interaction())
         self.add_controller(click)
 
         motion = Gtk.EventControllerMotion()
@@ -201,6 +202,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         - X-limits: _axis and _top_left_axis (independent x ax.)
         - Y-limits: _axis, _right_axis, and _top_right_axis (independent y ax.)
         """
+        self.figure.begin_interaction()
         state = controller.get_current_event_state()
         if state & Gdk.ModifierType.CONTROL_MASK:
             self.zoom(1 / _SCROLL_SCALE if dy > 0 else _SCROLL_SCALE)
@@ -235,6 +237,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
     def _scroll_timeout_callback(self) -> bool:
         self._scroll_timeout_id = None
         self.toolbar.push_current()
+        self.figure.end_interaction()
         return False
 
     def _on_scroll_change(self, *_args) -> None:
@@ -250,6 +253,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             GObject.source_remove(self._scroll_timeout_id)
             self._scroll_timeout_id = None
         self.toolbar.push_current()
+        self.figure.end_interaction()
 
     def zoom_event(
         self,
@@ -257,6 +261,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         scale: float,
     ) -> None:
         """Handle zoom event."""
+        self.figure.begin_interaction()
         coords = controller.get_bounding_box_center()
         x, y = coords.x, coords.y
         event = MouseEvent(
@@ -287,6 +292,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             1,
         )._process()
         self.toolbar.push_current()
+        self.figure.end_interaction()
 
     def enter_notify_event(
         self,
@@ -542,14 +548,20 @@ class _DummyToolbar(NavigationToolbar2):
             if event.name == "button_press_event":
                 if not self._grab_legend(event):
                     self.press_pan(event)
+                    if self._pan_info is not None:
+                        self.canvas.figure.begin_interaction()
             elif event.name == "button_release_event":
                 self._drop_legend()
                 self.release_pan(event)
+                self.canvas.figure.end_interaction()
         elif mode == Graphs.Mode.ZOOM:
             if event.name == "button_press_event":
                 self.press_zoom(event)
+                if self._zoom_info is not None:
+                    self.canvas.figure.begin_interaction()
             elif event.name == "button_release_event":
                 self.release_zoom(event)
+                self.canvas.figure.end_interaction()
 
     # Overwritten function - do not change name
     def _update_cursor(self, event) -> None:
