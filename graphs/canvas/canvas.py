@@ -8,7 +8,7 @@ interactive navigation in conjunction with graphs-specific structures.
 """
 import math
 
-from gi.repository import Adw, GObject, Gdk, Gio, Graphs, Gtk
+from gi.repository import Adw, GLib, GObject, Gdk, Gio, Graphs, Gtk
 
 from graphs.canvas.figure import AXES_DIRECTIONS, Figure
 
@@ -21,9 +21,16 @@ from matplotlib.backend_bases import (
 from matplotlib.backends.backend_gtk4cairo import FigureCanvas
 from matplotlib.widgets import SpanSelector
 
-_SCROLL_SCALE = 1.08
+_ZOOM_ANIMATION_DURATION = 200
+_ZOOM_FACTOR_SCROLL_WHEEL = 1.3
+_ZOOM_FACTOR_SCROLL_SURFACE = 1.005
+_WHEEL_STEP = 0.03
 _INFINITY_MARGIN = 1e-3
-_PAN_SCALE = 0.003
+_DECELERATION_FRICTION = 4
+_VELOCITY_ACCUMULATION_FLOOR = 0.33
+_VELOCITY_ACCUMULATION_CEIL = 1.0
+_VELOCITY_ACCUMULATION_MAX = 6.0
+_MAGIC_SCROLL_FACTOR = 2.5
 
 
 def _stop_at_infinity(current, new, keep_length: bool) -> tuple:
@@ -42,6 +49,54 @@ def _stop_at_infinity(current, new, keep_length: bool) -> tuple:
     if not all(map(math.isfinite, limits)):
         return tuple(current)
     return limits
+
+
+class _KineticScrolling:
+    """GtkKineticScrolling, without overshooting."""
+
+    def __init__(self, frame_time: int, initial_velocity: float):
+        self.phase = "decelerating"
+        self.c1 = initial_velocity / _DECELERATION_FRICTION
+        self.c2 = -initial_velocity / _DECELERATION_FRICTION
+        self.position = 0
+        self.velocity = initial_velocity
+        self.t = frame_time
+
+    def tick(self, frame_time: int) -> bool:
+        """Update position and velocity, return whether still moving."""
+        t = (frame_time - self.t) / GLib.USEC_PER_SEC
+        if self.phase == "decelerating":
+            exp_part = math.exp(-_DECELERATION_FRICTION * t)
+            self.position = self.c1 + self.c2 * exp_part
+            self.velocity = -_DECELERATION_FRICTION * self.c2 * exp_part
+            if abs(self.velocity) < 0.1:
+                self.stop()
+        return self.phase != "finished"
+
+    def stop(self) -> None:
+        """Stop decelerating, keeping the velocity."""
+        self.phase = "finished"
+
+
+def _accumulate_velocity(scrolling, current_time: int,
+                         velocity: float) -> float:
+    """Add the velocity of the previous swipe, as GtkScrolledWindow."""
+    if scrolling is None:
+        return velocity
+    scrolling.tick(current_time)
+    last_velocity = scrolling.velocity
+    if last_velocity != 0 and (velocity >= 0) == (last_velocity >= 0) \
+            and abs(velocity) >= \
+            abs(last_velocity) * _VELOCITY_ACCUMULATION_FLOOR:
+        min_velocity = last_velocity * _VELOCITY_ACCUMULATION_FLOOR
+        max_velocity = last_velocity * _VELOCITY_ACCUMULATION_CEIL
+        accumulation_multiplier = \
+            (velocity - min_velocity) / (max_velocity - min_velocity)
+        velocity += last_velocity * min(
+            accumulation_multiplier,
+            _VELOCITY_ACCUMULATION_MAX,
+        )
+    return velocity
 
 
 class Canvas(Graphs.Canvas, FigureCanvas):
@@ -95,11 +150,22 @@ class Canvas(Graphs.Canvas, FigureCanvas):
 
         click = Gtk.GestureClick()
         click.set_button(0)  # All buttons.
+        click.connect("pressed", self._on_press)
         click.connect("pressed", self.button_press_event)
         click.connect("update", self.handle_touch_update)
         click.connect("released", self.button_release_event)
         click.connect("cancel", lambda *_args: self.figure.end_interaction())
         self.add_controller(click)
+
+        self._deceleration_id = 0
+        self._deceleration_stop = None
+        self._hscrolling, self._vscrolling = None, None
+        self._drag_start = None
+        self._swipe_velocity = (0, 0)
+
+        swipe = Gtk.GestureSwipe(touch_only=True)
+        swipe.connect("swipe", self._swipe_cb)
+        self.add_controller(swipe)
 
         motion = Gtk.EventControllerMotion()
         motion.connect("motion", self.motion_notify_event)
@@ -108,14 +174,28 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         self.add_controller(motion)
 
         scroll = Gtk.EventControllerScroll.new(
-            Gtk.EventControllerScrollFlags.BOTH_AXES,
+            Gtk.EventControllerScrollFlags.BOTH_AXES
+            | Gtk.EventControllerScrollFlags.KINETIC,
         )
         self._scroll_timeout_id = None
+        scroll.connect("scroll-begin", self._stop_kinetic_scrolling_cb)
         scroll.connect("scroll", self.scroll_event)
         scroll.connect("scroll-end", self._on_scroll_end)
+        scroll.connect("decelerate", self._scroll_controller_decelerate)
         self.add_controller(scroll)
 
+        self._zoom_target = 1
+        self._zoom_start = None
+        self._zoom_animation = Adw.TimedAnimation(
+            widget=self,
+            duration=_ZOOM_ANIMATION_DURATION,
+            target=Adw.CallbackAnimationTarget.new(self._zoom_animation_cb),
+        )
+        self._zoom_animation.connect("done", self._zoom_animation_done)
+
+        self._pinch = None
         zoom = Gtk.GestureZoom.new()
+        zoom.connect("begin", self._on_zoom_begin)
         zoom.connect("scale-changed", self.zoom_event)
         zoom.connect("end", self.end_zoom_event)
         self.add_controller(zoom)
@@ -181,9 +261,15 @@ class Canvas(Graphs.Canvas, FigureCanvas):
 
         This is needed for touch screen devices to handle gestures properly.
         """
-        if not controller.get_point()[0]:  # If touch event
+        if self._pinch is None and not controller.get_point()[0]:  # Touch
             coords = controller.get_bounding_box_center()
             x, y = coords.x, coords.y
+            if self._drag_start is not None:
+                start_x, start_y = self._drag_start
+                if not self.drag_check_threshold(
+                        round(start_x), round(start_y), round(x), round(y)):
+                    return
+                self._drag_start = None
             MouseEvent(
                 "motion_notify_event",
                 self,
@@ -204,41 +290,185 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         - X-limits: _axis and _top_left_axis (independent x ax.)
         - Y-limits: _axis, _right_axis, and _top_right_axis (independent y ax.)
         """
-        self.figure.begin_interaction()
+        self._cancel_deceleration()
         state = controller.get_current_event_state()
-        if state & Gdk.ModifierType.CONTROL_MASK:
-            self.zoom(1 / _SCROLL_SCALE if dy > 0 else _SCROLL_SCALE)
+        zoom = state & Gdk.ModifierType.CONTROL_MASK
+        if zoom:
+            if controller.get_unit() == Gdk.ScrollUnit.WHEEL:
+                zoom_factor = _ZOOM_FACTOR_SCROLL_WHEEL**-dy
+                animated = abs(dy) >= 1
+            else:
+                zoom_factor = _ZOOM_FACTOR_SCROLL_SURFACE**-dy
+                animated = False
+            if animated:
+                self.figure.begin_interaction()
+                self._zoom_to(zoom_factor)
+                return
+        self._finish_zoom_animation()
+        self.figure.begin_interaction()
+        if zoom:
+            self.zoom(zoom_factor)
         else:
             if state & Gdk.ModifierType.SHIFT_MASK:
                 dx, dy = dy, dx
             if controller.get_unit() == Gdk.ScrollUnit.WHEEL:
-                dx *= 10
-                dy *= 10
-
-            for ax in [self.figure.axis, self.figure.top_left_axis]:
-                if self.is_locked(ax, "x"):
-                    continue
-                xmin, xmax = ax.get_xlim()
-                scale = Graphs.scale_from_string(ax.get_xscale())
-                xmin, xmax = self._calculate_pan_values(
-                    xmin, xmax, scale, dx * _PAN_SCALE,
-                )
-                ax.set_xlim(xmin, xmax)
-
-            for ax in [
-                self.figure.axis,
-                self.figure.right_axis,
-                self.figure.top_right_axis,
-            ]:
-                if self.is_locked(ax, "y"):
-                    continue
-                ymin, ymax = ax.get_ylim()
-                scale = Graphs.scale_from_string(ax.get_yscale())
-                ymin, ymax = self._calculate_pan_values(
-                    ymin, ymax, scale, -dy * _PAN_SCALE,
-                )
-                ax.set_ylim(ymin, ymax)
+                self._pan_fraction(dx * _WHEEL_STEP, dy * _WHEEL_STEP)
+            else:
+                self._scroll_pan(dx, dy)
         self._on_scroll_change()
+
+    def _scroll_pan(self, dx: float, dy: float) -> None:
+        """Pan by a touchpad scroll distance, moving with the fingers."""
+        bbox = self.figure.axis.bbox
+        ratio = self.device_pixel_ratio * _MAGIC_SCROLL_FACTOR
+        self._pan_fraction(dx * ratio / bbox.width, dy * ratio / bbox.height)
+
+    def _pan_fraction(self, dx: float, dy: float) -> None:
+        """Pan by a fraction of the axes."""
+        for ax in [self.figure.axis, self.figure.top_left_axis]:
+            if self.is_locked(ax, "x"):
+                continue
+            xmin, xmax = ax.get_xlim()
+            scale = Graphs.scale_from_string(ax.get_xscale())
+            xmin, xmax = self._calculate_pan_values(xmin, xmax, scale, dx)
+            ax.set_xlim(xmin, xmax)
+
+        for ax in [
+            self.figure.axis,
+            self.figure.right_axis,
+            self.figure.top_right_axis,
+        ]:
+            if self.is_locked(ax, "y"):
+                continue
+            ymin, ymax = ax.get_ylim()
+            scale = Graphs.scale_from_string(ax.get_yscale())
+            ymin, ymax = self._calculate_pan_values(ymin, ymax, scale, -dy)
+            ax.set_ylim(ymin, ymax)
+
+    def _stop_kinetic_scrolling_cb(self, *_args) -> None:
+        for scrolling in (self._hscrolling, self._vscrolling):
+            if scrolling is not None:
+                scrolling.stop()
+
+    def _scroll_controller_decelerate(
+        self,
+        controller: Gtk.EventControllerScroll,
+        initial_vel_x: float,
+        initial_vel_y: float,
+    ) -> None:
+        """Keep scrolling after a touchpad swipe."""
+        state = controller.get_current_event_state()
+        if state & Gdk.ModifierType.CONTROL_MASK:
+            return
+        if state & Gdk.ModifierType.SHIFT_MASK:
+            initial_vel_x, initial_vel_y = initial_vel_y, initial_vel_x
+        if controller.get_unit() == Gdk.ScrollUnit.WHEEL:
+            def move(dx, dy):
+                self._pan_fraction(dx * _WHEEL_STEP, dy * _WHEEL_STEP)
+        else:
+            move = self._scroll_pan
+        self._decelerate(
+            initial_vel_x,
+            initial_vel_y,
+            move,
+            self.toolbar.push_current,
+        )
+
+    def _on_press(self, _gesture, _n_press, x: float, y: float) -> None:
+        self._finish_zoom_animation()
+        self._swipe_velocity = (0, 0)
+        self._drag_start = (x, y) if self.props.mode == Graphs.Mode.PAN \
+            else None
+        self._cancel_deceleration()
+
+    def _swipe_cb(self, _gesture, x_velocity: float, y_velocity: float):
+        self._swipe_velocity = (x_velocity, y_velocity)
+
+    def fling_pan(self, event) -> bool:
+        """Keep panning after a touch swipe."""
+        x_velocity, y_velocity = self._swipe_velocity
+        self._swipe_velocity = (0, 0)
+        if self.toolbar._pan_info is None:
+            return False
+        x, y = event.x, event.y
+
+        def move(dx, dy):
+            nonlocal x, y
+            x, y = x + dx, y + dy
+            motion = MouseEvent("motion_notify_event", self, x, y)
+            self.toolbar.drag_pan(motion)
+
+        ratio = self.device_pixel_ratio
+        return self._decelerate(
+            x_velocity * ratio,
+            -y_velocity * ratio,
+            move,
+            lambda: self.toolbar.release_pan(event),
+        )
+
+    def _decelerate(self, x_velocity: float, y_velocity: float,
+                    move, stop) -> bool:
+        """Start a deceleration unless one is running, as GTK."""
+        fig = self.figure
+        if all(self.is_locked(ax, "x")
+               for ax in (fig.axis, fig.top_left_axis)):
+            x_velocity = 0
+        if all(self.is_locked(ax, "y")
+               for ax in (fig.axis, fig.right_axis, fig.top_right_axis)):
+            y_velocity = 0
+        if x_velocity == 0 and y_velocity == 0:
+            self._hscrolling, self._vscrolling = None, None
+            return False
+        if self._deceleration_id != 0:
+            return False
+        self._start_deceleration(x_velocity, y_velocity, move, stop)
+        return True
+
+    def _start_deceleration(self, x_velocity: float, y_velocity: float,
+                            move, stop) -> None:
+        """Move with decaying velocities, calling `stop` at the end."""
+        current_time = self.get_frame_clock().get_frame_time()
+        x_velocity = _accumulate_velocity(
+            self._hscrolling, current_time, x_velocity,
+        )
+        y_velocity = _accumulate_velocity(
+            self._vscrolling, current_time, y_velocity,
+        )
+        self._hscrolling = None if x_velocity == 0 \
+            else _KineticScrolling(current_time, x_velocity)
+        self._vscrolling = None if y_velocity == 0 \
+            else _KineticScrolling(current_time, y_velocity)
+        self.figure.begin_interaction()
+        last_position = [0, 0]
+
+        def deceleration_cb(_widget, frame_clock) -> bool:
+            current_time = frame_clock.get_frame_time()
+            position = list(last_position)
+            retval = False
+            for i, scrolling in enumerate(
+                    (self._hscrolling, self._vscrolling)):
+                if scrolling is not None and scrolling.tick(current_time):
+                    position[i] = scrolling.position
+                    retval = True
+            if not retval:
+                self._cancel_deceleration()
+                return False
+            move(position[0] - last_position[0],
+                 position[1] - last_position[1])
+            last_position[:] = position
+            self.queue_draw()
+            return True
+
+        self._deceleration_id = self.add_tick_callback(deceleration_cb)
+        self._deceleration_stop = stop
+
+    def _cancel_deceleration(self) -> None:
+        if self._deceleration_id == 0:
+            return
+        self.remove_tick_callback(self._deceleration_id)
+        self._deceleration_id = 0
+        self._deceleration_stop()
+        self.figure.end_interaction()
 
     def _scroll_timeout_callback(self) -> bool:
         self._scroll_timeout_id = None
@@ -258,29 +488,45 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         if self._scroll_timeout_id is not None:
             GObject.source_remove(self._scroll_timeout_id)
             self._scroll_timeout_id = None
+        if self._deceleration_id != 0:
+            return
         self.toolbar.push_current()
         self.figure.end_interaction()
+
+    def _pinch_center(self, controller: Gtk.GestureZoom) -> tuple:
+        """Get the center of the fingers as a fraction of the axes."""
+        coords = controller.get_bounding_box_center()
+        x, y = self._mpl_coords((coords.x, coords.y))
+        bbox = self.figure.axis.bbox
+        return (x - bbox.x0) / bbox.width, (y - bbox.y0) / bbox.height
+
+    def _on_zoom_begin(self, controller: Gtk.GestureZoom, _sequence) -> None:
+        self._finish_zoom_animation()
+        self._cancel_deceleration()
+        self.figure.begin_interaction()
+        limits = [(ax.get_xlim(), ax.get_ylim()) for ax in self.figure.axes]
+        self._pinch = self._pinch_center(controller), limits
 
     def zoom_event(
         self,
         controller: Gtk.GestureZoom,
         scale: float,
     ) -> None:
-        """Handle zoom event."""
-        self.figure.begin_interaction()
-        coords = controller.get_bounding_box_center()
-        x, y = coords.x, coords.y
-        event = MouseEvent(
-            "motion_notify_event",
-            self,
-            *self._mpl_coords((x, y)),
-        )
-        self._set_mouse_fraction(event)
-        scale = 1 + 0.015 * (scale - 1)
-        if scale > 5 or scale < 0.2:
-            # Don't scale if ridiculous values are registered
+        """Zoom and pan so the plot stays under the fingers."""
+        if self._pinch is None or scale <= 0:
             return
-        self.zoom(scale)
+        (x_start, y_start), limits = self._pinch
+        x, y = self._pinch_center(controller)
+        start = dict(zip(self.figure.axes, limits))
+        for ax in [self.figure.axis, self.figure.top_left_axis]:
+            self._zoom_axis(ax, "x", x_start, scale, x, start[ax][0])
+        for ax in [
+            self.figure.axis,
+            self.figure.right_axis,
+            self.figure.top_right_axis,
+        ]:
+            self._zoom_axis(ax, "y", y_start, scale, y, start[ax][1])
+        self.queue_draw()
 
     def end_zoom_event(self, controller: Gtk.GestureZoom, _sequence) -> None:
         """
@@ -289,6 +535,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         Pushes the canvas to the stack, and emits a `release` signal cancel out
         registered touches from touchscreen devices.
         """
+        self._pinch = None
         coords = controller.get_bounding_box_center()
         x, y = coords.x, coords.y
         MouseEvent(
@@ -356,30 +603,85 @@ class Canvas(Graphs.Canvas, FigureCanvas):
 
         self.queue_draw()
 
-    def _zoom_axis(self, ax, dim: str, fraction: float, scaling: float):
-        """Zoom the x or y axis, keeping locked limits in place."""
+    def _zoom_axis(
+        self,
+        ax,
+        dim: str,
+        fraction: float,
+        scaling: float,
+        target: float = None,
+        current: tuple = None,
+    ):
+        """
+        Zoom the x or y axis, keeping locked limits in place.
+
+        The value at `fraction` of the `current` limits ends up at `target`.
+        """
         min_locked, max_locked = self.locked_limits(ax, dim)
         if min_locked and max_locked:
             return
         # Zoom towards a locked limit
         if min_locked or max_locked:
-            fraction = 0 if min_locked else 1
+            fraction = target = 0 if min_locked else 1
 
         if dim == "x":
             get_lim, set_lim, scale = ax.get_xlim, ax.set_xlim, ax.get_xscale()
         else:
             get_lim, set_lim, scale = ax.get_ylim, ax.set_ylim, ax.get_yscale()
-        current = get_lim()
+        if current is None:
+            current = get_lim()
         new_min, new_max = self._calculate_zoomed_values(
             fraction,
             Graphs.scale_from_string(scale),
             current,
             scaling,
+            target,
         )
         set_lim(
             current[0] if min_locked else new_min,
             current[1] if max_locked else new_max,
         )
+
+    def _zoom_to(self, zoom_factor: float) -> None:
+        """Zoom with an animation, towards the mouse."""
+        animation = self._zoom_animation
+        if animation.get_state() == Adw.AnimationState.PLAYING:
+            animation.set_value_from(animation.get_value())
+        else:
+            if self._xfrac is None or self._yfrac is None:
+                self.figure.end_interaction()
+                return
+            limits = [
+                (ax.get_xlim(), ax.get_ylim()) for ax in self.figure.axes
+            ]
+            self._zoom_start = (self._xfrac, self._yfrac), limits
+            self._zoom_target = 1
+            animation.set_value_from(1)
+        self._zoom_target *= zoom_factor
+        animation.set_value_to(self._zoom_target)
+        animation.play()
+
+    def _zoom_animation_cb(self, value: float) -> None:
+        (x, y), limits = self._zoom_start
+        start = dict(zip(self.figure.axes, limits))
+        for ax in [self.figure.axis, self.figure.top_left_axis]:
+            self._zoom_axis(ax, "x", x, value, current=start[ax][0])
+        for ax in [
+            self.figure.axis,
+            self.figure.right_axis,
+            self.figure.top_right_axis,
+        ]:
+            self._zoom_axis(ax, "y", y, value, current=start[ax][1])
+        self.queue_draw()
+
+    def _zoom_animation_done(self, *_args) -> None:
+        self._zoom_start = None
+        self.toolbar.push_current()
+        self.figure.end_interaction()
+
+    def _finish_zoom_animation(self) -> None:
+        if self._zoom_animation.get_state() == Adw.AnimationState.PLAYING:
+            self._zoom_animation.skip()
 
     @staticmethod
     def _calculate_pan_values(
@@ -424,22 +726,25 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         scale: Graphs.Scale,
         limit: float,
         zoom_factor: float,
+        target: float = None,
     ) -> tuple[float, float]:
         """
         Calculate zoomed values.
 
         Calculates the coordinates of the canvas after a zoom gesture
-        has  been ezoomed.
+        has  been ezoomed. The value at `fraction` ends up at `target`.
         """
+        if target is None:
+            target = fraction
         min_, max_ = limit[0], limit[1]
         value1 = Graphs.get_value_at_fraction(
-            fraction - fraction / zoom_factor,
+            fraction - target / zoom_factor,
             min_,
             max_,
             scale,
         )
         value2 = Graphs.get_value_at_fraction(
-            fraction + (1 - fraction) / zoom_factor,
+            fraction + (1 - target) / zoom_factor,
             min_,
             max_,
             scale,
@@ -457,6 +762,9 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         for controller in list(self.observe_controllers()):
             self.remove_controller(controller)
         self.set_draw_func(None)
+        if hasattr(self, "_zoom_animation"):
+            self._finish_zoom_animation()
+            self._zoom_animation = None
         self.figure.detach()
         self.props.figure = None
 
@@ -573,8 +881,9 @@ class _DummyToolbar(NavigationToolbar2):
                         self.canvas.figure.begin_interaction()
             elif event.name == "button_release_event":
                 self._drop_legend()
-                self.release_pan(event)
-                self.canvas.figure.end_interaction()
+                if not self.canvas.fling_pan(event):
+                    self.release_pan(event)
+                    self.canvas.figure.end_interaction()
         elif mode == Graphs.Mode.ZOOM:
             if event.name == "button_press_event":
                 self.press_zoom(event)
