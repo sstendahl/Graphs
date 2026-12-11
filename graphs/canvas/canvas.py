@@ -21,6 +21,7 @@ from matplotlib.backend_bases import (
 from matplotlib.backends.backend_gtk4cairo import FigureCanvas
 from matplotlib.widgets import SpanSelector
 
+_ZOOM_ANIMATION_DURATION = 200
 _ZOOM_FACTOR_SCROLL_WHEEL = 1.3
 _ZOOM_FACTOR_SCROLL_SURFACE = 1.005
 _WHEEL_STEP = 0.03
@@ -183,6 +184,15 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         scroll.connect("decelerate", self._scroll_controller_decelerate)
         self.add_controller(scroll)
 
+        self._zoom_target = 1
+        self._zoom_start = None
+        self._zoom_animation = Adw.TimedAnimation(
+            widget=self,
+            duration=_ZOOM_ANIMATION_DURATION,
+            target=Adw.CallbackAnimationTarget.new(self._zoom_animation_cb),
+        )
+        self._zoom_animation.connect("done", self._zoom_animation_done)
+
         self._pinch = None
         zoom = Gtk.GestureZoom.new()
         zoom.connect("begin", self._on_zoom_begin)
@@ -281,13 +291,23 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         - Y-limits: _axis, _right_axis, and _top_right_axis (independent y ax.)
         """
         self._cancel_deceleration()
-        self.figure.begin_interaction()
         state = controller.get_current_event_state()
-        if state & Gdk.ModifierType.CONTROL_MASK:
+        zoom = state & Gdk.ModifierType.CONTROL_MASK
+        if zoom:
             if controller.get_unit() == Gdk.ScrollUnit.WHEEL:
-                self.zoom(_ZOOM_FACTOR_SCROLL_WHEEL**-dy)
+                zoom_factor = _ZOOM_FACTOR_SCROLL_WHEEL**-dy
+                animated = abs(dy) >= 1
             else:
-                self.zoom(_ZOOM_FACTOR_SCROLL_SURFACE**-dy)
+                zoom_factor = _ZOOM_FACTOR_SCROLL_SURFACE**-dy
+                animated = False
+            if animated:
+                self.figure.begin_interaction()
+                self._zoom_to(zoom_factor)
+                return
+        self._finish_zoom_animation()
+        self.figure.begin_interaction()
+        if zoom:
+            self.zoom(zoom_factor)
         else:
             if state & Gdk.ModifierType.SHIFT_MASK:
                 dx, dy = dy, dx
@@ -355,6 +375,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         )
 
     def _on_press(self, _gesture, _n_press, x: float, y: float) -> None:
+        self._finish_zoom_animation()
         self._swipe_velocity = (0, 0)
         self._drag_start = (x, y) if self.props.mode == Graphs.Mode.PAN \
             else None
@@ -480,6 +501,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         return (x - bbox.x0) / bbox.width, (y - bbox.y0) / bbox.height
 
     def _on_zoom_begin(self, controller: Gtk.GestureZoom, _sequence) -> None:
+        self._finish_zoom_animation()
         self._cancel_deceleration()
         self.figure.begin_interaction()
         limits = [(ax.get_xlim(), ax.get_ylim()) for ax in self.figure.axes]
@@ -620,6 +642,47 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             current[1] if max_locked else new_max,
         )
 
+    def _zoom_to(self, zoom_factor: float) -> None:
+        """Zoom with an animation, towards the mouse."""
+        animation = self._zoom_animation
+        if animation.get_state() == Adw.AnimationState.PLAYING:
+            animation.set_value_from(animation.get_value())
+        else:
+            if self._xfrac is None or self._yfrac is None:
+                self.figure.end_interaction()
+                return
+            limits = [
+                (ax.get_xlim(), ax.get_ylim()) for ax in self.figure.axes
+            ]
+            self._zoom_start = (self._xfrac, self._yfrac), limits
+            self._zoom_target = 1
+            animation.set_value_from(1)
+        self._zoom_target *= zoom_factor
+        animation.set_value_to(self._zoom_target)
+        animation.play()
+
+    def _zoom_animation_cb(self, value: float) -> None:
+        (x, y), limits = self._zoom_start
+        start = dict(zip(self.figure.axes, limits))
+        for ax in [self.figure.axis, self.figure.top_left_axis]:
+            self._zoom_axis(ax, "x", x, value, current=start[ax][0])
+        for ax in [
+            self.figure.axis,
+            self.figure.right_axis,
+            self.figure.top_right_axis,
+        ]:
+            self._zoom_axis(ax, "y", y, value, current=start[ax][1])
+        self.queue_draw()
+
+    def _zoom_animation_done(self, *_args) -> None:
+        self._zoom_start = None
+        self.toolbar.push_current()
+        self.figure.end_interaction()
+
+    def _finish_zoom_animation(self) -> None:
+        if self._zoom_animation.get_state() == Adw.AnimationState.PLAYING:
+            self._zoom_animation.skip()
+
     @staticmethod
     def _calculate_pan_values(
         current_min: float,
@@ -699,6 +762,9 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         for controller in list(self.observe_controllers()):
             self.remove_controller(controller)
         self.set_draw_func(None)
+        if hasattr(self, "_zoom_animation"):
+            self._finish_zoom_animation()
+            self._zoom_animation = None
         self.figure.detach()
         self.props.figure = None
 
