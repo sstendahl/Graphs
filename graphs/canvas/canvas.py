@@ -78,6 +78,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
 
         self.connect("notify::scale-factor", self._update_device_pixel_ratio)
         self.connect("resize", self._on_resize)
+        self.connect("notify::parent", self._on_parent_change)
 
         # Handle stuff only used if the canvas is interactive
         if interactive:
@@ -448,6 +449,16 @@ class Canvas(Graphs.Canvas, FigureCanvas):
                 limit, (value2, value1), keep_length=False,
             )
         return value1, value2
+
+    def _on_parent_change(self, *_args) -> None:
+        """Release the canvas once removed, as GTK keeps it alive otherwise."""
+        if self.get_parent() is not None:
+            return
+        for controller in list(self.observe_controllers()):
+            self.remove_controller(controller)
+        self.set_draw_func(None)
+        self.figure.detach()
+        self.props.figure = None
 
     def _on_resize(self, widget, width, height) -> None:
         """Handle the legend update on window resizes."""

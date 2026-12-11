@@ -154,6 +154,7 @@ class PythonHelper(Graphs.PythonHelper):
                 transparent=settings.get_boolean("transparent"),
                 bbox_inches=None,
             )
+            figure.detach()
 
     @staticmethod
     def _on_has_singularities_request(
