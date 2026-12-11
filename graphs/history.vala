@@ -273,12 +273,12 @@ namespace Graphs {
             _batch.append (new DataHistoryFigureSettingsChange ((owned) spec, (owned) old_value, (owned) new_value));
         }
 
-        public DataHistoryChange[] @get () {
+        public DataHistoryChange[]? @get () {
             uint n = _batch.length;
-            if (n == 0) return _batch.steal ();
+            if (n == 0) return null;
 
             var collapsed = new HashTable<string, DataHistoryChange> (str_hash, str_equal);
-            var order = new ManagedArray<string> ((int) n);
+            var order = new ManagedArray<unowned string> ((int) n);
 
             foreach (var change in _batch) {
                 if (change is DataHistoryPropertyChange) {
@@ -327,8 +327,10 @@ namespace Graphs {
                 } else return _batch.steal ();
             }
 
-            DataHistoryChange[] result = new DataHistoryChange[order.length];
-            for (int i = 0; i < order.length; i++) {
+            n = order.length;
+            if (n == 0) return null;
+            DataHistoryChange[] result = new DataHistoryChange[n];
+            for (int i = 0; i < n; i++) {
                 result[i] = collapsed.lookup (order[i]);
             }
             return (owned) result;

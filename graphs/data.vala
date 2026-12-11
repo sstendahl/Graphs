@@ -1001,7 +1001,9 @@ namespace Graphs {
         }
 
         public void add_history_state () {
-            var change = new DataHistoryState (figure_settings.get_limits (), _current_batch.@get ());
+            var changes = _current_batch.@get ();
+            if (changes == null) return;
+            var change = new DataHistoryState (figure_settings.get_limits (), (owned) changes);
             _data_history.add (change);
 
             _set_data_copy ();
