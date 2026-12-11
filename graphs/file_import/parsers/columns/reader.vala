@@ -34,6 +34,7 @@ namespace Graphs {
         private unichar separator;
         private DateFormat date_format;
         private Regex delimiter_regex;
+        private bool strip_lines;
 
         private ColumnsItemSettings[] items;
         private Gtk.Bitset used_indices = new Gtk.Bitset.empty ();
@@ -85,6 +86,7 @@ namespace Graphs {
             }
 
             var delimiter_enum = ColumnsDelimiter.parse (settings.get_string ("delimiter"));
+            this.strip_lines = delimiter_enum == ColumnsDelimiter.WHITESPACE;
             unowned string pattern = delimiter_enum.to_regex_pattern (settings.get_string ("custom-delimiter"));
 
             try {
@@ -114,6 +116,7 @@ namespace Graphs {
 
                 while ((line = stream.read_line ()) != null) {
                     if (++line_number <= skip_rows || line.strip ().length == 0) continue;
+                    if (strip_lines) line = line.strip ();
 
                     string[] str_values = delimiter_regex.split_full (line, -1, 0, 0, (int) max_index + 2);
                     if (str_values.length < max_index + 1 && value_size > 0) {

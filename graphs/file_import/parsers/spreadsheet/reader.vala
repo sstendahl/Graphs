@@ -214,7 +214,7 @@ namespace Graphs {
             try {
                 var workbook = input.child_by_aname ({"xl", "workbook.xml"});
                 if (workbook == null)
-                    throw new ParseError.PARSE_ERROR ("ODS file does not contain xl/workbook.xml");
+                    throw new ParseError.PARSE_ERROR ("XLSX file does not contain xl/workbook.xml");
 
                 char* data = workbook.read ((size_t) workbook.size, null);
                 if (data == null)
@@ -263,9 +263,9 @@ namespace Graphs {
             Xml.XPath.Object* result = null;
 
             try {
+                shared_strings = {};
                 var shared_strings_file = input.child_by_aname ({"xl", "sharedStrings.xml"});
-                if (shared_strings_file == null)
-                    throw new ParseError.PARSE_ERROR ("ODS file does not contain xl/sharedStrings.xml");
+                if (shared_strings_file == null) return;
 
                 char* data = shared_strings_file.read ((size_t) shared_strings_file.size, null);
                 if (data == null)
@@ -281,7 +281,7 @@ namespace Graphs {
 
                 ctx->register_ns ("main", XLSX_MAIN_NAMESPACE);
 
-                result = ctx->eval_expression ("//main:t");
+                result = ctx->eval_expression ("//main:si");
                 if (result == null)
                     throw new ParseError.INVALID ("failed to parse xml");
 
@@ -293,7 +293,7 @@ namespace Graphs {
                 shared_strings = new string[n_strings];
 
                 for (int i = 0; i < n_strings; i++) {
-                    shared_strings[i] = nodes->item (i)->children->content;
+                    shared_strings[i] = nodes->item (i)->get_content () ?? "";
                 }
             } finally {
                 if (result != null) delete result;
@@ -431,7 +431,9 @@ namespace Graphs {
 
                         string? t = cell->get_prop ("t");
                         if (t != null && t == "s") {
-                            cell_text = shared_strings[int.parse (cell_text)];
+                            int string_index = int.parse (cell_text);
+                            cell_text = string_index >= 0 && string_index < shared_strings.length
+                                ? shared_strings[string_index] : "";
                         }
 
                         column = columns.lookup (current_col);
