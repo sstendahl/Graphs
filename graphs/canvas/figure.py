@@ -288,6 +288,7 @@ class Figure(GObject.Object, figure.Figure):
         if self.interacting:
             return
         self.interacting = True
+        self._auto_label_position(False)
         if self._legend_hold_id is not None:
             GObject.source_remove(self._legend_hold_id)
             self._legend_hold_id = None
@@ -299,11 +300,17 @@ class Figure(GObject.Object, figure.Figure):
         if not self.interacting:
             return
         self.interacting = False
+        self._auto_label_position(True)
         for handle in self._artists:
             if hasattr(handle, "flush_view_change"):
                 handle.flush_view_change()
         self._release_legend()
         self.queue_draw()
+
+    def _auto_label_position(self, auto: bool) -> None:
+        """Set whether the y labels move along with the tick labels."""
+        for ax in self.axes:
+            ax.yaxis._autolabelpos = auto
 
     def hold_legend(self) -> None:
         """Keep the legend in place for as long as a variable is changing."""
