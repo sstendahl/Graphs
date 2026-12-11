@@ -260,7 +260,15 @@ class DataItemArtistWrapper(ItemArtistWrapper):
 
     def _store(self, data: Graphs.DataHolder) -> None:
         """Cache the full resolution data."""
-        self._full = self._handle_singularities(data)
+        if self._generated:
+            self._full = self._handle_singularities(data)
+        else:
+            self._full = tuple(
+                utilities.bytes_to_ndarray(array) for array in (
+                    data.get_xdata_b(), data.get_ydata_b(),
+                    data.get_xerr_b(), data.get_yerr_b(),
+                )
+            )
         xdata = self._full[0]
         step = numpy.diff(xdata)
         self._sorted = bool(numpy.all(step[~numpy.isnan(step)] >= 0))
@@ -659,6 +667,7 @@ class DataItemArtistWrapper(ItemArtistWrapper):
         super().__init__()
         self._axis = axis
         self._lod_timeout_id = None
+        self._generated = isinstance(item, Graphs.GeneratedDataItem)
         self.props.downsample = item.get_downsample()
         self.props.stepposition = item.get_stepposition()
         self._store(item.props.data)

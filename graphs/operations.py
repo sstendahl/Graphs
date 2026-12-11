@@ -435,6 +435,16 @@ def _get_general_case(equation):
     )
 
 
+def _exact(expression: sympy.Expr) -> sympy.Expr:
+    """
+    Replace floats by rationals.
+
+    Needed for equations parsed with float numbers, which sympy has trouble
+    with evaluating in certain cases.
+    """
+    return sympy.nsimplify(expression, rational=True)
+
+
 def _get_constant_name(used: list[str]) -> str:
     """Get a name for a constant of integration that is not in use."""
     name = "c"
@@ -499,7 +509,10 @@ class EquationOperations():
                 # Start at zero, so the curve is not shifted
                 item.set_variable_value(constant, 0)
             item.set_equation(equation)
-        except (NotImplementedError, AttributeError, KeyError):
+        except (
+            NotImplementedError, AttributeError, KeyError, TypeError,
+            RecursionError,
+        ):
             return False, _("Operation not supported for equations.")
         return True, ""
 
@@ -531,10 +544,13 @@ class EquationOperations():
     ) -> sympy.Expr:
         """Normalize all selected data."""
         domain = sympy.Interval(*limits)
-        bound = equation.subs(values)
+        bound = _exact(equation.subs(values))
         try:
             magnitude = float(sympy.maximum(bound, x, domain))
-        except (TypeError, ValueError, NotImplementedError, OverflowError):
+        except (
+            TypeError, ValueError, NotImplementedError, OverflowError,
+            RecursionError,
+        ):
             magnitude = numpy.nan
         if not numpy.isfinite(magnitude) or magnitude <= 0:
             _xdata, ydata = utilities.equation_to_data(
@@ -561,17 +577,18 @@ class EquationOperations():
         """
         low, high = limits
         if center_maximum == 0:  # Center at maximum Y
-            bound = equation.subs(values)
+            bound = _exact(equation.subs(values))
             derivative = sympy.diff(bound, x)
-            critical_points = sympy.solveset(
-                derivative,
-                x,
-                domain=sympy.Interval(low, high),
-            )
+            try:
+                critical_points = sympy.solveset(
+                    derivative,
+                    x,
+                    domain=sympy.Interval(low, high),
+                )
+            except (NotImplementedError, ValueError, RecursionError):
+                critical_points = sympy.EmptySet
 
-            candidates = []
-            candidates.extend([low, high])
-
+            candidates = [low, high]
             if isinstance(critical_points, sympy.FiniteSet):
                 for point in critical_points:
                     try:
@@ -579,10 +596,15 @@ class EquationOperations():
                     except TypeError:
                         continue
 
-            heights = [bound.subs(x, c) for c in candidates]
-
-            best_index = max(range(len(heights)), key=lambda i: heights[i])
-            middle_value = candidates[best_index]
+            # Only compare real heights, sqrt(x) is complex for x < 0
+            heights = {}
+            for candidate in candidates:
+                height = complex(bound.subs(x, candidate).evalf())
+                if height.imag == 0 and numpy.isfinite(height.real):
+                    heights[candidate] = height.real
+            if not heights:
+                raise NotImplementedError
+            middle_value = max(heights, key=heights.get)
         elif center_maximum == 1:  # Center at middle
             middle_value = sympy.Rational(1, 2) * (low + high)
         return equation.subs(x, x + middle_value)
@@ -794,7 +816,12 @@ class DataOperations():
     @staticmethod
     def normalize(_item, xdata: list, ydata: list) -> _return:
         """Normalize all selected data."""
-        return xdata, ydata / max(ydata), False, False
+        magnitude = numpy.nanmax(ydata)
+        if not magnitude > 0:
+            magnitude = numpy.nanmax(numpy.abs(ydata))
+        if not magnitude > 0:
+            return xdata, ydata, False, False
+        return xdata, ydata / magnitude, False, False
 
     @staticmethod
     def smoothen(
@@ -816,8 +843,9 @@ class DataOperations():
             )
         elif smooth_type == 1:
             box_points = settings.get_int("moving-average-box")
-            box = numpy.ones(box_points) / box_points
-            new_ydata = numpy.convolve(ydata, box, mode="same")
+            box = numpy.ones(box_points)
+            new_ydata = numpy.convolve(ydata, box, mode="same") \
+                / numpy.convolve(numpy.ones_like(ydata), box, mode="same")
         return xdata, new_ydata, False, False
 
     @staticmethod
