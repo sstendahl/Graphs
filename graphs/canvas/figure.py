@@ -61,6 +61,7 @@ class Figure(GObject.Object, figure.Figure):
         self._items = items
         self.parent = parent
         pyplot.rcParams.update(self._style_params.style_params)
+        self.interacting = False
         figure.Figure.__init__(self, tight_layout=True)
 
         self.axis = self.add_subplot(111)
@@ -274,6 +275,34 @@ class Figure(GObject.Object, figure.Figure):
     def set_property(*args):
         """Pass method on to Figure."""
         figure.Figure.set_property(*args)
+
+    def get_layout_engine(self):
+        """Skip the layout while the view is moving."""
+        if self.interacting:
+            return None
+        return super().get_layout_engine()
+
+    def begin_interaction(self) -> None:
+        """Keep the layout and legend in place while the view moves."""
+        if self.interacting:
+            return
+        self.interacting = True
+        if self._legend_hold_id is not None:
+            GObject.source_remove(self._legend_hold_id)
+            self._legend_hold_id = None
+        else:
+            self._pin_legend()
+
+    def end_interaction(self) -> None:
+        """Update the data, layout and legend for the new view."""
+        if not self.interacting:
+            return
+        self.interacting = False
+        for handle in self._artists:
+            if hasattr(handle, "flush_view_change"):
+                handle.flush_view_change()
+        self._release_legend()
+        self.queue_draw()
 
     def hold_legend(self) -> None:
         """Keep the legend in place for as long as a variable is changing."""

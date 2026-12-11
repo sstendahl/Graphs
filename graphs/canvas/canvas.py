@@ -7,6 +7,9 @@ implementation of a `SpanSelector` as well as a dummy toolbar used for
 interactive navigation in conjunction with graphs-specific structures.
 """
 import math
+import time
+
+import cairo
 
 from gi.repository import Adw, GObject, Gdk, Gio, Graphs, Gtk
 
@@ -23,6 +26,7 @@ from matplotlib.widgets import SpanSelector
 
 _SCROLL_SCALE = 1.08
 _INFINITY_MARGIN = 1e-3
+_SLOW_FRAME = 0.02
 
 
 def _stop_at_infinity(current, new, keep_length: bool) -> tuple:
@@ -74,6 +78,8 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         self.set_draw_func(self._draw_func)
         FigureCanvasBase.__init__(self, figure=figure)
         self._rubberband_rect = None
+        self._low_resolution = False
+        self._slow_frames = False
 
         self.connect("notify::scale-factor", self._update_device_pixel_ratio)
         self.connect("resize", self._on_resize)
@@ -96,6 +102,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         click.connect("pressed", self.button_press_event)
         click.connect("update", self.handle_touch_update)
         click.connect("released", self.button_release_event)
+        click.connect("cancel", lambda *_args: self.end_interaction())
         self.add_controller(click)
 
         motion = Gtk.EventControllerMotion()
@@ -166,6 +173,56 @@ class Canvas(Graphs.Canvas, FigureCanvas):
                         limits[i] = settings.get_property(name)
                 set_lim(limits)
 
+    def begin_interaction(self, low_resolution: bool = True) -> None:
+        """Draw cheaper frames until `end_interaction()`."""
+        self._low_resolution = low_resolution
+        self.figure.begin_interaction()
+
+    def end_interaction(self) -> None:
+        """Draw the full figure again."""
+        self._low_resolution = False
+        self.figure.end_interaction()
+
+    # Overwritten function - do not change name
+    def on_draw_event(self, widget, ctx) -> None:
+        """Draw at a lower resolution during slow gestures."""
+        if not self.figure.interacting:
+            super().on_draw_event(widget, ctx)
+            return
+        start = time.perf_counter()
+        if self._low_resolution and self._slow_frames \
+                and self.get_scale_factor() > 1:
+            self._draw_low_resolution(ctx)
+        else:
+            super().on_draw_event(widget, ctx)
+        self._slow_frames = time.perf_counter() - start > _SLOW_FRAME
+
+    def _draw_low_resolution(self, ctx) -> None:
+        """Draw at one pixel per logical pixel and scale it up."""
+        if self._idle_draw_id:
+            GObject.source_remove(self._idle_draw_id)
+            self._idle_draw_id = 0
+        allocation = self.get_allocation()
+        surface = cairo.ImageSurface(
+            cairo.FORMAT_ARGB32,
+            allocation.width,
+            allocation.height,
+        )
+        context = cairo.Context(surface)
+        self._renderer.set_context(context)
+        Gtk.render_background(
+            self.get_style_context(),
+            context,
+            allocation.x,
+            allocation.y,
+            allocation.width,
+            allocation.height,
+        )
+        self.figure.draw(self._renderer)
+        ctx.set_source_surface(surface, 0, 0)
+        ctx.get_source().set_filter(cairo.FILTER_GOOD)
+        ctx.paint()
+
     def _make_ticklabels_pickable(self) -> None:
         """Make all tick labels pickable."""
         for ax in self.figure.axes:
@@ -201,6 +258,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         - X-limits: _axis and _top_left_axis (independent x ax.)
         - Y-limits: _axis, _right_axis, and _top_right_axis (independent y ax.)
         """
+        self.begin_interaction()
         state = controller.get_current_event_state()
         if state & Gdk.ModifierType.CONTROL_MASK:
             self.zoom(1 / _SCROLL_SCALE if dy > 0 else _SCROLL_SCALE)
@@ -235,6 +293,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
     def _scroll_timeout_callback(self) -> bool:
         self._scroll_timeout_id = None
         self.toolbar.push_current()
+        self.end_interaction()
         return False
 
     def _on_scroll_change(self, *_args) -> None:
@@ -250,6 +309,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             GObject.source_remove(self._scroll_timeout_id)
             self._scroll_timeout_id = None
         self.toolbar.push_current()
+        self.end_interaction()
 
     def zoom_event(
         self,
@@ -257,6 +317,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         scale: float,
     ) -> None:
         """Handle zoom event."""
+        self.begin_interaction()
         coords = controller.get_bounding_box_center()
         x, y = coords.x, coords.y
         event = MouseEvent(
@@ -287,6 +348,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             1,
         )._process()
         self.toolbar.push_current()
+        self.end_interaction()
 
     def enter_notify_event(
         self,
@@ -542,14 +604,20 @@ class _DummyToolbar(NavigationToolbar2):
             if event.name == "button_press_event":
                 if not self._grab_legend(event):
                     self.press_pan(event)
+                    if self._pan_info is not None:
+                        self.canvas.begin_interaction()
             elif event.name == "button_release_event":
                 self._drop_legend()
                 self.release_pan(event)
+                self.canvas.end_interaction()
         elif mode == Graphs.Mode.ZOOM:
             if event.name == "button_press_event":
                 self.press_zoom(event)
+                if self._zoom_info is not None:
+                    self.canvas.begin_interaction(low_resolution=False)
             elif event.name == "button_release_event":
                 self.release_zoom(event)
+                self.canvas.end_interaction()
 
     # Overwritten function - do not change name
     def _update_cursor(self, event) -> None:
