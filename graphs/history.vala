@@ -273,12 +273,22 @@ namespace Graphs {
             _batch.append (new DataHistoryFigureSettingsChange ((owned) spec, (owned) old_value, (owned) new_value));
         }
 
+        private class Entry {
+            public int index;
+            public DataHistoryChange change;
+
+            public Entry (int index, DataHistoryChange change) {
+                this.index = index;
+                this.change = change;
+            }
+        }
+
         public DataHistoryChange[]? @get () {
             uint n = _batch.length;
             if (n == 0) return null;
 
-            var collapsed = new HashTable<string, DataHistoryChange> (str_hash, str_equal);
-            var order = new ManagedArray<unowned string> ((int) n);
+            var collapsed = new HashTable<string, Entry> (str_hash, str_equal);
+            var order = new ManagedArray<string> ((int) n);
 
             foreach (var change in _batch) {
                 if (change is DataHistoryPropertyChange) {
@@ -290,17 +300,19 @@ namespace Graphs {
                     string key = "item:%d:%s".printf ((int) index, spec.name);
 
                     if (!collapsed.contains (key)) {
-                        collapsed.insert (key, change);
+                        collapsed.insert (key, new Entry (order.length, change));
                         order.append (key);
                     } else {
-                        unowned var first_old_change = (DataHistoryPropertyChange) collapsed.lookup (key);
+                        unowned var first_old_entry = collapsed.lookup (key);
+                        unowned var first_old_change = (DataHistoryPropertyChange) first_old_entry.change;
                         unowned var first_old_val = first_old_change.old_value ();
 
                         if (spec.values_cmp (first_old_val, new_val) == 0) {
                             collapsed.remove (key);
-                            order.remove_at (order.index (key));
+                            order.remove_at (first_old_entry.index);
                         } else {
-                            collapsed.insert ((owned) key, new DataHistoryPropertyChange (index, spec, first_old_val, new_val));
+                            first_old_entry.change = new DataHistoryPropertyChange (index, spec, first_old_val, new_val);
+
                         }
                     }
                 } else if (change is DataHistoryFigureSettingsChange) {
@@ -311,17 +323,18 @@ namespace Graphs {
                     string key = "figure:%s".printf (spec.name);
 
                     if (!collapsed.contains (key)) {
-                        collapsed.insert (key, change);
+                        collapsed.insert (key, new Entry (order.length, change));
                         order.append (key);
                     } else {
-                        unowned var first_old_change = (DataHistoryFigureSettingsChange) collapsed.lookup (key);
+                        unowned var first_old_entry = collapsed.lookup (key);
+                        unowned var first_old_change = (DataHistoryFigureSettingsChange) first_old_entry.change;
                         unowned var first_old_val = first_old_change.old_value ();
 
                         if (spec.values_cmp (first_old_val, new_val) == 0) {
                             collapsed.remove (key);
-                            order.remove_at (order.index (key));
+                            order.remove_at (first_old_entry.index);
                         } else {
-                            collapsed.insert ((owned) key, new DataHistoryFigureSettingsChange (spec, first_old_val, new_val));
+                            first_old_entry.change = new DataHistoryFigureSettingsChange (spec, first_old_val, new_val);
                         }
                     }
                 } else return _batch.steal ();
@@ -331,7 +344,7 @@ namespace Graphs {
             if (n == 0) return null;
             DataHistoryChange[] result = new DataHistoryChange[n];
             for (int i = 0; i < n; i++) {
-                result[i] = collapsed.lookup (order[i]);
+                result[i] = collapsed.lookup (order[i]).change;
             }
             return (owned) result;
         }
