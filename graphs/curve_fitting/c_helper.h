@@ -1,6 +1,6 @@
 #pragma once
 
-#include "graphs.h"
+#include "../graphs.h"
 
 void fit_metrics (const gdouble *restrict ydata1,
                   const gdouble *restrict ydata2,
