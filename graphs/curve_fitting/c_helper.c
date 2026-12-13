@@ -1,4 +1,4 @@
-#include "curve_fitting.h"
+#include "c_helper.h"
 
 void
 fit_metrics (const gdouble *restrict ydata1, const gdouble *restrict ydata2, gdouble *restrict residuals_data, size_t n, gdouble *r2, gdouble *rmse) {

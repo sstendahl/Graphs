@@ -1,116 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace Graphs {
-    public class FittingParameter {
-        private string name;
-        private double initial = 1d;
-        private double lower_bound = -double.INFINITY;
-        private double upper_bound = double.INFINITY;
-
-        public FittingParameter (owned string name) {
-            this.name = (owned) name;
-        }
-
-        public unowned string get_name () {
-            return name;
-        }
-
-        public double get_initial () {
-            return initial;
-        }
-
-        public void set_initial (double initial) {
-            this.initial = initial;
-        }
-
-        public double get_lower_bound () {
-            return lower_bound;
-        }
-
-        public void set_lower_bound (double lower_bound) {
-            this.lower_bound = lower_bound;
-        }
-
-        public double get_upper_bound () {
-            return upper_bound;
-        }
-
-        public void set_upper_bound (double upper_bound) {
-            this.upper_bound = upper_bound;
-        }
-    }
-
-    public class FitProblem {
-        public DataHolder data;
-        public string[] free_vars;
-        public Ast expression;
-        public Program program;
-        public string optimization;
-        public FittingParameter[] parameters;
-    }
-
-    public class FitResult {
-        public double[] parameters;
-        public double[] covars;
-        public string fitted_equation;
-        public string[] derivatives;
-
-        // Python cannot mutate specific field types
-        public void set_parameters (owned double[] parameters) {
-            this.parameters = (owned) parameters;
-        }
-
-        public void set_covars (owned double[] covars) {
-            this.covars = (owned) covars;
-        }
-
-        public void set_derivatives (owned string[] derivatives) {
-            this.derivatives = (owned) derivatives;
-        }
-    }
-
-    public enum CurveFittingError {
-        NONE,
-        VALUE,
-        BOUNDS,
-        SINGULAR,
-        CONVERGENCE,
-        DOMAIN,
-        EQUATION,
-        CONFIDENCE;
-
-        public unowned string to_text () {
-            switch (this) {
-                case VALUE: return _("Please enter valid \nnumeric parameters.");
-                case BOUNDS: return _("Constraint error: ensure \nLower < Initial < Upper.");
-                case SINGULAR: return _("Matrix error: Data is \ninsufficient for this model.");
-                case CONVERGENCE: return _("Fit failed: Max iterations \nreached without converging.");
-                case DOMAIN: return _("Domain error: Equation not \nvalid for this data range.");
-                case EQUATION: return _("Invalid equation: Check \nsyntax and variables.");
-                case CONFIDENCE: return _("Confidence band error: \nCovariance matrix is unstable.");
-                default: assert_not_reached ();
-            }
-        }
-    }
-
-    private const string[] EQUATIONS = {
-        "a*x+b", // linear
-        "a*x²+b*x+c", // quadratic
-        "a*exp(b*x)", // exponential
-        "a*x^b", // power
-        "a*log(x)+b", // log
-        "L/(1+exp(-k*(x-b)))", // sigmoid
-        "a*exp(-(x-mu)²/(2*s²))" // gaussian
-    };
-
+namespace Graphs.CurveFitting {
     /**
      * Curve fitting dialog.
      */
     [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting.ui")]
-    private class CurveFittingDialog : Adw.Dialog {
+    private class Dialog : Adw.Dialog {
         private const string DATA_COLOR = "#1A5FB4";
         private const string FIT_COLOR = "#A51D2D";
         private const string FILL_COLOR = "#62A0EA";
         private const float FILL_ALPHA = 0.25f;
+
+        private const string[] EQUATIONS = {
+            "a*x+b", // linear
+            "a*x²+b*x+c", // quadratic
+            "a*exp(b*x)", // exponential
+            "a*x^b", // power
+            "a*log(x)+b", // log
+            "L/(1+exp(-k*(x-b)))", // sigmoid
+            "a*exp(-(x-mu)²/(2*s²))" // gaussian
+        };
 
         [GtkChild]
         private unowned Adw.ComboRow equation { get; }
@@ -219,7 +127,7 @@ namespace Graphs {
             return StyleManager.get_system_style_params_for (data.selected_style_params);
         }
 
-        public CurveFittingDialog (Window window, DataItem item) {
+        public Dialog (Window window, DataItem item) {
             this.window = window;
             this.data = item.data;
 
@@ -380,7 +288,7 @@ namespace Graphs {
             uint n = xdata.length;
             uint n_params = free_vars.length;
             double[] residuals_data = new double[n];
-            CUtilities.fit_metrics (ydata, program.eval (xdata), residuals_data, n, out r2, out rmse);
+            fit_metrics (ydata, program.eval (xdata), residuals_data, n, out r2, out rmse);
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
             fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
@@ -394,7 +302,7 @@ namespace Graphs {
                         derivative.set_parameters (free_vars, parameters);
                         derivatives[i] = (owned) derivative;
                     }
-                    fill.data = CUtilities.calculate_confidence (x_fit, y_fit, covars, derivatives, conf_level);
+                    fill.data = calculate_confidence (x_fit, y_fit, covars, derivatives, conf_level);
                     fill.visible = true;
                 } catch (MathError e) {
                     fill.visible = false;
@@ -444,7 +352,7 @@ namespace Graphs {
 
         private void on_entry_change (Object object, ParamSpec p) {
             var entry = (Adw.EntryRow) object;
-            var row = (FittingParameterBox) entry.get_ancestor (typeof (FittingParameterBox));
+            var row = (ParameterBox) entry.get_ancestor (typeof (ParameterBox));
 
             double init, low, high;
             bool value_error = false;
@@ -500,10 +408,10 @@ namespace Graphs {
 
         private void update_bounds_visibility () {
             bool visible = settings.get_enum ("optimization") > 0;
-            var entry = (FittingParameterBox) fitting_params_box.get_first_child ();
+            var entry = (ParameterBox) fitting_params_box.get_first_child ();
             while (entry != null) {
                 entry.set_bounds_visible (visible);
-                entry = (FittingParameterBox) entry.get_next_sibling ();
+                entry = (ParameterBox) entry.get_next_sibling ();
             }
         }
 
@@ -563,7 +471,7 @@ namespace Graphs {
                         param = new FittingParameter (variable);
                     }
 
-                    var p_box = new FittingParameterBox (param);
+                    var p_box = new ParameterBox (param);
                     p_box.set_bounds_visible (use_bounds);
 
                     p_box.initial.notify["text"].connect (on_entry_change);
@@ -600,7 +508,7 @@ namespace Graphs {
     }
 
     [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/fitting-parameters.ui")]
-    private class FittingParameterBox : Gtk.Box {
+    private class ParameterBox : Gtk.Box {
 
         [GtkChild]
         private unowned Gtk.Label label { get; }
@@ -616,7 +524,7 @@ namespace Graphs {
 
         public FittingParameter param { get; construct set; }
 
-        public FittingParameterBox (FittingParameter param) {
+        public ParameterBox (FittingParameter param) {
             this.param = param;
             string msg = _("Fitting Parameters for %s").printf (param.get_name ());
             label.set_markup (@"<b> $msg: </b>");
