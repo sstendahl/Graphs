@@ -101,4 +101,26 @@ namespace Graphs {
         ZOOM,
         SELECT
     }
+
+    public enum Direction {
+        BOTTOM,
+        TOP,
+        LEFT,
+        RIGHT;
+
+        public unowned string friendly_string () {
+            EnumClass enumc = (EnumClass) typeof (Direction).class_ref ();
+            unowned EnumValue? eval = enumc.get_value (this);
+            return eval.value_nick;
+        }
+    }
+
+    // Python cannot bind Enum instance methods
+    public unowned string direction_to_string (Direction direction) {
+        return direction.friendly_string ();
+    }
+
+    public bool direction_is_x (Direction direction) {
+        return direction == BOTTOM || direction == TOP;
+    }
 }
