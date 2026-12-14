@@ -153,10 +153,13 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         click.connect("pressed", self._on_press)
         click.connect("pressed", self.button_press_event)
         click.connect("update", self.handle_touch_update)
+        click.connect("released", self._flush_touch_update)
         click.connect("released", self.button_release_event)
         click.connect("cancel", lambda *_args: self.figure.end_interaction())
         self.add_controller(click)
 
+        self._touch_update = None
+        self._touch_update_id = 0
         self._deceleration_id = 0
         self._deceleration_stop = None
         self._hscrolling, self._vscrolling = None, None
@@ -270,11 +273,33 @@ class Canvas(Graphs.Canvas, FigureCanvas):
                         round(start_x), round(start_y), round(x), round(y)):
                     return
                 self._drag_start = None
-            MouseEvent(
+            self._queue_touch_update(lambda: MouseEvent(
                 "motion_notify_event",
                 self,
                 *self._mpl_coords((x, y)),
-            )._process()
+            )._process())
+
+    def _queue_touch_update(self, update) -> None:
+        """Only handle the last touch update of each frame."""
+        self._touch_update = update
+        if self._touch_update_id == 0:
+            self._touch_update_id = \
+                self.add_tick_callback(self._touch_update_cb)
+
+    def _touch_update_cb(self, *_args) -> bool:
+        self._touch_update_id = 0
+        self._flush_touch_update()
+        self.queue_draw()
+        return GLib.SOURCE_REMOVE
+
+    def _flush_touch_update(self, *_args) -> None:
+        if self._touch_update_id != 0:
+            self.remove_tick_callback(self._touch_update_id)
+            self._touch_update_id = 0
+        if self._touch_update is not None:
+            update = self._touch_update
+            self._touch_update = None
+            update()
 
     def scroll_event(
         self,
@@ -493,19 +518,20 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         self.toolbar.push_current()
         self.figure.end_interaction()
 
-    def _pinch_center(self, controller: Gtk.GestureZoom) -> tuple:
+    def _pinch_center(self, x: float, y: float) -> tuple:
         """Get the center of the fingers as a fraction of the axes."""
-        coords = controller.get_bounding_box_center()
-        x, y = self._mpl_coords((coords.x, coords.y))
+        x, y = self._mpl_coords((x, y))
         bbox = self.figure.axis.bbox
         return (x - bbox.x0) / bbox.width, (y - bbox.y0) / bbox.height
 
     def _on_zoom_begin(self, controller: Gtk.GestureZoom, _sequence) -> None:
+        self._flush_touch_update()
         self._finish_zoom_animation()
         self._cancel_deceleration()
         self.figure.begin_interaction()
         limits = [(ax.get_xlim(), ax.get_ylim()) for ax in self.figure.axes]
-        self._pinch = self._pinch_center(controller), limits
+        coords = controller.get_bounding_box_center()
+        self._pinch = self._pinch_center(coords.x, coords.y), limits
 
     def zoom_event(
         self,
@@ -515,8 +541,13 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         """Zoom and pan so the plot stays under the fingers."""
         if self._pinch is None or scale <= 0:
             return
+        coords = controller.get_bounding_box_center()
+        x, y = coords.x, coords.y
+        self._queue_touch_update(lambda: self._pinch_zoom(scale, x, y))
+
+    def _pinch_zoom(self, scale: float, x: float, y: float) -> None:
         (x_start, y_start), limits = self._pinch
-        x, y = self._pinch_center(controller)
+        x, y = self._pinch_center(x, y)
         start = dict(zip(self.figure.axes, limits))
         for ax in [self.figure.axis, self.figure.top_left_axis]:
             self._zoom_axis(ax, "x", x_start, scale, x, start[ax][0])
@@ -526,7 +557,6 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             self.figure.top_right_axis,
         ]:
             self._zoom_axis(ax, "y", y_start, scale, y, start[ax][1])
-        self.queue_draw()
 
     def end_zoom_event(self, controller: Gtk.GestureZoom, _sequence) -> None:
         """
@@ -535,6 +565,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         Pushes the canvas to the stack, and emits a `release` signal cancel out
         registered touches from touchscreen devices.
         """
+        self._flush_touch_update()
         self._pinch = None
         coords = controller.get_bounding_box_center()
         x, y = coords.x, coords.y
@@ -765,6 +796,8 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         if hasattr(self, "_zoom_animation"):
             self._finish_zoom_animation()
             self._zoom_animation = None
+            self._flush_touch_update()
+            self._cancel_deceleration()
         self.figure.detach()
         self.props.figure = None
 
