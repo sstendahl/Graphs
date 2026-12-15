@@ -30,15 +30,17 @@ fit_metrics (const gdouble *restrict ydata1, const gdouble *restrict ydata2, gdo
 }
 
 GraphsFillHolder *
-calculate_confidence (gdouble *x_fit, gdouble *y_fit, gsize n,
+calculate_confidence (GraphsVector *x_fit, GraphsVector *y_fit,
                       const gdouble *restrict covars,
                       GraphsProgram **derivatives, gsize n_vars, gdouble c) {
+  gsize n = graphs_vector_get_length (x_fit);
+
   // Evaluate derivatives
-  gdouble **results = g_malloc_n (n_vars, sizeof (gdouble *));
+  GraphsVector **results = g_malloc_n (n_vars, sizeof (GraphsVector *));
 
 #pragma omp parallel for
   for (gsize i = 0; i < n_vars; i++)
-    results[i] = graphs_program_eval (derivatives[i], x_fit, n, NULL);
+    results[i] = graphs_program_eval (derivatives[i], x_fit);
 
   // Initialize accumulated variance
   gdouble *variance = g_malloc_n (n, sizeof (gdouble));
@@ -50,10 +52,10 @@ calculate_confidence (gdouble *x_fit, gdouble *y_fit, gsize n,
     gdouble sum = 0.0;
 
     for (gsize j = 0; j < n_vars; j++) {
-      const gdouble dj = results[j][i];
+      const gdouble dj = results[j]->data[i];
       sum += covars[j * n_vars + j] * dj * dj;
       for (gsize k = j + 1; k < n_vars; k++) {
-        sum += 2.0 * covars[j * n_vars + k] * dj * results[k][i];
+        sum += 2.0 * covars[j * n_vars + k] * dj * results[k]->data[i];
       }
     }
 
@@ -64,19 +66,19 @@ calculate_confidence (gdouble *x_fit, gdouble *y_fit, gsize n,
     g_free (results[i]);
 
   // Convert variance to confidence and apply band
-  gdouble *xdata = g_malloc_n (n, sizeof (gdouble));
-  gdouble *lower = g_malloc_n (n, sizeof (gdouble));
-  gdouble *upper = g_malloc_n (n, sizeof (gdouble));
+  GraphsVector *xdata = graphs_vector_new_empty (n);
+  GraphsVector *lower = graphs_vector_new_empty (n);
+  GraphsVector *upper = graphs_vector_new_empty (n);
 #pragma omp simd
   for (gsize i = 0; i < n; i++) {
     const gdouble confidence = c * sqrt (MAX (variance[i], 0.0));
-    const gdouble y = y_fit[i];
-    upper[i] = y + confidence;
-    lower[i] = y - confidence;
-    xdata[i] = x_fit[i];
+    const gdouble y = y_fit->data[i];
+    upper->data[i] = y + confidence;
+    lower->data[i] = y - confidence;
+    xdata->data[i] = x_fit->data[i];
   }
 
   g_free (variance);
 
-  return graphs_fill_holder_new (xdata, n, lower, n, upper, n);
+  return graphs_fill_holder_new (xdata, lower, upper);
 }

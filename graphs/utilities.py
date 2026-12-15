@@ -5,26 +5,19 @@ from gi.repository import GLib, Graphs
 import numpy
 
 
-def bytes_to_ndarray(b: GLib.Bytes) -> numpy.ndarray:
+def vector_to_ndarray(v: Graphs.Vector) -> numpy.ndarray:
     """Get a readonly ndarray referencing the original data."""
-    if b is None:
+    if v is None:
         return None
-    return numpy.frombuffer(b.get_data(), dtype=numpy.float64)
-
-
-def bytes_to_list(b: GLib.Bytes) -> list[float]:
-    """Get a python list as copy of the original data."""
-    if b is None:
-        return None
-    return bytes_to_ndarray(b).tolist()
+    return numpy.frombuffer(v.to_bytes().get_data(), dtype=numpy.float64)
 
 
 def get_xydata(
     holder: Graphs.DataHolder,
 ) -> tuple[numpy.ndarray, numpy.ndarray]:
     """Get x and y data in numpy format from a DataHolder."""
-    xdata = bytes_to_ndarray(holder.get_xdata_b())
-    ydata = bytes_to_ndarray(holder.get_ydata_b())
+    xdata = vector_to_ndarray(holder.get_xdata())
+    ydata = vector_to_ndarray(holder.get_ydata())
     return xdata, ydata
 
 
@@ -32,8 +25,8 @@ def get_xyerr(
     holder: Graphs.DataHolder,
 ) -> tuple[numpy.ndarray, numpy.ndarray]:
     """Get x and y err in numpy format from a DataHolder."""
-    xerr = bytes_to_ndarray(holder.get_xerr_b())
-    yerr = bytes_to_ndarray(holder.get_yerr_b())
+    xerr = vector_to_ndarray(holder.get_xerr())
+    yerr = vector_to_ndarray(holder.get_yerr())
     return xerr, yerr
 
 

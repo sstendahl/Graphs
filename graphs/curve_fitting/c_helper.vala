@@ -14,9 +14,8 @@ namespace Graphs.CurveFitting {
 
     [CCode (cname = "calculate_confidence", cheader_filename = "curve_fitting/c_helper.h")]
     private extern FillHolder calculate_confidence (
-        [CCode (array_length = false)]
-        double[] x_fit,
-        double[] y_fit,
+        Vector x_fit,
+        Vector y_fit,
         [CCode (array_length = false)]
         double[] covars,
         (unowned Program)[] derivatives,

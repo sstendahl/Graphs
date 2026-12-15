@@ -122,7 +122,7 @@ namespace Graphs {
 
             var item = new FillItem (
                 window.data.selected_style_params,
-                new double[0], new double[0], new double[0]
+                new Vector.empty (), new Vector.empty (), new Vector.empty ()
             ) { name = name == "" ? _("Fill") : name };
             var fill = (FillItem) item;
             apply_bound (fill, upper_bound, upper_equation, true);

@@ -142,7 +142,7 @@ namespace Graphs {
                 ydata_in_cps = use_cps;
             }
 
-            return new DataItem (style, (owned) xdata, (owned) ydata) {
+            return new DataItem (style, new Vector ((owned) xdata), new Vector ((owned) ydata)) {
                 name = name,
                 xlabel = use_q ? q_label : position_label,
                 ylabel = ydata_in_cps ? _("Intensity (cps)") : _("Intensity (counts)"),

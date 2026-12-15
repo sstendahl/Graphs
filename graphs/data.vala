@@ -752,7 +752,7 @@ namespace Graphs {
             public double lower_bound;
             public double upper_bound;
             public Scale scale;
-            public double[] xdata;
+            public Vector xdata;
 
             public AxisInfo.for_direction (FigureSettings figure_settings, string direction) {
                 this.direction = direction;
@@ -785,12 +785,12 @@ namespace Graphs {
                 return value >= lower_bound && value <= upper_bound;
             }
 
-            public void update_min_max (double[] data) {
+            public void update_min_max (Vector data) {
                 if (fully_locked ()) return;
 
                 double min_value, max_value;
 
-                if (!CUtilities.array_minmax (data, scale.is_nonzero (), out min_value, out max_value)) return;
+                if (!data.minmax (out min_value, out max_value, scale.is_nonzero ())) return;
 
                 if (used) {
                     if (!min_locked) this.min_value = double.min (this.min_value, min_value);
@@ -802,10 +802,10 @@ namespace Graphs {
                 }
             }
 
-            public void update_bar_edges (double[] data, DataBarAlign align) {
+            public void update_bar_edges (Vector data, DataBarAlign align) {
                 double min = double.INFINITY, next_min = double.INFINITY;
                 double max = -double.INFINITY, next_max = -double.INFINITY;
-                foreach (double val in data) {
+                foreach (double val in data.data) {
                     if (!val.is_finite ()) continue;
                     if (val < min) {
                         next_min = min;
@@ -826,20 +826,19 @@ namespace Graphs {
                 if (align == LEFT_EDGE) before = 0;
                 else if (align == RIGHT_EDGE) before = 1;
 
-                update_min_max ({
+                update_min_max (new Vector ({
                     get_value_at_fraction (-before, min, next_min, scale),
                     get_value_at_fraction (before - 1, max, next_max, scale)
-                });
+                }));
             }
 
-            public unowned double[] get_xdata () {
+            public unowned Vector get_xdata () {
                 if (xdata == null) {
-                    xdata = new double[5000];
                     double start = min_value;
                     if (scale == Scale.INVERSE && start <= 0 && max_value > 0) {
                         start = max_value / 10;
                     }
-                    CUtilities.create_equidistant_data (start, max_value, scale, xdata);
+                    xdata = new Vector.equidistant (5000, start, max_value, scale);
                 }
 
                 return xdata;
@@ -850,20 +849,24 @@ namespace Graphs {
          * Get the data points that lie within the locked limits of either axis.
          */
         private static void filter_locked (
-            AxisInfo xaxis, AxisInfo yaxis, double[] xdata, double[] ydata,
-            out double[] x_visible, out double[] y_visible
+            AxisInfo xaxis, AxisInfo yaxis, Vector xdata, Vector ydata,
+            out Vector x_visible, out Vector y_visible
         ) {
-            int length = int.min (xdata.length, ydata.length);
-            x_visible = new double[length];
-            y_visible = new double[length];
+            uint length = uint.min (xdata.length, ydata.length);
+            var x_arr = new double[length];
+            var y_arr = new double[length];
             int n = 0;
-            for (int i = 0; i < length; i++) {
-                if (!xaxis.within_locks (xdata[i]) || !yaxis.within_locks (ydata[i])) continue;
-                x_visible[n] = xdata[i];
-                y_visible[n++] = ydata[i];
+            for (uint i = 0; i < length; i++) {
+                double x = xdata.data[i];
+                double y = ydata.data[i];
+                if (!xaxis.within_locks (x) || !yaxis.within_locks (y)) continue;
+                x_arr[n] = x;
+                y_arr[n++] = y;
             }
-            x_visible.resize (n);
-            y_visible.resize (n);
+            x_arr.resize (n);
+            y_arr.resize (n);
+            x_visible = new Vector ((owned) x_arr);
+            y_visible = new Vector ((owned) y_arr);
         }
 
         public void optimize_limits () {
@@ -893,9 +896,9 @@ namespace Graphs {
                 unowned AxisInfo xaxis = axes[item.xposition * 2];
                 unowned AxisInfo yaxis = axes[item.yposition * 2 + 1];
 
-                unowned double[] xdata = data_item.get_xdata ();
-                unowned double[] ydata = data_item.get_ydata ();
-                double[] x_visible, y_visible;
+                unowned var xdata = data_item.get_xdata ();
+                unowned var ydata = data_item.get_ydata ();
+                Vector x_visible, y_visible;
                 if (xaxis.any_locked () || yaxis.any_locked ()) {
                     // Only optimize for the data within the locked limits
                     filter_locked (xaxis, yaxis, xdata, ydata, out x_visible, out y_visible);
@@ -909,7 +912,7 @@ namespace Graphs {
                     xaxis.update_bar_edges (xdata, data_item.baralign);
                 }
                 if (data_item.plottype == BARS || data_item.plottype == STEMS) {
-                    yaxis.update_min_max ({0});
+                    yaxis.update_min_max (new Vector ({0}));
                 }
             }
 
@@ -920,8 +923,8 @@ namespace Graphs {
                 if (yaxis.fully_locked ()) continue;
                 if (PythonHelper.has_singularities (item, xaxis.min_value, xaxis.max_value)) continue;
 
-                unowned double[] xdata = xaxis.get_xdata ();
-                double[] ydata = item.get_program ().eval (xdata);
+                unowned var xdata = xaxis.get_xdata ();
+                var ydata = item.get_program ().eval (xdata);
 
                 yaxis.update_min_max (ydata);
             }

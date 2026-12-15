@@ -82,26 +82,19 @@ namespace Graphs.MathTools {
         return Math.round (number * factor) / factor;
     }
 
-    public static double[] arange (int steps) {
-        double[] result = new double[steps];
-        CUtilities.arange (result);
-        return result;
-    }
-
-    public static double[] evaluate_expression (Ast expr, int length, string variable) throws MathError {
-        double[] input = arange (length);
+    public static Vector evaluate_expression (Ast expr, uint length, string variable) throws MathError {
+        Vector input = new Vector.arange (length);
         return ast_to_program (expr, variable).eval (input);
     }
 
     public static DataHolder program_to_data (Program program, double xstart, double xstop, int steps = 5000, Scale scale = Scale.LINEAR) throws MathError {
-        double[] xdata = new double[steps];
-        CUtilities.create_equidistant_data (xstart, xstop, scale, xdata);
-        double[] ydata = program.eval (xdata);
+        Vector xdata = new Vector.equidistant (steps, xstart, xstop, scale);
+        Vector ydata = program.eval (xdata);
 
-        int filtered_size = CUtilities.filter_nonfinite (xdata, ydata, xdata.length);
+        int filtered_size = CUtilities.filter_nonfinite (xdata.data, ydata.data, xdata.length);
         if (filtered_size < xdata.length) {
-            xdata.resize (filtered_size);
-            ydata.resize (filtered_size);
+            xdata.data.resize (filtered_size);
+            ydata.data.resize (filtered_size);
         }
         return new DataHolder ((owned) xdata, (owned) ydata, null, null);
     }
@@ -111,13 +104,9 @@ namespace Graphs.MathTools {
     }
 
 
-    public static double[] interpolate (
-        double[] x_data,
-        double[] y_data,
-        double[] targets
-    ) {
-        double[] result = new double[targets.length];
-        int point_count = int.min (x_data.length, y_data.length);
+    public static Vector interpolate (Vector x_data, Vector y_data, Vector targets) {
+        var result = new Vector.empty (targets.length);
+        uint point_count = uint.min (x_data.length, y_data.length);
 
         if (point_count == 0) {
             return result;
@@ -130,34 +119,34 @@ namespace Graphs.MathTools {
         }
 
         qsort_with_data<int> (indices, sizeof (int), (index_a, index_b) => {
-                    if (x_data[index_a] < x_data[index_b]) return -1;
-                    if (x_data[index_a] > x_data[index_b]) return 1;
+                    if (x_data.data[index_a] < x_data.data[index_b]) return -1;
+                    if (x_data.data[index_a] > x_data.data[index_b]) return 1;
                     return 0;
                 });
 
         for (int i = 0; i < targets.length; i++) {
-            double target = targets[i];
+            double target = targets.data[i];
 
             int first = indices[0];
             int last = indices[point_count - 1];
 
-            if (target <= x_data[first]) {
-                result[i] = y_data[first];
+            if (target <= x_data.data[first]) {
+                result.data[i] = y_data.data[first];
                 continue;
             }
 
-            if (target >= x_data[last]) {
-                result[i] = y_data[last];
+            if (target >= x_data.data[last]) {
+                result.data[i] = y_data.data[last];
                 continue;
             }
 
-            int low = 0;
-            int high = point_count - 1;
+            uint low = 0;
+            uint high = point_count - 1;
 
             while (high - low > 1) {
-                int mid = (low + high) / 2;
+                uint mid = (low + high) / 2;
 
-                if (x_data[indices[mid]] <= target) {
+                if (x_data.data[indices[mid]] <= target) {
                     low = mid;
                 } else {
                     high = mid;
@@ -167,14 +156,14 @@ namespace Graphs.MathTools {
             int lower = indices[low];
             int upper = indices[high];
 
-            double x_lower = x_data[lower];
-            double x_upper = x_data[upper];
-            double y_lower = y_data[lower];
-            double y_upper = y_data[upper];
+            double x_lower = x_data.data[lower];
+            double x_upper = x_data.data[upper];
+            double y_lower = y_data.data[lower];
+            double y_upper = y_data.data[upper];
 
             double dx = x_upper - x_lower;
 
-            result[i] = dx == 0
+            result.data[i] = dx == 0
                 ? y_lower
                 : y_lower + (target - x_lower) / dx * (y_upper - y_lower);
         }
