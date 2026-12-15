@@ -159,9 +159,11 @@ def new_for_item(fig: Figure, item: Graphs.Item) -> GObject.Object:
         fig.axes[item.get_yposition() * 2 + item.get_xposition()],
         item,
     )
-    for prop in dir(artist_wrapper.props):
-        if not (prop == "label" and artist_wrapper.legend):
-            item.bind_property(prop, artist_wrapper, prop, 0)
+    artist_wrapper.bindings = [
+        item.bind_property(prop, artist_wrapper, prop, 0)
+        for prop in dir(artist_wrapper.props)
+        if not (prop == "label" and artist_wrapper.legend)
+    ]
     artist_wrapper.props.visible = item.get_visible()
     artist_wrapper.connect("notify", lambda _x, _y: fig.update_legend())
     return artist_wrapper
