@@ -588,6 +588,11 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         self.grab_focus()
         super().enter_notify_event(controller, x, y)
 
+    def leave_notify_event(self, controller) -> None:
+        """Process pointer exit."""
+        self._xfrac, self._yfrac = None, None
+        super().leave_notify_event(controller)
+
     def _set_mouse_fraction(self, event) -> None:
         """Set the mouse coordinate in terms of fraction of the canvas."""
         if event.inaxes is not None:
@@ -608,7 +613,7 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         else:
             self._xfrac, self._yfrac = None, None
 
-    def zoom(self, scaling: float = 1.25, respect_mouse: bool = True) -> None:
+    def zoom(self, scaling: float = 1.25) -> None:
         """
         Zoom with given scaling.
 
@@ -618,8 +623,6 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         - X-limits: _axis and _top_left_axis (independent x-ax.)
         - Y-limits: _axis, _right_axis, and _top_right_axis (independent y-ax.)
         """
-        if not respect_mouse:
-            self._xfrac, self._yfrac = 0.5, 0.5
         if self._xfrac is None or self._yfrac is None:
             return
 
@@ -673,19 +676,27 @@ class Canvas(Graphs.Canvas, FigureCanvas):
             current[1] if max_locked else new_max,
         )
 
-    def _zoom_to(self, zoom_factor: float) -> None:
-        """Zoom with an animation, towards the mouse."""
+    def zoom_step(self, steps: int) -> None:
+        """Zoom in or out with an animation."""
+        self._cancel_deceleration()
+        self.figure.begin_interaction()
+        center = self._xfrac is None or self._yfrac is None
+        self._zoom_to(1.5**steps, center)
+
+    def _zoom_to(self, zoom_factor: float, center: bool = False) -> None:
+        """Zoom with an animation, towards the mouse or the center."""
         animation = self._zoom_animation
         if animation.get_state() == Adw.AnimationState.PLAYING:
             animation.set_value_from(animation.get_value())
         else:
-            if self._xfrac is None or self._yfrac is None:
+            point = (0.5, 0.5) if center else (self._xfrac, self._yfrac)
+            if None in point:
                 self.figure.end_interaction()
                 return
             limits = [
                 (ax.get_xlim(), ax.get_ylim()) for ax in self.figure.axes
             ]
-            self._zoom_start = (self._xfrac, self._yfrac), limits
+            self._zoom_start = point, limits
             self._zoom_target = 1
             animation.set_value_from(1)
         self._zoom_target *= zoom_factor
