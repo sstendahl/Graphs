@@ -153,9 +153,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
   return TRUE;
 }
 
-/*
- * Small helper to find the min and max value of a double array.
- */
 gboolean
 _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
                 gdouble *restrict out_min, gdouble *restrict out_max)

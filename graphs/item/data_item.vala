@@ -15,6 +15,13 @@ namespace Graphs {
             _yerr = (owned) yerr;
         }
 
+        public DataHolder.array (owned double[] xdata, owned double[] ydata, owned double[]? xerr, owned double[]? yerr) {
+            _xdata = new Vector ((owned) xdata);
+            _ydata = new Vector ((owned) ydata);
+            _xerr = xerr == null ? null : new Vector ((owned) xerr);
+            _yerr = yerr == null ? null : new Vector ((owned) yerr);
+        }
+
         public DataHolder.empty () {
             _xdata = new Vector.empty ();
             _ydata = new Vector.empty ();
@@ -190,6 +197,11 @@ namespace Graphs {
             Object (
                 data: new DataHolder ((owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr)
             );
+            override (parameters);
+        }
+
+        public DataItem.with_holder (StyleParameters parameters, DataHolder holder) {
+            Object ( data: holder );
             override (parameters);
         }
 

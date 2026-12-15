@@ -337,13 +337,14 @@ class CommonOperations():
 
         new_xdata = numpy.concatenate(new_xdata)
         idx = numpy.argsort(new_xdata)
-        new_item = Graphs.DataItem.new(
-            data.get_selected_style_params(),
+        holder = Graphs.DataHolder.array(
             new_xdata[idx],
             numpy.concatenate(new_ydata)[idx],
             None if new_xerr is None else numpy.concatenate(new_xerr)[idx],
             None if new_yerr is None else numpy.concatenate(new_yerr)[idx],
         )
+        params = data.get_selected_style_params()
+        new_item = Graphs.DataItem.with_holder(params, holder)
         new_item.set_name(_("Combined Data"))
         xunit, yunit = units.pop()
         new_item.set_xunit(xunit)
@@ -413,7 +414,7 @@ class CommonOperations():
                     # read-only version of the item's data, so use copy instead
                     yerr = yerr.copy()
                     yerr[mask] *= value
-            item.set_data(Graphs.DataHolder.new(xdata, ydata, xerr, yerr))
+            item.set_data(Graphs.DataHolder.array(xdata, ydata, xerr, yerr))
         return True
 
 
@@ -752,7 +753,8 @@ class DataOperations():
             new_xdata, new_ydata = new_xdata[idx], new_ydata[idx]
             xerr = xerr[idx] if xerr is not None else None
             yerr = yerr[idx] if yerr is not None else None
-        item.set_data(Graphs.DataHolder.new(new_xdata, new_ydata, xerr, yerr))
+        holder = Graphs.DataHolder.array(new_xdata, new_ydata, xerr, yerr)
+        item.set_data(holder)
         return True, message
 
     @staticmethod
