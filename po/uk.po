@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-08 10:09+0000\n"
-"PO-Revision-Date: 2026-12-08 15:31+0200\n"
+"POT-Creation-Date: 2026-12-15 11:55+0000\n"
+"PO-Revision-Date: 2026-12-15 16:34+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -346,25 +346,25 @@ msgstr ""
 "• <b>n*10+100</b> → 100, 110, 120, 130…"
 
 #: data/ui/import/columns/item-group.blp:93
-#: data/ui/import/sql/main-group.blp:28
+#: data/ui/import/sql/main-group.blp:33
 #: data/ui/import/spreadsheet/item-group.blp:93
 msgid "X Error Bars"
 msgstr "Позначки похибок X"
 
 #: data/ui/import/columns/item-group.blp:97
-#: data/ui/import/sql/main-group.blp:33
+#: data/ui/import/sql/main-group.blp:38
 #: data/ui/import/spreadsheet/item-group.blp:97
 msgid "Y Error Bars"
 msgstr "Позначки похибок Y"
 
 #: data/ui/import/columns/item-group.blp:110
-#: data/ui/import/sql/main-group.blp:40
+#: data/ui/import/sql/main-group.blp:45
 #: data/ui/import/spreadsheet/item-group.blp:110
 msgid "X Error Column"
 msgstr "Стовпчик похибки за X"
 
 #: data/ui/import/columns/item-group.blp:122
-#: data/ui/import/sql/main-group.blp:46
+#: data/ui/import/sql/main-group.blp:51
 #: data/ui/import/spreadsheet/item-group.blp:122
 msgid "Y Error Column"
 msgstr "Стовпчик похибки за Y"
@@ -468,10 +468,35 @@ msgid "Decimal point (.)"
 msgstr "Десяткова крапка (.)"
 
 #: data/ui/import/columns/main-group.blp:67
+#| msgid "File Format"
+msgid "Date Format"
+msgstr "Формат дати"
+
+#: data/ui/import/columns/main-group.blp:71
+msgctxt "date-format"
+msgid "Year-Month-Day"
+msgstr "Рік-Місяць-День"
+
+#: data/ui/import/columns/main-group.blp:72
+msgctxt "date-format"
+msgid "Day-Month-Year"
+msgstr "День-Місяць-Рік"
+
+#: data/ui/import/columns/main-group.blp:73
+msgctxt "date-format"
+msgid "Month-Day-Year"
+msgstr "Місяць-День-Рік"
+
+#: data/ui/import/columns/main-group.blp:74
+msgctxt "date-format"
+msgid "UNIX Time in X Column"
+msgstr "Час UNIX у стовпчику X"
+
+#: data/ui/import/columns/main-group.blp:80
 msgid "Skip Rows"
 msgstr "Пропустити рядки"
 
-#: data/ui/import/columns/main-group.blp:68
+#: data/ui/import/columns/main-group.blp:81
 msgid "Number of rows to skip at the beginning"
 msgstr "Кількість рядків, які слід пропустити на початку"
 
@@ -487,7 +512,11 @@ msgstr "Стовпчик x"
 msgid "Column Y"
 msgstr "Стовпчик y"
 
-#: data/ui/import/sql/main-group.blp:54
+#: data/ui/import/sql/main-group.blp:21
+msgid "UNIX Time in Column X"
+msgstr "Час UNIX у стовпчику X"
+
+#: data/ui/import/sql/main-group.blp:59
 msgid "This table contains no numeric columns"
 msgstr "У цій таблиці не міститься числових стовпчиків"
 
@@ -1991,7 +2020,7 @@ msgstr "Скиньте сюди для імпортування"
 msgid "Show Sidebar"
 msgstr "Показати бічну панель"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:546
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:560
 msgid "Undo"
 msgstr "Скасувати"
 
@@ -2161,6 +2190,87 @@ msgctxt "shortcut window"
 msgid "Redo Action"
 msgstr "Повторити дію"
 
+#: graphs/curve_fitting/dialog.vala:194
+msgid "Residuals"
+msgstr "Лишки"
+
+#: graphs/curve_fitting/dialog.vala:337
+msgid "Parameters"
+msgstr "Параметри"
+
+#: graphs/curve_fitting/dialog.vala:348
+msgid "Statistics"
+msgstr "Статистика"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "R²"
+msgstr "R²"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "RMSE"
+msgstr "КСКП"
+
+#: graphs/curve_fitting/dialog.vala:529
+#, c-format
+msgid "Fitting Parameters for %s"
+msgstr "Параметри апроксимації для %s"
+
+#: graphs/curve_fitting/main.vala:83
+msgid ""
+"Please enter valid \n"
+"numeric parameters."
+msgstr ""
+"Будь ласка, введіть коректні \n"
+"числові параметри."
+
+#: graphs/curve_fitting/main.vala:84
+msgid ""
+"Constraint error: ensure \n"
+"Lower < Initial < Upper."
+msgstr ""
+"Помилка обмеження: переконайтеся, що \n"
+"Нижня < Початкова < Верхня."
+
+#: graphs/curve_fitting/main.vala:85
+msgid ""
+"Matrix error: Data is \n"
+"insufficient for this model."
+msgstr ""
+"Помилка у матриці: недостатньо \n"
+"даних для цієї моделі."
+
+#: graphs/curve_fitting/main.vala:86
+msgid ""
+"Fit failed: Max iterations \n"
+"reached without converging."
+msgstr ""
+"Помилка апроксимації: перевищено максимальну \n"
+"кількість ітерацій без досягнення збіжності."
+
+#: graphs/curve_fitting/main.vala:87
+msgid ""
+"Domain error: Equation not \n"
+"valid for this data range."
+msgstr ""
+"Помилка у домені: рівняння є некоректним \n"
+"для цього діапазону даних."
+
+#: graphs/curve_fitting/main.vala:88
+msgid ""
+"Invalid equation: Check \n"
+"syntax and variables."
+msgstr ""
+"Некоректне рівняння: перевірте \n"
+"синтаксис і змінні."
+
+#: graphs/curve_fitting/main.vala:89
+msgid ""
+"Confidence band error: \n"
+"Covariance matrix is unstable."
+msgstr ""
+"Похибка довірчої смуги: \n"
+"Коваріаційна матриця нестабільна."
+
 #: graphs/file_import/parsers/columns/main.vala:35
 msgid "Custom delimiter cannot be empty"
 msgstr "Нетиповий роздільник не може бути порожнім"
@@ -2170,7 +2280,14 @@ msgctxt "import-mode"
 msgid "Columns"
 msgstr "Стовпчики"
 
-#: graphs/file_import/parsers/columns/reader.vala:107
+#: graphs/file_import/parsers/columns/reader.vala:25
+#: graphs/file_import/parsers/sql/reader.vala:129
+#: graphs/file_import/parsers/sql/reader.vala:134
+#, c-format
+msgid "Could not read \"%s\" as a date"
+msgstr "Не вдалося прочитати «%s» як дату"
+
+#: graphs/file_import/parsers/columns/reader.vala:124
 #, c-format
 msgid ""
 "Index error in %s, cannot access index %d on line %d, only %d columns were "
@@ -2179,18 +2296,18 @@ msgstr ""
 "Помилка індексу у %s, не вдалося отримати доступ до індексу %d у рядку %d, "
 "знайдено лише %d стовпчиків"
 
-#: graphs/file_import/parsers/columns/reader.vala:134
+#: graphs/file_import/parsers/columns/reader.vala:153
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "Не вдалося імпортувати дані з файла, помилкове значення у рядку %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:150
+#: graphs/file_import/parsers/columns/reader.vala:169
 #: graphs/file_import/parsers/xrdml/reader.vala:34
 #: graphs/file_import/parsers/xrdml/reader.vala:117
 msgid "The file does not contain any data points"
 msgstr "У файлі не міститься точок даних"
 
-#: graphs/file_import/parsers/columns/reader.vala:155
+#: graphs/file_import/parsers/columns/reader.vala:174
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "Не вдалося обробити файл: %s"
@@ -2221,7 +2338,7 @@ msgctxt "file-filter"
 msgid "Spreadsheet"
 msgstr "Електронна таблиця"
 
-#: graphs/file_import/parsers/spreadsheet/reader.vala:13
+#: graphs/file_import/parsers/spreadsheet/reader.vala:16
 #: graphs/file_import/parsers/xrdml/reader.vala:15
 msgid "Failed to open File."
 msgstr "Не вдалося відкрити файл."
@@ -2236,14 +2353,14 @@ msgctxt "file-filter"
 msgid "SQLite Database"
 msgstr "База даних SQLite"
 
-#: graphs/file_import/parsers/sql/reader.vala:133
+#: graphs/file_import/parsers/sql/reader.vala:165
 #, c-format
 msgid "Could not import data from table \"%s\", no numeric columns were found"
 msgstr ""
 "Не вдалося імпортувати дані з таблиці «%s», не знайдено стовпчиків із "
 "числовими даними"
 
-#: graphs/file_import/parsers/sql/reader.vala:142
+#: graphs/file_import/parsers/sql/reader.vala:178
 msgid "No data found in table column"
 msgstr "Не знайдено даних у стовпчику таблиці"
 
@@ -2418,6 +2535,11 @@ msgstr "Мітка X"
 msgid "Y Label"
 msgstr "Мітка Y"
 
+#: graphs/unit/date_time_unit.vala:44
+#, c-format
+msgid "Could not read \"%s\" as UNIX time in seconds"
+msgstr "Не вдалося прочитати «%s» як час UNIX у секундах"
+
 #: graphs/__init__.py:39
 #, python-brace-format
 msgid "Could not load {font}"
@@ -2454,95 +2576,14 @@ msgstr "Нове вікно"
 msgid "[FILE…]"
 msgstr "[ФАЙЛ…]"
 
-#: graphs/curve_fitting.vala:83
-msgid ""
-"Please enter valid \n"
-"numeric parameters."
-msgstr ""
-"Будь ласка, введіть коректні \n"
-"числові параметри."
-
-#: graphs/curve_fitting.vala:84
-msgid ""
-"Constraint error: ensure \n"
-"Lower < Initial < Upper."
-msgstr ""
-"Помилка обмеження: переконайтеся, що \n"
-"Нижня < Початкова < Верхня."
-
-#: graphs/curve_fitting.vala:85
-msgid ""
-"Matrix error: Data is \n"
-"insufficient for this model."
-msgstr ""
-"Помилка у матриці: недостатньо \n"
-"даних для цієї моделі."
-
-#: graphs/curve_fitting.vala:86
-msgid ""
-"Fit failed: Max iterations \n"
-"reached without converging."
-msgstr ""
-"Помилка апроксимації: перевищено максимальну \n"
-"кількість ітерацій без досягнення збіжності."
-
-#: graphs/curve_fitting.vala:87
-msgid ""
-"Domain error: Equation not \n"
-"valid for this data range."
-msgstr ""
-"Помилка у домені: рівняння є некоректним \n"
-"для цього діапазону даних."
-
-#: graphs/curve_fitting.vala:88
-msgid ""
-"Invalid equation: Check \n"
-"syntax and variables."
-msgstr ""
-"Некоректне рівняння: перевірте \n"
-"синтаксис і змінні."
-
-#: graphs/curve_fitting.vala:89
-msgid ""
-"Confidence band error: \n"
-"Covariance matrix is unstable."
-msgstr ""
-"Похибка довірчої смуги: \n"
-"Коваріаційна матриця нестабільна."
-
-#: graphs/curve_fitting.vala:283
-msgid "Residuals"
-msgstr "Лишки"
-
-#: graphs/curve_fitting.vala:426
-msgid "Parameters"
-msgstr "Параметри"
-
-#: graphs/curve_fitting.vala:437
-msgid "Statistics"
-msgstr "Статистика"
-
-#: graphs/curve_fitting.vala:438
-msgid "R²"
-msgstr "R²"
-
-#: graphs/curve_fitting.vala:438
-msgid "RMSE"
-msgstr "КСКП"
-
-#: graphs/curve_fitting.vala:618
-#, c-format
-msgid "Fitting Parameters for %s"
-msgstr "Параметри апроксимації для %s"
-
-#: graphs/data.vala:622
+#: graphs/data.vala:683
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr ""
 "Не вдалося обробити стиль %s — повертаємося до типового загальносистемного "
 "стилю"
 
-#: graphs/data.vala:1215
+#: graphs/data.vala:1275
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr ""
@@ -2572,7 +2613,6 @@ msgid "Text Files"
 msgstr "текстові файли"
 
 #: graphs/history.vala:158 graphs/history.vala:164
-#| msgid "Invalid Item encountered."
 msgid "Invalid Item Type."
 msgstr "Некоректний тип запису."
 
@@ -2581,48 +2621,57 @@ msgctxt "file-filter"
 msgid "Matplotlib Style File"
 msgstr "файл стилю Matplotlib"
 
-#: graphs/operations.py:218
+#: graphs/operations.py:78 graphs/operations.py:260 graphs/operations.py:376
+#| msgid "Operation not supported for data items"
+msgid "Operation not supported for dates and times"
+msgstr "Підтримки дії над записами дат і часу не передбачено"
+
+#: graphs/operations.py:252
 msgid "Unable to perform transformation, make sure the syntax is correct"
 msgstr ""
 "Не вдалося виконати перетворення. Переконайтеся, що правильно вказано "
 "синтаксичну конструкцію"
 
-#: graphs/operations.py:287
+#: graphs/operations.py:327
 msgid "No data found in highlighted area"
 msgstr "У підсвіченій області даних не знайдено"
 
-#: graphs/operations.py:291
+#: graphs/operations.py:331
+msgid "Dates and numbers cannot be combined"
+msgstr "Дати і числа не можна поєднувати"
+
+#: graphs/operations.py:335
 msgid "Some items lack error bars; they will be discarded"
 msgstr "Для деяких записів немає позначок похибок; ці записи буде відкинуто"
 
-#: graphs/operations.py:303
+#: graphs/operations.py:347
 msgid "Combined Data"
 msgstr "Поєднані дані"
 
-#: graphs/operations.py:325 graphs/operations.py:628 graphs/operations.py:632
+#: graphs/operations.py:380 graphs/operations.py:705 graphs/operations.py:709
 msgid "No data found within the highlighted area"
 msgstr "У підсвіченій області даних не знайдено"
 
-#: graphs/operations.py:439
+#: graphs/operations.py:504
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr ""
 "Дія над {name} не призвела до створення придатного до побудови рівняння"
 
-#: graphs/operations.py:448
+#: graphs/operations.py:516
 msgid "Operation not supported for equations."
 msgstr "Підтримки дії у рівняннях не передбачено."
 
-#: graphs/operations.py:641
+#: graphs/operations.py:718
 msgid "Operation not supported for data items"
 msgstr "Підтримки дії над записами даних не передбачено"
 
-#: graphs/operations.py:644
+#: graphs/operations.py:721
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}: помилка під час виконання дії"
 
-#: graphs/operations.py:653
+#: graphs/operations.py:730
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "Дані поза підсвіченою областю було відкинуто"
 
@@ -2634,24 +2683,24 @@ msgstr "У файлі проєкту не вистачає даних"
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "Проєкт походить з нової несумісної версії «Графіків»"
 
-#: graphs/project.py:241 graphs/project.py:286 graphs/project.py:339
-#: graphs/project.py:355
+#: graphs/project.py:242 graphs/project.py:287 graphs/project.py:344
+#: graphs/project.py:360
 msgid "Invalid Item encountered."
 msgstr "Виявлено некоректний запис."
 
-#: graphs/project.py:403
+#: graphs/project.py:408
 msgid "Failed to do legacy migration"
 msgstr "Не вдалося перенести дані зі старої версії"
 
-#: graphs/project.py:405
+#: graphs/project.py:410
 msgid "Failed to parse project file"
 msgstr "Не вдалося обробити файл проєкту"
 
-#: graphs/project.py:411
+#: graphs/project.py:416
 msgid "Failed to migrate project"
 msgstr "Не вдалося перенести проєкт"
 
-#: graphs/project.py:417
+#: graphs/project.py:422
 msgid "Failed to validate project"
 msgstr "Не вдалося перевірити проєкт"
 
@@ -2663,11 +2712,11 @@ msgstr "Збережений проєкт"
 msgid "Project"
 msgstr "Проєкт"
 
-#: graphs/python_helper.vala:49
+#: graphs/python_helper.vala:57
 msgid "Importing Legacy Projects is disallowed."
 msgstr "Імпортування застарілих проєктів заборонено."
 
-#: graphs/python_helper.vala:51
+#: graphs/python_helper.vala:59
 msgid "Importing Beta Projects is disallowed."
 msgstr "Імпортування тестових проєктів заборонено."
 
@@ -2719,11 +2768,11 @@ msgstr "У файлі {file} не міститься теґу name"
 msgid "System"
 msgstr "Система"
 
-#: graphs/utilities.vala:355
+#: graphs/utilities.vala:359
 msgid "All Files"
 msgstr "усі файли"
 
-#: graphs/utilities.vala:397
+#: graphs/utilities.vala:401
 msgid "Document Portal"
 msgstr "Портал документів"
 
@@ -2737,31 +2786,55 @@ msgstr "Зупинити анімацію"
 msgid "%s = %s"
 msgstr "%s = %s"
 
-#: graphs/window.vala:172
+#: graphs/window.vala:173
 msgid "Graphs (Development)"
 msgstr "Графіки (Розробка)"
 
-#: graphs/window.vala:199
+#: graphs/window.vala:200
 msgid "Untitled Project"
 msgstr "Проєкт без назви"
 
-#: graphs/window.vala:200
+#: graphs/window.vala:201
 msgid "Draft"
 msgstr "Чернетка"
 
 #. Translators: Window title that will be formatted with the project name.
-#: graphs/window.vala:206
+#: graphs/window.vala:207
 #, c-format
 msgid "Graphs — %s"
 msgstr "Графіки — %s"
 
+#. Translators: Formatted with the item name
+#: graphs/window.vala:303
+#, c-format
+msgid "Could not add %s, dates and numbers cannot share an axis"
+msgstr ""
+"Не вдалося додати %s, дати і числа не можна спільно використовувати на осях"
+
+#: graphs/window.vala:308
+#, c-format
+msgid "Could not add %d item, dates and numbers cannot share an axis"
+msgid_plural "Could not add %d items, dates and numbers cannot share an axis"
+msgstr[0] ""
+"Не вдалося додати %d запис, дати і числа не можна спільно використовувати на "
+"осях"
+msgstr[1] ""
+"Не вдалося додати %d записи, дати і числа не можна спільно використовувати на"
+" осях"
+msgstr[2] ""
+"Не вдалося додати %d записів, дати і числа не можна спільно використовувати н"
+"а осях"
+msgstr[3] ""
+"Не вдалося додати %d запис, дати і числа не можна спільно використовувати на "
+"осях"
+
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:508
+#: graphs/window.vala:522
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s намальовано зі зменшеною деталізацією з використанням %d точок"
 
-#: graphs/window.vala:514
+#: graphs/window.vala:528
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
@@ -2774,7 +2847,7 @@ msgstr[2] ""
 msgstr[3] ""
 "%d пункт намальовано зі зменшеною деталізацією з використанням %d точок"
 
-#: graphs/window.vala:536
+#: graphs/window.vala:550
 msgid "Open Location"
 msgstr "Відкрити адресу"
 
