@@ -3,7 +3,7 @@ namespace Graphs {
     /**
      * Vector class serving as a wrapper around a continous double array.
      */
-    public class Vector {
+    public class Vector : Object {
         public double[] data;
 
         public uint length { get { return data.length; } }
