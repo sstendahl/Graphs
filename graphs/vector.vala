@@ -3,7 +3,7 @@ namespace Graphs {
     /**
      * Vector class serving as a wrapper around a continous double array.
      */
-    public class Vector {
+    public class Vector : Object {
         public double[] data;
 
         public uint length { get { return data.length; } }
@@ -32,7 +32,7 @@ namespace Graphs {
             for (size_t i = 0; i < n; i++) {
                 data[i] = variant.get_child_value (i).get_double ();
             }
-            this.data = data;
+            this.data = (owned) data;
         }
 
         public double[] steal () {
@@ -41,10 +41,6 @@ namespace Graphs {
 
         public Variant to_variant () {
             return Variant.new_fixed_array<double> (VariantType.DOUBLE, data, data.length);
-        }
-
-        public Bytes to_bytes () {
-            return new Bytes ((uint8[]) data);
         }
 
         public Vector copy () {

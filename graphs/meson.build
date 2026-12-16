@@ -154,6 +154,20 @@ graphs_typelib = custom_target('graphs typelib',
  )
 devenv.set('GI_TYPELIB_PATH', meson.current_build_dir())
 
+python.extension_module('_utilities',
+  'c_module/module.c',
+  'c_module/vector.c',
+  dependencies: [
+    pygobject_dep,
+    numpy_dep,
+    gtk_dep,
+    adwaita_dep,
+  ],
+  link_with: graphs_lib,
+    install: true,
+     subdir: 'graphs'
+)
+
 executable('graphs', files('graphs.c'), dependencies: [
     python_dep,
     gtk_dep,
