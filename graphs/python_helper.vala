@@ -107,6 +107,10 @@ namespace Graphs {
         return stepposition.to_style ();
     }
 
+    public unowned string python_data_bar_align_to_style (DataBarAlign baralign) {
+        return baralign.to_style ();
+    }
+
     public unowned string python_equation_linestyle_to_style (EquationLinestyle linestyle) {
         return linestyle.to_style ();
     }

@@ -105,6 +105,41 @@ template $GraphsStyleEditorBox: Box {
         };
       }
     }
+
+    Adw.ComboRow baralign {
+      title: _("Bar Alignment");
+      notify::selected => $on_baralign();
+
+      model: StringList {
+        strings [
+          C_("baralign", "Center"),
+          C_("baralign", "Left Edge"),
+          C_("baralign", "Right Edge"),
+        ]
+      };
+    }
+
+    Adw.ActionRow {
+      title: _("Bar Edge Width");
+
+      Scale edgewidth {
+        draw-value: true;
+        width-request: 200;
+        valign: center;
+        value-changed => $on_edgewidth();
+
+        adjustment: Adjustment {
+          lower: 0;
+          upper: 10;
+        };
+      }
+    }
+
+    $GraphsColorRow edgecolor {
+      title: _("Bar Edge Color");
+      sensitive: false;
+      color-chosen => $on_edgecolor();
+    }
   }
 
   Adw.PreferencesGroup {
@@ -395,6 +430,35 @@ template $GraphsStyleEditorBox: Box {
     Adw.SwitchRow show_grid {
       title: _("Show Grid");
       notify::active => $on_show_grid();
+    }
+
+    Adw.ComboRow grid_axis {
+      title: _("Grid Lines");
+      sensitive: bind show_grid.active;
+      notify::selected => $on_grid_axis();
+
+      model: StringList {
+        strings [
+          C_("gridlines", "Both"),
+          C_("gridlines", "Horizontal"),
+          C_("gridlines", "Vertical"),
+        ]
+      };
+    }
+
+    Adw.ComboRow grid_linestyle {
+      title: _("Grid Style");
+      sensitive: bind show_grid.active;
+      notify::selected => $on_grid_linestyle();
+
+      model: StringList {
+        strings [
+          C_("linestyle", "Solid"),
+          C_("linestyle", "Dotted"),
+          C_("linestyle", "Dashed"),
+          C_("linestyle", "Dashdot"),
+        ]
+      };
     }
 
     Adw.ActionRow {
