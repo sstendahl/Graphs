@@ -57,5 +57,19 @@ template $GraphsEditItemVariableItemBox: Box {
         ]
       };
     }
+
+    Adw.ActionRow {
+      title: _("Animation Speed");
+
+      Scale animation_speed {
+        draw-value: true;
+        width-request: 160;
+
+        adjustment: Adjustment {
+          lower: -2;
+          upper: 2;
+        };
+      }
+    }
   }
 }
