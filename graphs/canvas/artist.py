@@ -12,6 +12,7 @@ from gi.repository import GObject, Graphs
 from graphs import ast, utilities
 
 from matplotlib import artist, pyplot
+from matplotlib.cbook import STEP_LOOKUP_MAP, contiguous_regions
 from matplotlib.figure import Figure
 
 import numpy
@@ -1122,7 +1123,6 @@ class FillItemArtistWrapper(ItemArtistWrapper):
         self._view_key = None
         self._view_xdata = None
 
-        self._dummy_axis = Figure().add_subplot()
         self._artist = axis.fill_between(
             *self._as_tuple(item.get_data()),
             label=item.get_name(),
@@ -1158,18 +1158,26 @@ class FillItemArtistWrapper(ItemArtistWrapper):
         span = high - low
         return numpy.clip(ydata, low - span, high + span)
 
-    def _set_paths(self, xdata, lower, upper) -> None:
-        collection = self._dummy_axis.fill_between(
-            xdata,
-            self._clamp(lower),
-            self._clamp(upper),
-        )
+    @staticmethod
+    def _get_edge(source, xdata, ydata) -> numpy.ndarray:
+        """Get the points of an edge, with steps if its item has stairs."""
+        drawstyle = "default"
+        if isinstance(source, Graphs.DataItem) \
+                and source.get_plottype() == Graphs.DataPlotType.STAIRS:
+            drawstyle = "steps-" + source.get_stepposition().value_nick
+        return numpy.transpose(STEP_LOOKUP_MAP[drawstyle](xdata, ydata))
 
-        paths = collection.get_paths()
-        collection.remove()
-        if not paths:
+    def _set_paths(self, xdata, lower, upper) -> None:
+        lower, upper = self._clamp(lower), self._clamp(upper)
+        regions = contiguous_regions(numpy.isfinite(lower + upper))
+        if not regions:
             return
-        self._artist.set_paths([paths[0].vertices])
+        region = slice(*regions[0])
+        xdata, lower, upper = xdata[region], lower[region], upper[region]
+        self._artist.set_paths([numpy.concatenate((
+            self._get_edge(self._item.get_lower_source(), xdata, lower),
+            self._get_edge(self._item.get_upper_source(), xdata, upper)[::-1],
+        ))])
         self._axis.figure.queue_draw()
 
     def _generate_from_view(self) -> None:
