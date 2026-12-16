@@ -28,12 +28,6 @@ _vector_arange (gdouble *restrict out, gsize len)
   return TRUE;
 }
 
-void
-_vector_copy (const gdouble *restrict data, gsize len, gdouble *restrict out)
-{
-  memcpy (out, data, len * sizeof (gdouble));
-}
-
 gboolean
 _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
                           gdouble stop, GraphsScale scale)

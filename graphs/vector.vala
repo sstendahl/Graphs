@@ -50,7 +50,7 @@ namespace Graphs {
 
         public Vector copy () {
             var result = new Vector.empty (length);
-            _copy (data, result.data);
+            Memory.copy (result.data, data, length * sizeof (double));
             return result;
         }
 
@@ -72,9 +72,6 @@ namespace Graphs {
 
         [CCode (cname = "_vector_arange", cheader_filename = "vector.h")]
         private static extern bool _arange (double[] data);
-
-        [CCode (cname = "_vector_copy", cheader_filename = "vector.h")]
-        private static extern bool _copy (double[] data, [CCode (array_length = false)] double[] dest);
 
         [CCode (cname = "_vector_fill_equidistant", cheader_filename = "vector.h")]
         private static extern bool _fill_equidistant (double[] data, double start, double stop, Scale scale);
