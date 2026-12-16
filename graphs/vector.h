@@ -5,7 +5,10 @@
 
 #include "graphs.h"
 
-gboolean _vector_arange (gdouble *restrict out, gsize steps);
+gboolean _vector_arange (gdouble *restrict data, gsize len);
+
+void _vector_copy (const gdouble *restrict data, gsize len,
+                   gdouble *restrict out);
 
 gboolean _vector_fill_equidistant (gdouble *restrict data, gsize len,
                                    gdouble start, gdouble stop,

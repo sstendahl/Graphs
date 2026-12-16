@@ -49,7 +49,9 @@ namespace Graphs {
         }
 
         public Vector copy () {
-            return new Vector (data);
+            var result = new Vector.empty (length);
+            _copy (data, result.data);
+            return result;
         }
 
         // Instance methods
@@ -68,35 +70,19 @@ namespace Graphs {
 
         // C Helpers
 
+        [CCode (cname = "_vector_arange", cheader_filename = "vector.h")]
+        private static extern bool _arange (double[] data);
+
+        [CCode (cname = "_vector_copy", cheader_filename = "vector.h")]
+        private static extern bool _copy (double[] data, [CCode (array_length = false)] double[] dest);
+
         [CCode (cname = "_vector_fill_equidistant", cheader_filename = "vector.h")]
-        private static extern bool _fill_equidistant (
-            [CCode (array_length = true)]
-            double[] data,
-            double start,
-            double stop,
-            Scale scale
-        );
+        private static extern bool _fill_equidistant (double[] data, double start, double stop, Scale scale);
 
         [CCode (cname = "_vector_minmax", cheader_filename = "vector.h")]
-        private static extern bool _minmax (
-            [CCode (array_length = true)]
-            double[] data,
-            bool ignore_zero,
-            out double min,
-            out double max
-        );
+        private static extern bool _minmax (double[] data, bool ignore_zero, out double min, out double max);
 
         [CCode (cname = "_vector_set_constant", cheader_filename = "vector.h")]
-        private static extern void _set_constant (
-            [CCode (array_length = true)]
-            double[] data,
-            double c
-        );
-
-        [CCode (cname = "_vector_arange", cheader_filename = "vector.h")]
-        private static extern bool _arange (
-            [CCode (array_length = true)]
-            double[] data
-        );
+        private static extern void _set_constant (double[] data, double c);
     }
 }
