@@ -313,7 +313,7 @@ namespace Graphs {
         private void recompute () {
             unowned Vector? target = get_target_x ();
             if (target != null) {
-                var x = target.copy ();
+                var x = target;
 
                 try {
                     Vector lower, upper;

@@ -141,7 +141,7 @@ namespace Graphs.CurveFitting {
 
             x_fit = new Vector.equidistant (5000, x_min, x_max, LINEAR);
 
-            var data_curve = new DataItem (style, item.get_xdata ().copy (), item.get_ydata ().copy ());
+            var data_curve = new DataItem (style, item.get_xdata (), item.get_ydata ());
             data_curve.name = item.name;
             data_curve.color = DATA_COLOR;
             data_curve.markersize = 13;
@@ -295,8 +295,8 @@ namespace Graphs.CurveFitting {
                 out r2,
                 out rmse
             );
-            residuals.data = new DataHolder (xdata.copy (), (owned) residuals_data, null, null);
-            fitted_curve.data = new DataHolder (x_fit.copy (), y_fit.copy (), null, null);
+            residuals.data = new DataHolder (xdata, residuals_data, null, null);
+            fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
             fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
 
             if (conf_level > 0) {
