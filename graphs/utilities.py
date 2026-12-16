@@ -12,6 +12,13 @@ def vector_to_ndarray(v: Graphs.Vector) -> numpy.ndarray:
     return numpy.frombuffer(v.to_bytes().get_data(), dtype=numpy.float64)
 
 
+def ndarray_to_vector(a: numpy.ndarray) -> Graphs.Vector:
+    """Convert a numpy array (or any python sequence) to a vector."""
+    if a is None:
+        return None
+    return Graphs.Vector.new(a)
+
+
 def get_xydata(
     holder: Graphs.DataHolder,
 ) -> tuple[numpy.ndarray, numpy.ndarray]:

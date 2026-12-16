@@ -28,7 +28,7 @@ def fit_curve(
     try:
         def func(x, *params):
             program.set_parameters(free_vars, params)
-            vector = Graphs.Vector.new(x)
+            vector = utilities.ndarray_to_vector(x)
             return utilities.vector_to_ndarray(program.eval(vector))
 
         params, param_cov = curve_fit(

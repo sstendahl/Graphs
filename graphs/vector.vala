@@ -3,7 +3,6 @@ namespace Graphs {
     /**
      * Vector class serving as a wrapper around a continous double array.
      */
-    [Compact]
     public class Vector {
         public double[] data;
 
