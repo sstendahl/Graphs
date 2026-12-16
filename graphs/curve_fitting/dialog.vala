@@ -282,14 +282,14 @@ namespace Graphs.CurveFitting {
             unowned double[] parameters = fit_result.parameters;
             int conf_level = settings.get_enum ("confidence");
 
-            unowned var xdata = data.get_ydata ();
+            unowned var xdata = data.get_xdata ();
 
             uint n = xdata.length;
             uint n_params = free_vars.length;
             var residuals_data = new Vector.empty (n);
             fit_metrics (
                 xdata.data,
-                program.eval (data.get_xdata ()).data,
+                program.eval (xdata).data,
                 residuals_data.data,
                 n,
                 out r2,
