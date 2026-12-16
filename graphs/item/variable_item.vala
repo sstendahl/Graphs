@@ -30,6 +30,7 @@ namespace Graphs {
         public double max { get; set; default = 10; }
         public int steps { get; set; default = 200; }
         public Scale scale { get; set; default = Scale.LINEAR; }
+        public double animation_speed { get; set; default = 1; }
 
         private uint _animation_source = 0;
         private int _animation_direction = 1;
@@ -114,7 +115,7 @@ namespace Graphs {
             double elapsed = (now - _animation_time) / 1000d;
             _animation_time = now;
 
-            _animation_position += _animation_direction * elapsed / ANIMATION_DURATION;
+            _animation_position += _animation_direction * animation_speed * elapsed / ANIMATION_DURATION;
             if (_animation_position >= 1) {
                 _animation_position = 1;
                 _animation_direction = -1;

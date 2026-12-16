@@ -224,11 +224,23 @@ namespace Graphs {
 
         private ulong connect_source (Item item) {
             if (item is DataItem) {
-                return item.notify["data"].connect (recompute);
+                return item.notify.connect (on_source_notify);
             } else if (item is EquationItem) {
                 return ((EquationItem) item).values_changed.connect (() => recompute ());
             }
             return 0;
+        }
+
+        private void on_source_notify (ParamSpec pspec) {
+            switch (pspec.name) {
+                case "data":
+                    recompute ();
+                    break;
+                case "plottype":
+                case "stepposition":
+                    bounds_changed ();
+                    break;
+            }
         }
 
         private static bool is_constant (Expression expression) {
