@@ -1195,8 +1195,13 @@ class FillItemArtistWrapper(ItemArtistWrapper):
             self._view_key = key
 
         self._covered = self._view_xdata[0], self._view_xdata[-1]
-        lower, upper = self._item.evaluate_bounds(self._view_xdata)
-        self._set_paths(self._view_xdata, lower, upper)
+        view_vector = utilities.nd_array_to_vector(self._view_xdata)
+        lower, upper = self._item.evaluate_bounds(view_vector)
+        self._set_paths(
+            self._view_xdata,
+            utilities.vector_to_ndarray(lower),
+            utilities.vector_to_ndarray(upper),
+        )
 
     def _on_bounds_changed(self, *_args) -> None:
         """Redraw after a bound changed, whichever kind it now is."""
