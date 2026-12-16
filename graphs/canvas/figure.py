@@ -114,6 +114,8 @@ class Figure(GObject.Object, figure.Figure):
     def _drop_artists(self) -> None:
         """Release the current artist wrappers and their subscriptions."""
         for handle in self._artists:
+            for binding in handle.bindings:
+                binding.unbind()
             with contextlib.suppress(AttributeError):
                 handle.disconnect_item()
         self._artists = []

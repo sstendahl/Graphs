@@ -288,7 +288,7 @@ namespace Graphs.CurveFitting {
             uint n_params = free_vars.length;
             var residuals_data = new Vector.empty (n);
             fit_metrics (
-                xdata.data,
+                data.get_ydata ().data,
                 program.eval (xdata).data,
                 residuals_data.data,
                 n,

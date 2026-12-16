@@ -221,6 +221,34 @@ _PREVIEW_YDATA1 = numpy.sin(_PREVIEW_XDATA)
 _PREVIEW_YDATA2 = numpy.cos(_PREVIEW_XDATA)
 
 
+def _plot_preview(axis, graphs_params: dict) -> None:
+    """Plot the preview data with the plot type of the style."""
+    plottype = graphs_params["plottype"]
+    if plottype == "line":
+        axis.plot(_PREVIEW_XDATA, _PREVIEW_YDATA1)
+        axis.plot(_PREVIEW_XDATA, _PREVIEW_YDATA2)
+        return
+
+    xdata = numpy.linspace(0, 10, 10 if plottype == "bars" else 16)
+    for ydata in (numpy.sin(xdata), numpy.cos(xdata)):
+        if plottype == "stairs":
+            position = graphs_params["stepposition"]
+            axis.plot(xdata, ydata, drawstyle=f"steps-{position}")
+        elif plottype == "bars":
+            axis.bar(
+                xdata,
+                ydata,
+                graphs_params["barwidth"] * (xdata[1] - xdata[0]),
+            )
+        elif plottype == "stems":
+            gaps = numpy.full_like(ydata, numpy.nan)
+            axis.plot(
+                numpy.column_stack((xdata, xdata, gaps)).ravel(),
+                numpy.column_stack((ydata * 0, ydata, gaps)).ravel(),
+                markevery=(1, 3),
+            )
+
+
 def create_preview(
     file: typing.IO,
     params: tuple[RcParams, dict],
@@ -245,8 +273,7 @@ def create_preview(
             axis.tick_params(which="both", **tick_params)
         else:
             axis.tick_params(which="both", top=False, right=False)
-        axis.plot(_PREVIEW_XDATA, _PREVIEW_YDATA1)
-        axis.plot(_PREVIEW_XDATA, _PREVIEW_YDATA2)
+        _plot_preview(axis, graphs_params)
         axis.set_xlabel(_("X Label"))
         axis.set_ylabel(_("Y Label"))
         figure.savefig(file, format=file_format, dpi=dpi)
