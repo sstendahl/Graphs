@@ -14,6 +14,8 @@ namespace Graphs {
         private unowned Adw.SpinRow steps { get; }
         [GtkChild]
         private unowned Adw.ComboRow scale { get; }
+        [GtkChild]
+        private unowned Gtk.Scale animation_speed { get; }
 
         private VariableItem item;
 
@@ -39,6 +41,22 @@ namespace Graphs {
                 scale,
                 "selected",
                 BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL
+            );
+
+            animation_speed.set_format_value_func ((scale, val) => "%.2g×".printf (Math.pow (2, val)));
+            item.bind_property (
+                "animation-speed",
+                animation_speed.adjustment,
+                "value",
+                BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL,
+                (binding, speed, ref position) => {
+                    position.set_double (Math.log2 (speed.get_double ()));
+                    return true;
+                },
+                (binding, position, ref speed) => {
+                    speed.set_double (Math.pow (2, position.get_double ()));
+                    return true;
+                }
             );
         }
 
