@@ -878,6 +878,7 @@ namespace Graphs {
             };
 
             var equation_items = new ManagedArray<EquationItem> (_items.length);
+            var has_bars = new bool[axes.length];
 
             foreach (Item item in _items) {
                 if (!item.selected && hide_unselected) continue;
@@ -910,6 +911,7 @@ namespace Graphs {
                 }
                 if (data_item.plottype == BARS || data_item.plottype == STEMS) {
                     yaxis.update_min_max ({0});
+                    has_bars[item.yposition * 2 + 1] = true;
                 }
             }
 
@@ -951,6 +953,8 @@ namespace Graphs {
                     // For inverse scale, calculate padding using a factor
                     if (axis.scale == Scale.INVERSE) {
                         min_all *= 0.99;
+                    } else if (has_bars[i] && min_all >= 0) {
+                        min_all = 0;
                     } else {
                         min_all -= padding_factor * span;
                     }
