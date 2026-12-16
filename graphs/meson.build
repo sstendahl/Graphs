@@ -154,7 +154,7 @@ graphs_typelib = custom_target('graphs typelib',
  )
 devenv.set('GI_TYPELIB_PATH', meson.current_build_dir())
 
-python.extension_module('_utilities',
+c_module = python.extension_module('_utilities',
   'c_module/module.c',
   'c_module/vector.c',
   dependencies: [

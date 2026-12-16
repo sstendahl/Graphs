@@ -12,6 +12,7 @@ valac = meson.get_compiler('vala')
 
 devenv = environment()
 devenv.prepend('PYTHONPATH', meson.current_source_dir())
+devenv.prepend('PYTHONPATH', meson.current_build_dir())
 
 application_id = 'se.sjoerd.Graphs'
 copyright = '2022 - 2026'

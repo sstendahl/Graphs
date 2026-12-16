@@ -5,7 +5,7 @@ check_pytest = run_command([python, '-c', 'import pytest'],
 if check_pytest.returncode() == 0
   test('Run Python test suite', python,
        args: ['-m', 'pytest', meson.current_source_dir()],
-    depends: [graphs_lib, graphs_typelib],
+    depends: [graphs_lib, graphs_typelib, c_module],
         env: devenv,
   )
 endif
