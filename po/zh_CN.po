@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-10 09:58+0000\n"
-"PO-Revision-Date: 2026-12-10 18:08+0800\n"
+"POT-Creation-Date: 2026-12-16 20:40+0000\n"
+"PO-Revision-Date: 2026-12-17 10:00+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1036,6 +1036,10 @@ msgstr "最大值"
 msgid "Step Spacing"
 msgstr "每步间距"
 
+#: data/ui/sidebar/edit-item/variable.blp:62
+msgid "Animation Speed"
+msgstr "动画速度"
+
 #: data/ui/sidebar/figure-settings/settings-page.blp:5
 #: data/ui/sidebar/main.blp:30
 msgid "Figure Settings"
@@ -1990,7 +1994,7 @@ msgstr "拖放到这里来导入"
 msgid "Show Sidebar"
 msgstr "显示侧边栏"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:565
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:560
 msgid "Undo"
 msgstr "撤消"
 
@@ -2160,6 +2164,87 @@ msgctxt "shortcut window"
 msgid "Redo Action"
 msgstr "重做动作"
 
+#: graphs/curve_fitting/dialog.vala:194
+msgid "Residuals"
+msgstr "残差"
+
+#: graphs/curve_fitting/dialog.vala:337
+msgid "Parameters"
+msgstr "参数"
+
+#: graphs/curve_fitting/dialog.vala:348
+msgid "Statistics"
+msgstr "统计"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "R²"
+msgstr "R²"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "RMSE"
+msgstr "RMSE"
+
+#: graphs/curve_fitting/dialog.vala:529
+#, c-format
+msgid "Fitting Parameters for %s"
+msgstr "%s 的拟合参数"
+
+#: graphs/curve_fitting/main.vala:83
+msgid ""
+"Please enter valid \n"
+"numeric parameters."
+msgstr ""
+"请输入有效的\n"
+"数字参数。"
+
+#: graphs/curve_fitting/main.vala:84
+msgid ""
+"Constraint error: ensure \n"
+"Lower < Initial < Upper."
+msgstr ""
+"约束错误：请确保\n"
+"下限 < 初始 < 上限。"
+
+#: graphs/curve_fitting/main.vala:85
+msgid ""
+"Matrix error: Data is \n"
+"insufficient for this model."
+msgstr ""
+"矩阵错误：数据\n"
+"对于此模型不足。"
+
+#: graphs/curve_fitting/main.vala:86
+msgid ""
+"Fit failed: Max iterations \n"
+"reached without converging."
+msgstr ""
+"拟合失败：未在达到\n"
+"最大迭代次数时拟合。"
+
+#: graphs/curve_fitting/main.vala:87
+msgid ""
+"Domain error: Equation not \n"
+"valid for this data range."
+msgstr ""
+"域错误：等式对于\n"
+"此数据范围无效。"
+
+#: graphs/curve_fitting/main.vala:88
+msgid ""
+"Invalid equation: Check \n"
+"syntax and variables."
+msgstr ""
+"无效等式：请检查\n"
+"语法和变量。"
+
+#: graphs/curve_fitting/main.vala:89
+msgid ""
+"Confidence band error: \n"
+"Covariance matrix is unstable."
+msgstr ""
+"置信带错误：\n"
+"协方差矩阵不稳定。"
+
 #: graphs/file_import/parsers/columns/main.vala:35
 msgid "Custom delimiter cannot be empty"
 msgstr "自定义分隔符不能为空"
@@ -2176,25 +2261,25 @@ msgstr "列"
 msgid "Could not read \"%s\" as a date"
 msgstr "无法将“%s”读取为日期"
 
-#: graphs/file_import/parsers/columns/reader.vala:121
+#: graphs/file_import/parsers/columns/reader.vala:124
 #, c-format
 msgid ""
 "Index error in %s, cannot access index %d on line %d, only %d columns were "
 "found"
 msgstr "%1$s 中有索引错误，无法在第 %3$d 行访问索引 %2$d，仅找到 %4$d 栏"
 
-#: graphs/file_import/parsers/columns/reader.vala:150
+#: graphs/file_import/parsers/columns/reader.vala:153
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "无法从文件导入，在第 %d 行有坏值"
 
-#: graphs/file_import/parsers/columns/reader.vala:166
+#: graphs/file_import/parsers/columns/reader.vala:169
 #: graphs/file_import/parsers/xrdml/reader.vala:34
 #: graphs/file_import/parsers/xrdml/reader.vala:117
 msgid "The file does not contain any data points"
 msgstr "该文件未包含任何数据点"
 
-#: graphs/file_import/parsers/columns/reader.vala:171
+#: graphs/file_import/parsers/columns/reader.vala:174
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "解析文件失败：%s"
@@ -2369,12 +2454,12 @@ msgstr "标记"
 msgid "Label"
 msgstr "标签"
 
-#: graphs/item/variable_item.vala:42
+#: graphs/item/variable_item.vala:43
 msgid "Variable"
 msgstr "变量"
 
 #. Translators: Formatted with the name of a variable
-#: graphs/sidebar/edit_item/variable_box.vala:23
+#: graphs/sidebar/edit_item/variable_box.vala:25
 #, c-format
 msgid "Variable %s"
 msgstr "变量 %s"
@@ -2412,11 +2497,11 @@ msgstr "您确定要删除 %s 吗？"
 msgid "Graphs Style Editor — %s"
 msgstr "Graphs 样式编辑器 — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:277
 msgid "X Label"
 msgstr "X 标签"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:278
 msgid "Y Label"
 msgstr "Y 标签"
 
@@ -2463,93 +2548,12 @@ msgstr "新建窗口"
 msgid "[FILE…]"
 msgstr "[文件…]"
 
-#: graphs/curve_fitting.vala:83
-msgid ""
-"Please enter valid \n"
-"numeric parameters."
-msgstr ""
-"请输入有效的\n"
-"数字参数。"
-
-#: graphs/curve_fitting.vala:84
-msgid ""
-"Constraint error: ensure \n"
-"Lower < Initial < Upper."
-msgstr ""
-"约束错误：请确保\n"
-"下限 < 初始 < 上限。"
-
-#: graphs/curve_fitting.vala:85
-msgid ""
-"Matrix error: Data is \n"
-"insufficient for this model."
-msgstr ""
-"矩阵错误：数据\n"
-"对于此模型不足。"
-
-#: graphs/curve_fitting.vala:86
-msgid ""
-"Fit failed: Max iterations \n"
-"reached without converging."
-msgstr ""
-"拟合失败：未在达到\n"
-"最大迭代次数时拟合。"
-
-#: graphs/curve_fitting.vala:87
-msgid ""
-"Domain error: Equation not \n"
-"valid for this data range."
-msgstr ""
-"域错误：等式对于\n"
-"此数据范围无效。"
-
-#: graphs/curve_fitting.vala:88
-msgid ""
-"Invalid equation: Check \n"
-"syntax and variables."
-msgstr ""
-"无效等式：请检查\n"
-"语法和变量。"
-
-#: graphs/curve_fitting.vala:89
-msgid ""
-"Confidence band error: \n"
-"Covariance matrix is unstable."
-msgstr ""
-"置信带错误：\n"
-"协方差矩阵不稳定。"
-
-#: graphs/curve_fitting.vala:286
-msgid "Residuals"
-msgstr "残差"
-
-#: graphs/curve_fitting.vala:429
-msgid "Parameters"
-msgstr "参数"
-
-#: graphs/curve_fitting.vala:440
-msgid "Statistics"
-msgstr "统计"
-
-#: graphs/curve_fitting.vala:441
-msgid "R²"
-msgstr "R²"
-
-#: graphs/curve_fitting.vala:441
-msgid "RMSE"
-msgstr "RMSE"
-
-#: graphs/curve_fitting.vala:621
-#, c-format
-msgid "Fitting Parameters for %s"
-msgstr "%s 的拟合参数"
-
-#: graphs/data.vala:681
+#: graphs/data.vala:683
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "无法解析样式 %s，默认加载系统样式"
 
-#: graphs/data.vala:1275
+#: graphs/data.vala:1279
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "无法找到样式 %s，默认加载系统样式"
@@ -2609,29 +2613,29 @@ msgstr "一些项目缺少误差棒，它们将被丢弃"
 msgid "Combined Data"
 msgstr "组合的数据"
 
-#: graphs/operations.py:380 graphs/operations.py:683 graphs/operations.py:687
+#: graphs/operations.py:380 graphs/operations.py:705 graphs/operations.py:709
 msgid "No data found within the highlighted area"
 msgstr "高亮区域内未发现数据"
 
-#: graphs/operations.py:494
+#: graphs/operations.py:504
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "对 {name} 的操作未产生可绘图方程式的结果"
 
-#: graphs/operations.py:503
+#: graphs/operations.py:516
 msgid "Operation not supported for equations."
 msgstr "方程式不支持该操作。"
 
-#: graphs/operations.py:696
+#: graphs/operations.py:718
 msgid "Operation not supported for data items"
 msgstr "数据项目不支持该操作"
 
-#: graphs/operations.py:699
+#: graphs/operations.py:721
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}：执行该操作时出错"
 
-#: graphs/operations.py:708
+#: graphs/operations.py:730
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "高亮区域之外的数据已被丢弃"
 
@@ -2672,11 +2676,11 @@ msgstr "保存的工程"
 msgid "Project"
 msgstr "工程"
 
-#: graphs/python_helper.vala:49
+#: graphs/python_helper.vala:57
 msgid "Importing Legacy Projects is disallowed."
 msgstr "不允许导入过时的工程。"
 
-#: graphs/python_helper.vala:51
+#: graphs/python_helper.vala:59
 msgid "Importing Beta Projects is disallowed."
 msgstr "不允许导入 Beta 版工程。"
 
@@ -2775,18 +2779,18 @@ msgid_plural "Could not add %d items, dates and numbers cannot share an axis"
 msgstr[0] "无法添加 %d 个项目，日期和数字不能共享坐标轴"
 
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:527
+#: graphs/window.vala:522
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s 是通过使用 %d 个点以减少详情的方式绘制的"
 
-#: graphs/window.vala:533
+#: graphs/window.vala:528
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "%d 个项目是通过使用 %d 个点以减少详情的方式绘制的"
 
-#: graphs/window.vala:555
+#: graphs/window.vala:550
 msgid "Open Location"
 msgstr "打开位置"
 

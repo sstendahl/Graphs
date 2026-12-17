@@ -1195,7 +1195,7 @@ class FillItemArtistWrapper(ItemArtistWrapper):
             self._view_key = key
 
         self._covered = self._view_xdata[0], self._view_xdata[-1]
-        view_vector = utilities.nd_array_to_vector(self._view_xdata)
+        view_vector = utilities.ndarray_to_vector(self._view_xdata)
         lower, upper = self._item.evaluate_bounds(view_vector)
         self._set_paths(
             self._view_xdata,

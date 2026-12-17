@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-11 15:02+0000\n"
-"PO-Revision-Date: 2026-12-11 17:41+0100\n"
+"POT-Creation-Date: 2026-12-16 20:40+0000\n"
+"PO-Revision-Date: 2026-12-16 22:30+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -946,6 +946,10 @@ msgstr "Največ"
 #: data/ui/sidebar/edit-item/variable.blp:47
 msgid "Step Spacing"
 msgstr "Razmik koraka"
+
+#: data/ui/sidebar/edit-item/variable.blp:62
+msgid "Animation Speed"
+msgstr "Hitrost animacije"
 
 #: data/ui/sidebar/figure-settings/settings-page.blp:5 data/ui/sidebar/main.blp:30
 msgid "Figure Settings"
@@ -2063,6 +2067,87 @@ msgctxt "shortcut window"
 msgid "Redo Action"
 msgstr "Ponovi dejanje"
 
+#: graphs/curve_fitting/dialog.vala:194
+msgid "Residuals"
+msgstr "Ostanki"
+
+#: graphs/curve_fitting/dialog.vala:337
+msgid "Parameters"
+msgstr "Parametri"
+
+#: graphs/curve_fitting/dialog.vala:348
+msgid "Statistics"
+msgstr "Statistika"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "R²"
+msgstr "R²"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "RMSE"
+msgstr "RMSE"
+
+#: graphs/curve_fitting/dialog.vala:529
+#, c-format
+msgid "Fitting Parameters for %s"
+msgstr "Parametri prileganja za %s"
+
+#: graphs/curve_fitting/main.vala:83
+msgid ""
+"Please enter valid \n"
+"numeric parameters."
+msgstr ""
+"Prosimo, vnesite veljavne\n"
+"številske parametre."
+
+#: graphs/curve_fitting/main.vala:84
+msgid ""
+"Constraint error: ensure \n"
+"Lower < Initial < Upper."
+msgstr ""
+"Napaka meja: zagotovite da je,\n"
+"spodnja < začetna < zgornja meja."
+
+#: graphs/curve_fitting/main.vala:85
+msgid ""
+"Matrix error: Data is \n"
+"insufficient for this model."
+msgstr ""
+"Napaka matrike: Podatki so \n"
+"nezadostni za ta model."
+
+#: graphs/curve_fitting/main.vala:86
+msgid ""
+"Fit failed: Max iterations \n"
+"reached without converging."
+msgstr ""
+"Prilagajanje ni uspelo: Maksimum \n"
+"iteracij dosežen brez konvergence."
+
+#: graphs/curve_fitting/main.vala:87
+msgid ""
+"Domain error: Equation not \n"
+"valid for this data range."
+msgstr ""
+"Napaka domene: enačba ni \n"
+"veljavna za ta obseg podatkov."
+
+#: graphs/curve_fitting/main.vala:88
+msgid ""
+"Invalid equation: Check \n"
+"syntax and variables."
+msgstr ""
+"Neveljavna enačba: preverite \n"
+"skladnjo in spremenljivke."
+
+#: graphs/curve_fitting/main.vala:89
+msgid ""
+"Confidence band error: \n"
+"Covariance matrix is unstable."
+msgstr ""
+"Napaka pasu zaupanja: \n"
+"matrika kovariance ni stabilna."
+
 #: graphs/file_import/parsers/columns/main.vala:35
 msgid "Custom delimiter cannot be empty"
 msgstr "Ločilo po meri ne more biti prazno"
@@ -2264,12 +2349,12 @@ msgstr "Označevalnik"
 msgid "Label"
 msgstr "Oznaka"
 
-#: graphs/item/variable_item.vala:42
+#: graphs/item/variable_item.vala:43
 msgid "Variable"
 msgstr "Spremenljivka"
 
 #. Translators: Formatted with the name of a variable
-#: graphs/sidebar/edit_item/variable_box.vala:23
+#: graphs/sidebar/edit_item/variable_box.vala:25
 #, c-format
 msgid "Variable %s"
 msgstr "Spremenljivka %s"
@@ -2307,11 +2392,11 @@ msgstr "Ali ste prepričani, da želite izbrisati %s?"
 msgid "Graphs Style Editor — %s"
 msgstr "Urejevalnik sloga grafov — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:277
 msgid "X Label"
 msgstr "Oznaka X"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:278
 msgid "Y Label"
 msgstr "Oznaka Y"
 
@@ -2356,93 +2441,12 @@ msgstr "Novo okno"
 msgid "[FILE…]"
 msgstr "[DATOTEKA ...]"
 
-#: graphs/curve_fitting.vala:83
-msgid ""
-"Please enter valid \n"
-"numeric parameters."
-msgstr ""
-"Prosimo, vnesite veljavne\n"
-"številske parametre."
-
-#: graphs/curve_fitting.vala:84
-msgid ""
-"Constraint error: ensure \n"
-"Lower < Initial < Upper."
-msgstr ""
-"Napaka meja: zagotovite da je,\n"
-"spodnja < začetna < zgornja meja."
-
-#: graphs/curve_fitting.vala:85
-msgid ""
-"Matrix error: Data is \n"
-"insufficient for this model."
-msgstr ""
-"Napaka matrike: Podatki so \n"
-"nezadostni za ta model."
-
-#: graphs/curve_fitting.vala:86
-msgid ""
-"Fit failed: Max iterations \n"
-"reached without converging."
-msgstr ""
-"Prilagajanje ni uspelo: Maksimum \n"
-"iteracij dosežen brez konvergence."
-
-#: graphs/curve_fitting.vala:87
-msgid ""
-"Domain error: Equation not \n"
-"valid for this data range."
-msgstr ""
-"Napaka domene: enačba ni \n"
-"veljavna za ta obseg podatkov."
-
-#: graphs/curve_fitting.vala:88
-msgid ""
-"Invalid equation: Check \n"
-"syntax and variables."
-msgstr ""
-"Neveljavna enačba: preverite \n"
-"skladnjo in spremenljivke."
-
-#: graphs/curve_fitting.vala:89
-msgid ""
-"Confidence band error: \n"
-"Covariance matrix is unstable."
-msgstr ""
-"Napaka pasu zaupanja: \n"
-"matrika kovariance ni stabilna."
-
-#: graphs/curve_fitting.vala:286
-msgid "Residuals"
-msgstr "Ostanki"
-
-#: graphs/curve_fitting.vala:429
-msgid "Parameters"
-msgstr "Parametri"
-
-#: graphs/curve_fitting.vala:440
-msgid "Statistics"
-msgstr "Statistika"
-
-#: graphs/curve_fitting.vala:441
-msgid "R²"
-msgstr "R²"
-
-#: graphs/curve_fitting.vala:441
-msgid "RMSE"
-msgstr "RMSE"
-
-#: graphs/curve_fitting.vala:621
-#, c-format
-msgid "Fitting Parameters for %s"
-msgstr "Parametri prileganja za %s"
-
 #: graphs/data.vala:683
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "Ni bilo mogoče razčleniti sloga %s; povrnitev na privzeti sistemski slog"
 
-#: graphs/data.vala:1275
+#: graphs/data.vala:1279
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "Ni bilo mogoče najti sloga %s; povrnitev na privzeti sistemski slog"
