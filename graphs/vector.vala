@@ -40,7 +40,7 @@ namespace Graphs {
         }
 
         public Variant to_variant () {
-            return Variant.new_fixed_array<double> (VariantType.DOUBLE, data, data.length);
+            return new Variant.from_bytes (new VariantType ("ad"), new Bytes ((uint8[]) data), true);
         }
 
         public Bytes to_bytes () {
