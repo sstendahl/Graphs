@@ -519,14 +519,14 @@ namespace Graphs {
                 item_settings.load_from_variant (iter.next_value ());
 
                 unowned string ylabel = columns[item_settings.column_y].header;
-                double[] ydata = columns[item_settings.column_y].get_data ();
+                Vector ydata = new Vector (columns[item_settings.column_y].get_data ());
 
-                double[]? xerr = item_settings.use_xerr ? columns[item_settings.xerr_index].get_data () : null;
-                double[]? yerr = item_settings.use_yerr ? columns[item_settings.yerr_index].get_data () : null;
+                Vector? xerr = item_settings.use_xerr ? new Vector (columns[item_settings.xerr_index].get_data ()) : null;
+                Vector? yerr = item_settings.use_yerr ? new Vector (columns[item_settings.yerr_index].get_data ()) : null;
 
                 unowned string xlabel;
                 Unit xunit = Unit.get_default ();
-                double[] xdata;
+                Vector xdata;
                 if (item_settings.single_column) {
                     xlabel = "";
                     try {
@@ -537,7 +537,7 @@ namespace Graphs {
                     }
                 } else {
                     xlabel = columns[item_settings.column_x].header;
-                    xdata = columns[item_settings.column_x].get_data ();
+                    xdata = new Vector (columns[item_settings.column_x].get_data ());
                     if (columns[item_settings.column_x].datetime) xunit = DateTimeUnit.get_default ();
                 }
 

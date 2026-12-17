@@ -81,10 +81,10 @@ namespace Graphs {
             var stream = file.replace (null, false, FileCreateFlags.NONE, null);
             var data_stream = new DataOutputStream (stream);
 
-            unowned var xdata = data.get_xdata ();
-            unowned var ydata = data.get_ydata ();
-            unowned var xerr = data.get_xerr ();
-            unowned var yerr = data.get_yerr ();
+            unowned var xdata = data.get_xdata ().data;
+            unowned var ydata = data.get_ydata ().data;
+            unowned var xerr = data.get_xerr ()?.data;
+            unowned var yerr = data.get_yerr ()?.data;
 
             if (item.xlabel != "" && item.ylabel != "") {
                 data_stream.put_string (item.xlabel);

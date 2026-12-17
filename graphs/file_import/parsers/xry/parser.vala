@@ -78,7 +78,7 @@ namespace Graphs {
 
                     double[] item_xdata = xdata[column.first_val:column.last_val + 1];
                     double[] ydata = column.data[column.first_val:column.last_val + 1];
-                    DataItem item = new DataItem (style, (owned) item_xdata, (owned) ydata) {
+                    DataItem item = new DataItem (style, new Vector ((owned) item_xdata), new Vector ((owned) ydata)) {
                         name = name,
                         xlabel = _("β (°)"),
                         ylabel = _("R (1/s)"),

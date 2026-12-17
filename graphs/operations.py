@@ -337,12 +337,16 @@ class CommonOperations():
 
         new_xdata = numpy.concatenate(new_xdata)
         idx = numpy.argsort(new_xdata)
+        if new_xerr is not None:
+            new_xerr = numpy.concatenate(new_xerr)[idx]
+        if new_yerr is not None:
+            new_yerr = numpy.concatenate(new_yerr)[idx]
         new_item = Graphs.DataItem.new(
             data.get_selected_style_params(),
-            new_xdata[idx],
-            numpy.concatenate(new_ydata)[idx],
-            None if new_xerr is None else numpy.concatenate(new_xerr)[idx],
-            None if new_yerr is None else numpy.concatenate(new_yerr)[idx],
+            utilities.ndarray_to_vector(new_xdata[idx]),
+            utilities.ndarray_to_vector(numpy.concatenate(new_ydata)[idx]),
+            utilities.ndarray_to_vector(new_xerr),
+            utilities.ndarray_to_vector(new_yerr),
         )
         new_item.set_name(_("Combined Data"))
         xunit, yunit = units.pop()
@@ -413,7 +417,13 @@ class CommonOperations():
                     # read-only version of the item's data, so use copy instead
                     yerr = yerr.copy()
                     yerr[mask] *= value
-            item.set_data(Graphs.DataHolder.new(xdata, ydata, xerr, yerr))
+            holder = Graphs.DataHolder.new(
+                utilities.ndarray_to_vector(xdata),
+                utilities.ndarray_to_vector(ydata),
+                utilities.ndarray_to_vector(xerr),
+                utilities.ndarray_to_vector(yerr),
+            )
+            item.set_data(holder)
         return True
 
 
@@ -752,7 +762,13 @@ class DataOperations():
             new_xdata, new_ydata = new_xdata[idx], new_ydata[idx]
             xerr = xerr[idx] if xerr is not None else None
             yerr = yerr[idx] if yerr is not None else None
-        item.set_data(Graphs.DataHolder.new(new_xdata, new_ydata, xerr, yerr))
+        holder = Graphs.DataHolder.new(
+            utilities.ndarray_to_vector(new_xdata),
+            utilities.ndarray_to_vector(new_ydata),
+            utilities.ndarray_to_vector(xerr),
+            utilities.ndarray_to_vector(yerr),
+        )
+        item.set_data(holder)
         return True, message
 
     @staticmethod

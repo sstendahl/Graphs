@@ -269,9 +269,9 @@ class DataItemArtistWrapper(ItemArtistWrapper):
             self._full = self._handle_singularities(data)
         else:
             self._full = tuple(
-                utilities.bytes_to_ndarray(array) for array in (
-                    data.get_xdata_b(), data.get_ydata_b(),
-                    data.get_xerr_b(), data.get_yerr_b(),
+                utilities.vector_to_ndarray(v) for v in (
+                    data.get_xdata(), data.get_ydata(),
+                    data.get_xerr(), data.get_yerr(),
                 )
             )
         xdata = self._full[0]
@@ -615,10 +615,10 @@ class DataItemArtistWrapper(ItemArtistWrapper):
     @staticmethod
     def _handle_singularities(data: Graphs.DataHolder) -> tuple:
         """Adjust data to handle singularity jumps."""
-        xdata = utilities.bytes_to_ndarray(data.get_xdata_b())
-        ydata = utilities.bytes_to_ndarray(data.get_ydata_b())
-        xerr = utilities.bytes_to_ndarray(data.get_xerr_b())
-        yerr = utilities.bytes_to_ndarray(data.get_yerr_b())
+        xdata = utilities.vector_to_ndarray(data.get_xdata())
+        ydata = utilities.vector_to_ndarray(data.get_ydata())
+        xerr = utilities.vector_to_ndarray(data.get_xerr())
+        yerr = utilities.vector_to_ndarray(data.get_yerr())
 
         if len(xdata) < 2:
             return xdata, ydata, xerr, yerr
@@ -1100,9 +1100,9 @@ class FillItemArtistWrapper(ItemArtistWrapper):
 
     def _as_tuple(self, holder: Graphs.FillHolder) -> tuple[numpy.ndarray]:
         return (
-            utilities.bytes_to_ndarray(holder.get_xdata_b()),
-            utilities.bytes_to_ndarray(holder.get_lower_b()),
-            utilities.bytes_to_ndarray(holder.get_upper_b()),
+            utilities.vector_to_ndarray(holder.get_xdata()),
+            utilities.vector_to_ndarray(holder.get_lower()),
+            utilities.vector_to_ndarray(holder.get_upper()),
         )
 
     @GObject.Property(type=Graphs.FillHolder, flags=2)
@@ -1195,8 +1195,13 @@ class FillItemArtistWrapper(ItemArtistWrapper):
             self._view_key = key
 
         self._covered = self._view_xdata[0], self._view_xdata[-1]
-        lower, upper = self._item.evaluate_bounds(self._view_xdata)
-        self._set_paths(self._view_xdata, lower, upper)
+        view_vector = utilities.ndarray_to_vector(self._view_xdata)
+        lower, upper = self._item.evaluate_bounds(view_vector)
+        self._set_paths(
+            self._view_xdata,
+            utilities.vector_to_ndarray(lower),
+            utilities.vector_to_ndarray(upper),
+        )
 
     def _on_bounds_changed(self, *_args) -> None:
         """Redraw after a bound changed, whichever kind it now is."""

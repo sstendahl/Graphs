@@ -111,11 +111,13 @@ graphs_lib = shared_library('graphs',
     'transform.vala',
     'utilities.vala',
     'variable_box.vala',
+    'vector.vala',
     'window.vala',
     # C helpers
     'math_parser/array_evaluator.c',
     'curve_fitting/c_helper.c',
     'utilities.c',
+    'vector.c',
   ), gresource_xml, gresource, config_file, dependencies: [
     openmp_dep,
     m_dep,

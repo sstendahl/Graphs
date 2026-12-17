@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace Graphs {
     public class DataHolder : Object {
-        private double[] _xdata;
-        private double[] _ydata;
-        private double[]? _xerr;
-        private double[]? _yerr;
+        private Vector _xdata;
+        private Vector _ydata;
+        private Vector? _xerr;
+        private Vector? _yerr;
 
-        public DataHolder (owned double[] xdata, owned double[] ydata, owned double[]? xerr, owned double[]? yerr) {
+        public uint length { get { return _xdata.length; } }
+
+        public DataHolder (owned Vector xdata, owned Vector ydata, owned Vector? xerr, owned Vector? yerr) {
             _xdata = (owned) xdata;
             _ydata = (owned) ydata;
             _xerr = (owned) xerr;
@@ -14,90 +16,46 @@ namespace Graphs {
         }
 
         public DataHolder.empty () {
-            _xdata = new double[0];
-            _ydata = new double[0];
+            _xdata = new Vector.empty ();
+            _ydata = new Vector.empty ();
             _xerr = null;
             _yerr = null;
         }
 
-        public unowned double[] get_xdata () {
+        public unowned Vector get_xdata () {
             return _xdata;
         }
 
-        public unowned double[] get_ydata () {
+        public unowned Vector get_ydata () {
             return _ydata;
         }
 
-        public unowned double[]? get_xerr () {
+        public unowned Vector? get_xerr () {
             return _xerr;
         }
 
-        public unowned double[]? get_yerr () {
+        public unowned Vector? get_yerr () {
             return _yerr;
-        }
-
-        public Bytes get_xdata_b () {
-            return new Bytes ((uint8[]) _xdata);
-        }
-
-        public Bytes get_ydata_b () {
-            return new Bytes ((uint8[]) _ydata);
-        }
-
-        public Bytes? get_xerr_b () {
-            return _xerr == null ? null : new Bytes ((uint8[]) _xerr);
-        }
-
-        public Bytes? get_yerr_b () {
-            return _yerr == null ? null : new Bytes ((uint8[]) _yerr);
         }
 
         public Variant to_variant () {
             var type = new VariantType ("ad");
-            var xdata_builder = new VariantBuilder (type);
-            var ydata_builder = new VariantBuilder (type);
-            var xerr_builder = _xerr == null ? null : new VariantBuilder (type);
-            var yerr_builder = _yerr == null ? null : new VariantBuilder (type);
-
-            for (uint i = 0; i < _xdata.length; i++) {
-                xdata_builder.add ("d", _xdata[i]);
-                ydata_builder.add ("d", _ydata[i]);
-                if (xerr_builder != null)
-                    xerr_builder.add ("d", _xerr[i]);
-                if (yerr_builder != null)
-                    yerr_builder.add ("d", _yerr[i]);
-            }
-
-            return new Variant (
-                "(adadmadmad)",
-                xdata_builder,
-                ydata_builder,
-                xerr_builder,
-                yerr_builder
-            );
+            return new Variant.tuple ({
+                _xdata.to_variant (),
+                _ydata.to_variant (),
+                new Variant.maybe (type, _xerr?.to_variant ()),
+                new Variant.maybe (type, _yerr?.to_variant ())
+            });
         }
 
         public DataHolder.from_variant (Variant variant) {
-            var xdata = variant.get_child_value (0);
-            var ydata = variant.get_child_value (1);
+            _xdata = new Vector.from_variant (variant.get_child_value (0));
+            _ydata = new Vector.from_variant (variant.get_child_value (1));
+
             var xerr = variant.get_child_value (2);
             var yerr = variant.get_child_value (3);
-
-            uint n = (uint) xdata.n_children ();
-
-            _xdata = new double[n];
-            _ydata = new double[n];
-            _xerr = xerr.is_of_type (new VariantType ("mad")) ? null : new double[n];
-            _yerr = yerr.is_of_type (new VariantType ("mad")) ? null : new double[n];
-
-            for (uint i = 0; i < n; i++) {
-                _xdata[i] = xdata.get_child_value (i).get_double ();
-                _ydata[i] = ydata.get_child_value (i).get_double ();
-                if (_xerr != null)
-                    _xerr[i] = xerr.get_child_value (i).get_double ();
-                if (_yerr != null)
-                    _yerr[i] = yerr.get_child_value (i).get_double ();
-            }
+            _xerr = xerr.is_of_type (new VariantType ("mad")) ? null : new Vector.from_variant (xerr);
+            _yerr = yerr.is_of_type (new VariantType ("mad")) ? null : new Vector.from_variant (yerr);
         }
     }
 
@@ -228,7 +186,7 @@ namespace Graphs {
             typename = _("Dataset");
         }
 
-        public DataItem (StyleParameters parameters, owned double[] xdata, owned double[] ydata, owned double[]? xerr = null, owned double[]? yerr = null) {
+        public DataItem (StyleParameters parameters, owned Vector xdata, owned Vector ydata, owned Vector? xerr = null, owned Vector? yerr = null) {
             Object (
                 data: new DataHolder ((owned) xdata, (owned) ydata, (owned) xerr, (owned) yerr)
             );
@@ -253,16 +211,16 @@ namespace Graphs {
             return bindings;
         }
 
-        public unowned double[] get_xdata () {
+        public unowned Vector get_xdata () {
             return data.get_xdata ();
         }
 
-        public unowned double[] get_ydata () {
+        public unowned Vector get_ydata () {
             return data.get_ydata ();
         }
 
         public bool exceeds_downsample_threshold () {
-            return get_xdata ().length >= DOWNSAMPLE_THRESHOLD;
+            return data.length >= DOWNSAMPLE_THRESHOLD;
         }
 
         public bool has_xerr () {

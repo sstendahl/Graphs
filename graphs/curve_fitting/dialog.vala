@@ -50,7 +50,7 @@ namespace Graphs.CurveFitting {
         private Window window;
         private Settings settings;
         private Ast ast;
-        private double[] x_fit;
+        private Vector x_fit;
         private HashTable<string, FittingParameter> fitting_parameters;
         private string[] free_vars = {};
         private FigureSettings canvas_settings;
@@ -134,13 +134,12 @@ namespace Graphs.CurveFitting {
             var style = get_canvas_style ();
 
             double x_min, x_max;
-            CUtilities.array_minmax (item.get_xdata (), false, out x_min, out x_max);
+            item.data.get_xdata ().minmax (out x_min, out x_max);
             double padding = (x_max - x_min) * 0.025;
             x_min -= padding;
             x_max += padding;
 
-            x_fit = new double[5000];
-            CUtilities.create_equidistant_data (x_min, x_max, Scale.LINEAR, x_fit);
+            x_fit = new Vector.equidistant (5000, x_min, x_max, LINEAR);
 
             var data_curve = new DataItem (style, item.get_xdata (), item.get_ydata ());
             data_curve.name = item.name;
@@ -150,15 +149,15 @@ namespace Graphs.CurveFitting {
             data_curve.linestyle = SOLID;
             data_curve.plottype = LINE;
 
-            var fitted_curve = new DataItem (style, {}, {});
+            var fitted_curve = new DataItem (style, new Vector.empty (), new Vector.empty ());
             fitted_curve.color = FIT_COLOR;
             fitted_curve.plottype = LINE;
 
-            var fill = new FillItem (style, {}, {}, {});
+            var fill = new FillItem (style, new Vector.empty (), new Vector.empty (), new Vector.empty ());
             fill.color = FILL_COLOR;
             fill.alpha = FILL_ALPHA;
 
-            var residuals = new DataItem (style, {}, {});
+            var residuals = new DataItem (style, new Vector.empty (), new Vector.empty ());
             residuals.color = DATA_COLOR;
             residuals.markersize = 13;
             residuals.markerstyle = POINT;
@@ -270,8 +269,6 @@ namespace Graphs.CurveFitting {
             confirm_button.set_sensitive (true);
             if (fit_result == null) return;
 
-            unowned var xdata = data.get_xdata ();
-            unowned var ydata = data.get_ydata ();
             unowned var fitted_equation_str = fit_result.fitted_equation;
             Program program;
             try {
@@ -285,10 +282,19 @@ namespace Graphs.CurveFitting {
             unowned double[] parameters = fit_result.parameters;
             int conf_level = settings.get_enum ("confidence");
 
+            unowned var xdata = data.get_xdata ();
+
             uint n = xdata.length;
             uint n_params = free_vars.length;
-            double[] residuals_data = new double[n];
-            fit_metrics (ydata, program.eval (xdata), residuals_data, n, out r2, out rmse);
+            var residuals_data = new Vector.empty (n);
+            fit_metrics (
+                data.get_ydata ().data,
+                program.eval (xdata).data,
+                residuals_data.data,
+                n,
+                out r2,
+                out rmse
+            );
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
             fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
@@ -314,18 +320,18 @@ namespace Graphs.CurveFitting {
             double min_y, max_y;
             double tmp_min_y, tmp_max_y;
 
-            CUtilities.array_minmax (fill.data.get_lower (), false, out min_y, out max_y);
-            CUtilities.array_minmax (fill.data.get_upper (), false, out tmp_min_y, out tmp_max_y);
+            fill.data.get_lower ().minmax (out min_y, out max_y);
+            fill.data.get_upper ().minmax (out tmp_min_y, out tmp_max_y);
             min_y = double.min (min_y, tmp_min_y);
             max_y = double.max (max_y, tmp_max_y);
-            CUtilities.array_minmax (data_curve.get_ydata (), false, out tmp_min_y, out tmp_max_y);
+            data_curve.get_ydata ().minmax (out tmp_min_y, out tmp_max_y);
             min_y = double.min (min_y, tmp_min_y);
             max_y = double.max (max_y, tmp_max_y);
             double padding = (max_y - min_y) * 0.025;
             canvas_settings.min_left = min_y - padding;
             canvas_settings.max_left = max_y + padding;
 
-            CUtilities.array_minmax (residuals.get_ydata (), false, out min_y, out max_y);
+            residuals.get_ydata ().minmax (out min_y, out max_y);
             double max_residual = double.max (Math.fabs (min_y), Math.fabs (max_y));
             if (max_residual > 0)
                 max_residual *= 1.1;

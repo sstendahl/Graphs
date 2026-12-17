@@ -7,7 +7,7 @@ void fit_metrics (const gdouble *restrict ydata1,
                   gdouble *restrict residuals_data, size_t n,
                   gdouble *r2, gdouble *rmse);
 
-GraphsFillHolder* calculate_confidence (gdouble *x_fit, gdouble *y_fit, gsize n,
+GraphsFillHolder* calculate_confidence (GraphsVector *x_fit, GraphsVector *y_fit,
                                         const gdouble *restrict covars,
                                         GraphsProgram **derivatives,
                                         gsize n_vars,gdouble c);

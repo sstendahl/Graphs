@@ -262,14 +262,10 @@ namespace Graphs {
             }
         }
 
-        public double[] eval (double[] input) {
-            double[] output = new double[input.length];
-            MathParser.eval_array (_program, _data, _plen, input, output, input.length);
+        public Vector eval (Vector input) {
+            var output = new Vector.empty (input.length);
+            MathParser.eval_array (_program, _data, _plen, input.data, output.data, input.length);
             return output;
-        }
-
-        public Bytes eval_b (double[] input) {
-            return new Bytes.take ((uint8[]) eval (input));
         }
     }
 }
