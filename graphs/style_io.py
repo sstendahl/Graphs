@@ -31,6 +31,12 @@ STYLE_IGNORELIST = [
     "savefig.transparent",
     "savefig.orientation",
 ]
+LINESTYLE_NAMES = {
+    "-": "solid",
+    ":": "dotted",
+    "--": "dashed",
+    "-.": "dashdot",
+}
 FONT_SIZE_KEYS = [
     "font.size",
     "axes.labelsize",
@@ -140,6 +146,10 @@ def parse(
                         value = weight_dict[value]
                     except KeyError:
                         continue
+                elif key == "grid.linestyle":
+                    value = LINESTYLE_NAMES.get(value, value)
+                    if value not in LINESTYLE_NAMES.values():
+                        value = "solid"
                 try:
                     if graphs_param:
                         if key not in STYLE_CUSTOM_PARAMS:
