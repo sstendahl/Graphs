@@ -1,82 +1,46 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace Graphs {
     public class FillHolder : Object {
-        private double[] _xdata;
-        private double[] _lower;
-        private double[] _upper;
+        private Vector _xdata;
+        private Vector _lower;
+        private Vector _upper;
 
-        public FillHolder (owned double[] xdata, owned double[] lower, owned double[] upper) {
+        public FillHolder (owned Vector xdata, owned Vector lower, owned Vector upper) {
             _xdata = (owned) xdata;
             _lower = (owned) lower;
             _upper = (owned) upper;
         }
 
         public FillHolder.empty () {
-            _xdata = new double[0];
-            _lower = new double[0];
-            _upper = new double[0];
+            _xdata = new Vector.empty ();
+            _lower = new Vector.empty ();
+            _upper = new Vector.empty ();
         }
 
-        public unowned double[] get_xdata () {
+        public unowned Vector get_xdata () {
             return _xdata;
         }
 
-        public unowned double[] get_lower () {
+        public unowned Vector get_lower () {
             return _lower;
         }
 
-        public unowned double[] get_upper () {
+        public unowned Vector get_upper () {
             return _upper;
         }
 
-        public Bytes get_xdata_b () {
-            return new Bytes ((uint8[]) _xdata);
-        }
-
-        public Bytes get_lower_b () {
-            return new Bytes ((uint8[]) _lower);
-        }
-
-        public Bytes get_upper_b () {
-            return new Bytes ((uint8[]) _upper);
-        }
-
         public Variant to_variant () {
-            var type = new VariantType ("ad");
-            var xdata_builder = new VariantBuilder (type);
-            var lower_builder = new VariantBuilder (type);
-            var upper_builder = new VariantBuilder (type);
-
-            for (uint i = 0; i < _xdata.length; i++) {
-                xdata_builder.add ("d", _xdata[i]);
-                lower_builder.add ("d", _lower[i]);
-                upper_builder.add ("d", _upper[i]);
-            }
-
-            return new Variant (
-                "(adadad)",
-                xdata_builder,
-                lower_builder,
-                upper_builder
-            );
+            return new Variant.tuple ({
+                _xdata.to_variant (),
+                _lower.to_variant (),
+                _upper.to_variant ()
+            });
         }
 
         public FillHolder.from_variant (Variant variant) {
-            var xdata = variant.get_child_value (0);
-            var lower = variant.get_child_value (1);
-            var upper = variant.get_child_value (2);
-
-            uint n = (uint) xdata.n_children ();
-
-            _xdata = new double[n];
-            _lower = new double[n];
-            _upper = new double[n];
-
-            for (uint i = 0; i < n; i++) {
-                _xdata[i] = xdata.get_child_value (i).get_double ();
-                _lower[i] = lower.get_child_value (i).get_double ();
-                _upper[i] = upper.get_child_value (i).get_double ();
-            }
+            _xdata = new Vector.from_variant (variant.get_child_value (0));
+            _lower = new Vector.from_variant (variant.get_child_value (1));
+            _upper = new Vector.from_variant (variant.get_child_value (2));
         }
     }
 
@@ -170,7 +134,7 @@ namespace Graphs {
             alpha = 0.4f;
         }
 
-        public FillItem (StyleParameters parameters, owned double[] xdata, owned double[] lower, owned double[] upper) {
+        public FillItem (StyleParameters parameters, owned Vector xdata, owned Vector lower, owned Vector upper) {
             Object (
                 data: new FillHolder ((owned) xdata, (owned) lower, (owned) upper)
             );
@@ -316,7 +280,7 @@ namespace Graphs {
             base.dispose ();
         }
 
-        private unowned double[]? get_target_x () {
+        private unowned Vector? get_target_x () {
             if (_upper.kind == FillBoundKind.ITEM && _upper.item is DataItem) {
                 return ((DataItem) _upper.item).get_xdata ();
             }
@@ -326,13 +290,13 @@ namespace Graphs {
             return null;
         }
 
-        private double[] evaluate_bound (
-            FillBound bound, double[] target
+        private Vector evaluate_bound (
+            FillBound bound, Vector target
         ) throws MathError {
             if (bound.kind != FillBoundKind.ITEM) {
                 if (bound.program != null) return bound.program.eval (target);
-                double[] result = new double[target.length];
-                CUtilities.fill_double (result, bound.constant);
+                var result = new Vector.empty (target.length);
+                result.set_constant (bound.constant);
                 return result;
             }
             if (bound.item is DataItem) {
@@ -352,20 +316,19 @@ namespace Graphs {
         }
 
         public void evaluate_bounds (
-            double[] xdata, out double[] lower, out double[] upper
+            Vector xdata, out Vector lower, out Vector upper
         ) throws MathError {
             lower = evaluate_bound (_lower, xdata);
             upper = evaluate_bound (_upper, xdata);
         }
 
         private void recompute () {
-            unowned double[]? target = get_target_x ();
+            unowned Vector? target = get_target_x ();
             if (target != null) {
-                double[] x = new double[target.length];
-                for (int i = 0; i < target.length; i++) x[i] = target[i];
+                var x = target;
 
                 try {
-                    double[] lower, upper;
+                    Vector lower, upper;
                     evaluate_bounds (x, out lower, out upper);
                     data = new FillHolder (
                         (owned) x, (owned) lower, (owned) upper

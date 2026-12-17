@@ -103,7 +103,7 @@ namespace Graphs {
             }
         }
 
-        private double[] get_column_data (string table_name, string column_name, bool datetime = false, bool unix_time = false) throws ParseError {
+        private Vector get_column_data (string table_name, string column_name, bool datetime = false, bool unix_time = false) throws ParseError {
             double[] result = new double[64];
             int n_results = 0;
             Sqlite.Statement stmt;
@@ -141,7 +141,7 @@ namespace Graphs {
 
             result.resize (n_results);
 
-            return result;
+            return new Vector (result);
         }
 
         private string[] get_table_names () throws ParseError {
@@ -172,13 +172,13 @@ namespace Graphs {
             bool unix_time = settings.get_boolean ("unix-time");
             bool x_datetime = unix_time || x_column in datetime_columns;
             bool y_datetime = y_column in datetime_columns;
-            double[] xdata = get_column_data (table_name, x_column, x_datetime, unix_time);
-            double[] ydata = get_column_data (table_name, y_column, y_datetime);
+            Vector xdata = get_column_data (table_name, x_column, x_datetime, unix_time);
+            Vector ydata = get_column_data (table_name, y_column, y_datetime);
 
             if (xdata.length == 0) throw new ParseError.INVALID (_("No data found in table column"));
 
-            double[]? xerr = null;
-            double[]? yerr = null;
+            Vector? xerr = null;
+            Vector? yerr = null;
             if (settings.get_boolean ("use-xerr"))
                 xerr = get_column_data (table_name, settings.get_string ("xerr-column"));
             if (settings.get_boolean ("use-yerr"))

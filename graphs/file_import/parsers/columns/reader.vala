@@ -181,14 +181,14 @@ namespace Graphs {
             foreach (var item_settings in items) {
                 uint yrank = get_rank (item_settings.column_y);
                 string ylabel = (owned) columns[yrank].header;
-                double[] ydata = columns[yrank].get_data ();
+                Vector ydata = new Vector (columns[yrank].get_data ());
 
-                double[]? xerr = item_settings.use_xerr ? columns[get_rank (item_settings.xerr_index)].get_data () : null;
-                double[]? yerr = item_settings.use_yerr ? columns[get_rank (item_settings.yerr_index)].get_data () : null;
+                Vector? xerr = item_settings.use_xerr ? new Vector (columns[get_rank (item_settings.xerr_index)].get_data ()) : null;
+                Vector? yerr = item_settings.use_yerr ? new Vector (columns[get_rank (item_settings.yerr_index)].get_data ()) : null;
 
                 string xlabel;
                 Unit xunit = Unit.get_default ();
-                double[] xdata;
+                Vector xdata;
                 if (item_settings.single_column) {
                     xlabel = "";
                     try {
@@ -200,12 +200,12 @@ namespace Graphs {
                 } else {
                     uint xrank = get_rank (item_settings.column_x);
                     xlabel = (owned) columns[xrank].header;
-                    xdata = columns[xrank].get_data ();
+                    xdata = new Vector (columns[xrank].get_data ());
                     if (columns[xrank].datetime) {
                         xunit = DateTimeUnit.get_default ();
                     } else if (date_format == DateFormat.UNIX) {
                         for (int i = 0; i < xdata.length; i++) {
-                            xdata[i] = DateTimeUnit.from_unix_time (xdata[i]);
+                            xdata.data[i] = DateTimeUnit.from_unix_time (xdata.data[i]);
                         }
                         xunit = DateTimeUnit.get_default ();
                     }

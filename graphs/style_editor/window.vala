@@ -53,8 +53,8 @@ namespace Graphs {
 
             var parameters = StyleManager.get_system_style_params ();
             test_items = new ListStore (typeof (Item));
-            test_items.append (new DataItem (parameters, PREVIEW_XDATA, PREVIEW_YDATA1, PREVIEW_XERR1, PREVIEW_YERR1) { name = _("Example Item") });
-            test_items.append (new DataItem (parameters, PREVIEW_XDATA, PREVIEW_YDATA2) { name = _("Example Item") });
+            test_items.append (new DataItem (parameters, new Vector (PREVIEW_XDATA), new Vector (PREVIEW_YDATA1), new Vector (PREVIEW_XERR1), new Vector (PREVIEW_YERR1)) { name = _("Example Item") });
+            test_items.append (new DataItem (parameters, new Vector (PREVIEW_XDATA), new Vector (PREVIEW_YDATA2)) { name = _("Example Item") });
 
             var save_action = new SimpleAction ("save-style", null);
             save_action.activate.connect (() => {
