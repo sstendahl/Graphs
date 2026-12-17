@@ -10,20 +10,6 @@ from graphs import style_io
 
 from matplotlib import RcParams
 
-LINESTYLE_NAMES = {
-    "-": "solid",
-    ":": "dotted",
-    "--": "dashed",
-    "-.": "dashdot",
-}
-
-
-def _get_grid_linestyle(params: RcParams) -> str:
-    """Get the name of the grid linestyle, solid if it is a custom one."""
-    linestyle = params["grid.linestyle"]
-    linestyle = LINESTYLE_NAMES.get(str(linestyle), linestyle)
-    return linestyle if linestyle in LINESTYLE_NAMES.values() else "solid"
-
 
 class StyleParameters(Graphs.StyleParameters):
     """Custom Style Parameters class."""
@@ -81,9 +67,8 @@ class StyleParameters(Graphs.StyleParameters):
         data.show_grid = params[0]["axes.grid"]
         data.grid_axis = \
             Graphs.grid_axis_from_string(params[0]["axes.grid.axis"])
-        data.grid_linestyle = Graphs.equation_linestyle_from_style(
-            _get_grid_linestyle(params[0]),
-        )
+        data.grid_linestyle = \
+            Graphs.equation_linestyle_from_style(params[0]["grid.linestyle"])
         data.grid_linewidth = params[0]["grid.linewidth"]
         data.grid_opacity = params[0]["grid.alpha"]
 
@@ -192,10 +177,8 @@ class StyleParameters(Graphs.StyleParameters):
         self.style_params["axes.grid"] = data.show_grid
         self.style_params["axes.grid.axis"] = \
             Graphs.grid_axis_to_string(data.grid_axis)
-        linestyle = \
+        self.style_params["grid.linestyle"] = \
             Graphs.python_equation_linestyle_to_style(data.grid_linestyle)
-        if linestyle != _get_grid_linestyle(self.style_params):
-            self.style_params["grid.linestyle"] = linestyle
         self.style_params["axes.linewidth"] = data.axis_width
         self.style_params["grid.linewidth"] = data.grid_linewidth
         self.style_params["grid.alpha"] = data.grid_opacity
