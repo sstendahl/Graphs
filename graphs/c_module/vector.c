@@ -79,5 +79,7 @@ ndarray_to_vector (PyObject *Py_UNUSED (self), PyObject *py_array)
 
   Py_DECREF (array);
 
-  return pygobject_new (G_OBJECT (vector));
+  PyObject *wrapper = pygobject_new (G_OBJECT (vector));
+  g_object_unref (vector);
+  return wrapper;
 }
