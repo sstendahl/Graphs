@@ -24,3 +24,7 @@ guint *_vector_sorted_indices (gdouble *restrict data, gsize len,
                                int *array_len);
 
 void _vector_set_constant (gdouble *restrict data, gsize len, gdouble value);
+
+void _vector_set_masked (gdouble *restrict data, gsize len,
+                         const GtkBitset *mask,
+                         const gdouble *restrict other_data);

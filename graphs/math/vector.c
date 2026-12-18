@@ -252,3 +252,17 @@ _vector_set_constant (gdouble *restrict data, gsize len, gdouble value)
   for (gsize i = 0; i < len; i++)
     data[i] = value;
 }
+
+void
+_vector_set_masked (gdouble *restrict data, gsize len, const GtkBitset *mask,
+                    const gdouble *restrict other_data)
+{
+  guint j = 0;
+
+#pragma omp simd
+  for (guint i = 0; i < len; i++)
+    {
+      if (gtk_bitset_contains (mask, i))
+        data[i] = other_data[j++];
+    }
+}

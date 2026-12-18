@@ -117,12 +117,8 @@ namespace Graphs {
             _set_constant (data, c);
         }
 
-        public void set_masked (Gtk.Bitset mask, Vector v) requires (v.length == length) {
-            uint j = 0;
-            for (uint i = 0; i < length; i++) {
-                if (!mask.contains (i)) continue;
-                data[i] = v.data[j++];
-            }
+        public void set_masked (Gtk.Bitset mask, Vector v) requires (mask.get_size () == v.length) {
+            _set_masked (data, mask, v.data);
         }
 
         // C Helpers
@@ -147,5 +143,8 @@ namespace Graphs {
 
         [CCode (cname = "_vector_set_constant", cheader_filename = "math/vector.h")]
         private static extern void _set_constant (double[] data, double c);
+
+        [CCode (cname = "_vector_set_masked", cheader_filename = "math/vector.h")]
+        private static extern void _set_masked (double[] data, Gtk.Bitset mask, [CCode (array_length = false)] double[] other_data);
     }
 }
