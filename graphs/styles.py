@@ -9,6 +9,40 @@ from gi.repository import GLib, Gdk, Gio, Graphs, Pango
 from graphs import style_io
 
 from matplotlib import RcParams
+from matplotlib.font_manager import FontProperties, stretch_dict, weight_dict
+
+
+def _font_to_pango(pattern: str) -> Pango.FontDescription:
+    """Convert a matplotlib font pattern to a Pango font description."""
+    font = FontProperties(pattern)
+    description = Pango.FontDescription.new()
+    description.set_family(font.get_family()[0])
+    description.set_style(getattr(Pango.Style, font.get_style().upper()))
+
+    # Round to a weight that exists as Pango name
+    weight = weight_dict.get(font.get_weight(), font.get_weight())
+    weight = round(int(weight), -2)
+    description.set_weight(Pango.Weight(max(weight, 100)))
+
+    # matplotlib's stretches go from 100 to 900, Pango's from 0 to 8
+    stretch = stretch_dict.get(font.get_stretch(), font.get_stretch())
+    stretch = round(int(stretch) / 100) - 1
+    description.set_stretch(Pango.Stretch(min(max(stretch, 0), 8)))
+
+    description.set_size(round(font.get_size() * Pango.SCALE))
+    return description
+
+
+def _font_from_pango(description: Pango.FontDescription) -> str:
+    """Convert a Pango font description to a matplotlib font pattern."""
+    return FontProperties(
+        family=description.get_family(),
+        style=description.get_style().value_nick,
+        variant="normal",
+        weight=int(description.get_weight()),
+        stretch=description.get_stretch().value_nick,
+        size=round(description.get_size() / Pango.SCALE, 2),
+    ).get_fontconfig_pattern()
 
 
 class StyleParameters(Graphs.StyleParameters):
@@ -18,17 +52,10 @@ class StyleParameters(Graphs.StyleParameters):
         super().__init__(name=params[1]["name"])
         data = self.props.data
 
-        font = Pango.FontDescription.new()
-        font.set_family(params[0]["font.sans-serif"][0])
-        font_size = params[0]["font.size"]
-        font.set_size(font_size * Pango.SCALE)
-        font.set_weight(params[0]["font.weight"])
-        font.set_style(Pango.parse_style(params[0]["font.style"])[1])
-        font.set_variant(Pango.parse_variant(params[0]["font.variant"])[1])
-        data.set_font(font)
-        data.titlesize = \
-            round(params[0]["figure.titlesize"] * 2 / font_size, 1)
-        data.labelsize = round(params[0]["axes.labelsize"] * 2 / font_size, 1)
+        data.set_title_font(_font_to_pango(params[1]["titlefont"]))
+        data.set_label_font(_font_to_pango(params[1]["labelfont"]))
+        data.set_tick_label_font(_font_to_pango(params[1]["ticklabelfont"]))
+        data.set_legend_font(_font_to_pango(params[1]["legendfont"]))
 
         data.linestyle = \
             Graphs.data_linestyle_from_style(params[0]["lines.linestyle"])
@@ -96,35 +123,14 @@ class StyleParameters(Graphs.StyleParameters):
         self.graphs_params["name"] = self.props.name
         data = self.props.data
 
-        font = data.font
-        self.style_params["font.sans-serif"] = [font.get_family()]
-        font_size = font.get_size() / Pango.SCALE
-        for key in (
-            "font.size",
-            "xtick.labelsize",
-            "ytick.labelsize",
-            "legend.fontsize",
-            "figure.labelsize",
+        for key, font in (
+            ("titlefont", data.title_font),
+            ("labelfont", data.label_font),
+            ("ticklabelfont", data.tick_label_font),
+            ("legendfont", data.legend_font),
         ):
-            self.style_params[key] = font_size
-        font_weight = font.get_weight()
-        for key in (
-            "font.weight",
-            "axes.titleweight",
-            "axes.labelweight",
-            "figure.titleweight",
-            "figure.labelweight",
-        ):
-            self.style_params[key] = font_weight
-        self.style_params["font.style"] = \
-            Graphs.tools_font_style_to_string(font.get_style())
-        self.style_params["font.variant"] = \
-            Graphs.tools_font_variant_to_string(font.get_variant())
-        titlesize = round(data.titlesize / 2 * font_size, 1)
-        self.style_params["figure.titlesize"] = titlesize
-        self.style_params["axes.titlesize"] = titlesize
-        labelsize = round(data.labelsize / 2 * font_size, 1)
-        self.style_params["axes.labelsize"] = labelsize
+            self.graphs_params[key] = _font_from_pango(font)
+        style_io.update_font_params(self.style_params, self.graphs_params)
 
         self.style_params["lines.linestyle"] = \
             Graphs.python_data_linestyle_to_style(data.linestyle)
