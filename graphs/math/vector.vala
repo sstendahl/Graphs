@@ -107,6 +107,12 @@ namespace Graphs {
             }
             return (owned) result;
         }
+        
+        public double midrange () {
+            double min, max;
+            _minmax (data, false, out min, out max);
+            return (min + max) / 2;
+        }
 
         public bool minmax (out double min, out double max, bool ignore_zero = false) {
             return _minmax (data, ignore_zero, out min, out max);
