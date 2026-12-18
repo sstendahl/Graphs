@@ -163,6 +163,18 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
   return TRUE;
 }
 
+void
+_vector_masked (const gdouble *restrict data, gsize len,
+                gdouble *restrict new_data, GtkBitset *mask, gboolean inverse)
+{
+  guint j = 0;
+  for (guint i = 0; i < len; i++)
+    {
+      if (gtk_bitset_contains (mask, i) != inverse)
+        new_data[j++] = data[i];
+    }
+}
+
 gboolean
 _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
                 gdouble *restrict out_min, gdouble *restrict out_max)
@@ -262,7 +274,9 @@ _vector_set_masked (gdouble *restrict data, gsize len, const GtkBitset *mask,
   GtkBitsetIter iter;
   gtk_bitset_iter_init_first (&iter, mask, &i);
 
-  do {
-    data[i] = other_data[j++];
-  } while (gtk_bitset_iter_next (&iter, &i));
+  do
+    {
+      data[i] = other_data[j++];
+    }
+  while (gtk_bitset_iter_next (&iter, &i));
 }

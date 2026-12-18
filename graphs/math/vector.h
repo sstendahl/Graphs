@@ -13,6 +13,10 @@ gboolean _vector_fill_equidistant (gdouble *restrict data, gsize len,
                                    gdouble start, gdouble stop,
                                    GraphsScale scale);
 
+void _vector_masked (const gdouble *restrict data, gsize len,
+                     gdouble *restrict new_data, GtkBitset *mask,
+                     gboolean inverse);
+
 gboolean _vector_minmax (const gdouble *restrict data, gsize len,
                          gboolean ignore_zero, gdouble *out_min,
                          gdouble *out_max);

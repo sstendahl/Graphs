@@ -81,14 +81,10 @@ namespace Graphs {
         }
 
         public Vector masked (Gtk.Bitset mask, bool inverse = false) {
-            uint n = inverse ? length - (uint) mask.get_size () : (uint) mask.get_size ();
-
+            uint m_size = (uint) mask.get_size ();
+            uint n = inverse ? length - m_size : m_size;
             var result = new Vector.empty (n);
-            uint j = 0;
-            for (uint i = 0; i < length; i++) {
-                if (mask.contains (i) != inverse)
-                    result.data[j++] = data[i];
-            }
+            _masked (data, result.data, mask, inverse);
             return (owned) result;
         }
         
@@ -131,6 +127,9 @@ namespace Graphs {
 
         [CCode (cname = "_vector_fill_equidistant", cheader_filename = "math/vector.h")]
         private static extern bool _fill_equidistant (double[] data, double start, double stop, Scale scale);
+
+        [CCode (cname = "_vector_masked", cheader_filename = "math/vector.h")]
+        private static extern void _masked (double[] data, [CCode (array_length = false)] double[] other_data, Gtk.Bitset mask, bool inverse);
 
         [CCode (cname = "_vector_minmax", cheader_filename = "math/vector.h")]
         private static extern bool _minmax (double[] data, bool ignore_zero, out double min, out double max);
