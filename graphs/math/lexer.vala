@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace Graphs.MathParser {
+namespace Graphs {
     [Compact]
     private class Lexer {
         public unowned string src;
@@ -472,11 +472,21 @@ namespace Graphs.MathParser {
         }
 
         public string get_current_token_as_string () {
-            char[] chars = new char[current_end - current_start];
+            /*
+             * This code is the equivalent of:
+             * src.substring (start, end - start).ascii_down ()
+             *
+             * Both substring and ascii_down allocate new memory each. substring
+             * also performs a bound check in O(n). Given this is a performance
+             * sensitive function, this is implemented manually with just one
+             * allocation and without bound checks.
+             */
+            char[] chars = new char[current_end - current_start + 1];
             int j = 0;
             for (int i = current_start; i < current_end; i++) {
                 chars[j++] = src[i].tolower ();
             }
+            chars[j] = '\0';
             return (string) ((owned) chars);
         }
     }

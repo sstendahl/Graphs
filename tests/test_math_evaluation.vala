@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Graphs;
-using Graphs.MathParser;
 
 private const double EPSILON = 1e-10;
 

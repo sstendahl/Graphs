@@ -208,7 +208,7 @@ namespace Graphs {
             bound.program = null;
             if (is_constant (equation.root ())) {
                 try {
-                    bound.constant = MathParser.Evaluator.instance ()
+                    bound.constant = Evaluator.instance ()
                         .eval_ast (equation);
                 } catch (MathError e) {
                     /* A constant may still be undefined, e.g. 0/0. */

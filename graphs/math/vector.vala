@@ -32,7 +32,7 @@ namespace Graphs {
             for (size_t i = 0; i < n; i++) {
                 data[i] = variant.get_child_value (i).get_double ();
             }
-            this.data = data;
+            this.data = (owned) data;
         }
 
         public double[] steal () {
@@ -41,10 +41,6 @@ namespace Graphs {
 
         public Variant to_variant () {
             return new Variant.from_bytes (new VariantType ("ad"), new Bytes ((uint8[]) data), true);
-        }
-
-        public Bytes to_bytes () {
-            return new Bytes ((uint8[]) data);
         }
 
         public Vector copy () {
@@ -69,16 +65,16 @@ namespace Graphs {
 
         // C Helpers
 
-        [CCode (cname = "_vector_arange", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_arange", cheader_filename = "math/vector.h")]
         private static extern bool _arange (double[] data);
 
-        [CCode (cname = "_vector_fill_equidistant", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_fill_equidistant", cheader_filename = "math/vector.h")]
         private static extern bool _fill_equidistant (double[] data, double start, double stop, Scale scale);
 
-        [CCode (cname = "_vector_minmax", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_minmax", cheader_filename = "math/vector.h")]
         private static extern bool _minmax (double[] data, bool ignore_zero, out double min, out double max);
 
-        [CCode (cname = "_vector_set_constant", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_set_constant", cheader_filename = "math/vector.h")]
         private static extern void _set_constant (double[] data, double c);
     }
 }

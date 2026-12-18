@@ -1,5 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace Graphs.MathParser {
+namespace Graphs {
+    /**
+     * Convert an AST to a string
+     */
+    public static string ast_to_expression (Ast expression) {
+        return Printer.instance ().print (expression);
+    }
+
     private class Printer {
         private StringBuilder builder;
 

@@ -1,14 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace Graphs.MathParser {
+namespace Graphs {
+    /**
+     * Parse an Expression from string to an AST.
+     */
+    public static Ast expression_to_ast (string expression) throws MathError {
+        return AstParser.instance ().parse (expression);
+    }
+
     [Compact (opaque = true)]
-    private class Parser {
+    private class AstParser {
         private Lexer lexer = new Lexer ();
 
-        private static Once<Parser> _instance;
+        private static Once<AstParser> _instance;
         private static Mutex _mutex;
 
-        public static unowned Parser instance () {
-            return _instance.once (() => { return new Parser (); });
+        public static unowned AstParser instance () {
+            return _instance.once (() => { return new AstParser (); });
         }
 
         public Ast parse (string src, unichar decimal_separator = '.') throws MathError {

@@ -1,5 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace Graphs.MathParser {
+namespace Graphs {
+    /**
+     * Convert an AST to an executable array program.
+     */
+    public static Program ast_to_program (
+        Ast expression, string variable = "x", bool allow_parameters = false
+    ) throws MathError {
+        Ast expr = PythonHelper.simplify_expression (expression);
+        return Compiler.instance ().compile (expr, variable, allow_parameters);
+    }
+
     [Compact (opaque = true)]
     private class Compiler {
         private OpCode[] program;

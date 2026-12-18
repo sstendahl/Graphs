@@ -2,7 +2,8 @@
 """Curve fitting module."""
 from gi.repository import Graphs
 
-from graphs import ast, utilities
+from graphs import utilities
+from graphs.math import ast
 
 import numpy
 
