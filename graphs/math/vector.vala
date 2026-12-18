@@ -65,9 +65,11 @@ namespace Graphs {
                 indices,
                 sizeof (uint),
                 (a, b) => {
-                    if (data[a] < data[b]) return -1;
-                    if (data[a] > data[b]) return 1;
-                    return (int) a - (int) b;
+                    double da = data[a];
+                    double db = data[b];
+                    if (da < db) return -1;
+                    if (da > db) return 1;
+                    return 0;
                 }
             );
 
