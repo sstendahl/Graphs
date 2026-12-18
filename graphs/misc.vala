@@ -67,25 +67,21 @@ namespace Graphs {
 
     public enum GridAxis {
         BOTH,
-        Y,
-        X;
+        HORIZONTAL,
+        VERTICAL;
 
-        public static GridAxis from_string (string str) {
-            EnumClass enumc = (EnumClass) typeof (GridAxis).class_ref ();
-            unowned EnumValue? eval = enumc.get_value_by_nick (str);
-            return (GridAxis) eval.value;
+        private const string[] STYLE_VALUES = {"both", "y", "x"};
+
+        public unowned string to_style () {
+            return STYLE_VALUES[this];
         }
 
-        public unowned string friendly_string () {
-            EnumClass enumc = (EnumClass) typeof (GridAxis).class_ref ();
-            unowned EnumValue? eval = enumc.get_value (this);
-            return eval.value_nick;
+        public static GridAxis from_style (string style) {
+            for (int i = 0; i < STYLE_VALUES.length; i++) {
+                if (STYLE_VALUES[i] == style) return i;
+            }
+            assert_not_reached ();
         }
-    }
-
-    // Python cannot bind Enum instance methods
-    public static unowned string grid_axis_to_string (GridAxis grid_axis) {
-        return grid_axis.friendly_string ();
     }
 
     public enum LegendPosition {

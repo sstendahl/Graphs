@@ -66,7 +66,7 @@ class StyleParameters(Graphs.StyleParameters):
 
         data.show_grid = params[0]["axes.grid"]
         data.grid_axis = \
-            Graphs.grid_axis_from_string(params[0]["axes.grid.axis"])
+            Graphs.grid_axis_from_style(params[0]["axes.grid.axis"])
         data.grid_linestyle = \
             Graphs.equation_linestyle_from_style(params[0]["grid.linestyle"])
         data.grid_linewidth = params[0]["grid.linewidth"]
@@ -176,7 +176,7 @@ class StyleParameters(Graphs.StyleParameters):
 
         self.style_params["axes.grid"] = data.show_grid
         self.style_params["axes.grid.axis"] = \
-            Graphs.grid_axis_to_string(data.grid_axis)
+            Graphs.python_grid_axis_to_style(data.grid_axis)
         self.style_params["grid.linestyle"] = \
             Graphs.python_equation_linestyle_to_style(data.grid_linestyle)
         self.style_params["axes.linewidth"] = data.axis_width
