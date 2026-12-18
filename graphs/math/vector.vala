@@ -106,7 +106,7 @@ namespace Graphs {
             _multiply_constant (data, c);
         }
 
-        public Vector reordered (uint[] indices) {
+        public Vector reordered (uint[] indices) requires (indices.length == length) {
             var result = new Vector.empty (length);
             for (uint i = 0; i < length; i++)
                 result.data[i] = data[indices[i]];
@@ -117,7 +117,7 @@ namespace Graphs {
             _set_constant (data, c);
         }
 
-        public void set_masked (Gtk.Bitset mask, Vector v) {
+        public void set_masked (Gtk.Bitset mask, Vector v) requires (v.length == length) {
             uint j = 0;
             for (uint i = 0; i < length; i++) {
                 if (!mask.contains (i)) continue;
