@@ -40,6 +40,9 @@ class StyleParameters(Graphs.StyleParameters):
         data.stepposition = \
             Graphs.data_step_position_from_style(params[1]["stepposition"])
         data.barwidth = params[1]["barwidth"]
+        data.baralign = Graphs.data_bar_align_from_style(params[1]["baralign"])
+        data.edgewidth = params[1]["edgewidth"]
+        data.edgecolor = params[1]["edgecolor"]
 
         data.errorbar_capsize = params[1]["errorbar.capsize"]
         data.errorbar_capthick = params[1]["errorbar.capthick"]
@@ -62,6 +65,10 @@ class StyleParameters(Graphs.StyleParameters):
         data.tick_labels = params[1]["ticklabels"]
 
         data.show_grid = params[0]["axes.grid"]
+        data.grid_axis = \
+            Graphs.grid_axis_from_style(params[0]["axes.grid.axis"])
+        data.grid_linestyle = \
+            Graphs.equation_linestyle_from_style(params[0]["grid.linestyle"])
         data.grid_linewidth = params[0]["grid.linewidth"]
         data.grid_opacity = params[0]["grid.alpha"]
 
@@ -130,6 +137,10 @@ class StyleParameters(Graphs.StyleParameters):
         self.graphs_params["stepposition"] = \
             Graphs.python_data_step_position_to_style(data.stepposition)
         self.graphs_params["barwidth"] = data.barwidth
+        self.graphs_params["baralign"] = \
+            Graphs.python_data_bar_align_to_style(data.baralign)
+        self.graphs_params["edgewidth"] = data.edgewidth
+        self.graphs_params["edgecolor"] = data.edgecolor
 
         self.graphs_params["errorbar.capsize"] = data.errorbar_capsize
         self.graphs_params["errorbar.capthick"] = data.errorbar_capthick
@@ -164,6 +175,10 @@ class StyleParameters(Graphs.StyleParameters):
         self.graphs_params["ticklabels"] = data.tick_labels
 
         self.style_params["axes.grid"] = data.show_grid
+        self.style_params["axes.grid.axis"] = \
+            Graphs.python_grid_axis_to_style(data.grid_axis)
+        self.style_params["grid.linestyle"] = \
+            Graphs.python_equation_linestyle_to_style(data.grid_linestyle)
         self.style_params["axes.linewidth"] = data.axis_width
         self.style_params["grid.linewidth"] = data.grid_linewidth
         self.style_params["grid.alpha"] = data.grid_opacity

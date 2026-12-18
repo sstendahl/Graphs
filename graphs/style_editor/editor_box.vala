@@ -23,6 +23,12 @@ namespace Graphs {
         [GtkChild]
         private unowned Gtk.Scale barwidth { get; }
         [GtkChild]
+        private unowned Adw.ComboRow baralign { get; }
+        [GtkChild]
+        private unowned Gtk.Scale edgewidth { get; }
+        [GtkChild]
+        private unowned ColorRow edgecolor { get; }
+        [GtkChild]
         private unowned Adw.ComboRow linestyle { get; }
         [GtkChild]
         private unowned Gtk.Scale linewidth { get; }
@@ -66,6 +72,10 @@ namespace Graphs {
         private unowned Adw.SwitchRow tick_top { get; }
         [GtkChild]
         private unowned Adw.SwitchRow show_grid { get; }
+        [GtkChild]
+        private unowned Adw.ComboRow grid_axis { get; }
+        [GtkChild]
+        private unowned Adw.ComboRow grid_linestyle { get; }
         [GtkChild]
         private unowned Gtk.Scale grid_linewidth { get; }
         [GtkChild]
@@ -117,6 +127,9 @@ namespace Graphs {
             plottype.set_selected (data.plottype);
             stepposition.set_selected (data.stepposition);
             barwidth.set_value (data.barwidth);
+            baralign.set_selected (data.baralign);
+            edgewidth.set_value (data.edgewidth);
+            edgecolor.color = Tools.hex_to_rgba (data.edgecolor);
             linestyle.set_selected (data.linestyle);
             linewidth.set_value (data.linewidth);
             markerstyle.set_selected (data.markerstyle);
@@ -143,6 +156,8 @@ namespace Graphs {
             tick_right.set_active (data.tick_right);
 
             show_grid.set_active (data.show_grid);
+            grid_axis.set_selected (data.grid_axis);
+            grid_linestyle.set_selected (data.grid_linestyle);
             grid_linewidth.set_value (data.grid_linewidth);
             grid_opacity.set_value (data.grid_opacity);
 
@@ -221,6 +236,28 @@ namespace Graphs {
         private void on_barwidth () {
             if (parameters == null) return;
             parameters.data.barwidth = barwidth.get_value ();
+            update ();
+        }
+
+        [GtkCallback]
+        private void on_baralign () {
+            if (parameters == null) return;
+            parameters.data.baralign = (DataBarAlign) baralign.get_selected ();
+            update ();
+        }
+
+        [GtkCallback]
+        private void on_edgewidth () {
+            edgecolor.set_sensitive (edgewidth.get_value () != 0);
+            if (parameters == null) return;
+            parameters.data.edgewidth = edgewidth.get_value ();
+            update ();
+        }
+
+        [GtkCallback]
+        private void on_edgecolor () {
+            if (parameters == null) return;
+            parameters.data.edgecolor = Tools.rgba_to_hex (edgecolor.color);
             update ();
         }
 
@@ -379,6 +416,20 @@ namespace Graphs {
         private void on_show_grid () {
             if (parameters == null) return;
             parameters.data.show_grid = show_grid.get_active ();
+            update ();
+        }
+
+        [GtkCallback]
+        private void on_grid_axis () {
+            if (parameters == null) return;
+            parameters.data.grid_axis = (GridAxis) grid_axis.get_selected ();
+            update ();
+        }
+
+        [GtkCallback]
+        private void on_grid_linestyle () {
+            if (parameters == null) return;
+            parameters.data.grid_linestyle = (EquationLinestyle) grid_linestyle.get_selected ();
             update ();
         }
 

@@ -2,21 +2,13 @@
 """Various utility functions."""
 from gi.repository import GLib, Graphs
 
+from graphs import _utilities
+
 import numpy
 
 
-def vector_to_ndarray(v: Graphs.Vector) -> numpy.ndarray:
-    """Get a readonly ndarray referencing the original data."""
-    if v is None:
-        return None
-    return numpy.frombuffer(v.to_bytes().get_data(), dtype=numpy.float64)
-
-
-def ndarray_to_vector(a: numpy.ndarray) -> Graphs.Vector:
-    """Convert a numpy array (or any python sequence) to a vector."""
-    if a is None:
-        return None
-    return Graphs.Vector.new(a)
+vector_to_ndarray = _utilities.vector_to_ndarray
+ndarray_to_vector = _utilities.ndarray_to_vector
 
 
 def get_xydata(
