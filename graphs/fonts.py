@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Static copies of variable fonts for export"""
+"""Static copies of variable fonts for export."""
 import dataclasses
 import functools
 import threading
