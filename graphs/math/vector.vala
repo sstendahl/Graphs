@@ -52,8 +52,7 @@ namespace Graphs {
         // Instance methods
 
         public void add_constant (double c) {
-            for (uint i = 0; i < length; i++)
-                data[i] += c;
+            _add_constant (data, c);
         }
 
         public uint[] sorted_indices () {
@@ -119,8 +118,7 @@ namespace Graphs {
         }
 
         public void multiply_constant (double c) {
-            for (uint i = 0; i < length; i++)
-                data[i] *= c;
+            _multiply_constant (data, c);
         }
 
         public Vector reordered (uint[] indices) {
@@ -144,6 +142,9 @@ namespace Graphs {
 
         // C Helpers
 
+        [CCode (cname = "_vector_add_constant", cheader_filename = "math/vector.h")]
+        private static extern void _add_constant (double[] data, double c);
+
         [CCode (cname = "_vector_arange", cheader_filename = "math/vector.h")]
         private static extern bool _arange (double[] data);
 
@@ -152,6 +153,9 @@ namespace Graphs {
 
         [CCode (cname = "_vector_minmax", cheader_filename = "math/vector.h")]
         private static extern bool _minmax (double[] data, bool ignore_zero, out double min, out double max);
+
+        [CCode (cname = "_vector_multiply_constant", cheader_filename = "math/vector.h")]
+        private static extern void _multiply_constant (double[] data, double c);
 
         [CCode (cname = "_vector_set_constant", cheader_filename = "math/vector.h")]
         private static extern void _set_constant (double[] data, double c);

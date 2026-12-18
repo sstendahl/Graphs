@@ -13,6 +13,14 @@ clamp_log_lower (gdouble x)
   return x < MIN_LOG_VALUE ? MIN_LOG_VALUE : x;
 }
 
+void
+_vector_add_constant (gdouble *restrict data, gsize len, gdouble value)
+{
+#pragma omp simd
+  for (gsize i = 0; i < len; i++)
+      data[i] += value;
+}
+
 gboolean
 _vector_arange (gdouble *restrict out, gsize len)
 {
@@ -213,10 +221,17 @@ _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
 }
 
 void
+_vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value)
+{
+#pragma omp simd
+  for (gsize i = 0; i < len; i++)
+      data[i] *= value;
+}
+
+void
 _vector_set_constant (gdouble *restrict data, gsize len, gdouble value)
 {
+#pragma omp simd
   for (gsize i = 0; i < len; i++)
-    {
       data[i] = value;
-    }
 }
