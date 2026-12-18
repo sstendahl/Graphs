@@ -1,5 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace Graphs.MathParser {
+namespace Graphs {
+    /**
+     * Get all free variables (without x) in an equation.
+     */
+    public static string[] get_free_variables (Ast equation) {
+        return VariableFinder.instance ().find_variables (equation);
+    }
+
     private class VariableFinder {
         private string[] variables;
 

@@ -91,7 +91,7 @@ namespace Graphs.MathTools {
         Vector xdata = new Vector.equidistant (steps, xstart, xstop, scale);
         Vector ydata = program.eval (xdata);
 
-        int filtered_size = CUtilities.filter_nonfinite (xdata.data, ydata.data, xdata.length);
+        int filtered_size = filter_nonfinite (xdata.data, ydata.data, xdata.length);
         if (filtered_size < xdata.length) {
             xdata.data.resize (filtered_size);
             ydata.data.resize (filtered_size);
@@ -187,4 +187,13 @@ namespace Graphs.MathTools {
             return false;
         }
     }
+
+    [CCode (cname = "filter_nonfinite")]
+    private extern int filter_nonfinite (
+        [CCode (array_length = false)]
+        double[] xdata,
+        [CCode (array_length = false)]
+        double[] ydata,
+        size_t n
+    );
 }

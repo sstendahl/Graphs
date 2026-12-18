@@ -7,7 +7,8 @@ from gettext import gettext as _
 
 from gi.repository import GLib, Gio, Graphs
 
-from graphs import ast, utilities
+from graphs import utilities
+from graphs.math import ast
 
 import numpy
 
