@@ -891,9 +891,8 @@ class DataOperations():
         on the maximum value of the data
         """
         if center_maximum == 0:  # Center at maximum Y
-            xdata_arr = utilities.vector_to_ndarray(xdata)
             ydata_arr = utilities.vector_to_ndarray(ydata)
-            middle_value = xdata_arr[numpy.argmax(ydata_arr)]
+            middle_value = xdata.get(numpy.argmax(ydata_arr))
         elif center_maximum == 1:  # Center at middle
             middle_value = xdata.midrange()
         xdata = xdata.copy()

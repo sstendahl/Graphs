@@ -49,6 +49,14 @@ namespace Graphs {
             return result;
         }
 
+        public new double @get (uint index) {
+            return data[index];
+        }
+
+        public new void @set (uint index, double val) {
+            data[index] = val;
+        }
+
         // Instance methods
 
         public void add_constant (double c) {
