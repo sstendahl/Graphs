@@ -64,11 +64,7 @@ namespace Graphs {
         }
 
         public bool is_sorted () {
-            for (uint i = 1; i < length; i++) {
-                if (data[i] < data[i - 1])
-                    return false;
-            }
-            return true;
+            return _is_sorted (data);
         }
 
         public Gtk.Bitset mask_between (double min, double max) {
@@ -127,6 +123,9 @@ namespace Graphs {
 
         [CCode (cname = "_vector_fill_equidistant", cheader_filename = "math/vector.h")]
         private static extern bool _fill_equidistant (double[] data, double start, double stop, Scale scale);
+
+        [CCode (cname = "_vector_is_sorted", cheader_filename = "math/vector.h")]
+        private static extern bool _is_sorted (double[] data);
 
         [CCode (cname = "_vector_masked", cheader_filename = "math/vector.h")]
         private static extern void _masked (double[] data, [CCode (array_length = false)] double[] other_data, Gtk.Bitset mask, bool inverse);

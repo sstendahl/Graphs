@@ -163,6 +163,21 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
   return TRUE;
 }
 
+bool
+_vector_is_sorted (const gdouble *restrict data, gsize len)
+{
+  gboolean unsorted = false;
+
+#pragma omp simd reduction(|| : unsorted)
+  for (uint i = 1; i < len; i++)
+    {
+      if (data[i] < data[i - 1])
+        unsorted = true;
+    }
+
+  return !unsorted;
+}
+
 void
 _vector_masked (const gdouble *restrict data, gsize len,
                 gdouble *restrict new_data, GtkBitset *mask, gboolean inverse)
