@@ -188,6 +188,17 @@ namespace Graphs.MathTools {
         }
     }
 
+    public static void sort_data (
+        Vector xdata, Vector ydata, Vector? xerr, Vector? yerr,
+        out Vector out_xdata, out Vector out_ydata, out Vector? out_xerr, out Vector? out_yerr
+    ) {
+        uint[] indices = xdata.sorted_indices ();
+        out_xdata = xdata.reordered (indices);
+        out_ydata = ydata.reordered (indices);
+        out_xerr = xerr == null ? null : xerr.reordered (indices);
+        out_yerr = yerr == null ? null : yerr.reordered (indices);
+    }
+
     [CCode (cname = "filter_nonfinite")]
     private extern int filter_nonfinite (
         [CCode (array_length = false)]

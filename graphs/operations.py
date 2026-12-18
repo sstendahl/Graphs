@@ -703,22 +703,27 @@ class DataOperations():
     ) -> tuple[bool, str]:
         """Execute the operation on the given item."""
         data = item.get_data()
-        xdata, ydata = utilities.get_xydata(data)
+        orig_xdata = data.get_xdata()
+        orig_ydata = data.get_ydata()
+        orig_xerr = data.get_xerr()
+        orig_yerr = data.get_yerr()
+        xdata, ydata = orig_xdata, orig_ydata
+        xerr, yerr = None, None
+
         if interaction_mode == Graphs.Mode.SELECT:
             startx, stopx = get_selected_limits(
                 figure_settings,
                 interaction_mode,
                 item.get_xposition(),
             )
+            mask = orig_xdata.mask_between(startx, stopx)
             # If startx and stopx are not out of range, that is,
             # if the item data is within the highlight
-            if stopx < min(xdata) or startx > max(xdata):
+            if mask.is_empty():
                 return False, _("No data found within the highlighted area")
-            mask = numpy.greater_equal(xdata, startx)
-            mask &= numpy.less_equal(xdata, stopx)
-            if not mask.any():
-                return False, _("No data found within the highlighted area")
-            xdata, ydata = xdata[mask], ydata[mask]
+            xdata = orig_xdata.masked(mask)
+            ydata = orig_ydata.masked(mask)
+
         try:
             callback = getattr(DataOperations, name)
             message = ""
@@ -731,9 +736,6 @@ class DataOperations():
         except (RuntimeError, ValueError, KeyError, SyntaxError) as exception:
             message = _("{name}: Error performing the operation")
             return False, message.format(name=exception.__class__.__name__)
-        xerr, yerr = utilities.get_xyerr(data)
-        full_xdata = utilities.get_xydata(data)[0]
-        was_sorted = bool(numpy.all(numpy.diff(full_xdata) >= 0))
         if interaction_mode == Graphs.Mode.SELECT:
             if discard:
                 logging.debug("Discard is true")
@@ -741,39 +743,38 @@ class DataOperations():
                     "Data that was outside of the highlighted area has"
                     " been discarded",
                 )
-                xerr = xerr[mask] if xerr is not None else None
-                yerr = yerr[mask] if yerr is not None else None
+                xdata, ydata = new_xdata, new_ydata
+                if orig_xerr is not None:
+                    xerr = orig_xerr.masked(mask, True)
+                if orig_yerr is not None:
+                    yerr = orig_yerr.masked(mask, True)
             elif new_xdata is None:  # If cut action was performed
-                new_xdata, new_ydata = utilities.get_xydata(data)
-                new_xdata = new_xdata[~mask]
-                new_ydata = new_ydata[~mask]
-                xerr = xerr[~mask] if xerr is not None else None
-                yerr = yerr[~mask] if yerr is not None else None
+                xdata = orig_xdata.masked(mask, True)
+                ydata = orig_ydata.masked(mask, True)
+                if orig_xerr is not None:
+                    xerr = orig_xerr.masked(mask, True)
+                if orig_yerr is not None:
+                    yerr = orig_yerr.masked(mask, True)
             else:
                 logging.debug("Discard is false")
-                xdata, ydata = utilities.get_xydata(data)
-                xdata = xdata.copy()
-                ydata = ydata.copy()
-                xdata[mask] = new_xdata
-                ydata[mask] = new_ydata
-                new_xdata, new_ydata = xdata, ydata
-        if sort and was_sorted:
-            logging.debug("Sorting data")
-            idx = numpy.argsort(new_xdata, kind="stable")
-            new_xdata, new_ydata = new_xdata[idx], new_ydata[idx]
-            xerr = xerr[idx] if xerr is not None else None
-            yerr = yerr[idx] if yerr is not None else None
-        holder = Graphs.DataHolder.new(
-            utilities.ndarray_to_vector(new_xdata),
-            utilities.ndarray_to_vector(new_ydata),
-            utilities.ndarray_to_vector(xerr),
-            utilities.ndarray_to_vector(yerr),
-        )
+                xdata = orig_xdata.copy()
+                xdata.set_masked(mask, new_xdata)
+                ydata = orig_ydata.copy()
+                ydata.set_masked(mask, new_ydata)
+        if sort and orig_xdata.is_sorted():
+            xdata, ydata, xerr, yerr = \
+                Graphs.math_tools_sort_data(xdata, ydata, xerr, yerr)
+        holder = Graphs.DataHolder.new(xdata, ydata, xerr, yerr)
         item.set_data(holder)
         return True, message
 
     @staticmethod
-    def translate_x(_item, xdata: list, ydata: list, offset: float) -> _return:
+    def translate_x(
+        _item: Graphs.Item,
+        xdata: Graphs.Vector,
+        ydata: Graphs.Vector,
+        offset: float,
+    ) -> _return:
         """
         Translate all selected data on the x-axis.
 
@@ -782,10 +783,17 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        return xdata + offset, ydata, True, False
+        xdata = xdata.copy()
+        xdata.add_constant(offset)
+        return xdata, ydata, True, False
 
     @staticmethod
-    def translate_y(_item, xdata: list, ydata: list, offset: float) -> _return:
+    def translate_y(
+        _item: Graphs.Item,
+        xdata: Graphs.Vector,
+        ydata: Graphs.Vector,
+        offset: float,
+    ) -> _return:
         """
         Translate all selected data on the y-axis.
 
@@ -794,13 +802,15 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        return xdata, ydata + offset, False, False
+        ydata = ydata.copy()
+        ydata.add_constant(offset)
+        return xdata, ydata, False, False
 
     @staticmethod
     def multiply_x(
-        _item,
-        xdata: list,
-        ydata: list,
+        _item: Graphs.Item,
+        xdata: Graphs.Vector,
+        ydata: Graphs.Vector,
         multiplier: float,
     ) -> _return:
         """
@@ -811,13 +821,15 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        return xdata * multiplier, ydata, True, False
+        xdata = xdata.copy()
+        xdata.multiply_constant(multiplier)
+        return xdata, ydata, True, False
 
     @staticmethod
     def multiply_y(
         _item,
-        xdata: list,
-        ydata: list,
+        xdata: Graphs.Vector,
+        ydata: Graphs.Vector,
         multiplier: float,
     ) -> _return:
         """
@@ -828,7 +840,9 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        return xdata, ydata * multiplier, False, False
+        ydata = ydata.copy()
+        ydata.multiply_constant(multiplier)
+        return xdata, ydata, False, False
 
     @staticmethod
     def normalize(_item, xdata: list, ydata: list) -> _return:
@@ -891,9 +905,16 @@ class DataOperations():
         return None, None, False, False
 
     @staticmethod
-    def derivative(_item, xdata: list, ydata: list) -> _return:
+    def derivative(
+        _item: Graphs.Item,
+        xdata: Graphs.Vector,
+        ydata: Graphs.Vector,
+    ) -> _return:
         """Calculate derivative of all selected data."""
-        return xdata, numpy.gradient(ydata, xdata), False, True
+        xdata_arr = utilities.vector_to_ndarray(xdata)
+        ydata_arr = utilities.vector_to_ndarray(ydata)
+        deriv = numpy.gradient(xdata_arr, ydata_arr)
+        return xdata, utilities.ndarray_to_vector(deriv), False, True
 
     @staticmethod
     def integral(_item, xdata: list, ydata: list) -> _return:
