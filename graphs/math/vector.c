@@ -179,6 +179,18 @@ _vector_is_sorted (const gdouble *restrict data, gsize len)
 }
 
 void
+_vector_mask_between (const gdouble *restrict data, gsize len, GtkBitset *mask,
+                      const gdouble min, const gdouble max)
+{
+#pragma omp simd
+  for (guint i = 0; i < len; i++)
+    {
+      if (data[i] >= min && data[i] <= max)
+        gtk_bitset_add (mask, i);
+    }
+}
+
+void
 _vector_masked (const gdouble *restrict data, gsize len,
                 gdouble *restrict new_data, GtkBitset *mask, gboolean inverse)
 {

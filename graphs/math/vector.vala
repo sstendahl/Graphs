@@ -69,10 +69,7 @@ namespace Graphs {
 
         public Gtk.Bitset mask_between (double min, double max) {
             var mask = new Gtk.Bitset.empty ();
-            for (uint i = 0; i < length; i++) {
-                if (data[i] >= min && data[i] <= max)
-                    mask.add (i);
-            }
+            _mask_between (data, mask, min, max);
             return (owned) mask;
         }
 
@@ -126,6 +123,9 @@ namespace Graphs {
 
         [CCode (cname = "_vector_is_sorted", cheader_filename = "math/vector.h")]
         private static extern bool _is_sorted (double[] data);
+
+        [CCode (cname = "_vector_mask_between", cheader_filename = "math/vector.h")]
+        private static extern void _mask_between (double[] data, Gtk.Bitset mask, double min, double max);
 
         [CCode (cname = "_vector_masked", cheader_filename = "math/vector.h")]
         private static extern void _masked (double[] data, [CCode (array_length = false)] double[] other_data, Gtk.Bitset mask, bool inverse);
