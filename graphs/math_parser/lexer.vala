@@ -472,11 +472,12 @@ namespace Graphs.MathParser {
         }
 
         public string get_current_token_as_string () {
-            char[] chars = new char[current_end - current_start];
+            char[] chars = new char[current_end - current_start + 1];
             int j = 0;
             for (int i = current_start; i < current_end; i++) {
                 chars[j++] = src[i].tolower ();
             }
+            chars[j] = '\0';
             return (string) ((owned) chars);
         }
     }
