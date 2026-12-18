@@ -36,14 +36,14 @@ _vector_add_constant (gdouble *restrict data, gsize len, gdouble value)
 }
 
 gboolean
-_vector_arange (gdouble *restrict out, gsize len)
+_vector_arange (gdouble *restrict data, gsize len)
 {
   if (len == 0)
     return FALSE;
 
 #pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
-    out[i] = i;
+    data[i] = i;
 
   return TRUE;
 }
@@ -267,6 +267,15 @@ _vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value)
 #pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     data[i] *= value;
+}
+
+void
+_vector_reordered (const gdouble *restrict data, gsize len,
+                   gdouble *restrict other_data, guint *restrict indices)
+{
+#pragma omp parallel for simd
+  for (guint i = 0; i < len; i++)
+    other_data[i] = data[indices[i]];
 }
 
 guint *

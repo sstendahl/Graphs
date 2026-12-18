@@ -30,6 +30,9 @@ gboolean _vector_minmax (const gdouble *restrict data, gsize len,
 void _vector_multiply_constant (gdouble *restrict data, gsize len,
                                 gdouble value);
 
+void _vector_reordered (const gdouble *restrict data, gsize len,
+                        gdouble *restrict other_data, guint *restrict indices);
+
 guint *_vector_sorted_indices (gdouble *restrict data, gsize len,
                                int *array_len);
 

@@ -97,8 +97,7 @@ namespace Graphs {
 
         public Vector reordered (uint[] indices) requires (indices.length == length) {
             var result = new Vector.empty (length);
-            for (uint i = 0; i < length; i++)
-                result.data[i] = data[indices[i]];
+            _reordered (data, result.data, indices);
             return (owned) result;
         }
 
@@ -135,6 +134,9 @@ namespace Graphs {
 
         [CCode (cname = "_vector_multiply_constant", cheader_filename = "math/vector.h")]
         private static extern void _multiply_constant (double[] data, double c);
+
+        [CCode (cname = "_vector_reordered", cheader_filename = "math/vector.h")]
+        private static extern void _reordered (double[] data, [CCode (array_length = false)] double[] other_data, [CCode (array_length = false)] uint[] indices);
 
         [CCode (cname = "_vector_sorted_indices", cheader_filename = "math/vector.h")]
         private static extern uint[] _sorted_indices (double[] data);
