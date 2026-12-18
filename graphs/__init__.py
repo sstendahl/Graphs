@@ -2,10 +2,12 @@
 """graphs module init."""
 import gettext
 import logging
+import pkgutil
 
 import gi
 
 gi.require_version("Graphs", "1")
+__path__ = pkgutil.extend_path(__path__, __name__)
 
 
 def startup(debug: bool, localedir: str, gettext_package: str) -> None:

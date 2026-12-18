@@ -32,7 +32,7 @@ namespace Graphs {
             for (size_t i = 0; i < n; i++) {
                 data[i] = variant.get_child_value (i).get_double ();
             }
-            this.data = data;
+            this.data = (owned) data;
         }
 
         public double[] steal () {
@@ -41,10 +41,6 @@ namespace Graphs {
 
         public Variant to_variant () {
             return new Variant.from_bytes (new VariantType ("ad"), new Bytes ((uint8[]) data), true);
-        }
-
-        public Bytes to_bytes () {
-            return new Bytes ((uint8[]) data);
         }
 
         public Vector copy () {

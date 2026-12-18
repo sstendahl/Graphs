@@ -12,6 +12,7 @@ valac = meson.get_compiler('vala')
 
 devenv = environment()
 devenv.prepend('PYTHONPATH', meson.current_source_dir())
+devenv.prepend('PYTHONPATH', meson.current_build_dir())
 
 application_id = 'se.sjoerd.Graphs'
 copyright = '2022 - 2026'
@@ -43,9 +44,16 @@ sqlite_dep = dependency('sqlite3')
 xml_dep = dependency('libxml-2.0')
 gsf_dep = dependency('libgsf-1')
 python_dep = python.dependency(embed: true)
+pygobject_dep = dependency('pygobject-3.0')
 openmp_dep = dependency('openmp')
 m_dep = cc.find_library('m')
 posix_dep = valac.find_library('posix')
+numpy_dep = declare_dependency(
+  include_directories: include_directories(run_command(
+    python, ['-c', 'import numpy; print(numpy.get_include())'],
+    check: true,
+  ).stdout().strip())
+)
 
 prefix = get_option('prefix')
 datadir = get_option('datadir')
