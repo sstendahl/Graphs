@@ -23,14 +23,20 @@ namespace Graphs {
             return instance.curve_fit_request.emit (problem, result);
         }
 
-        public signal void copy_figure_request (Data data, int width, int height);
-        public static void copy_figure (Data data, int width, int height) {
-            instance.copy_figure_request.emit (data, width, height);
+        public signal void copy_figure_request (Data data, int width, int height, Task task);
+        public static async void copy_figure (Data data, int width, int height) {
+            SourceFunc callback = copy_figure.callback;
+            var task = new Task (null, null, () => callback ());
+            instance.copy_figure_request.emit (data, width, height, task);
+            yield;
         }
 
-        public signal void export_figure_request (File file, Settings settings, Data data);
-        public static void export_figure (File file, Settings settings, Data data) {
-            instance.export_figure_request.emit (file, settings, data);
+        public signal void export_figure_request (File file, Settings settings, Data data, Task task);
+        public static async void export_figure (File file, Settings settings, Data data) {
+            SourceFunc callback = export_figure.callback;
+            var task = new Task (null, null, () => callback ());
+            instance.export_figure_request.emit (file, settings, data, task);
+            yield;
         }
 
         public signal bool has_singularities_request (EquationItem item, double xstart, double xstop);

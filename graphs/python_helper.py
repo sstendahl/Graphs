@@ -2,6 +2,8 @@
 """Python Helper - Python part."""
 import io
 import logging
+import threading
+from collections.abc import Callable
 
 from gi.repository import GLib, Gdk, Gio, Graphs
 
@@ -47,6 +49,26 @@ FIGURE_IGNORELIST = (
     "lock_min_right",
     "lock_max_right",
 )
+
+
+def _save_in_thread(
+    task: Gio.Task,
+    save: Callable[[], None],
+    finish: Callable[[], None] = None,
+) -> None:
+    """Save a figure in a thread, so the window keeps responding."""
+
+    def run() -> None:
+        save()
+        GLib.idle_add(done)
+
+    def done() -> bool:
+        if finish is not None:
+            finish()
+        task.return_boolean(True)
+        return False
+
+    threading.Thread(target=run).start()
 
 
 class PythonHelper(Graphs.PythonHelper):
@@ -103,6 +125,7 @@ class PythonHelper(Graphs.PythonHelper):
         data: Graphs.Data,
         width: int,
         height: int,
+        task: Gio.Task,
     ) -> None:
         """Copy the figure at the size it is shown to the clipboard."""
         figure = Figure(
@@ -110,22 +133,28 @@ class PythonHelper(Graphs.PythonHelper):
             data,
             figure_settings=data.get_figure_settings(),
         )
+        figure.detach()
         dpi = figure.get_dpi()
         figure.set_size_inches(width / dpi, height / dpi)
         svg, png = io.BytesIO(), io.BytesIO()
-        figure.savefig(svg, format="svg", bbox_inches=None)
-        figure.savefig(png, format="png", dpi=2 * dpi, bbox_inches=None)
-        figure.detach()
-        images = (("image/svg+xml", svg), ("image/png", png))
-        Gdk.Display.get_default().get_clipboard().set_content(
-            Gdk.ContentProvider.new_union([
-                Gdk.ContentProvider.new_for_bytes(
-                    mime_type,
-                    GLib.Bytes.new(image.getvalue()),
-                )
-                for mime_type, image in images
-            ]),
-        )
+
+        def save() -> None:
+            figure.savefig(svg, format="svg", bbox_inches=None)
+            figure.savefig(png, format="png", dpi=2 * dpi, bbox_inches=None)
+
+        def copy() -> None:
+            images = (("image/svg+xml", svg), ("image/png", png))
+            Gdk.Display.get_default().get_clipboard().set_content(
+                Gdk.ContentProvider.new_union([
+                    Gdk.ContentProvider.new_for_bytes(
+                        mime_type,
+                        GLib.Bytes.new(image.getvalue()),
+                    )
+                    for mime_type, image in images
+                ]),
+            )
+
+        _save_in_thread(task, save, copy)
 
     @staticmethod
     def _on_export_figure_request(
@@ -133,28 +162,34 @@ class PythonHelper(Graphs.PythonHelper):
         file: Gio.File,
         settings: Gio.Settings,
         data: Graphs.Data,
+        task: Gio.Task,
     ) -> None:
-        with gio_pyio.open(file, "wb") as file_like:
-            figure = Figure(
-                data.get_selected_style_params(),
-                data,
-                figure_settings=data.get_figure_settings(),
-            )
+        figure = Figure(
+            data.get_selected_style_params(),
+            data,
+            figure_settings=data.get_figure_settings(),
+        )
+        figure.detach()
 
-            vector_formats = ["pdf", "eps", "ps", "svg"]
-            fmt = settings.get_string("file-format")
-            dpi = 100 if fmt.lower() in vector_formats else figure.get_dpi()
-            width_inches = settings.get_int("width") / dpi
-            height_inches = settings.get_int("height") / dpi
-            figure.set_size_inches(width_inches, height_inches)
-            figure.savefig(
-                file_like,
-                format=fmt,
-                dpi=dpi,
-                transparent=settings.get_boolean("transparent"),
-                bbox_inches=None,
-            )
-            figure.detach()
+        vector_formats = ["pdf", "eps", "ps", "svg"]
+        fmt = settings.get_string("file-format")
+        dpi = 100 if fmt.lower() in vector_formats else figure.get_dpi()
+        width_inches = settings.get_int("width") / dpi
+        height_inches = settings.get_int("height") / dpi
+        figure.set_size_inches(width_inches, height_inches)
+        transparent = settings.get_boolean("transparent")
+
+        def save() -> None:
+            with gio_pyio.open(file, "wb") as file_like:
+                figure.savefig(
+                    file_like,
+                    format=fmt,
+                    dpi=dpi,
+                    transparent=transparent,
+                    bbox_inches=None,
+                )
+
+        _save_in_thread(task, save)
 
     @staticmethod
     def _on_has_singularities_request(

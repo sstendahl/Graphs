@@ -9,6 +9,7 @@ import logging
 
 from gi.repository import GObject, Gio, Graphs
 
+from graphs import fonts
 from graphs.canvas import artist, scales
 
 from matplotlib import dates, figure, pyplot
@@ -142,6 +143,17 @@ class Figure(GObject.Object, figure.Figure):
         """Draw the figure with its style."""
         self._use_style()
         figure.Figure.draw(self, renderer)
+
+    def savefig(self, *args, **kwargs) -> None:
+        """Save the figure, keeping the weight and width of variable fonts."""
+        for font in (
+            self._title_font,
+            self._label_font,
+            self._tick_label_font,
+            self._legend_font,
+        ):
+            fonts.use_static_copy(font)
+        figure.Figure.savefig(self, *args, **kwargs)
 
     def _drop_artists(self) -> None:
         """Release the current artist wrappers and their subscriptions."""

@@ -16,7 +16,12 @@ from gi.repository import Gio
 
 from matplotlib import RcParams, cbook, rcParamsDefault, rc_context
 from matplotlib.figure import Figure
-from matplotlib.font_manager import FontProperties, font_scalings, weight_dict
+from matplotlib.font_manager import (
+    FontProperties,
+    font_scalings,
+    stretch_dict,
+    weight_dict,
+)
 from matplotlib.style.core import STYLE_BLACKLIST
 
 import numpy
@@ -148,6 +153,8 @@ def _parse_font(
             msg = _("Bad value in file {file}, invalid font {key}")
             logging.warning(msg.format(file=filename, key=key))
             font = _get_default_font(style, key)
+    font.set_weight(weight_dict.get(font.get_weight(), font.get_weight()))
+    font.set_stretch(stretch_dict.get(font.get_stretch(), font.get_stretch()))
     return font.get_fontconfig_pattern()
 
 

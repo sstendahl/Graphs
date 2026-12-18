@@ -6,6 +6,8 @@ import logging
 import gi
 
 gi.require_version("Graphs", "1")
+gi.require_version("Pango", "1.0")
+gi.require_version("PangoCairo", "1.0")
 
 
 def startup(debug: bool, localedir: str, gettext_package: str) -> None:

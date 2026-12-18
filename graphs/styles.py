@@ -4,45 +4,12 @@ import io
 
 from cycler import cycler
 
-from gi.repository import GLib, Gdk, Gio, Graphs, Pango
+from gi.repository import GLib, Gdk, Gio, Graphs
 
-from graphs import style_io
+from graphs import fonts, style_io
 
 from matplotlib import RcParams
-from matplotlib.font_manager import FontProperties, stretch_dict, weight_dict
-
-
-def _font_to_pango(pattern: str) -> Pango.FontDescription:
-    """Convert a matplotlib font pattern to a Pango font description."""
-    font = FontProperties(pattern)
-    description = Pango.FontDescription.new()
-    description.set_family(font.get_family()[0])
-    description.set_style(getattr(Pango.Style, font.get_style().upper()))
-
-    # Round to a weight that exists as Pango name
-    weight = weight_dict.get(font.get_weight(), font.get_weight())
-    weight = round(int(weight), -2)
-    description.set_weight(Pango.Weight(max(weight, 100)))
-
-    # matplotlib's stretches go from 100 to 900, Pango's from 0 to 8
-    stretch = stretch_dict.get(font.get_stretch(), font.get_stretch())
-    stretch = round(int(stretch) / 100) - 1
-    description.set_stretch(Pango.Stretch(min(max(stretch, 0), 8)))
-
-    description.set_size(round(font.get_size() * Pango.SCALE))
-    return description
-
-
-def _font_from_pango(description: Pango.FontDescription) -> str:
-    """Convert a Pango font description to a matplotlib font pattern."""
-    return FontProperties(
-        family=description.get_family(),
-        style=description.get_style().value_nick,
-        variant="normal",
-        weight=int(description.get_weight()),
-        stretch=description.get_stretch().value_nick,
-        size=round(description.get_size() / Pango.SCALE, 2),
-    ).get_fontconfig_pattern()
+from matplotlib.font_manager import FontProperties
 
 
 class StyleParameters(Graphs.StyleParameters):
@@ -52,10 +19,13 @@ class StyleParameters(Graphs.StyleParameters):
         super().__init__(name=params[1]["name"])
         data = self.props.data
 
-        data.set_title_font(_font_to_pango(params[1]["titlefont"]))
-        data.set_label_font(_font_to_pango(params[1]["labelfont"]))
-        data.set_tick_label_font(_font_to_pango(params[1]["ticklabelfont"]))
-        data.set_legend_font(_font_to_pango(params[1]["legendfont"]))
+        for key, set_font in (
+            ("titlefont", data.set_title_font),
+            ("labelfont", data.set_label_font),
+            ("ticklabelfont", data.set_tick_label_font),
+            ("legendfont", data.set_legend_font),
+        ):
+            set_font(fonts.to_pango(FontProperties(params[1][key])))
 
         data.linestyle = \
             Graphs.data_linestyle_from_style(params[0]["lines.linestyle"])
@@ -129,7 +99,8 @@ class StyleParameters(Graphs.StyleParameters):
             ("ticklabelfont", data.tick_label_font),
             ("legendfont", data.legend_font),
         ):
-            self.graphs_params[key] = _font_from_pango(font)
+            pattern = fonts.from_pango(font).get_fontconfig_pattern()
+            self.graphs_params[key] = pattern
         style_io.update_font_params(self.style_params, self.graphs_params)
 
         self.style_params["lines.linestyle"] = \

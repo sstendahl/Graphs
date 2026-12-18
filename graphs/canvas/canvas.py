@@ -10,6 +10,7 @@ import math
 
 from gi.repository import Adw, GLib, GObject, Gdk, Gio, Graphs, Gtk
 
+from graphs import fonts
 from graphs.canvas.figure import AXES_DIRECTIONS, Figure
 
 from matplotlib import backend_tools as tools
@@ -18,6 +19,7 @@ from matplotlib.backend_bases import (
     MouseEvent,
     NavigationToolbar2,
 )
+from matplotlib.backends.backend_cairo import RendererCairo
 from matplotlib.backends.backend_gtk4cairo import FigureCanvas
 from matplotlib.widgets import SpanSelector
 
@@ -99,6 +101,39 @@ def _accumulate_velocity(scrolling, current_time: int,
     return velocity
 
 
+class _Renderer(RendererCairo):
+    """Renderer that draws text with the fonts GTK uses."""
+
+    def _set_font(self, ctx, font) -> None:
+        size = self.points_to_pixels(font.get_size_in_points())
+        ctx.set_scaled_font(fonts.get_screen_font(font, size))
+
+    def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None):
+        """Draw text, with math drawn by matplotlib."""
+        if ismath:
+            super().draw_text(gc, x, y, s, prop, angle, ismath, mtext)
+            return
+        ctx = gc.ctx
+        ctx.save()
+        ctx.new_path()
+        ctx.move_to(x, y)
+        ctx.rotate(math.radians(-angle))
+        self._set_font(ctx, prop)
+        ctx.show_text(s)
+        ctx.restore()
+
+    def get_text_width_height_descent(self, s, prop, ismath):
+        """Measure text, with math measured by matplotlib."""
+        if ismath:
+            return super().get_text_width_height_descent(s, prop, ismath)
+        ctx = self.text_ctx
+        ctx.save()
+        self._set_font(ctx, prop)
+        y_bearing, width, height = ctx.text_extents(s)[1:4]
+        ctx.restore()
+        return width, height, height + y_bearing
+
+
 class Canvas(Graphs.Canvas, FigureCanvas):
     """Custom Canvas."""
 
@@ -138,6 +173,12 @@ class Canvas(Graphs.Canvas, FigureCanvas):
         # Handle stuff only used if the canvas is interactive
         if interactive:
             self._setup_interactive()
+
+    @property
+    def _renderer(self) -> _Renderer:
+        if not hasattr(self, "_cached_renderer"):
+            self._cached_renderer = _Renderer(self.figure.dpi)
+        return self._cached_renderer
 
     def _setup_interactive(self):
         self._xfrac, self._yfrac = None, None
