@@ -725,6 +725,7 @@ class DataOperations():
             callback = getattr(DataOperations, name)
             message = ""
             new_xdata, new_ydata, sort, discard = callback(xdata, ydata, *args)
+            xdata, ydata = new_xdata, new_ydata
         except NotImplementedError:
             return False, _("Operation not supported for data items")
         # May run into this exception for custom transformations:
@@ -738,7 +739,6 @@ class DataOperations():
                     "Data that was outside of the highlighted area has"
                     " been discarded",
                 )
-                xdata, ydata = new_xdata, new_ydata
                 if orig_xerr is not None:
                     xerr = orig_xerr.masked(mask, True)
                 if orig_yerr is not None:
