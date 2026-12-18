@@ -157,7 +157,19 @@ namespace Graphs {
     public enum DataBarAlign {
         CENTER,
         LEFT_EDGE,
-        RIGHT_EDGE
+        RIGHT_EDGE;
+
+        public unowned string to_style () {
+            EnumClass enumc = (EnumClass) typeof (DataBarAlign).class_ref ();
+            unowned EnumValue? eval = enumc.get_value (this);
+            return eval.value_nick;
+        }
+
+        public static DataBarAlign from_style (string style) {
+            EnumClass enumc = (EnumClass) typeof (DataBarAlign).class_ref ();
+            unowned EnumValue? eval = enumc.get_value_by_nick (style);
+            return (DataBarAlign) eval.value;
+        }
     }
 
     public class DataItem : Item, LegendableItem {
@@ -201,6 +213,9 @@ namespace Graphs {
             {"plottype", (s) => s.plottype},
             {"stepposition", (s) => s.stepposition},
             {"barwidth", (s) => s.barwidth},
+            {"baralign", (s) => s.baralign},
+            {"edgewidth", (s) => s.edgewidth},
+            {"edgecolor", (s) => s.edgecolor},
             {"errbarsabove", (s) => s.errorbar_barsabove},
             {"errcapsize", (s) => s.errorbar_capsize},
             {"errcapthick", (s) => s.errorbar_capthick},

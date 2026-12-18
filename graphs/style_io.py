@@ -31,6 +31,12 @@ STYLE_IGNORELIST = [
     "savefig.transparent",
     "savefig.orientation",
 ]
+LINESTYLE_NAMES = {
+    "-": "solid",
+    ":": "dotted",
+    "--": "dashed",
+    "-.": "dashdot",
+}
 FONT_SIZE_KEYS = [
     "font.size",
     "axes.labelsize",
@@ -48,6 +54,9 @@ STYLE_CUSTOM_PARAMS = [
     "plottype",
     "stepposition",
     "barwidth",
+    "baralign",
+    "edgewidth",
+    "edgecolor",
     "errorbar.capsize",
     "errorbar.capthick",
     "errorbar.linewidth",
@@ -137,6 +146,10 @@ def parse(
                         value = weight_dict[value]
                     except KeyError:
                         continue
+                elif key == "grid.linestyle":
+                    value = LINESTYLE_NAMES.get(value, value)
+                    if value not in LINESTYLE_NAMES.values():
+                        value = "solid"
                 try:
                     if graphs_param:
                         if key not in STYLE_CUSTOM_PARAMS:
@@ -158,6 +171,8 @@ def parse(
                         if key == "errorbar.color_cycle":
                             color = ["#" + c.strip() for c in value.split(",")]
                             value = cycler(color=color)
+                        elif key == "edgecolor":
+                            value = "#" + value
                         else:
                             with contextlib.suppress(ValueError):
                                 value = float(value)
@@ -204,6 +219,8 @@ def write(file: Gio.File, style: RcParams, graphs_params: dict) -> None:
     for key, value in graphs_params.items():
         if key == "errorbar.color_cycle":
             value = ", ".join(c.lstrip("#") for c in value.by_key()["color"])
+        elif key == "edgecolor":
+            value = value.lstrip("#")
         stream.put_string(f"#~graphs {key}: {value}\n")
     for key, value in style.items():
         if key not in STYLE_BLACKLIST and key not in WRITE_IGNORELIST:

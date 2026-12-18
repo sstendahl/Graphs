@@ -9,6 +9,9 @@
 #~graphs plottype: line
 #~graphs stepposition: mid
 #~graphs barwidth: 0.8
+#~graphs baralign: center
+#~graphs edgewidth: 0
+#~graphs edgecolor: 000000
 
 
 # font
