@@ -962,8 +962,8 @@ class DataOperations():
         y_signal = numpy.fft.ifft(ydata_arr).real
         frequency_step = abs(xdata_arr[1] - xdata_arr[0])
         length = xdata.get_length()
-        times = numpy.arange(length) / (length * frequency_step)
-        times = utilities.ndarray_to_vector(times)
+        times = Graphs.Vector.arange(length)
+        times.multiply_constant(1 / (length * frequency_step))
         y_signal = utilities.ndarray_to_vector(y_signal)
         return times, y_signal, False, True
 
