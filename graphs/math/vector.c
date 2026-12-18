@@ -257,12 +257,12 @@ void
 _vector_set_masked (gdouble *restrict data, gsize len, const GtkBitset *mask,
                     const gdouble *restrict other_data)
 {
-  guint j = 0;
+  guint i, j = 0;
 
-  /* cannot be vectorized to loop dependency j */
-  for (guint i = 0; i < len; i++)
-    {
-      if (gtk_bitset_contains (mask, i))
-        data[i] = other_data[j++];
-    }
+  GtkBitsetIter iter;
+  gtk_bitset_iter_init_first (&iter, mask, &i);
+
+  do {
+    data[i] = other_data[j++];
+  } while (gtk_bitset_iter_next (&iter, &i));
 }
