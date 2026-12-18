@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace Graphs.MathParser {
+namespace Graphs {
     [Compact]
     private class Evaluator {
         private static Once<Evaluator> _instance;

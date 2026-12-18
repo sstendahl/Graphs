@@ -7,9 +7,10 @@ from gi.repository import GLib, Gdk, Gio, Graphs
 
 import gio_pyio
 
-from graphs import ast, curve_fitting, operations, project
+from graphs import curve_fitting, operations, project
 from graphs.canvas.canvas import Canvas
 from graphs.canvas.figure import Figure
+from graphs.math import ast
 from graphs.window import PythonWindow
 
 from matplotlib import rcParams, rcParamsDefault
