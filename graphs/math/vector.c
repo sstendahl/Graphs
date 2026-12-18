@@ -20,8 +20,10 @@ index_compare_func (gconstpointer ap, gconstpointer bp, gpointer user_data)
   const gdouble a = data[*(guint *)ap];
   const gdouble b = data[*(guint *)bp];
 
-  if (a < b) return -1;
-  if (a > b) return 1;
+  if (a < b)
+    return -1;
+  if (a > b)
+    return 1;
   return 0;
 }
 
@@ -30,7 +32,7 @@ _vector_add_constant (gdouble *restrict data, gsize len, gdouble value)
 {
 #pragma omp simd
   for (gsize i = 0; i < len; i++)
-      data[i] += value;
+    data[i] += value;
 }
 
 gboolean
@@ -41,9 +43,7 @@ _vector_arange (gdouble *restrict out, gsize len)
 
 #pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
-    {
-      out[i] = i;
-    }
+    out[i] = i;
 
   return TRUE;
 }
@@ -59,11 +59,9 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 
   switch (scale)
     {
-
     case GRAPHS_SCALE_LINEAR:
     case GRAPHS_SCALE_RADIANS:
       {
-
         const gdouble delta = stop - start;
 
 #pragma omp parallel for simd
@@ -78,7 +76,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 
     case GRAPHS_SCALE_LOG:
       {
-
         start = clamp_log_lower (start);
 
         if (!isfinite (stop))
@@ -91,7 +88,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 #pragma omp parallel for simd
         for (gsize i = 0; i < len; i++)
           {
-
             const gdouble t = (gdouble)i * inv_steps;
 
             data[i] = pow (10.0, log_start + t * delta);
@@ -102,7 +98,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 
     case GRAPHS_SCALE_LOG2:
       {
-
         start = clamp_log_lower (start);
 
         if (!isfinite (stop))
@@ -115,7 +110,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 #pragma omp parallel for simd
         for (gsize i = 0; i < len; i++)
           {
-
             const gdouble t = (gdouble)i * inv_steps;
 
             data[i] = exp2 (log_start + t * delta);
@@ -126,7 +120,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 
     case GRAPHS_SCALE_SQUAREROOT:
       {
-
         start = clamp_log_lower (start);
 
         const gdouble sqrt_start = sqrt (start);
@@ -136,7 +129,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 #pragma omp parallel for simd
         for (gsize i = 0; i < len; i++)
           {
-
             const gdouble t = (gdouble)i * inv_steps;
 
             const gdouble v = sqrt_start + t * delta;
@@ -149,7 +141,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 
     case GRAPHS_SCALE_INVERSE:
       {
-
         const gdouble inv_start = 1.0 / start;
         const gdouble inv_stop = 1.0 / stop;
         const gdouble delta = inv_stop - inv_start;
@@ -157,7 +148,6 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
 #pragma omp parallel for simd
         for (gsize i = 0; i < len; i++)
           {
-
             const gdouble t = (gdouble)i * inv_steps;
 
             data[i] = 1.0 / (inv_start + t * delta);
@@ -237,7 +227,7 @@ _vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value)
 {
 #pragma omp simd
   for (gsize i = 0; i < len; i++)
-      data[i] *= value;
+    data[i] *= value;
 }
 
 guint *
@@ -247,7 +237,7 @@ _vector_sorted_indices (gdouble *restrict data, gsize len, int *array_len)
 
 #pragma omp simd
   for (gsize i = 0; i < len; i++)
-      indices[i] = i;
+    indices[i] = i;
 
   g_sort_array (indices, len, sizeof (guint), &index_compare_func, data);
 
@@ -260,5 +250,5 @@ _vector_set_constant (gdouble *restrict data, gsize len, gdouble value)
 {
 #pragma omp simd
   for (gsize i = 0; i < len; i++)
-      data[i] = value;
+    data[i] = value;
 }
