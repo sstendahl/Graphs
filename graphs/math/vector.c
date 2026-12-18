@@ -30,7 +30,7 @@ index_compare_func (gconstpointer ap, gconstpointer bp, gpointer user_data)
 void
 _vector_add_constant (gdouble *restrict data, gsize len, gdouble value)
 {
-#pragma omp simd
+#pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     data[i] += value;
 }
@@ -225,7 +225,7 @@ _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
 void
 _vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value)
 {
-#pragma omp simd
+#pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     data[i] *= value;
 }
@@ -235,7 +235,7 @@ _vector_sorted_indices (gdouble *restrict data, gsize len, int *array_len)
 {
   guint *indices = g_new (guint, len);
 
-#pragma omp simd
+#pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     indices[i] = i;
 
@@ -248,7 +248,7 @@ _vector_sorted_indices (gdouble *restrict data, gsize len, int *array_len)
 void
 _vector_set_constant (gdouble *restrict data, gsize len, gdouble value)
 {
-#pragma omp simd
+#pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     data[i] = value;
 }
@@ -259,7 +259,7 @@ _vector_set_masked (gdouble *restrict data, gsize len, const GtkBitset *mask,
 {
   guint j = 0;
 
-#pragma omp simd
+  /* cannot be vectorized to loop dependency j */
   for (guint i = 0; i < len; i++)
     {
       if (gtk_bitset_contains (mask, i))
