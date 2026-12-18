@@ -9,7 +9,8 @@ from itertools import islice
 
 from gi.repository import GObject, Graphs
 
-from graphs import ast, utilities
+from graphs import utilities
+from graphs.math import ast
 
 from matplotlib import artist, pyplot
 from matplotlib.cbook import STEP_LOOKUP_MAP, contiguous_regions

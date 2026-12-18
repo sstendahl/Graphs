@@ -65,16 +65,16 @@ namespace Graphs {
 
         // C Helpers
 
-        [CCode (cname = "_vector_arange", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_arange", cheader_filename = "math/vector.h")]
         private static extern bool _arange (double[] data);
 
-        [CCode (cname = "_vector_fill_equidistant", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_fill_equidistant", cheader_filename = "math/vector.h")]
         private static extern bool _fill_equidistant (double[] data, double start, double stop, Scale scale);
 
-        [CCode (cname = "_vector_minmax", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_minmax", cheader_filename = "math/vector.h")]
         private static extern bool _minmax (double[] data, bool ignore_zero, out double min, out double max);
 
-        [CCode (cname = "_vector_set_constant", cheader_filename = "vector.h")]
+        [CCode (cname = "_vector_set_constant", cheader_filename = "math/vector.h")]
         private static extern void _set_constant (double[] data, double c);
     }
 }
