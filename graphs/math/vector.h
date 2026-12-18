@@ -19,4 +19,6 @@ gboolean _vector_minmax (const gdouble *restrict data, gsize len,
 
 void _vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value);
 
+guint * _vector_sorted_indices (gdouble *restrict data, gsize len, int *array_len);
+
 void _vector_set_constant (gdouble *restrict data, gsize len, gdouble value);

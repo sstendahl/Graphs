@@ -13,6 +13,18 @@ clamp_log_lower (gdouble x)
   return x < MIN_LOG_VALUE ? MIN_LOG_VALUE : x;
 }
 
+static gint
+index_compare_func (gconstpointer ap, gconstpointer bp, gpointer user_data)
+{
+  const gdouble *restrict data = (gdouble *)user_data;
+  const gdouble a = data[*(guint *)ap];
+  const gdouble b = data[*(guint *)bp];
+
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
 void
 _vector_add_constant (gdouble *restrict data, gsize len, gdouble value)
 {
@@ -226,6 +238,21 @@ _vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value)
 #pragma omp simd
   for (gsize i = 0; i < len; i++)
       data[i] *= value;
+}
+
+guint *
+_vector_sorted_indices (gdouble *restrict data, gsize len, int *array_len)
+{
+  guint *indices = g_new (guint, len);
+
+#pragma omp simd
+  for (gsize i = 0; i < len; i++)
+      indices[i] = i;
+
+  g_sort_array (indices, len, sizeof (guint), &index_compare_func, data);
+
+  *array_len = len;
+  return indices;
 }
 
 void

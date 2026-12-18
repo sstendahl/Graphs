@@ -56,24 +56,7 @@ namespace Graphs {
         }
 
         public uint[] sorted_indices () {
-            uint[] indices = new uint[length];
-
-            for (uint i = 0; i < length; i++)
-                indices[i] = i;
-
-            qsort_with_data<uint> (
-                indices,
-                sizeof (uint),
-                (a, b) => {
-                    double da = data[a];
-                    double db = data[b];
-                    if (da < db) return -1;
-                    if (da > db) return 1;
-                    return 0;
-                }
-            );
-
-            return (owned) indices;
+            return _sorted_indices (data);
         }
 
         public bool fill_equidistant (double start, double stop, Scale scale) {
@@ -158,6 +141,9 @@ namespace Graphs {
 
         [CCode (cname = "_vector_multiply_constant", cheader_filename = "math/vector.h")]
         private static extern void _multiply_constant (double[] data, double c);
+
+        [CCode (cname = "_vector_sorted_indices", cheader_filename = "math/vector.h")]
+        private static extern uint[] _sorted_indices (double[] data);
 
         [CCode (cname = "_vector_set_constant", cheader_filename = "math/vector.h")]
         private static extern void _set_constant (double[] data, double c);
