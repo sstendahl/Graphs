@@ -44,6 +44,9 @@ namespace Graphs {
         public DataPlotType plottype;
         public DataStepPosition stepposition;
         public double barwidth;
+        public DataBarAlign baralign;
+        public double edgewidth;
+        public string edgecolor;
         public double errorbar_capsize;
         public double errorbar_capthick;
         public double errorbar_linewidth;
@@ -62,6 +65,8 @@ namespace Graphs {
         public bool tick_right;
         public bool tick_top;
         public bool show_grid;
+        public GridAxis grid_axis;
+        public EquationLinestyle grid_linestyle;
         public double grid_linewidth;
         public double grid_opacity;
         public double value_padding;

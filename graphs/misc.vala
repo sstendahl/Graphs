@@ -65,6 +65,25 @@ namespace Graphs {
         return tick_direction.friendly_string ();
     }
 
+    public enum GridAxis {
+        BOTH,
+        HORIZONTAL,
+        VERTICAL;
+
+        private const string[] STYLE_VALUES = {"both", "y", "x"};
+
+        public unowned string to_style () {
+            return STYLE_VALUES[this];
+        }
+
+        public static GridAxis from_style (string style) {
+            for (int i = 0; i < STYLE_VALUES.length; i++) {
+                if (STYLE_VALUES[i] == style) return i;
+            }
+            assert_not_reached ();
+        }
+    }
+
     public enum LegendPosition {
         BEST,
         UPPER_RIGHT,
