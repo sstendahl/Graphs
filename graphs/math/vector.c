@@ -213,35 +213,8 @@ _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
   gdouble maxv = -INFINITY;
   gboolean found = FALSE;
 
-/*
- * OpenMP SIMD reductions:
- * - reduction(min:maxv)
- * - reduction(max:minv)
- *
- * We cannot safely reduce a bool, so track validity separately.
- */
-#pragma omp simd reduction(min : minv) reduction(max : maxv)
-  for (gsize i = 0; i < len; i++)
-    {
-      gdouble v = data[i];
-
-      if (!isfinite (v) || (ignore_zero && v == 0.0))
-        continue;
-
-      if (v < minv)
-        minv = v;
-
-      if (v > maxv)
-        maxv = v;
-    }
-
-/*
- * Second pass to determine whether at least one
- * valid value existed.
- *
- * This keeps the SIMD loop vectorizable.
- */
-#pragma omp simd reduction(|| : found)
+#pragma omp simd reduction(min : minv) reduction(max : maxv)                  \
+    reduction(|| : found)
   for (gsize i = 0; i < len; i++)
     {
       gdouble v = data[i];
@@ -250,6 +223,12 @@ _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
         continue;
 
       found = TRUE;
+
+      if (v < minv)
+        minv = v;
+
+      if (v > maxv)
+        maxv = v;
     }
 
   if (!found)
@@ -274,19 +253,14 @@ _vector_minmax_index (const gdouble *restrict data, gsize len,
   gboolean found = FALSE;
   guint min = 0, max = 0;
 
-/*
- * OpenMP SIMD reductions:
- * - reduction(min:maxv)
- * - reduction(max:minv)
- *
- * We cannot safely reduce a bool, so track validity separately.
- */
   for (gsize i = 0; i < len; i++)
     {
       gdouble v = data[i];
 
       if (!isfinite (v) || (ignore_zero && v == 0.0))
         continue;
+
+      found = TRUE;
 
       if (v < minv)
         {
@@ -299,23 +273,6 @@ _vector_minmax_index (const gdouble *restrict data, gsize len,
           maxv = v;
           max = i;
         }
-    }
-
-/*
- * Second pass to determine whether at least one
- * valid value existed.
- *
- * This keeps the SIMD loop vectorizable.
- */
-#pragma omp simd reduction(|| : found)
-  for (gsize i = 0; i < len; i++)
-    {
-      gdouble v = data[i];
-
-      if (!isfinite (v) || (ignore_zero && v == 0.0))
-        continue;
-
-      found = TRUE;
     }
 
   if (!found)
