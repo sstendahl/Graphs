@@ -27,6 +27,10 @@ gboolean _vector_minmax (const gdouble *restrict data, gsize len,
                          gboolean ignore_zero, gdouble *out_min,
                          gdouble *out_max);
 
+gboolean _vector_minmax_index (const gdouble *restrict data, gsize len,
+                               gboolean ignore_zero, guint *out_min,
+                               guint *out_max);
+
 void _vector_multiply_constant (gdouble *restrict data, gsize len,
                                 gdouble value);
 

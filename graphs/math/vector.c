@@ -261,6 +261,72 @@ _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
   return TRUE;
 }
 
+gboolean
+_vector_minmax_index (const gdouble *restrict data, gsize len,
+                      gboolean ignore_zero, guint *restrict out_min,
+                      guint *restrict out_max)
+{
+  if (!data || !out_min || !out_max || len == 0)
+    return FALSE;
+
+  gdouble minv = INFINITY;
+  gdouble maxv = -INFINITY;
+  gboolean found = FALSE;
+  guint min = 0, max = 0;
+
+/*
+ * OpenMP SIMD reductions:
+ * - reduction(min:maxv)
+ * - reduction(max:minv)
+ *
+ * We cannot safely reduce a bool, so track validity separately.
+ */
+  for (gsize i = 0; i < len; i++)
+    {
+      gdouble v = data[i];
+
+      if (!isfinite (v) || (ignore_zero && v == 0.0))
+        continue;
+
+      if (v < minv)
+        {
+          minv = v;
+          min = i;
+        }
+
+      if (v > maxv)
+        {
+          maxv = v;
+          max = i;
+        }
+    }
+
+/*
+ * Second pass to determine whether at least one
+ * valid value existed.
+ *
+ * This keeps the SIMD loop vectorizable.
+ */
+#pragma omp simd reduction(|| : found)
+  for (gsize i = 0; i < len; i++)
+    {
+      gdouble v = data[i];
+
+      if (!isfinite (v) || (ignore_zero && v == 0.0))
+        continue;
+
+      found = TRUE;
+    }
+
+  if (!found)
+    return FALSE;
+
+  *out_min = min;
+  *out_max = max;
+
+  return TRUE;
+}
+
 void
 _vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value)
 {

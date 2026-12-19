@@ -99,6 +99,10 @@ namespace Graphs {
             return _minmax (data, ignore_zero, out min, out max);
         }
 
+        public bool minmax_index (out double min_index, out double max_index, bool ignore_zero = false) {
+            return _minmax_index (data, ignore_zero, out min_index, out max_index);
+        }
+
         public void multiply_constant (double c) {
             _multiply_constant (data, c);
         }
@@ -139,6 +143,9 @@ namespace Graphs {
 
         [CCode (cname = "_vector_minmax", cheader_filename = "math/vector.h")]
         private static extern bool _minmax (double[] data, bool ignore_zero, out double min, out double max);
+
+        [CCode (cname = "_vector_minmax_index", cheader_filename = "math/vector.h")]
+        private static extern bool _minmax_index (double[] data, bool ignore_zero, out uint min_index, out uint max_index);
 
         [CCode (cname = "_vector_multiply_constant", cheader_filename = "math/vector.h")]
         private static extern void _multiply_constant (double[] data, double c);
