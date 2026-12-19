@@ -88,7 +88,7 @@ namespace Graphs {
             _masked (data, result.data, mask, inverse);
             return (owned) result;
         }
-        
+
         public double midrange () {
             double min, max;
             _minmax (data, false, out min, out max);
