@@ -34,9 +34,10 @@ namespace Graphs {
 
     [Compact]
     public class StyleData {
-        public Pango.FontDescription font;
-        public double titlesize;
-        public double labelsize;
+        public Pango.FontDescription title_font;
+        public Pango.FontDescription label_font;
+        public Pango.FontDescription tick_label_font;
+        public Pango.FontDescription legend_font;
         public DataLinestyle linestyle;
         public double linewidth;
         public DataMarkerstyle markerstyle;
@@ -90,8 +91,20 @@ namespace Graphs {
             this.errorbar_cycle = errorbar_cycle;
         }
 
-        public void set_font (Pango.FontDescription font) {
-            this.font = font;
+        public void set_title_font (Pango.FontDescription font) {
+            this.title_font = font;
+        }
+
+        public void set_label_font (Pango.FontDescription font) {
+            this.label_font = font;
+        }
+
+        public void set_tick_label_font (Pango.FontDescription font) {
+            this.tick_label_font = font;
+        }
+
+        public void set_legend_font (Pango.FontDescription font) {
+            this.legend_font = font;
         }
     }
 

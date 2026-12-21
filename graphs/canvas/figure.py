@@ -9,9 +9,11 @@ import logging
 
 from gi.repository import GObject, Gio, Graphs
 
+from graphs import fonts
 from graphs.canvas import artist, scales
 
 from matplotlib import dates, figure, pyplot
+from matplotlib.font_manager import FontProperties
 
 
 AXES_DIRECTIONS = (
@@ -43,7 +45,12 @@ class Figure(GObject.Object, figure.Figure):
         self._style_params = style_params
         self._items = items
         self.parent = parent
-        pyplot.rcParams.update(self._style_params.style_params)
+        self._use_style()
+        graphs_params = self._style_params.graphs_params
+        self._title_font = FontProperties(graphs_params["titlefont"])
+        self._label_font = FontProperties(graphs_params["labelfont"])
+        self._tick_label_font = FontProperties(graphs_params["ticklabelfont"])
+        self._legend_font = FontProperties(graphs_params["legendfont"])
         self.interacting = False
         figure.Figure.__init__(self, tight_layout=True)
 
@@ -51,6 +58,7 @@ class Figure(GObject.Object, figure.Figure):
         self.top_left_axis = self.axis.twiny()
         self.right_axis = self.axis.twinx()
         self.top_right_axis = self.top_left_axis.twinx()
+        self._apply_fonts()
         self._legend_axis = self.axis
         self._legend_hold = None
         self._legend_hold_id = None
@@ -78,8 +86,7 @@ class Figure(GObject.Object, figure.Figure):
             self.top_right_axis.set_xlim(limits[2], limits[3])
             self.top_right_axis.set_ylim(limits[6], limits[7])
 
-            title = figure_settings.get_title()
-            self.axis.set_title(title, picker=True).id = "title"
+            self._set_title(figure_settings.get_title())
             self.axis.set_xlabel(
                 figure_settings.get_bottom_label(),
                 picker=True,
@@ -111,6 +118,43 @@ class Figure(GObject.Object, figure.Figure):
         self._item_handler = items.connect("items-changed", self._redraw)
         self._redraw()
 
+    def _use_style(self) -> None:
+        """Apply the style, as other figures may have changed rcParams."""
+        pyplot.rcParams.update(self._style_params.style_params)
+
+    def _apply_fonts(self) -> None:
+        """Set the fonts of the title, axis labels and tick labels."""
+        self.axis.title.set_fontproperties(self._title_font)
+        for axis in self.axes:
+            for xy_axis in (axis.xaxis, axis.yaxis):
+                xy_axis.label.set_fontproperties(self._label_font)
+                xy_axis.offsetText.set_fontproperties(self._tick_label_font)
+                for tick in (*xy_axis.majorTicks, *xy_axis.minorTicks):
+                    tick.label1.set_fontproperties(self._tick_label_font)
+                    tick.label2.set_fontproperties(self._tick_label_font)
+
+    def _set_title(self, title: str) -> None:
+        """Set the title and its font."""
+        self._use_style()
+        self.axis.set_title(title, picker=True).id = "title"
+        self.axis.title.set_fontproperties(self._title_font)
+
+    def draw(self, renderer) -> None:
+        """Draw the figure with its style."""
+        self._use_style()
+        figure.Figure.draw(self, renderer)
+
+    def savefig(self, *args, **kwargs) -> None:
+        """Save the figure, keeping the weight and width of variable fonts."""
+        for font in (
+            self._title_font,
+            self._label_font,
+            self._tick_label_font,
+            self._legend_font,
+        ):
+            fonts.use_static_copy(font)
+        figure.Figure.savefig(self, *args, **kwargs)
+
     def _drop_artists(self) -> None:
         """Release the current artist wrappers and their subscriptions."""
         for handle in self._artists:
@@ -129,6 +173,7 @@ class Figure(GObject.Object, figure.Figure):
 
     def _redraw(self, *_args) -> None:
         logging.debug("redrawing figure")
+        self._use_style()
         # bottom, top, left, right
         used_axes = [False, False, False, False]
         visible_axes = [False, False, False, False]
@@ -202,6 +247,7 @@ class Figure(GObject.Object, figure.Figure):
         self.update_legend()
 
     def _apply_scale(self, direction: Graphs.Direction) -> None:
+        self._use_style()
         target = Graphs.direction_to_string(direction)
         scale = self._scales[direction]
         affected_axes = (
@@ -241,11 +287,13 @@ class Figure(GObject.Object, figure.Figure):
             if handles:
                 max_char = max(10, int(self.bbox.width / 15))
                 labels = [_ellipsize(h.get_label(), max_char) for h in handles]
+                self._use_style()
                 legend = self._legend_axis.legend(
                     handles=handles,
                     labels=labels,
                     frameon=True,
                     reverse=True,
+                    prop=self._legend_font,
                 )
                 self._place_legend(legend)
                 self.queue_draw()
@@ -426,7 +474,7 @@ class Figure(GObject.Object, figure.Figure):
 
     @title.setter
     def title(self, title: str) -> None:
-        self.axis.set_title(title, picker=True).id = "title"
+        self._set_title(title)
         self.queue_draw()
 
     @GObject.Property(type=str)

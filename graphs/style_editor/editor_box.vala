@@ -1,21 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace Graphs {
-    private string title_format_function (Gtk.Scale scale, double value) {
-        // Format a float value as a percentage string (integer part only)
-        double percentage = (value / 2.0) * 100.0;
-        return "%d%%".printf ((int) percentage);
-    }
-
     [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/style-editor/editor-box.ui")]
     private class StyleEditorBox : Gtk.Box {
         [GtkChild]
         private unowned Adw.EntryRow style_name { get; }
         [GtkChild]
-        private unowned Gtk.FontDialogButton font { get; }
+        private unowned Gtk.FontDialogButton title_font { get; }
         [GtkChild]
-        private unowned Gtk.Scale titlesize { get; }
+        private unowned Gtk.FontDialogButton label_font { get; }
         [GtkChild]
-        private unowned Gtk.Scale labelsize { get; }
+        private unowned Gtk.FontDialogButton tick_label_font { get; }
+        [GtkChild]
+        private unowned Gtk.FontDialogButton legend_font { get; }
         [GtkChild]
         private unowned Adw.ComboRow plottype { get; }
         [GtkChild]
@@ -109,20 +105,16 @@ namespace Graphs {
         public StyleParameters parameters { get; private set; }
         public signal void parameters_changed ();
 
-        construct {
-            titlesize.set_format_value_func (title_format_function);
-            labelsize.set_format_value_func (title_format_function);
-        }
-
         public void load (StyleParameters style) {
             parameters = null;
             unowned var data = style.data;
 
             style_name.set_text (style.name);
 
-            font.set_font_desc (data.font);
-            titlesize.set_value (data.titlesize);
-            labelsize.set_value (data.labelsize);
+            title_font.set_font_desc (data.title_font);
+            label_font.set_font_desc (data.label_font);
+            tick_label_font.set_font_desc (data.tick_label_font);
+            legend_font.set_font_desc (data.legend_font);
 
             plottype.set_selected (data.plottype);
             stepposition.set_selected (data.stepposition);
@@ -198,23 +190,30 @@ namespace Graphs {
         }
 
         [GtkCallback]
-        private void on_font () {
+        private void on_title_font () {
             if (parameters == null) return;
-            parameters.data.font = font.get_font_desc ();
+            parameters.data.title_font = title_font.get_font_desc ();
             update ();
         }
 
         [GtkCallback]
-        private void on_titlesize () {
+        private void on_label_font () {
             if (parameters == null) return;
-            parameters.data.titlesize = titlesize.get_value ();
+            parameters.data.label_font = label_font.get_font_desc ();
             update ();
         }
 
         [GtkCallback]
-        private void on_labelsize () {
+        private void on_tick_label_font () {
             if (parameters == null) return;
-            parameters.data.labelsize = labelsize.get_value ();
+            parameters.data.tick_label_font = tick_label_font.get_font_desc ();
+            update ();
+        }
+
+        [GtkCallback]
+        private void on_legend_font () {
+            if (parameters == null) return;
+            parameters.data.legend_font = legend_font.get_font_desc ();
             update ();
         }
 

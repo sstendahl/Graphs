@@ -21,7 +21,7 @@ namespace Graphs {
         }
 
         private static StylePropertyBinding[] bindings = {
-            {"size", (s) => (double) s.font.get_size () / Pango.SCALE},
+            {"size", (s) => (double) s.tick_label_font.get_size () / Pango.SCALE},
             {"color", (s) => s.text_color}
         };
 
