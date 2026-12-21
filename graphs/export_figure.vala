@@ -66,10 +66,11 @@ namespace Graphs {
                     settings.set_int ("width", (int) width.get_value ());
                     settings.set_int ("height", (int) height.get_value ());
 
-                    PythonHelper.export_figure (file, settings, window.data);
-                    window.add_toast_string_with_file (
-                        _("Exported Figure"), file
-                    );
+                    PythonHelper.export_figure.begin (file, settings, window.data, () => {
+                        window.add_toast_string_with_file (
+                            _("Exported Figure"), file
+                        );
+                    });
 
                     close ();
                 } catch {

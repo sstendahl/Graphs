@@ -7,6 +7,8 @@ import pkgutil
 import gi
 
 gi.require_version("Graphs", "1")
+gi.require_version("Pango", "1.0")
+gi.require_version("PangoCairo", "1.0")
 __path__ = pkgutil.extend_path(__path__, __name__)
 
 

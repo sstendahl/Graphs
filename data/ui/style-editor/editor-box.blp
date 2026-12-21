@@ -10,50 +10,67 @@ template $GraphsStyleEditorBox: Box {
       title: _("Style Name");
       changed => $on_name();
     }
+  }
+
+  Adw.PreferencesGroup {
+    title: _("Fonts");
 
     Adw.ActionRow {
-      title: _("Font");
-      activatable-widget: font;
+      title: _("Title");
+      activatable-widget: title_font;
 
-      FontDialogButton font {
+      FontDialogButton title_font {
         valign: center;
         use-font: true;
-        notify::font-desc => $on_font();
+        notify::font-desc => $on_title_font();
 
-        dialog: FontDialog {};
-      }
-    }
-
-    Adw.ActionRow {
-      title: _("Title Size");
-      subtitle: _("Title size in relation to text size");
-
-      Scale titlesize {
-        draw-value: true;
-        width-request: 200;
-        valign: center;
-        value-changed => $on_titlesize();
-
-        adjustment: Adjustment {
-          lower: 1;
-          upper: 4;
+        dialog: FontDialog {
+          title: _("Title Font");
         };
       }
     }
 
     Adw.ActionRow {
-      title: _("Label Size");
-      subtitle: _("Label size in relation to text size");
+      title: _("Axis Labels");
+      activatable-widget: label_font;
 
-      Scale labelsize {
-        draw-value: true;
-        width-request: 200;
+      FontDialogButton label_font {
         valign: center;
-        value-changed => $on_labelsize();
+        use-font: true;
+        notify::font-desc => $on_label_font();
 
-        adjustment: Adjustment {
-          lower: 1;
-          upper: 4;
+        dialog: FontDialog {
+          title: _("Axis Label Font");
+        };
+      }
+    }
+
+    Adw.ActionRow {
+      title: _("Tick Labels");
+      activatable-widget: tick_label_font;
+
+      FontDialogButton tick_label_font {
+        valign: center;
+        use-font: true;
+        notify::font-desc => $on_tick_label_font();
+
+        dialog: FontDialog {
+          title: _("Tick Label Font");
+        };
+      }
+    }
+
+    Adw.ActionRow {
+      title: _("Legend");
+      activatable-widget: legend_font;
+
+      FontDialogButton legend_font {
+        valign: center;
+        use-font: true;
+        notify::font-desc => $on_legend_font();
+
+        dialog: FontDialog {
+          title: _("Legend Font");
         };
       }
     }
