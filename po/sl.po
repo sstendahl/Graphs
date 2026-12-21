@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
 "POT-Creation-Date: 2026-12-16 20:40+0000\n"
-"PO-Revision-Date: 2026-12-16 22:30+0100\n"
+"PO-Revision-Date: 2026-12-21 08:49+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -474,9 +474,8 @@ msgid "X Value Equation"
 msgstr "Enačba vrednosti X"
 
 #: data/ui/import/xrdml/main-group.blp:6
-#, fuzzy
 msgid "Scans"
-msgstr "Pregledi/Optična branja/Skeni"
+msgstr "Pregledi"
 
 #: data/ui/import/xrdml/main-group.blp:14
 msgctxt "select scans"
@@ -484,9 +483,8 @@ msgid "All"
 msgstr "Vse"
 
 #: data/ui/import/xrdml/main-group.blp:15
-#, fuzzy
 msgid "Select All Scans"
-msgstr "Izberi vse preglede/skene"
+msgstr "Izberi vse preglede"
 
 #: data/ui/import/xrdml/main-group.blp:24
 msgctxt "select scans"
@@ -494,18 +492,16 @@ msgid "None"
 msgstr "Brez"
 
 #: data/ui/import/xrdml/main-group.blp:25
-#, fuzzy
 msgid "Select No Scans"
-msgstr "Ne izberi nobenega branja/skena"
+msgstr "Ne izberi nobenega pregleda"
 
 #: data/ui/import/xrdml/main-group.blp:36
 msgid "X-Axis"
 msgstr "Os X"
 
 #: data/ui/import/xrdml/main-group.blp:40
-#, fuzzy
 msgid "Scan Angle"
-msgstr "Kot optičnega branja"
+msgstr "Kot pregledovanja"
 
 #: data/ui/import/xrdml/main-group.blp:41
 msgid "q (Reciprocal Space)"
@@ -516,14 +512,12 @@ msgid "Intensity"
 msgstr "Intenzivnost"
 
 #: data/ui/import/xrdml/main-group.blp:51
-#, fuzzy
 msgid "Counts per Second"
 msgstr "Število na sekundo"
 
 #: data/ui/import/xrdml/main-group.blp:52
-#, fuzzy
 msgid "Counts"
-msgstr "Števci"
+msgstr "Števec"
 
 #: data/ui/import/dialog.blp:21
 msgid "Import Parameters"
@@ -2250,7 +2244,6 @@ msgid "Intensity (cps)"
 msgstr "Intenzivnost (cps)"
 
 #: graphs/file_import/parsers/xrdml/reader.vala:148
-#, fuzzy
 msgid "Intensity (counts)"
 msgstr "Intenzivnost (števci)"
 
@@ -2263,9 +2256,9 @@ msgid "No positions found for the scan axis"
 msgstr "Za os skeniranja ni bilo najdenih položajev"
 
 #: graphs/file_import/parsers/xrdml/ui.vala:34
-#, fuzzy, c-format
+#, c-format
 msgid "Scan %d"
-msgstr "Preišči %d"
+msgstr "Pregled %d"
 
 #: graphs/file_import/parsers/xrdml/ui.vala:67
 #, c-format
