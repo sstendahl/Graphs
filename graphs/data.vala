@@ -716,6 +716,18 @@ namespace Graphs {
             return _items.peek ();
         }
 
+        public Data copy_items () {
+            var copies = new ItemCopy[_items.length];
+            for (int i = 0; i < copies.length; i++) {
+                copies[i] = new ItemCopy (_items[i], index);
+            }
+
+            var data = new Data ();
+            data.figure_settings.hide_unselected = figure_settings.hide_unselected;
+            data.set_items (items_from_copies (copies));
+            return data;
+        }
+
         public string[] get_names () {
             string[] names = new string[_items.length];
             for (int index = 0; index < _items.length; index++) {
