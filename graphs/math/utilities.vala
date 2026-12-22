@@ -67,21 +67,6 @@ namespace Graphs.MathTools {
         return builder.free_and_steal ();
     }
 
-    /**
-     * Round a number to specified digits.
-     */
-    public static double sig_fig_round (double number, int digits) {
-        if (number == 0) return 0.0;
-
-        double abs_number = Math.fabs (number);
-        int power = (int) Math.floor (Math.log10 (abs_number));
-
-        int scale_power = digits - power - 1;
-        double factor = Math.pow (10.0, scale_power);
-
-        return Math.round (number * factor) / factor;
-    }
-
     public static Vector evaluate_expression (Ast expr, uint length, string variable) throws MathError {
         Vector input = new Vector.arange (length);
         return ast_to_program (expr, variable).eval (input);

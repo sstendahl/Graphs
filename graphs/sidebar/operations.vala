@@ -60,9 +60,6 @@ namespace Graphs {
                 entry.notify["text"].connect (() => {
                     validate_entry (entry, button);
                 });
-                _window.data.notify["items-selected"].connect (() => {
-                    validate_entry (entry, button);
-                });
                 validate_entry (entry, button);
             }
         }

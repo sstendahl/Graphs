@@ -4,8 +4,6 @@ namespace Graphs {
     private class EditItemEquationGroup : Adw.PreferencesGroup {
         [GtkChild]
         private unowned Adw.EntryRow equation { get; }
-        [GtkChild]
-        private unowned Adw.ButtonRow simplify { get; }
 
         private EquationBasedItem item;
 

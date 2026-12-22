@@ -4,7 +4,6 @@ blueprint_files = [
   'dialogs/delete-style.blp',
   'dialogs/invalid-project.blp',
   'dialogs/legacy-migration-disallowed.blp',
-  'dialogs/reset-import-settings.blp',
   'dialogs/save-project-changes.blp',
   'dialogs/save-style-changes.blp',
   'import/columns/box.blp',

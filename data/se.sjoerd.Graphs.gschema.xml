@@ -241,9 +241,6 @@
     <key name="transparent" type="b">
       <default>true</default>
     </key>
-    <key name="use-window-size" type="b">
-      <default>false</default>
-    </key>
     <key name="width" type="i">
       <default>800</default>
     </key>
