@@ -147,6 +147,10 @@ namespace Graphs {
             return _name;
         }
 
+        public void set_name (owned string name) {
+            this._name = (owned) name;
+        }
+
         public Operator op () {
             return (Operator) _enum;
         }

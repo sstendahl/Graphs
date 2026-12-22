@@ -60,4 +60,9 @@ def fit_curve(
     values = dict(zip(free_vars, params))
     result.fitted_equation = str(sympy.simplify(symbolic.subs(values)))
 
+    gradient = sympy.Matrix([
+        sympy.diff(symbolic, sympy.Symbol(name)) for name in free_vars
+    ]).subs(values)
+    result.variance = str(gradient.dot(sympy.Matrix(param_cov) * gradient))
+
     return Graphs.CurveFittingError.NONE

@@ -52,7 +52,9 @@ namespace Graphs {
             FillBoundKind kind, Item? source_item, Ast? equation,
             Adw.ComboRow combo, Adw.EntryRow equation_row, string settings_key
         ) {
-            equation_row.set_text (settings.get_string (settings_key));
+            equation_row.set_text (
+                equation == null ? settings.get_string (settings_key) : ast_to_expression (equation)
+            );
 
             uint selected = FillBounds.get_selection (
                 kind, source_item, equation, source_items

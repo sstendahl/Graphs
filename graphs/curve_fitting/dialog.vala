@@ -70,7 +70,6 @@ namespace Graphs.CurveFitting {
         private FigureSettings residuals_settings;
         private DataHolder data;
         private FitResult? fit_result;
-        private Ast fitted_equation;
         private ListStore main_canvas_items;
         private ListStore residuals_canvas_items;
 
@@ -258,7 +257,9 @@ namespace Graphs.CurveFitting {
 
             if (error != CurveFittingError.NONE) {
                 error_label.label = error.to_text ();
-                foreach (unowned ParameterBox box in parameter_boxes) box.clear ();
+                foreach (unowned ParameterBox box in parameter_boxes) {
+                    box.clear ();
+                }
                 r2_row.clear ();
                 adjusted_r2_row.clear ();
                 rmse_row.clear ();
@@ -282,6 +283,7 @@ namespace Graphs.CurveFitting {
             if (fit_result == null) return;
 
             unowned var fitted_equation_str = fit_result.fitted_equation;
+            Ast fitted_equation;
             Program program;
             try {
                 fitted_equation = expression_to_ast (fitted_equation_str);
@@ -431,7 +433,9 @@ namespace Graphs.CurveFitting {
 
         private void update_bounds_visibility () {
             bool visible = settings.get_enum ("optimization") > 0;
-            foreach (unowned ParameterBox box in parameter_boxes) box.set_bounds_visible (visible);
+            foreach (unowned ParameterBox box in parameter_boxes) {
+                box.set_bounds_visible (visible);
+            }
         }
 
         private void on_custom_equation_text_changed () {
@@ -465,7 +469,9 @@ namespace Graphs.CurveFitting {
         }
 
         private bool handle_new_equation (string equation) {
-            foreach (unowned ParameterBox box in parameter_boxes) parameters_group.remove (box);
+            foreach (unowned ParameterBox box in parameter_boxes) {
+                parameters_group.remove (box);
+            }
             parameter_boxes = {};
 
             try {
@@ -512,15 +518,66 @@ namespace Graphs.CurveFitting {
         private void on_accept () {
             settings.set_enum ("equation", (int) equation.get_selected ());
             settings.set_string ("custom-equation", custom_equation.get_text ());
+            string suffix = "";
+            int n = 2;
+            while (is_suffix_taken (suffix)) {
+                suffix = @"_$n";
+                n++;
+            }
+            add_suffix (ast.root (), suffix);
 
-            Item item = new EquationItem (window.data.selected_style_params, fitted_equation) {
-                name = "Y = " + ast_to_expression (fitted_equation),
+            var style = window.data.selected_style_params;
+            var fit = new EquationItem (style, ast) {
+                name = "Y = " + ast_to_expression (ast),
             };
-            Item[] items = {item};
+            Item[] items = {fit};
+            for (int i = 0; i < free_vars.length; i++) {
+                double value = fit_result.parameters[i];
+                double error = Math.sqrt (fit_result.covars[i * free_vars.length + i]);
+                var variable = new VariableItem (free_vars[i] + suffix, value);
+                if (error > 0) {
+                    variable.min = value - error;
+                    variable.max = value + error;
+                }
+                items += variable;
+            }
+
+            int conf_level = settings.get_enum ("confidence");
+            Binding? binding = null;
+            if (conf_level > 0) {
+                string fitted = fit_result.fitted_equation;
+                string spread = "%d*sqrt(%s)".printf (conf_level, fit_result.variance);
+                var band = new FillItem (style, new Vector.empty (), new Vector.empty (), new Vector.empty ()) {
+                    name = "%s ± %dσ".printf (fit.name, conf_level),
+                };
+                try {
+                    band.set_upper_equation (expression_to_ast (@"($fitted) + $spread"));
+                    band.set_lower_equation (expression_to_ast (@"($fitted) - $spread"));
+                    binding = fit.bind_property ("color", band, "color");
+                    items += band;
+                } catch {}
+            }
             window.data.add_items (items);
+            if (binding != null) binding.unbind ();
 
             window.data.optimize_limits ();
             close ();
+        }
+
+        private void add_suffix (Expression? expression, string suffix) {
+            if (expression == null) return;
+            if (expression.type () == VARIABLE && expression.name () != "x") {
+                expression.set_name (expression.name () + suffix);
+            }
+            add_suffix (expression.left (), suffix);
+            add_suffix (expression.right (), suffix);
+        }
+
+        private bool is_suffix_taken (string suffix) {
+            foreach (unowned string name in free_vars) {
+                if (window.data.get_variable_item (name + suffix) != null) return true;
+            }
+            return false;
         }
     }
 
