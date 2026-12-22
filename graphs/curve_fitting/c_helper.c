@@ -63,7 +63,8 @@ calculate_confidence (GraphsVector *x_fit, GraphsVector *y_fit,
   }
 
   for (gsize i = 0; i < n_vars; i++)
-    g_free (results[i]);
+    g_object_unref (results[i]);
+  g_free (results);
 
   // Convert variance to confidence and apply band
   GraphsVector *xdata = graphs_vector_new_empty (n);
