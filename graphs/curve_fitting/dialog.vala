@@ -88,7 +88,7 @@ namespace Graphs.CurveFitting {
             Action optimization_action = settings.create_action ("optimization");
             optimization_action.notify.connect (() => {
                 update_bounds_visibility ();
-                fit_curve ();
+                update_parameters ();
             });
             action_map.add_action (optimization_action);
 
@@ -356,11 +356,26 @@ namespace Graphs.CurveFitting {
             buffer.insert (ref end_iter, r2_rmse, -1);
         }
 
-        private void on_entry_change (Object object, ParamSpec p) {
-            var entry = (Adw.EntryRow) object;
-            var row = (ParameterBox) entry.get_ancestor (typeof (ParameterBox));
+        private void update_parameters () {
+            var row = (ParameterBox) fitting_params_box.get_first_child ();
+            if (row == null) return;
 
-            double init, low, high;
+            var error = CurveFittingError.NONE;
+            while (row != null) {
+                var row_error = update_parameter (row);
+                if (error == CurveFittingError.NONE) error = row_error;
+                row = (ParameterBox) row.get_next_sibling ();
+            }
+
+            if (error == CurveFittingError.NONE) {
+                fit_curve ();
+            } else {
+                set_results (error);
+            }
+        }
+
+        private CurveFittingError update_parameter (ParameterBox row) {
+            double init, low = -double.INFINITY, high = double.INFINITY;
             bool value_error = false;
 
             var widget = row.initial;
@@ -372,7 +387,7 @@ namespace Graphs.CurveFitting {
             }
 
             widget = row.lower_bound;
-            if (try_evaluate_string (widget.get_text (), out low)) {
+            if (!widget.visible || try_evaluate_string (widget.get_text (), out low)) {
                 widget.remove_css_class ("error");
             } else {
                 widget.add_css_class ("error");
@@ -380,36 +395,31 @@ namespace Graphs.CurveFitting {
             }
 
             widget = row.upper_bound;
-            if (try_evaluate_string (widget.get_text (), out high)) {
+            if (!widget.visible || try_evaluate_string (widget.get_text (), out high)) {
                 widget.remove_css_class ("error");
             } else {
                 widget.add_css_class ("error");
                 value_error = true;
             }
 
-            if (value_error) {
-                set_results (CurveFittingError.VALUE);
-                return;
-            }
+            if (value_error) return CurveFittingError.VALUE;
 
             if (low >= high) {
                 row.lower_bound.add_css_class ("error");
                 row.upper_bound.add_css_class ("error");
-                set_results (CurveFittingError.BOUNDS);
-                return;
+                return CurveFittingError.BOUNDS;
             }
 
             if (!(low <= init <= high)) {
                 row.initial.add_css_class ("error");
-                set_results (CurveFittingError.BOUNDS);
-                return;
+                return CurveFittingError.BOUNDS;
             }
 
             var param = row.param;
             param.set_initial (init);
             param.set_lower_bound (low);
             param.set_upper_bound (high);
-            fit_curve ();
+            return CurveFittingError.NONE;
         }
 
         private void update_bounds_visibility () {
@@ -480,16 +490,16 @@ namespace Graphs.CurveFitting {
                     var p_box = new ParameterBox (param);
                     p_box.set_bounds_visible (use_bounds);
 
-                    p_box.initial.notify["text"].connect (on_entry_change);
-                    p_box.upper_bound.notify["text"].connect (on_entry_change);
-                    p_box.lower_bound.notify["text"].connect (on_entry_change);
+                    p_box.initial.notify["text"].connect (update_parameters);
+                    p_box.upper_bound.notify["text"].connect (update_parameters);
+                    p_box.lower_bound.notify["text"].connect (update_parameters);
 
                     fitting_params_box.append (p_box);
                     new_map.set (variable, param);
                 }
                 fitting_parameters = new_map;
 
-                fit_curve ();
+                update_parameters ();
                 return true;
             } catch (MathError e) {
                 set_results (CurveFittingError.EQUATION);
@@ -535,6 +545,8 @@ namespace Graphs.CurveFitting {
             string msg = _("Fitting Parameters for %s").printf (param.get_name ());
             label.set_markup (@"<b> $msg: </b>");
             initial.set_text (param.get_initial ().to_string ());
+            lower_bound.set_text (param.get_lower_bound ().to_string ());
+            upper_bound.set_text (param.get_upper_bound ().to_string ());
         }
 
         public void set_bounds_visible (bool visible) {

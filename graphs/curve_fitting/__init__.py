@@ -43,6 +43,8 @@ def fit_curve(
         return Graphs.CurveFittingError.CONVERGENCE
     except (ValueError, ZeroDivisionError, OverflowError):
         return Graphs.CurveFittingError.DOMAIN
+    except TypeError:
+        return Graphs.CurveFittingError.SINGULAR
 
     if numpy.any(numpy.isinf(param_cov)):
         return Graphs.CurveFittingError.SINGULAR
