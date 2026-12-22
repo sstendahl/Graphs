@@ -586,6 +586,7 @@ namespace Graphs {
         }
 
         public void set_items (owned Item[] items) {
+            _restoring = true;
             uint removed = _items.length;
             _disconnect_from_all_items ();
             foreach (Item item in items) {
@@ -597,6 +598,7 @@ namespace Graphs {
             _update_used_positions ();
             items_changed.emit (0, removed, _items.length);
             _set_data_copy ();
+            _restoring = false;
         }
 
         public void delete_items (Item[] items) {
@@ -1207,7 +1209,7 @@ namespace Graphs {
         // Section listeners
 
         private void _on_item_change (Object object, ParamSpec spec) {
-            if (spec.name == "visible") return;
+            if (_restoring || spec.name == "visible") return;
 
             var item = (Item) object;
             uint i = index (item);
