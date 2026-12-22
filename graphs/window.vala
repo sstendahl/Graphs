@@ -406,6 +406,7 @@ namespace Graphs {
 
                 var icon = (Gtk.DragIcon) new Gtk.DragIcon.get_for_drag (drag);
                 icon.child = drag_widget;
+                StyleManager.apply_color_scheme (icon, data.selected_style_params);
 
                 drag.set_hotspot ((int) drag_x, (int) drag_y);
             });

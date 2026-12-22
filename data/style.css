@@ -60,6 +60,10 @@
   box-shadow: none;
 }
 
+dnd .boxed-list {
+  background-color: var(--popover-bg-color);
+}
+
 .import-mode {
   background: color-mix(in srgb, currentColor 10%, transparent);
   color: inherit;

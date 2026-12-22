@@ -101,6 +101,8 @@ namespace Graphs {
 
                 var icon = (Gtk.DragIcon) new Gtk.DragIcon.get_for_drag (drag);
                 icon.child = drag_widget;
+                var editor_box = (StyleEditorBox) get_ancestor (typeof (StyleEditorBox));
+                StyleManager.apply_color_scheme (icon, editor_box.parameters);
 
                 drag.set_hotspot ((int) drag_x, (int) drag_y);
             });
