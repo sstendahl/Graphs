@@ -43,6 +43,7 @@ data/ui/color-row.blp
 data/ui/curve-fitting.blp
 data/ui/export-figure.blp
 data/ui/fitting-parameters.blp
+data/ui/fitting-result.blp
 data/ui/generate-data.blp
 data/ui/item-box.blp
 data/ui/smoothen-settings.blp

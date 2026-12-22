@@ -8,8 +8,11 @@ namespace Graphs.CurveFitting {
         [CCode (array_length = false)]
         double[] residuals,
         size_t n,
+        size_t n_params,
         out double r2,
-        out double rmse
+        out double adjusted_r2,
+        out double rmse,
+        out double sse
     );
 
     [CCode (cname = "calculate_confidence", cheader_filename = "curve_fitting/c_helper.h")]

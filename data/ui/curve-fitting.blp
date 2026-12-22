@@ -3,7 +3,7 @@ using Adw 1;
 
 template $GraphsCurveFittingDialog: Adw.Dialog {
   content-width: 1000;
-  content-height: 600;
+  content-height: 680;
   width-request: 360;
   height-request: 100;
   focus-widget: confirm_button;
@@ -91,33 +91,69 @@ template $GraphsCurveFittingDialog: Adw.Dialog {
               }
             }
 
-            Box fitting_params_box {
-              hexpand: true;
-              spacing: 12;
-              orientation: vertical;
+            Adw.PreferencesGroup parameters_group {
+              title: _("Parameters");
             }
 
-            ScrolledWindow {
-              hexpand: true;
-              hscrollbar-policy: automatic;
-              vscrollbar-policy: never;
-              propagate-natural-height: true;
+            Adw.PreferencesGroup {
+              visible: bind parameters_group.visible;
+              title: _("Statistics");
 
-              TextView text_view {
-                left-margin: 12;
-                right-margin: 12;
-                top-margin: 12;
-                bottom-margin: 12;
-                halign: fill;
-                editable: false;
+              header-suffix: MenuButton {
+                valign: center;
+                icon-name: "info-symbolic";
+                tooltip-text: _("More info");
 
                 styles [
-                  "card",
+                  "flat",
                 ]
+
+                popover: Popover {
+                  Label {
+                    label: _(
+                      "<b>R²</b>\nShare of the variation in the data explained by the fit in linear equations, where 1 is a perfect fit.\n\n<b>Adjusted R²</b>\nR² corrected for the number of parameters, in case multiple parameters are used.\n\n<b>RMSE</b>\nRoot Mean Square Error, the typical difference between the data and the fit.\n\n<b>SSE</b>\nSum of Squared Errors, the sum of all squared differences between the data and the fit. The fit makes this as small as possible."
+                    );
+                    use-markup: true;
+                    wrap: true;
+                    max-width-chars: 40;
+                    margin-top: 12;
+                    margin-bottom: 12;
+                    margin-start: 12;
+                    margin-end: 12;
+                  }
+                };
+              };
+
+              $GraphsCurveFittingResultRow r2_row {
+                title: _("R²");
+              }
+
+              $GraphsCurveFittingResultRow adjusted_r2_row {
+                title: _("Adjusted R²");
+              }
+
+              $GraphsCurveFittingResultRow rmse_row {
+                title: _("RMSE");
+              }
+
+              $GraphsCurveFittingResultRow sse_row {
+                title: _("SSE");
               }
             }
           }
         };
+
+        [bottom]
+        Label error_label {
+          visible: false;
+          justify: center;
+          margin-top: 12;
+          margin-bottom: 6;
+
+          styles [
+            "error",
+          ]
+        }
 
         [bottom]
         Adw.Clamp {

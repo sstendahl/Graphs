@@ -1,7 +1,9 @@
 #include "c_helper.h"
 
 void
-fit_metrics (const gdouble *restrict ydata1, const gdouble *restrict ydata2, gdouble *restrict residuals_data, size_t n, gdouble *r2, gdouble *rmse) {
+fit_metrics (const gdouble *restrict ydata1, const gdouble *restrict ydata2,
+             gdouble *restrict residuals_data, size_t n, size_t n_params,
+             gdouble *r2, gdouble *adjusted_r2, gdouble *rmse, gdouble *sse) {
   gdouble sum_y = 0.0;
 
 #pragma omp simd reduction(+ : sum_y)
@@ -25,8 +27,10 @@ fit_metrics (const gdouble *restrict ydata1, const gdouble *restrict ydata2, gdo
     ss_tot += d * d;
   }
 
+  *sse = ss_res;
   *rmse = sqrt (ss_res / (gdouble)n);
   *r2 = 1.0 - ss_res / ss_tot;
+  *adjusted_r2 = 1.0 - (1.0 - *r2) * (gdouble)(n - 1) / (gdouble)(n - n_params);
 }
 
 GraphsFillHolder *

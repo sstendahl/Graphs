@@ -1,0 +1,17 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GraphsCurveFittingResultRow: Adw.ExpanderRow {
+  styles [
+    "property",
+  ]
+
+  Adw.ActionRow unrounded {
+    title: _("Unrounded Value");
+    subtitle-selectable: true;
+
+    styles [
+      "property",
+    ]
+  }
+}

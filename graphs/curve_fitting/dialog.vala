@@ -30,10 +30,22 @@ namespace Graphs.CurveFitting {
         private unowned Adw.EntryRow custom_equation { get; }
 
         [GtkChild]
-        private unowned Gtk.Box fitting_params_box { get; }
+        private unowned Adw.PreferencesGroup parameters_group { get; }
 
         [GtkChild]
-        private unowned Gtk.TextView text_view { get; }
+        private unowned ResultRow r2_row { get; }
+
+        [GtkChild]
+        private unowned ResultRow adjusted_r2_row { get; }
+
+        [GtkChild]
+        private unowned ResultRow rmse_row { get; }
+
+        [GtkChild]
+        private unowned ResultRow sse_row { get; }
+
+        [GtkChild]
+        private unowned Gtk.Label error_label { get; }
 
         [GtkChild]
         private unowned Adw.ToastOverlay toast_overlay { get; }
@@ -52,6 +64,7 @@ namespace Graphs.CurveFitting {
         private Ast ast;
         private Vector x_fit;
         private HashTable<string, FittingParameter> fitting_parameters;
+        private ParameterBox[] parameter_boxes = {};
         private string[] free_vars = {};
         private FigureSettings canvas_settings;
         private FigureSettings residuals_settings;
@@ -146,7 +159,7 @@ namespace Graphs.CurveFitting {
             data_curve.color = DATA_COLOR;
             data_curve.markersize = 13;
             data_curve.markerstyle = POINT;
-            data_curve.linestyle = SOLID;
+            data_curve.linestyle = NONE;
             data_curve.plottype = LINE;
 
             var fitted_curve = new DataItem (style, new Vector.empty (), new Vector.empty ());
@@ -235,22 +248,21 @@ namespace Graphs.CurveFitting {
         }
 
         private void set_results (CurveFittingError error) {
-            var buffer = text_view.get_buffer ();
-            buffer.set_text ("");
-            var tag_table = buffer.get_tag_table ();
-            var bold_tag = tag_table.lookup ("bold");
-            if (bold_tag == null) bold_tag = buffer.create_tag ("bold", "weight", 700);
-
-            Gtk.TextIter end_iter;
-            buffer.get_end_iter (out end_iter);
-
             var fitted_curve = (DataItem) main_canvas_items.get_item (0);
             var fill = (FillItem) main_canvas_items.get_item (1);
             var data_curve = (DataItem) main_canvas_items.get_item (2);
             var residuals = (DataItem) residuals_canvas_items.get_item (0);
 
+            error_label.visible = error != CurveFittingError.NONE;
+            parameters_group.visible = parameter_boxes.length > 0;
+
             if (error != CurveFittingError.NONE) {
-                buffer.insert (ref end_iter, error.to_text (), -1);
+                error_label.label = error.to_text ();
+                foreach (unowned ParameterBox box in parameter_boxes) box.clear ();
+                r2_row.clear ();
+                adjusted_r2_row.clear ();
+                rmse_row.clear ();
+                sse_row.clear ();
                 confirm_button.set_sensitive (false);
                 fit_result = null;
 
@@ -276,7 +288,7 @@ namespace Graphs.CurveFitting {
                 program = ast_to_program (fitted_equation);
             } catch (MathError e) { assert_not_reached (); }
             var y_fit = program.eval (x_fit);
-            double r2, rmse;
+            double r2, adjusted_r2, rmse, sse;
 
             unowned double[] covars = fit_result.covars;
             unowned double[] parameters = fit_result.parameters;
@@ -292,12 +304,15 @@ namespace Graphs.CurveFitting {
                 program.eval (xdata).data,
                 residuals_data.data,
                 n,
+                n_params,
                 out r2,
-                out rmse
+                out adjusted_r2,
+                out rmse,
+                out sse
             );
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
-            fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
+            fitted_curve.name = "Y = " + ast_to_expression (ast);
 
             if (conf_level > 0) {
                 try {
@@ -340,31 +355,23 @@ namespace Graphs.CurveFitting {
             residuals_settings.min_left = -max_residual;
             residuals_settings.max_left = max_residual;
 
-            buffer.insert_with_tags_by_name (ref end_iter, _("Parameters") + "\n", -1, "bold");
-
             for (int i = 0; i < n_params; i++) {
-                buffer.insert (ref end_iter, "%s: %.3g".printf (free_vars[i], parameters[i]), -1);
-                if (conf_level > 0) {
-                    double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
-                    buffer.insert (ref end_iter, " (± %.3g)".printf (err), -1);
-                }
-                buffer.insert (ref end_iter, "\n", -1);
+                double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
+                parameter_boxes[i].set_result (parameters[i], err);
             }
-
-            buffer.insert_with_tags_by_name (ref end_iter, "\n" + _("Statistics") + "\n", -1, "bold");
-            string r2_rmse = "%s: %.3g\n%s: %.3g".printf (_("R²"), r2, _("RMSE"), rmse);
-            buffer.insert (ref end_iter, r2_rmse, -1);
+            r2_row.set_result (r2);
+            adjusted_r2_row.set_result (adjusted_r2);
+            rmse_row.set_result (rmse);
+            sse_row.set_result (sse);
         }
 
         private void update_parameters () {
-            var row = (ParameterBox) fitting_params_box.get_first_child ();
-            if (row == null) return;
+            if (parameter_boxes.length == 0) return;
 
             var error = CurveFittingError.NONE;
-            while (row != null) {
+            foreach (unowned ParameterBox row in parameter_boxes) {
                 var row_error = update_parameter (row);
                 if (error == CurveFittingError.NONE) error = row_error;
-                row = (ParameterBox) row.get_next_sibling ();
             }
 
             if (error == CurveFittingError.NONE) {
@@ -424,11 +431,7 @@ namespace Graphs.CurveFitting {
 
         private void update_bounds_visibility () {
             bool visible = settings.get_enum ("optimization") > 0;
-            var entry = (ParameterBox) fitting_params_box.get_first_child ();
-            while (entry != null) {
-                entry.set_bounds_visible (visible);
-                entry = (ParameterBox) entry.get_next_sibling ();
-            }
+            foreach (unowned ParameterBox box in parameter_boxes) box.set_bounds_visible (visible);
         }
 
         private void on_custom_equation_text_changed () {
@@ -462,11 +465,8 @@ namespace Graphs.CurveFitting {
         }
 
         private bool handle_new_equation (string equation) {
-            // clear existing widgets
-            Gtk.Widget widget;
-            while ((widget = fitting_params_box.get_last_child ()) != null) {
-                fitting_params_box.remove (widget);
-            }
+            foreach (unowned ParameterBox box in parameter_boxes) parameters_group.remove (box);
+            parameter_boxes = {};
 
             try {
                 ast = expression_to_ast (equation);
@@ -494,7 +494,8 @@ namespace Graphs.CurveFitting {
                     p_box.upper_bound.notify["text"].connect (update_parameters);
                     p_box.lower_bound.notify["text"].connect (update_parameters);
 
-                    fitting_params_box.append (p_box);
+                    parameters_group.add (p_box);
+                    parameter_boxes += p_box;
                     new_map.set (variable, param);
                 }
                 fitting_parameters = new_map;
@@ -524,10 +525,7 @@ namespace Graphs.CurveFitting {
     }
 
     [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/fitting-parameters.ui")]
-    private class ParameterBox : Gtk.Box {
-
-        [GtkChild]
-        private unowned Gtk.Label label { get; }
+    private class ParameterBox : ResultRow {
 
         [GtkChild]
         public unowned Adw.EntryRow initial { get; }
@@ -542,8 +540,7 @@ namespace Graphs.CurveFitting {
 
         public ParameterBox (FittingParameter param) {
             this.param = param;
-            string msg = _("Fitting Parameters for %s").printf (param.get_name ());
-            label.set_markup (@"<b> $msg: </b>");
+            this.title = param.get_name ();
             initial.set_text (param.get_initial ().to_string ());
             lower_bound.set_text (param.get_lower_bound ().to_string ());
             upper_bound.set_text (param.get_upper_bound ().to_string ());
@@ -552,6 +549,32 @@ namespace Graphs.CurveFitting {
         public void set_bounds_visible (bool visible) {
             upper_bound.set_visible (visible);
             lower_bound.set_visible (visible);
+        }
+    }
+
+    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/fitting-result.ui")]
+    private class ResultRow : Adw.ExpanderRow {
+
+        [GtkChild]
+        private unowned Adw.ActionRow unrounded { get; }
+
+        public void set_result (double number, double error = 0) {
+            this.subtitle = format_number (number);
+            unrounded.subtitle = "%.15g".printf (number);
+            if (error > 0) {
+                this.subtitle += " ± " + format_number (error);
+                unrounded.subtitle += "\n± %.15g".printf (error);
+            }
+        }
+
+        public void clear () {
+            this.subtitle = "—";
+            unrounded.subtitle = "—";
+        }
+
+        private string format_number (double number) {
+            string text = "%#.3g".printf (number);
+            return text.has_suffix (".") ? text[0:-1] : text;
         }
     }
 }

@@ -45,6 +45,7 @@ blueprint_files = [
   'curve-fitting.blp',
   'export-figure.blp',
   'fitting-parameters.blp',
+  'fitting-result.blp',
   'generate-data.blp',
   'item-box.blp',
   'smoothen-settings.blp',
