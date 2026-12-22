@@ -9,7 +9,7 @@ namespace Graphs {
 
         public signal void colors_changed ();
 
-        public StyleColorGroup () {
+        construct {
             var drop_target = new Gtk.DropTarget (typeof (StyleItemColorRow), Gdk.DragAction.MOVE);
             drop_target.drop.connect ((drop, val, x, y) => {
                 var value_row = (StyleItemColorRow?) val.get_object ();
