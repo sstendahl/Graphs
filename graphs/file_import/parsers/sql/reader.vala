@@ -21,22 +21,6 @@ namespace Graphs {
             this.table_names = get_table_names ();
         }
 
-        public string[] get_columns (string table_name) throws ParseError {
-            var columns = new Array<string> ();
-            Sqlite.Statement stmt;
-
-            string sql = "PRAGMA table_info(`%s`)".printf (table_name);
-            if (db.prepare_v2 (sql, -1, out stmt) != Sqlite.OK) {
-                throw new ParseError.PARSE_ERROR (
-                    "Failed to retrieve SQL Column names: %s".printf (db.errmsg ())
-                );
-            }
-            while (stmt.step () == Sqlite.ROW) {
-                columns.append_val (stmt.column_text (1));
-            }
-            return (owned) columns.data;
-        }
-
         public string[] get_numeric_columns (string table_name, bool datetime_only = false) throws ParseError {
             var columns = new Array<string> ();
             Sqlite.Statement stmt;

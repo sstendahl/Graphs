@@ -6,7 +6,6 @@ data/ui/dialogs/beta-disallowed.blp
 data/ui/dialogs/delete-style.blp
 data/ui/dialogs/invalid-project.blp
 data/ui/dialogs/legacy-migration-disallowed.blp
-data/ui/dialogs/reset-import-settings.blp
 data/ui/dialogs/save-project-changes.blp
 data/ui/dialogs/save-style-changes.blp
 data/ui/import/columns/box.blp

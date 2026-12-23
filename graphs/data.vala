@@ -118,10 +118,6 @@ namespace Graphs {
             return _items.length;
         }
 
-        public Item last () {
-            return _items[_items.length - 1];
-        }
-
         // End section ListModel
 
         // Section SelectionModel

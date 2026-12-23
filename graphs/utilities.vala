@@ -322,7 +322,7 @@ namespace Graphs {
         }
 
         /**
-         * Build a dialog from `dialogs.blp`
+         * Build a dialog from its file in `data/ui/dialogs`
          */
         public Object build_dialog (string name) {
             string path = "/se/sjoerd/Graphs/ui/dialogs/" + name.replace ("_", "-") + ".ui";

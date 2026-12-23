@@ -19,15 +19,6 @@ namespace Graphs {
     public class Window : Adw.ApplicationWindow {
 
         [GtkChild]
-        private unowned Gtk.Button view_back_button { get; }
-
-        [GtkChild]
-        private unowned Gtk.Button view_forward_button { get; }
-
-        [GtkChild]
-        private unowned Gtk.Button optimize_limits_button { get; }
-
-        [GtkChild]
         public unowned Adw.OverlaySplitView overlay_split_view { get; }
 
         [GtkChild]

@@ -153,10 +153,6 @@ namespace Graphs {
             return _upper.equation;
         }
 
-        public unowned Program? get_upper_program () {
-            return _upper.program;
-        }
-
         public FillBoundKind get_lower_kind () {
             return _lower.kind;
         }
@@ -167,10 +163,6 @@ namespace Graphs {
 
         public Ast? get_lower_equation () {
             return _lower.equation;
-        }
-
-        public unowned Program? get_lower_program () {
-            return _lower.program;
         }
 
         public void set_upper_source (Item item) {
