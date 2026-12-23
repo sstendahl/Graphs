@@ -3,7 +3,7 @@ namespace Graphs.CurveFitting {
     /**
      * Curve fitting dialog.
      */
-    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting.ui")]
+    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/dialog.ui")]
     private class Dialog : Adw.Dialog {
         private const string DATA_COLOR = "#1A5FB4";
         private const string FIT_COLOR = "#A51D2D";
@@ -581,7 +581,7 @@ namespace Graphs.CurveFitting {
         }
     }
 
-    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/fitting-parameters.ui")]
+    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/parameters.ui")]
     private class ParameterBox : ResultRow {
 
         [GtkChild]
@@ -609,7 +609,7 @@ namespace Graphs.CurveFitting {
         }
     }
 
-    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/fitting-result.ui")]
+    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/result.ui")]
     private class ResultRow : Adw.ExpanderRow {
 
         [GtkChild]

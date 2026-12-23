@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 blueprint_files = [
+  'curve-fitting/dialog.blp',
+  'curve-fitting/parameters.blp',
+  'curve-fitting/result.blp',
   'dialogs/beta-disallowed.blp',
   'dialogs/delete-style.blp',
   'dialogs/invalid-project.blp',
@@ -42,10 +45,7 @@ blueprint_files = [
   'add-fill.blp',
   'color-button.blp',
   'color-row.blp',
-  'curve-fitting.blp',
   'export-figure.blp',
-  'fitting-parameters.blp',
-  'fitting-result.blp',
   'generate-data.blp',
   'item-box.blp',
   'smoothen-settings.blp',
