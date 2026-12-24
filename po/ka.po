@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-12-10 16:23+0000\n"
-"PO-Revision-Date: 2026-12-11 07:19+0100\n"
+"POT-Creation-Date: 2026-12-16 20:40+0000\n"
+"PO-Revision-Date: 2026-12-24 04:16+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -923,6 +923,10 @@ msgstr "მაქსიმუმი"
 #: data/ui/sidebar/edit-item/variable.blp:47
 msgid "Step Spacing"
 msgstr "ბიჯის დაშორება"
+
+#: data/ui/sidebar/edit-item/variable.blp:62
+msgid "Animation Speed"
+msgstr "ანიმაციის სიჩქარე"
 
 #: data/ui/sidebar/figure-settings/settings-page.blp:5 data/ui/sidebar/main.blp:30
 msgid "Figure Settings"
@@ -1868,7 +1872,7 @@ msgstr "შემოსატანად აქ დააგდეთ"
 msgid "Show Sidebar"
 msgstr "გვერდითი ზოლის ჩვენება"
 
-#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:565
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:560
 msgid "Undo"
 msgstr "დაბრუნება"
 
@@ -2038,6 +2042,87 @@ msgctxt "shortcut window"
 msgid "Redo Action"
 msgstr "ქმედების გამეორება"
 
+#: graphs/curve_fitting/dialog.vala:194
+msgid "Residuals"
+msgstr "ნაშთები"
+
+#: graphs/curve_fitting/dialog.vala:337
+msgid "Parameters"
+msgstr "პარამეტრები"
+
+#: graphs/curve_fitting/dialog.vala:348
+msgid "Statistics"
+msgstr "სტატისტიკა"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "R²"
+msgstr "R²"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "RMSE"
+msgstr "RMSE"
+
+#: graphs/curve_fitting/dialog.vala:529
+#, c-format
+msgid "Fitting Parameters for %s"
+msgstr "აპროქსიმაციის პარამეტრები %s-სთვის"
+
+#: graphs/curve_fitting/main.vala:83
+msgid ""
+"Please enter valid \n"
+"numeric parameters."
+msgstr ""
+"შეიყვანეთ სწორი\n"
+"რიცხვითი პარამეტრები."
+
+#: graphs/curve_fitting/main.vala:84
+msgid ""
+"Constraint error: ensure \n"
+"Lower < Initial < Upper."
+msgstr ""
+"შეზღუდვის შეცდომა: დარწმუნდით, რომ\n"
+"ქვედა < საწყისი < ზედა."
+
+#: graphs/curve_fitting/main.vala:85
+msgid ""
+"Matrix error: Data is \n"
+"insufficient for this model."
+msgstr ""
+"მატრიცის შეცდომა: ამ მოდელისთვის\n"
+"მონაცემები საკმარისი არაა."
+
+#: graphs/curve_fitting/main.vala:86
+msgid ""
+"Fit failed: Max iterations \n"
+"reached without converging."
+msgstr ""
+"ჩატევა ჩავარდა: მაქსიმალური იტერაციები\n"
+"მიღწეულია შეკრების გარეშე."
+
+#: graphs/curve_fitting/main.vala:87
+msgid ""
+"Domain error: Equation not \n"
+"valid for this data range."
+msgstr ""
+"დომენის შეცდომა: ტოლობა არასწორია\n"
+"ამ მონაცემთა შუალედისთვის."
+
+#: graphs/curve_fitting/main.vala:88
+msgid ""
+"Invalid equation: Check \n"
+"syntax and variables."
+msgstr ""
+"არასწორი განტოლება: შეამოწმეთ\n"
+"სინტაქსი და ცვლადები."
+
+#: graphs/curve_fitting/main.vala:89
+msgid ""
+"Confidence band error: \n"
+"Covariance matrix is unstable."
+msgstr ""
+"ნდობის ზოლის შეცდომა: \n"
+"კოვარიანტული მატრიცა არასტაბილურია."
+
 #: graphs/file_import/parsers/columns/main.vala:35
 msgid "Custom delimiter cannot be empty"
 msgstr "მომხმარებლის გამყოფი ცარიელი ვერ იქნება"
@@ -2052,21 +2137,21 @@ msgstr "სვეტები"
 msgid "Could not read \"%s\" as a date"
 msgstr "\"%s\"-ის თარიღის სახით წაკითხვა შეუძლებელია"
 
-#: graphs/file_import/parsers/columns/reader.vala:121
+#: graphs/file_import/parsers/columns/reader.vala:124
 #, c-format
 msgid "Index error in %s, cannot access index %d on line %d, only %d columns were found"
 msgstr "ინდექსის შეცდომა %s-ში. წვდომის შეცდომა ინდექსისთვის %d ხაზზე %d. აღმოჩენილია, მხოლოდ, %d სვეტი"
 
-#: graphs/file_import/parsers/columns/reader.vala:150
+#: graphs/file_import/parsers/columns/reader.vala:153
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "ფაილიდან შემოტანა შეუძლებელია. არასწორი მნიშვნელობა ხაზზე %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:166 graphs/file_import/parsers/xrdml/reader.vala:34 graphs/file_import/parsers/xrdml/reader.vala:117
+#: graphs/file_import/parsers/columns/reader.vala:169 graphs/file_import/parsers/xrdml/reader.vala:34 graphs/file_import/parsers/xrdml/reader.vala:117
 msgid "The file does not contain any data points"
 msgstr "ფაილი მონაცემთა წერტილებს არ შეიცავს"
 
-#: graphs/file_import/parsers/columns/reader.vala:171
+#: graphs/file_import/parsers/columns/reader.vala:174
 #, c-format
 msgid "Failed to parse file: %s"
 msgstr "ფაილის დამუშავების შეცდომა: %s"
@@ -2236,12 +2321,12 @@ msgstr "მარკერი"
 msgid "Label"
 msgstr "ჭდე"
 
-#: graphs/item/variable_item.vala:42
+#: graphs/item/variable_item.vala:43
 msgid "Variable"
 msgstr "ცვლადი"
 
 #. Translators: Formatted with the name of a variable
-#: graphs/sidebar/edit_item/variable_box.vala:23
+#: graphs/sidebar/edit_item/variable_box.vala:25
 #, c-format
 msgid "Variable %s"
 msgstr "ცვლადი %s"
@@ -2279,11 +2364,11 @@ msgstr "მართლა გნებავთ, წაშალოთ %s?"
 msgid "Graphs Style Editor — %s"
 msgstr "გრაფიკების სტილის რედაქტორი — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:250
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:277
 msgid "X Label"
 msgstr "X ჭდე"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:251
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:278
 msgid "Y Label"
 msgstr "Y ჭდე"
 
@@ -2328,93 +2413,12 @@ msgstr "ახალი ფანჯარა"
 msgid "[FILE…]"
 msgstr "[ფაილი...]"
 
-#: graphs/curve_fitting.vala:83
-msgid ""
-"Please enter valid \n"
-"numeric parameters."
-msgstr ""
-"შეიყვანეთ სწორი\n"
-"რიცხვითი პარამეტრები."
-
-#: graphs/curve_fitting.vala:84
-msgid ""
-"Constraint error: ensure \n"
-"Lower < Initial < Upper."
-msgstr ""
-"შეზღუდვის შეცდომა: დარწმუნდით, რომ\n"
-"ქვედა < საწყისი < ზედა."
-
-#: graphs/curve_fitting.vala:85
-msgid ""
-"Matrix error: Data is \n"
-"insufficient for this model."
-msgstr ""
-"მატრიცის შეცდომა: ამ მოდელისთვის\n"
-"მონაცემები საკმარისი არაა."
-
-#: graphs/curve_fitting.vala:86
-msgid ""
-"Fit failed: Max iterations \n"
-"reached without converging."
-msgstr ""
-"ჩატევა ჩავარდა: მაქსიმალური იტერაციები\n"
-"მიღწეულია შეკრების გარეშე."
-
-#: graphs/curve_fitting.vala:87
-msgid ""
-"Domain error: Equation not \n"
-"valid for this data range."
-msgstr ""
-"დომენის შეცდომა: ტოლობა არასწორია\n"
-"ამ მონაცემთა შუალედისთვის."
-
-#: graphs/curve_fitting.vala:88
-msgid ""
-"Invalid equation: Check \n"
-"syntax and variables."
-msgstr ""
-"არასწორი განტოლება: შეამოწმეთ\n"
-"სინტაქსი და ცვლადები."
-
-#: graphs/curve_fitting.vala:89
-msgid ""
-"Confidence band error: \n"
-"Covariance matrix is unstable."
-msgstr ""
-"ნდობის ზოლის შეცდომა: \n"
-"კოვარიანტული მატრიცა არასტაბილურია."
-
-#: graphs/curve_fitting.vala:286
-msgid "Residuals"
-msgstr "ნაშთები"
-
-#: graphs/curve_fitting.vala:429
-msgid "Parameters"
-msgstr "პარამეტრები"
-
-#: graphs/curve_fitting.vala:440
-msgid "Statistics"
-msgstr "სტატისტიკა"
-
-#: graphs/curve_fitting.vala:441
-msgid "R²"
-msgstr "R²"
-
-#: graphs/curve_fitting.vala:441
-msgid "RMSE"
-msgstr "RMSE"
-
-#: graphs/curve_fitting.vala:621
-#, c-format
-msgid "Fitting Parameters for %s"
-msgstr "აპროქსიმაციის პარამეტრები %s-სთვის"
-
-#: graphs/data.vala:682
+#: graphs/data.vala:683
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
 
-#: graphs/data.vala:1274
+#: graphs/data.vala:1279
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr "სტილის %s დამუშავება შეუძლებელია. იტვირთება სისტემის ნაგულისხმევი სტილი"
@@ -2474,29 +2478,29 @@ msgstr "ზოგიერთ ელემენტს, შეიძლება
 msgid "Combined Data"
 msgstr "კომბინირებული მონაცემები"
 
-#: graphs/operations.py:380 graphs/operations.py:683 graphs/operations.py:687
+#: graphs/operations.py:380 graphs/operations.py:705 graphs/operations.py:709
 msgid "No data found within the highlighted area"
 msgstr "მონიშნულ ადგილში მონაცემები აღმოჩენილი არაა"
 
-#: graphs/operations.py:494
+#: graphs/operations.py:504
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "{name}-ზე ოპერაციის შედეგი დახატვადი ტოლობა არაა"
 
-#: graphs/operations.py:503
+#: graphs/operations.py:516
 msgid "Operation not supported for equations."
 msgstr "ოპერაცია განტოლებებისთვის მხარდაჭერილი არაა."
 
-#: graphs/operations.py:696
+#: graphs/operations.py:718
 msgid "Operation not supported for data items"
 msgstr "ოპერაცია მონაცემის ელემენტებისთვის მხარდაჭერილი არაა"
 
-#: graphs/operations.py:699
+#: graphs/operations.py:721
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}: ოპერაციის ჩატარების შეცდომა"
 
-#: graphs/operations.py:708
+#: graphs/operations.py:730
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "მონაცემები, რომლებიც მონიშნული ადგილის გარეთ იყო, მოცილებულია"
 
@@ -2638,19 +2642,19 @@ msgstr[0] "%d ელემენტისა და თარიღების 
 msgstr[1] "%d ელემენტისა და თარიღების დამატება შეუძლებელია და რიცხვებს არ შეუძლიათ ღერძის გაზიარება"
 
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:527
+#: graphs/window.vala:522
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 
-#: graphs/window.vala:533
+#: graphs/window.vala:528
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "%d ელემენტი იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 msgstr[1] "%d ელემენტი იხატება შემცირებული დეტალებით %d წერტილის გამოყენებით"
 
-#: graphs/window.vala:555
+#: graphs/window.vala:550
 msgid "Open Location"
 msgstr "მდებარეობის გახსნა"
 
