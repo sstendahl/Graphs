@@ -31,11 +31,13 @@ namespace Graphs {
             yield;
         }
 
-        public signal void export_figure_request (File file, Settings settings, Data data, Task task);
-        public static async void export_figure (File file, Settings settings, Data data) {
+        public signal void export_figure_request (
+            File file, Settings settings, Data data, VariableItem? variable, Task task
+        );
+        public static async void export_figure (File file, Settings settings, Data data, VariableItem? variable) {
             SourceFunc callback = export_figure.callback;
             var task = new Task (null, null, () => callback ());
-            instance.export_figure_request.emit (file, settings, data, task);
+            instance.export_figure_request.emit (file, settings, data, variable, task);
             yield;
         }
 

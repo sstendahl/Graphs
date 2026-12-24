@@ -36,12 +36,13 @@
 
   <enum id="se.sjoerd.Graphs.export-figure.file-formats">
     <value nick="eps" value="0"/> <!--Encapsulated Postscript-->
-    <value nick="jpeg" value="1"/> <!--Joint Photographic Experts Group-->
-    <value nick="pdf" value="2"/> <!--Portable Document Format-->
-    <value nick="png" value="3"/> <!--Portable Network Graphics-->
-    <value nick="ps" value="4"/> <!--Postscript-->
-    <value nick="svg" value="5"/> <!--Scalable Vector Graphics-->
-    <value nick="webp" value="6"/> <!--WebP Image Format-->
+    <value nick="gif" value="1"/> <!--Graphics Interchange Format-->
+    <value nick="jpeg" value="2"/> <!--Joint Photographic Experts Group-->
+    <value nick="pdf" value="3"/> <!--Portable Document Format-->
+    <value nick="png" value="4"/> <!--Portable Network Graphics-->
+    <value nick="ps" value="5"/> <!--Postscript-->
+    <value nick="svg" value="6"/> <!--Scalable Vector Graphics-->
+    <value nick="webp" value="7"/> <!--WebP Image Format-->
   </enum>
 
   <enum id="se.sjoerd.Graphs.figure.legend-positions">
@@ -237,6 +238,9 @@
   <schema id="se.sjoerd.Graphs.export-figure">
     <key name="file-format" enum="se.sjoerd.Graphs.export-figure.file-formats">
       <default>"png"</default>
+    </key>
+    <key name="value-in-title" type="b">
+      <default>true</default>
     </key>
     <key name="transparent" type="b">
       <default>true</default>

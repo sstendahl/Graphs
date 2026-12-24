@@ -855,6 +855,9 @@ class EquationItemArtistWrapper(ItemArtistWrapper):
         finding singularities is timed and skipped during variable change
         when it takes too long to avoid poor performance.
         """
+        if self._axis.figure.parent is None:
+            self._variable_timeout_callback()
+            return
         self._axis.figure.hold_legend()
         if self._singularities_time <= self._SINGULARITIES_BUDGET:
             if self._variable_timeout_id is not None:
