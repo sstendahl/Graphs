@@ -48,6 +48,7 @@ template $GraphsExportFigureDialog: Adw.Dialog {
             model: StringList {
               strings [
                 C_("file-format", "Encapsulated PostScript"),
+                C_("file-format", "GIF"),
                 C_("file-format", "JPEG"),
                 C_("file-format", "PDF"),
                 C_("file-format", "PNG"),
@@ -56,6 +57,14 @@ template $GraphsExportFigureDialog: Adw.Dialog {
                 C_("file-format", "WebP"),
               ]
             };
+          }
+
+          Adw.ComboRow variable {
+            title: _("Animate");
+          }
+
+          Adw.SwitchRow value_in_title {
+            title: _("Show Value in Title");
           }
 
           Adw.SwitchRow transparent {

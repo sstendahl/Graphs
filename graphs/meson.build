@@ -9,6 +9,7 @@ python.install_sources(
     'file_import/__init__.py',
     'math/ast.py',
     '__init__.py',
+    'export_figure.py',
     'fonts.py',
     'migrate.py',
     'operations.py',

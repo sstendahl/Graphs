@@ -7,7 +7,7 @@ namespace Graphs {
         public const double DEFAULT_VALUE = 1;
 
         private const uint ANIMATION_FPS = 30;
-        private const double ANIMATION_DURATION = 5000;
+        public const double ANIMATION_DURATION = 5000;
 
         public string variable { get; construct set; default = ""; }
 
