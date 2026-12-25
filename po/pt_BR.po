@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Graphs main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/graphs/-/issues\n"
-"POT-Creation-Date: 2026-11-19 16:15+0000\n"
-"PO-Revision-Date: 2026-11-21 08:33-0300\n"
+"POT-Creation-Date: 2026-12-16 20:40+0000\n"
+"PO-Revision-Date: 2026-12-25 08:56-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -173,7 +173,7 @@ msgstr "Plotting;Graph;Graphing;Science;Mathematics;Math;Equations;Data;Plot;Vis
 msgid "New Window"
 msgstr "Nova janela"
 
-#: data/se.sjoerd.Graphs.desktop.in:20 data/ui/sidebar/main.blp:140
+#: data/se.sjoerd.Graphs.desktop.in:20 data/ui/sidebar/main.blp:141
 #: graphs/application.vala:15
 msgid "Style Editor"
 msgstr "Editor de estilo"
@@ -350,25 +350,25 @@ msgstr ""
 "• <b>n*10+100</b> → 100, 110, 120, 130…"
 
 #: data/ui/import/columns/item-group.blp:93
-#: data/ui/import/sql/main-group.blp:28
+#: data/ui/import/sql/main-group.blp:33
 #: data/ui/import/spreadsheet/item-group.blp:93
 msgid "X Error Bars"
 msgstr "Barras de erro X"
 
 #: data/ui/import/columns/item-group.blp:97
-#: data/ui/import/sql/main-group.blp:33
+#: data/ui/import/sql/main-group.blp:38
 #: data/ui/import/spreadsheet/item-group.blp:97
 msgid "Y Error Bars"
 msgstr "Barras de erro Y"
 
 #: data/ui/import/columns/item-group.blp:110
-#: data/ui/import/sql/main-group.blp:40
+#: data/ui/import/sql/main-group.blp:45
 #: data/ui/import/spreadsheet/item-group.blp:110
 msgid "X Error Column"
 msgstr "Coluna de erro X"
 
 #: data/ui/import/columns/item-group.blp:122
-#: data/ui/import/sql/main-group.blp:46
+#: data/ui/import/sql/main-group.blp:51
 #: data/ui/import/spreadsheet/item-group.blp:122
 msgid "Y Error Column"
 msgstr "Coluna de erro Y"
@@ -471,10 +471,34 @@ msgid "Decimal point (.)"
 msgstr "Ponto decimal (.)"
 
 #: data/ui/import/columns/main-group.blp:67
+msgid "Date Format"
+msgstr "Formato de data"
+
+#: data/ui/import/columns/main-group.blp:71
+msgctxt "date-format"
+msgid "Year-Month-Day"
+msgstr "Ano-Mês-Dia"
+
+#: data/ui/import/columns/main-group.blp:72
+msgctxt "date-format"
+msgid "Day-Month-Year"
+msgstr "Dia-Mês-Ano"
+
+#: data/ui/import/columns/main-group.blp:73
+msgctxt "date-format"
+msgid "Month-Day-Year"
+msgstr "Mês-Dia-Ano"
+
+#: data/ui/import/columns/main-group.blp:74
+msgctxt "date-format"
+msgid "UNIX Time in X Column"
+msgstr "Horário UNIX na coluna X"
+
+#: data/ui/import/columns/main-group.blp:80
 msgid "Skip Rows"
 msgstr "Pular linhas"
 
-#: data/ui/import/columns/main-group.blp:68
+#: data/ui/import/columns/main-group.blp:81
 msgid "Number of rows to skip at the beginning"
 msgstr "Número de linhas para pular no começo"
 
@@ -490,7 +514,11 @@ msgstr "Coluna X"
 msgid "Column Y"
 msgstr "Coluna Y"
 
-#: data/ui/import/sql/main-group.blp:54
+#: data/ui/import/sql/main-group.blp:21
+msgid "UNIX Time in Column X"
+msgstr "Hora UNIX na coluna X"
+
+#: data/ui/import/sql/main-group.blp:59
 msgid "This table contains no numeric columns"
 msgstr "Esta tabela não contém colunas numéricas"
 
@@ -514,6 +542,52 @@ msgstr "Coluna única"
 msgid "X Value Equation"
 msgstr "Equação de valor em X"
 
+#: data/ui/import/xrdml/main-group.blp:6
+msgid "Scans"
+msgstr "Digitalizações"
+
+#: data/ui/import/xrdml/main-group.blp:14
+msgctxt "select scans"
+msgid "All"
+msgstr "Tudas"
+
+#: data/ui/import/xrdml/main-group.blp:15
+msgid "Select All Scans"
+msgstr "Seleciona todas as digitalizações"
+
+#: data/ui/import/xrdml/main-group.blp:24
+msgctxt "select scans"
+msgid "None"
+msgstr "Nenhuma"
+
+#: data/ui/import/xrdml/main-group.blp:25
+msgid "Select No Scans"
+msgstr "Seleciona nenhuma digitalização"
+
+#: data/ui/import/xrdml/main-group.blp:36
+msgid "X-Axis"
+msgstr "Eixo-X"
+
+#: data/ui/import/xrdml/main-group.blp:40
+msgid "Scan Angle"
+msgstr "Ângulo de varredura"
+
+#: data/ui/import/xrdml/main-group.blp:41
+msgid "q (Reciprocal Space)"
+msgstr "q (espaço recíproco)"
+
+#: data/ui/import/xrdml/main-group.blp:47
+msgid "Intensity"
+msgstr "Intensidade"
+
+#: data/ui/import/xrdml/main-group.blp:51
+msgid "Counts per Second"
+msgstr "Contagens por segundo"
+
+#: data/ui/import/xrdml/main-group.blp:52
+msgid "Counts"
+msgstr "Contagem"
+
 #: data/ui/import/dialog.blp:21
 msgid "Import Parameters"
 msgstr "Importar parâmetros"
@@ -535,7 +609,7 @@ msgid "Import Mode"
 msgstr "Modo de importação"
 
 #: data/ui/import/dialog.blp:118
-#: data/ui/sidebar/figure-settings/settings-page.blp:102
+#: data/ui/sidebar/figure-settings/settings-page.blp:103
 msgid "Set as Default"
 msgstr "Definir como padrão"
 
@@ -580,201 +654,278 @@ msgid "Right"
 msgstr "Direita"
 
 #: data/ui/sidebar/edit-item/data.blp:9
-msgid "Line and Markers"
-msgstr "Linha e marcadores"
+#: data/ui/sidebar/figure-settings/settings-page.blp:52
+msgid "Appearance"
+msgstr "Aparência"
 
-#: data/ui/sidebar/edit-item/data.blp:12
+#: data/ui/sidebar/edit-item/data.blp:12 data/ui/style-editor/editor-box.blp:66
+msgid "Plot Type"
+msgstr "Tipo de plotagem"
+
+#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+msgctxt "plottype"
+msgid "Line"
+msgstr "Linha"
+
+#: data/ui/sidebar/edit-item/data.blp:18 data/ui/style-editor/editor-box.blp:72
+msgctxt "plottype"
+msgid "Stairs"
+msgstr "Escadas"
+
+#: data/ui/sidebar/edit-item/data.blp:19 data/ui/style-editor/editor-box.blp:73
+msgctxt "plottype"
+msgid "Bars"
+msgstr "Barras"
+
+#: data/ui/sidebar/edit-item/data.blp:20 data/ui/style-editor/editor-box.blp:74
+msgctxt "plottype"
+msgid "Stems"
+msgstr "Caules"
+
+#: data/ui/sidebar/edit-item/data.blp:26
+msgid "Step Position"
+msgstr "Posição do passo"
+
+#: data/ui/sidebar/edit-item/data.blp:31 data/ui/style-editor/editor-box.blp:85
+msgctxt "stepposition"
+msgid "At Point"
+msgstr "No ponto"
+
+#: data/ui/sidebar/edit-item/data.blp:32 data/ui/style-editor/editor-box.blp:86
+msgctxt "stepposition"
+msgid "Halfway"
+msgstr "Meio"
+
+#: data/ui/sidebar/edit-item/data.blp:33 data/ui/style-editor/editor-box.blp:87
+msgctxt "stepposition"
+msgid "At Next Point"
+msgstr "No próximo ponto"
+
+#: data/ui/sidebar/edit-item/data.blp:39 data/ui/style-editor/editor-box.blp:93
+msgid "Bar Width"
+msgstr "Largura da barra"
+
+#: data/ui/sidebar/edit-item/data.blp:55
+msgid "Bar Alignment"
+msgstr "Alinhamento da barra"
+
+#: data/ui/sidebar/edit-item/data.blp:60
+msgctxt "baralign"
+msgid "Center"
+msgstr "Centro"
+
+#: data/ui/sidebar/edit-item/data.blp:61
+msgctxt "baralign"
+msgid "Left Edge"
+msgstr "Borda esquerda"
+
+#: data/ui/sidebar/edit-item/data.blp:62
+msgctxt "baralign"
+msgid "Right Edge"
+msgstr "Borda direita"
+
+#: data/ui/sidebar/edit-item/data.blp:68
+msgid "Edge Width"
+msgstr "Largura da borda"
+
+#: data/ui/sidebar/edit-item/data.blp:84
+msgid "Edge Color"
+msgstr "Cor da borda"
+
+#: data/ui/sidebar/edit-item/data.blp:90
 #: data/ui/sidebar/edit-item/equation.blp:14
-#: data/ui/style-editor/editor-box.blp:66
+#: data/ui/style-editor/editor-box.blp:114
 msgid "Linestyle"
 msgstr "Estilo da linha"
 
-#: data/ui/sidebar/edit-item/data.blp:17 data/ui/style-editor/editor-box.blp:71
+#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/style-editor/editor-box.blp:119
 msgctxt "linestyle"
 msgid "None"
 msgstr "Nenhum"
 
-#: data/ui/sidebar/edit-item/data.blp:18
+#: data/ui/sidebar/edit-item/data.blp:96
 #: data/ui/sidebar/edit-item/equation.blp:18
-#: data/ui/style-editor/editor-box.blp:72
+#: data/ui/style-editor/editor-box.blp:120
 msgctxt "linestyle"
 msgid "Solid"
 msgstr "Sólida"
 
-#: data/ui/sidebar/edit-item/data.blp:19
+#: data/ui/sidebar/edit-item/data.blp:97
 #: data/ui/sidebar/edit-item/equation.blp:19
-#: data/ui/style-editor/editor-box.blp:73
+#: data/ui/style-editor/editor-box.blp:121
 msgctxt "linestyle"
 msgid "Dotted"
 msgstr "Pontilhada"
 
-#: data/ui/sidebar/edit-item/data.blp:20
+#: data/ui/sidebar/edit-item/data.blp:98
 #: data/ui/sidebar/edit-item/equation.blp:20
-#: data/ui/style-editor/editor-box.blp:74
+#: data/ui/style-editor/editor-box.blp:122
 msgctxt "linestyle"
 msgid "Dashed"
 msgstr "Tracejada"
 
-#: data/ui/sidebar/edit-item/data.blp:21
+#: data/ui/sidebar/edit-item/data.blp:99
 #: data/ui/sidebar/edit-item/equation.blp:21
-#: data/ui/style-editor/editor-box.blp:75
+#: data/ui/style-editor/editor-box.blp:123
 msgctxt "linestyle"
 msgid "Dashdot"
 msgstr "Traço e ponto"
 
-#: data/ui/sidebar/edit-item/data.blp:27
+#: data/ui/sidebar/edit-item/data.blp:105
 #: data/ui/sidebar/edit-item/equation.blp:27
 msgid "Linewidth"
 msgstr "Espessura"
 
-#: data/ui/sidebar/edit-item/data.blp:42 data/ui/style-editor/editor-box.blp:99
+#: data/ui/sidebar/edit-item/data.blp:120
+#: data/ui/style-editor/editor-box.blp:147
 msgid "Markers"
 msgstr "Marcadores"
 
-#: data/ui/sidebar/edit-item/data.blp:47
-#: data/ui/style-editor/editor-box.blp:104
+#: data/ui/sidebar/edit-item/data.blp:125
+#: data/ui/style-editor/editor-box.blp:152
 msgctxt "markerstyle"
 msgid "None"
 msgstr "Nenhum"
 
-#: data/ui/sidebar/edit-item/data.blp:48
-#: data/ui/style-editor/editor-box.blp:105
+#: data/ui/sidebar/edit-item/data.blp:126
+#: data/ui/style-editor/editor-box.blp:153
 msgctxt "markerstyle"
 msgid "Point"
 msgstr "Ponto"
 
-#: data/ui/sidebar/edit-item/data.blp:49
-#: data/ui/style-editor/editor-box.blp:106
+#: data/ui/sidebar/edit-item/data.blp:127
+#: data/ui/style-editor/editor-box.blp:154
 msgctxt "markerstyle"
 msgid "Pixel"
 msgstr "Pixel"
 
-#: data/ui/sidebar/edit-item/data.blp:50
-#: data/ui/style-editor/editor-box.blp:107
+#: data/ui/sidebar/edit-item/data.blp:128
+#: data/ui/style-editor/editor-box.blp:155
 msgctxt "markerstyle"
 msgid "Circle"
 msgstr "Círculo"
 
-#: data/ui/sidebar/edit-item/data.blp:51
-#: data/ui/style-editor/editor-box.blp:108
+#: data/ui/sidebar/edit-item/data.blp:129
+#: data/ui/style-editor/editor-box.blp:156
 msgctxt "markerstyle"
 msgid "Triangle Down"
 msgstr "Triângulo para baixo"
 
-#: data/ui/sidebar/edit-item/data.blp:52
-#: data/ui/style-editor/editor-box.blp:109
+#: data/ui/sidebar/edit-item/data.blp:130
+#: data/ui/style-editor/editor-box.blp:157
 msgctxt "markerstyle"
 msgid "Triangle Up"
 msgstr "Triângulo para cima"
 
-#: data/ui/sidebar/edit-item/data.blp:53
-#: data/ui/style-editor/editor-box.blp:110
+#: data/ui/sidebar/edit-item/data.blp:131
+#: data/ui/style-editor/editor-box.blp:158
 msgctxt "markerstyle"
 msgid "Triangle Left"
 msgstr "Triângulo para esquerda"
 
-#: data/ui/sidebar/edit-item/data.blp:54
-#: data/ui/style-editor/editor-box.blp:111
+#: data/ui/sidebar/edit-item/data.blp:132
+#: data/ui/style-editor/editor-box.blp:159
 msgctxt "markerstyle"
 msgid "Triangle Right"
 msgstr "Triângulo para direita"
 
-#: data/ui/sidebar/edit-item/data.blp:55
-#: data/ui/style-editor/editor-box.blp:112
+#: data/ui/sidebar/edit-item/data.blp:133
+#: data/ui/style-editor/editor-box.blp:160
 msgctxt "markerstyle"
 msgid "Octagon"
 msgstr "Octógono"
 
-#: data/ui/sidebar/edit-item/data.blp:56
-#: data/ui/style-editor/editor-box.blp:113
+#: data/ui/sidebar/edit-item/data.blp:134
+#: data/ui/style-editor/editor-box.blp:161
 msgctxt "markerstyle"
 msgid "Square"
 msgstr "Quadrado"
 
-#: data/ui/sidebar/edit-item/data.blp:57
-#: data/ui/style-editor/editor-box.blp:114
+#: data/ui/sidebar/edit-item/data.blp:135
+#: data/ui/style-editor/editor-box.blp:162
 msgctxt "markerstyle"
 msgid "Pentagon"
 msgstr "Pentágono"
 
-#: data/ui/sidebar/edit-item/data.blp:58
-#: data/ui/style-editor/editor-box.blp:115
+#: data/ui/sidebar/edit-item/data.blp:136
+#: data/ui/style-editor/editor-box.blp:163
 msgctxt "markerstyle"
 msgid "Star"
 msgstr "Estrela"
 
-#: data/ui/sidebar/edit-item/data.blp:59
-#: data/ui/style-editor/editor-box.blp:116
+#: data/ui/sidebar/edit-item/data.blp:137
+#: data/ui/style-editor/editor-box.blp:164
 msgctxt "markerstyle"
 msgid "Hexagon 1"
 msgstr "Hexágono 1"
 
-#: data/ui/sidebar/edit-item/data.blp:60
-#: data/ui/style-editor/editor-box.blp:117
+#: data/ui/sidebar/edit-item/data.blp:138
+#: data/ui/style-editor/editor-box.blp:165
 msgctxt "markerstyle"
 msgid "Hexagon 2"
 msgstr "Hexágono 2"
 
-#: data/ui/sidebar/edit-item/data.blp:61
-#: data/ui/style-editor/editor-box.blp:118
+#: data/ui/sidebar/edit-item/data.blp:139
+#: data/ui/style-editor/editor-box.blp:166
 msgctxt "markerstyle"
 msgid "Plus"
 msgstr "Cruz"
 
-#: data/ui/sidebar/edit-item/data.blp:62
-#: data/ui/style-editor/editor-box.blp:119
+#: data/ui/sidebar/edit-item/data.blp:140
+#: data/ui/style-editor/editor-box.blp:167
 msgctxt "markerstyle"
 msgid "X"
 msgstr "X"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:64
-#: data/ui/style-editor/editor-box.blp:121
+#: data/ui/sidebar/edit-item/data.blp:142
+#: data/ui/style-editor/editor-box.blp:169
 msgctxt "markerstyle"
 msgid "Diamond"
 msgstr "Diamante"
 
 #. Translators: Diamond as in Cards Symbol
-#: data/ui/sidebar/edit-item/data.blp:66
-#: data/ui/style-editor/editor-box.blp:123
+#: data/ui/sidebar/edit-item/data.blp:144
+#: data/ui/style-editor/editor-box.blp:171
 msgctxt "markerstyle"
 msgid "Thin Diamond"
 msgstr "Diamante fino"
 
-#: data/ui/sidebar/edit-item/data.blp:67
-#: data/ui/style-editor/editor-box.blp:124
+#: data/ui/sidebar/edit-item/data.blp:145
+#: data/ui/style-editor/editor-box.blp:172
 msgctxt "markerstyle"
 msgid "Vertical Line"
 msgstr "Linha vertical"
 
-#: data/ui/sidebar/edit-item/data.blp:68
-#: data/ui/style-editor/editor-box.blp:125
+#: data/ui/sidebar/edit-item/data.blp:146
+#: data/ui/style-editor/editor-box.blp:173
 msgctxt "markerstyle"
 msgid "Horizontal Line"
 msgstr "Linha horizontal"
 
-#: data/ui/sidebar/edit-item/data.blp:69
-#: data/ui/style-editor/editor-box.blp:126
+#: data/ui/sidebar/edit-item/data.blp:147
+#: data/ui/style-editor/editor-box.blp:174
 msgctxt "markerstyle"
 msgid "Filled Plus"
 msgstr "Cruz preenchida"
 
-#: data/ui/sidebar/edit-item/data.blp:70
-#: data/ui/style-editor/editor-box.blp:127
+#: data/ui/sidebar/edit-item/data.blp:148
+#: data/ui/style-editor/editor-box.blp:175
 msgctxt "markerstyle"
 msgid "Filled X"
 msgstr "X preenchido"
 
-#: data/ui/sidebar/edit-item/data.blp:76
-#: data/ui/style-editor/editor-box.blp:133
+#: data/ui/sidebar/edit-item/data.blp:154
+#: data/ui/style-editor/editor-box.blp:181
 msgid "Marker Size"
 msgstr "Tamanho do marcador"
 
-#: data/ui/sidebar/edit-item/data.blp:95
+#: data/ui/sidebar/edit-item/data.blp:173
 msgid "Reduce Detail"
 msgstr "Reduzir detalhe"
 
-#: data/ui/sidebar/edit-item/data.blp:96
+#: data/ui/sidebar/edit-item/data.blp:174
 msgid "Draw fewer data points to improve performance"
 msgstr "Desenha menos pontos para aprimorar a performance"
 
@@ -793,7 +944,7 @@ msgid "Simplify"
 msgstr "Simplificar"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:9
-#: data/ui/style-editor/editor-box.blp:152
+#: data/ui/style-editor/editor-box.blp:200
 msgid "Error Bars"
 msgstr "Barras de erro"
 
@@ -806,7 +957,7 @@ msgid "Show Vertical"
 msgstr "Mostrar vertical"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:22
-#: data/ui/style-editor/editor-box.blp:203
+#: data/ui/style-editor/editor-box.blp:251
 msgid "Draw Above Data"
 msgstr "Sobrepor aos dados"
 
@@ -815,17 +966,17 @@ msgid "Color"
 msgstr "Cor"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:30
-#: data/ui/style-editor/editor-box.blp:155
+#: data/ui/style-editor/editor-box.blp:203
 msgid "Cap Length"
 msgstr "Comprimento do remate"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:44
-#: data/ui/style-editor/editor-box.blp:171
+#: data/ui/style-editor/editor-box.blp:219
 msgid "Cap Thickness"
 msgstr "Espessura do remate"
 
 #: data/ui/sidebar/edit-item/errorbar-group.blp:58
-#: data/ui/style-editor/editor-box.blp:187
+#: data/ui/style-editor/editor-box.blp:235
 msgid "Line Width"
 msgstr "Largura da linha"
 
@@ -912,6 +1063,10 @@ msgstr "Máximo"
 msgid "Step Spacing"
 msgstr "Espaçamento do passo"
 
+#: data/ui/sidebar/edit-item/variable.blp:62
+msgid "Animation Speed"
+msgstr "Velocidade de animação"
+
 #: data/ui/sidebar/figure-settings/settings-page.blp:5
 #: data/ui/sidebar/main.blp:30
 msgid "Figure Settings"
@@ -937,10 +1092,6 @@ msgstr "Eixo Y esquerdo"
 #: data/ui/sidebar/figure-settings/settings-page.blp:48
 msgid "Right Y Axis"
 msgstr "Eixo Y direito"
-
-#: data/ui/sidebar/figure-settings/settings-page.blp:52
-msgid "Appearance"
-msgstr "Aparência"
 
 #: data/ui/sidebar/figure-settings/settings-page.blp:55
 msgid "Show Legend"
@@ -1000,11 +1151,16 @@ msgctxt "legend-position"
 msgid "Center"
 msgstr "Centro"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:79
+#: data/ui/sidebar/figure-settings/settings-page.blp:74
+msgctxt "legend-position"
+msgid "Manual"
+msgstr "Manual"
+
+#: data/ui/sidebar/figure-settings/settings-page.blp:80
 msgid "Hide Unselected Items"
 msgstr "Ocultar itens não selecionados"
 
-#: data/ui/sidebar/figure-settings/settings-page.blp:83
+#: data/ui/sidebar/figure-settings/settings-page.blp:84
 #: data/ui/sidebar/figure-settings/style-page.blp:5
 #: graphs/style_editor/window.vala:72
 msgid "Style"
@@ -1071,34 +1227,38 @@ msgstr "Exportar dados…"
 msgid "Export Figure…"
 msgstr "Exportar figura…"
 
-#: data/ui/sidebar/main.blp:144 data/ui/style-editor/window.blp:293
+#: data/ui/sidebar/main.blp:137
+msgid "Copy Figure to Clipboard"
+msgstr "Copiar figura para área de transferência"
+
+#: data/ui/sidebar/main.blp:145 data/ui/style-editor/window.blp:293
 #: data/ui/style-editor/window.blp:305
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos de teclado"
 
-#: data/ui/sidebar/main.blp:145 data/ui/style-editor/window.blp:294
+#: data/ui/sidebar/main.blp:146 data/ui/style-editor/window.blp:294
 #: data/ui/style-editor/window.blp:306
 msgid "Help"
 msgstr "Ajuda"
 
-#: data/ui/sidebar/main.blp:146 data/ui/style-editor/window.blp:295
+#: data/ui/sidebar/main.blp:147 data/ui/style-editor/window.blp:295
 #: data/ui/style-editor/window.blp:307
 msgid "About Graphs"
 msgstr "Sobre o Gráficos"
 
-#: data/ui/sidebar/main.blp:152
+#: data/ui/sidebar/main.blp:153
 msgid "Add Data from File…"
 msgstr "Adicionar dados de arquivo…"
 
-#: data/ui/sidebar/main.blp:153
+#: data/ui/sidebar/main.blp:154
 msgid "Add Equation…"
 msgstr "Adicionar equação…"
 
-#: data/ui/sidebar/main.blp:154
+#: data/ui/sidebar/main.blp:155
 msgid "Add Fill…"
 msgstr "Adicionar preenchimento…"
 
-#: data/ui/sidebar/main.blp:155
+#: data/ui/sidebar/main.blp:156
 msgid "Generate Data…"
 msgstr "Gerar dados…"
 
@@ -1114,128 +1274,128 @@ msgstr "Combina todos os dados selecionados"
 msgid "Combine"
 msgstr "Combinar"
 
-#: data/ui/sidebar/operations.blp:46
+#: data/ui/sidebar/operations.blp:47
 msgid "Cut selected data"
 msgstr "Recorta os dados selecionados"
 
-#: data/ui/sidebar/operations.blp:57
+#: data/ui/sidebar/operations.blp:58
 msgid "Cut"
 msgstr "Recortar"
 
-#: data/ui/sidebar/operations.blp:62
+#: data/ui/sidebar/operations.blp:64
 msgid "Shift all data vertically with respect to each other"
 msgstr "Desloca todos os dados verticalmente uns em relação aos outros"
 
-#: data/ui/sidebar/operations.blp:73
+#: data/ui/sidebar/operations.blp:75
 msgid "Shift"
 msgstr "Deslocar"
 
-#: data/ui/sidebar/operations.blp:79
+#: data/ui/sidebar/operations.blp:82
 msgid "Normalize data"
 msgstr "Normaliza os dados"
 
-#: data/ui/sidebar/operations.blp:90
+#: data/ui/sidebar/operations.blp:93
 msgid "Normalize"
 msgstr "Normalizar"
 
-#: data/ui/sidebar/operations.blp:96
+#: data/ui/sidebar/operations.blp:99
 msgid "Smoothen data"
 msgstr "Suaviza os dados"
 
-#: data/ui/sidebar/operations.blp:110
+#: data/ui/sidebar/operations.blp:111
 msgid "Smoothen"
 msgstr "Suavizar"
 
 # "Center data" centraliza em torno da Origem do plano cartesiano. 
-#: data/ui/sidebar/operations.blp:116
+#: data/ui/sidebar/operations.blp:118
 msgid "Center data"
 msgstr "Trazer à origem"
 
-#: data/ui/sidebar/operations.blp:129
+#: data/ui/sidebar/operations.blp:131
 msgid "Center"
 msgstr "Centro"
 
-#: data/ui/sidebar/operations.blp:137 data/ui/transform.blp:23
+#: data/ui/sidebar/operations.blp:140 data/ui/transform.blp:23
 msgid "Transform"
 msgstr "Transformar"
 
-#: data/ui/sidebar/operations.blp:147
+#: data/ui/sidebar/operations.blp:150
 msgid "Get the derivative of the data"
 msgstr "Obtém a derivada dos dados"
 
-#: data/ui/sidebar/operations.blp:158
+#: data/ui/sidebar/operations.blp:161
 msgid "Derivative"
 msgstr "Derivada"
 
-#: data/ui/sidebar/operations.blp:164
+#: data/ui/sidebar/operations.blp:168
 msgid "Get the indefinite integral of the data"
 msgstr "Obtém a integral indefinida dos dados"
 
-#: data/ui/sidebar/operations.blp:175
+#: data/ui/sidebar/operations.blp:179
 msgid "Integral"
 msgstr "Integral"
 
-#: data/ui/sidebar/operations.blp:181
+#: data/ui/sidebar/operations.blp:186
 msgid "Get the Fast Fourier Transform of the data"
 msgstr "Obtém a Transformada Rápida de Fourier dos dados"
 
-#: data/ui/sidebar/operations.blp:193
+#: data/ui/sidebar/operations.blp:198
 msgid "FFT"
 msgstr "FFT"
 
-#: data/ui/sidebar/operations.blp:199
+#: data/ui/sidebar/operations.blp:205
 msgid "Get the Inverse Fast Fourier Transform of the data"
 msgstr "Obtém a Transformada Rápida Inversa de Fourier dos dados"
 
-#: data/ui/sidebar/operations.blp:211
+#: data/ui/sidebar/operations.blp:217
 msgid "Inverse FFT"
 msgstr "FFT inversa"
 
-#: data/ui/sidebar/operations.blp:217
+#: data/ui/sidebar/operations.blp:224
 msgid "Perform custom transformations on the data"
 msgstr "Executa transformações personalizadas nos dados"
 
-#: data/ui/sidebar/operations.blp:229
+#: data/ui/sidebar/operations.blp:236
 msgid "Custom Transformation"
 msgstr "Transformação personalizada"
 
-#: data/ui/sidebar/operations.blp:237
+#: data/ui/sidebar/operations.blp:245
 msgid "Modify"
 msgstr "Modificar"
 
-#: data/ui/sidebar/operations.blp:267
+#: data/ui/sidebar/operations.blp:275
 msgid "Translate X"
 msgstr "Transladar X"
 
-#: data/ui/sidebar/operations.blp:294
+#: data/ui/sidebar/operations.blp:303
 msgid "Translate Y"
 msgstr "Transladar Y"
 
-#: data/ui/sidebar/operations.blp:321
+#: data/ui/sidebar/operations.blp:331
 msgid "Multiply X"
 msgstr "Multiplicar X"
 
-#: data/ui/sidebar/operations.blp:348
+#: data/ui/sidebar/operations.blp:359
 msgid "Multiply Y"
 msgstr "Multiplicar Y"
 
-#: data/ui/sidebar/operations.blp:359
+#: data/ui/sidebar/operations.blp:371
 msgid "At Maximum Y Value"
 msgstr "Pelo valor máximo de Y"
 
-#: data/ui/sidebar/operations.blp:365
+#: data/ui/sidebar/operations.blp:377
 msgid "At Middle X Value"
 msgstr "Pelo ponto médio de X"
 
-#: data/ui/sidebar/operations.blp:374 data/ui/smoothen-settings.blp:35
+#: data/ui/sidebar/operations.blp:386 data/ui/smoothen-settings.blp:35
 msgid "Savitzky–Golay Filter"
 msgstr "Filtro Savitzky-Golay"
 
-#: data/ui/sidebar/operations.blp:380 data/ui/smoothen-settings.blp:58
+#: data/ui/sidebar/operations.blp:392 data/ui/smoothen-settings.blp:58
 msgid "Moving Average"
 msgstr "Média móvel"
 
-#: data/ui/sidebar/operations.blp:388
+#: data/ui/sidebar/operations.blp:400
 msgid "Advanced Settings"
 msgstr "Configurações avançadas"
 
@@ -1280,171 +1440,179 @@ msgid "Label size in relation to text size"
 msgstr "Tamanho do rótulo em relação ao tamanho do texto"
 
 #: data/ui/style-editor/editor-box.blp:63
+msgid "Datasets"
+msgstr "Conjuntos de dados"
+
+#: data/ui/style-editor/editor-box.blp:80
+msgid "Stair Step Position"
+msgstr "Posição do degrau da escada"
+
+#: data/ui/style-editor/editor-box.blp:111
 msgid "Lines"
 msgstr "Linhas"
 
-#: data/ui/style-editor/editor-box.blp:81
+#: data/ui/style-editor/editor-box.blp:129
 msgid "Line width"
 msgstr "Largura da linha"
 
-#: data/ui/style-editor/editor-box.blp:209
+#: data/ui/style-editor/editor-box.blp:257
 msgid "Axes"
 msgstr "Eixos"
 
-#: data/ui/style-editor/editor-box.blp:212
+#: data/ui/style-editor/editor-box.blp:260
 msgid "Axis Width"
 msgstr "Largura do eixo"
 
 # Apenas a área de plotagem é emoldurada.
-#: data/ui/style-editor/editor-box.blp:227
+#: data/ui/style-editor/editor-box.blp:275
 msgid "Draw Frame"
 msgstr "Emoldurar plotagem"
 
-#: data/ui/style-editor/editor-box.blp:233
+#: data/ui/style-editor/editor-box.blp:281
 msgid "Ticks"
 msgstr "Marcas de escala"
 
-#: data/ui/style-editor/editor-box.blp:236
+#: data/ui/style-editor/editor-box.blp:284
 msgid "Tick Directions"
 msgstr "Direções das marcas"
 
-#: data/ui/style-editor/editor-box.blp:241
+#: data/ui/style-editor/editor-box.blp:289
 msgid "Inwards"
 msgstr "Para dentro"
 
-#: data/ui/style-editor/editor-box.blp:242
+#: data/ui/style-editor/editor-box.blp:290
 msgid "Outwards"
 msgstr "Para fora"
 
-#: data/ui/style-editor/editor-box.blp:248
+#: data/ui/style-editor/editor-box.blp:296
 msgid "Minor Ticks"
 msgstr "Marcas secundárias"
 
-#: data/ui/style-editor/editor-box.blp:253
+#: data/ui/style-editor/editor-box.blp:301
 msgid "Major Tick Width"
 msgstr "Largura das marcas principais"
 
-#: data/ui/style-editor/editor-box.blp:269
+#: data/ui/style-editor/editor-box.blp:317
 msgid "Minor Tick Width"
 msgstr "Largura das marcas secundárias"
 
-#: data/ui/style-editor/editor-box.blp:286
+#: data/ui/style-editor/editor-box.blp:334
 msgid "Major Tick Length"
 msgstr "Comprimento das marcas principais"
 
-#: data/ui/style-editor/editor-box.blp:302
+#: data/ui/style-editor/editor-box.blp:350
 msgid "Minor Tick Length"
 msgstr "Comprimento das marcas secundárias"
 
-#: data/ui/style-editor/editor-box.blp:319
+#: data/ui/style-editor/editor-box.blp:367
 msgid "Show Tick Labels on all Axes"
 msgstr "Mostrar os rótulos das marcas em todos os eixos"
 
-#: data/ui/style-editor/editor-box.blp:324
+#: data/ui/style-editor/editor-box.blp:372
 msgid "Ticks on Bottom Axis"
 msgstr "Marcas no eixo inferior"
 
-#: data/ui/style-editor/editor-box.blp:329
+#: data/ui/style-editor/editor-box.blp:377
 msgid "Ticks on Left Axis"
 msgstr "Marcas no eixo esquerdo"
 
-#: data/ui/style-editor/editor-box.blp:334
+#: data/ui/style-editor/editor-box.blp:382
 msgid "Ticks on Right Axis"
 msgstr "Marcas no eixo direito"
 
-#: data/ui/style-editor/editor-box.blp:339
+#: data/ui/style-editor/editor-box.blp:387
 msgid "Ticks on Top Axis"
 msgstr "Marcas no eixo superior"
 
-#: data/ui/style-editor/editor-box.blp:345
+#: data/ui/style-editor/editor-box.blp:393
 msgid "Grid"
 msgstr "Grade"
 
-#: data/ui/style-editor/editor-box.blp:348
+#: data/ui/style-editor/editor-box.blp:396
 msgid "Show Grid"
 msgstr "Mostrar grade"
 
-#: data/ui/style-editor/editor-box.blp:353
+#: data/ui/style-editor/editor-box.blp:401
 msgid "Grid Width"
 msgstr "Largura da grade"
 
-#: data/ui/style-editor/editor-box.blp:370
+#: data/ui/style-editor/editor-box.blp:418
 msgid "Grid Opacity"
 msgstr "Opacidade da grade"
 
-#: data/ui/style-editor/editor-box.blp:388
+#: data/ui/style-editor/editor-box.blp:436
 msgid "Padding"
 msgstr "Espaçamento"
 
-#: data/ui/style-editor/editor-box.blp:389
+#: data/ui/style-editor/editor-box.blp:437
 msgid "Padding for different parts of the figure"
 msgstr "Espaçamento para diferentes partes da figura"
 
-#: data/ui/style-editor/editor-box.blp:392
+#: data/ui/style-editor/editor-box.blp:440
 msgid "Value Padding"
 msgstr "Valor do espaçamento"
 
-#: data/ui/style-editor/editor-box.blp:393
+#: data/ui/style-editor/editor-box.blp:441
 msgid "Padding between axes and values"
 msgstr "Espaçamento entre eixos e valores"
 
-#: data/ui/style-editor/editor-box.blp:409
+#: data/ui/style-editor/editor-box.blp:457
 msgid "Label Padding"
 msgstr "Espaçamento do rótulo"
 
-#: data/ui/style-editor/editor-box.blp:410
+#: data/ui/style-editor/editor-box.blp:458
 msgid "Padding between axes and labels"
 msgstr "Espaçamento entre eixos e rótulos"
 
-#: data/ui/style-editor/editor-box.blp:426
+#: data/ui/style-editor/editor-box.blp:474
 msgid "Title Padding"
 msgstr "Espaçamento do título"
 
-#: data/ui/style-editor/editor-box.blp:427
+#: data/ui/style-editor/editor-box.blp:475
 msgid "Padding between axes and the title"
 msgstr "Espaçamento entre eixos e o título"
 
-#: data/ui/style-editor/editor-box.blp:444
+#: data/ui/style-editor/editor-box.blp:492
 msgid "Colors"
 msgstr "Cores"
 
-#: data/ui/style-editor/editor-box.blp:448
+#: data/ui/style-editor/editor-box.blp:496
 msgid "Label text might be hard to read"
 msgstr "O texto do rótulo pode ser difícil de ler"
 
-#: data/ui/style-editor/editor-box.blp:460
+#: data/ui/style-editor/editor-box.blp:508
 msgid "Poor Contrast"
 msgstr "Contraste ruim"
 
-#: data/ui/style-editor/editor-box.blp:476
+#: data/ui/style-editor/editor-box.blp:524
 msgid "Text Color"
 msgstr "Cor do texto"
 
-#: data/ui/style-editor/editor-box.blp:488
+#: data/ui/style-editor/editor-box.blp:536
 msgid "Tick Color"
 msgstr "Cor da marca"
 
-#: data/ui/style-editor/editor-box.blp:500
+#: data/ui/style-editor/editor-box.blp:548
 msgid "Axis Color"
 msgstr "Cor do eixo"
 
-#: data/ui/style-editor/editor-box.blp:512
+#: data/ui/style-editor/editor-box.blp:560
 msgid "Grid Color"
 msgstr "Cor da grade"
 
-#: data/ui/style-editor/editor-box.blp:524
+#: data/ui/style-editor/editor-box.blp:572
 msgid "Background Color"
 msgstr "Cor da área de plotagem"
 
-#: data/ui/style-editor/editor-box.blp:536
+#: data/ui/style-editor/editor-box.blp:584
 msgid "Outline Color"
 msgstr "Cor do entorno"
 
-#: data/ui/style-editor/editor-box.blp:544
+#: data/ui/style-editor/editor-box.blp:592
 msgid "Line Colors"
 msgstr "Cores das linhas"
 
-#: data/ui/style-editor/editor-box.blp:549
+#: data/ui/style-editor/editor-box.blp:597
 msgid "Error Bar Colors"
 msgstr "Cores da barra de erro"
 
@@ -1515,7 +1683,7 @@ msgid "Open Preview"
 msgstr "Abrir prévia"
 
 #: data/ui/style-editor/window.blp:272 data/ui/curve-fitting.blp:176
-#: data/ui/window.blp:349
+#: data/ui/window.blp:354
 msgid "Canvas Failed to Load"
 msgstr "Falha ao carregar a tela"
 
@@ -1849,31 +2017,31 @@ msgstr "Alterar valor"
 msgid "Animate"
 msgstr "Animar"
 
-#: data/ui/window.blp:220
+#: data/ui/window.blp:225
 msgid "Drop Here to Import"
 msgstr "Arraste aqui para importar"
 
-#: data/ui/window.blp:253
+#: data/ui/window.blp:258
 msgid "Show Sidebar"
 msgstr "Mostrar barra lateral"
 
-#: data/ui/window.blp:262 data/ui/window.blp:308 graphs/window.vala:541
+#: data/ui/window.blp:267 data/ui/window.blp:313 graphs/window.vala:560
 msgid "Undo"
 msgstr "Desfazer"
 
-#: data/ui/window.blp:269 data/ui/window.blp:316
+#: data/ui/window.blp:274 data/ui/window.blp:321
 msgid "Redo"
 msgstr "Refazer"
 
-#: data/ui/window.blp:277 data/ui/window.blp:324
+#: data/ui/window.blp:282 data/ui/window.blp:329
 msgid "Optimize View Limits"
 msgstr "Otimizar limites da vista"
 
-#: data/ui/window.blp:285 data/ui/window.blp:331
+#: data/ui/window.blp:290 data/ui/window.blp:336
 msgid "Next View"
 msgstr "Próxima visualização"
 
-#: data/ui/window.blp:293 data/ui/window.blp:339
+#: data/ui/window.blp:298 data/ui/window.blp:344
 msgid "Previous View"
 msgstr "Visualização anterior"
 
@@ -1954,73 +2122,159 @@ msgstr "Exporta figura"
 
 #: data/ui/window-shortcuts.blp:101
 msgctxt "shortcut window"
+msgid "Copy Figure to Clipboard"
+msgstr "Copia a figura para área de transferência"
+
+#: data/ui/window-shortcuts.blp:106
+msgctxt "shortcut window"
 msgid "Save Project"
 msgstr "Salva projeto"
 
-#: data/ui/window-shortcuts.blp:106
+#: data/ui/window-shortcuts.blp:111
 msgctxt "shortcut window"
 msgid "Save Project As"
 msgstr "Salva projeto como"
 
-#: data/ui/window-shortcuts.blp:112
+#: data/ui/window-shortcuts.blp:117
 msgctxt "shortcut window"
 msgid "View"
 msgstr "Vizualização"
 
-#: data/ui/window-shortcuts.blp:115
+#: data/ui/window-shortcuts.blp:120
 msgctxt "shortcut window"
 msgid "Previous View"
 msgstr "Visualização anterior"
 
-#: data/ui/window-shortcuts.blp:120
+#: data/ui/window-shortcuts.blp:125
 msgctxt "shortcut window"
 msgid "Next View"
 msgstr "Próxima visualização"
 
-#: data/ui/window-shortcuts.blp:125
+#: data/ui/window-shortcuts.blp:130
 msgctxt "shortcut window"
 msgid "Optimize limits"
 msgstr "Otimiza limites"
 
-#: data/ui/window-shortcuts.blp:130
+#: data/ui/window-shortcuts.blp:135
 msgctxt "shortcut window"
 msgid "Zoom in"
 msgstr "Aproxima"
 
-#: data/ui/window-shortcuts.blp:135
+#: data/ui/window-shortcuts.blp:140
 msgctxt "shortcut window"
 msgid "Zoom out"
 msgstr "Diminui"
 
-#: data/ui/window-shortcuts.blp:140 data/ui/window-shortcuts.blp:159
+#: data/ui/window-shortcuts.blp:145 data/ui/window-shortcuts.blp:164
 msgctxt "shortcut window"
 msgid "Select None"
 msgstr "Seleciona nenhum"
 
-#: data/ui/window-shortcuts.blp:145
+#: data/ui/window-shortcuts.blp:150
 msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Alterna barra lateral"
 
-#: data/ui/window-shortcuts.blp:151
+#: data/ui/window-shortcuts.blp:156
 msgctxt "shortcut window"
 msgid "Actions"
 msgstr "Ações"
 
-#: data/ui/window-shortcuts.blp:154
+#: data/ui/window-shortcuts.blp:159
 msgctxt "shortcut window"
 msgid "Select All"
 msgstr "Seleciona tudo"
 
-#: data/ui/window-shortcuts.blp:164
+#: data/ui/window-shortcuts.blp:169
 msgctxt "shortcut window"
 msgid "Undo Action"
 msgstr "Desfaz ação"
 
-#: data/ui/window-shortcuts.blp:169
+#: data/ui/window-shortcuts.blp:174
 msgctxt "shortcut window"
 msgid "Redo Action"
 msgstr "Refaz ação"
+
+#: graphs/curve_fitting/dialog.vala:194
+msgid "Residuals"
+msgstr "Resíduos"
+
+#: graphs/curve_fitting/dialog.vala:337
+msgid "Parameters"
+msgstr "Parâmetros"
+
+#: graphs/curve_fitting/dialog.vala:348
+msgid "Statistics"
+msgstr "Estatísticas"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "R²"
+msgstr "R²"
+
+#: graphs/curve_fitting/dialog.vala:349
+msgid "RMSE"
+msgstr "RMSE"
+
+#: graphs/curve_fitting/dialog.vala:529
+#, c-format
+msgid "Fitting Parameters for %s"
+msgstr "Ajustando parâmetros para %s"
+
+#: graphs/curve_fitting/main.vala:83
+msgid ""
+"Please enter valid \n"
+"numeric parameters."
+msgstr ""
+"Por favor, insira um \n"
+"parâmetro numérico válido."
+
+#: graphs/curve_fitting/main.vala:84
+msgid ""
+"Constraint error: ensure \n"
+"Lower < Initial < Upper."
+msgstr ""
+"Erro de restrição: assegure \n"
+"Mínimo < Inicial < Máximo."
+
+#: graphs/curve_fitting/main.vala:85
+msgid ""
+"Matrix error: Data is \n"
+"insufficient for this model."
+msgstr ""
+"Erro de Matriz: Os dados são \n"
+"insuficientes para este modelo."
+
+#: graphs/curve_fitting/main.vala:86
+msgid ""
+"Fit failed: Max iterations \n"
+"reached without converging."
+msgstr ""
+"Ajuste falhou: Máximo de interações \n"
+"alcançado sem conversão."
+
+#: graphs/curve_fitting/main.vala:87
+msgid ""
+"Domain error: Equation not \n"
+"valid for this data range."
+msgstr ""
+"Erro de domínio: Equação inválida \n"
+"para este intervalo de dados."
+
+#: graphs/curve_fitting/main.vala:88
+msgid ""
+"Invalid equation: Check \n"
+"syntax and variables."
+msgstr ""
+"Equação inválida: Verifique \n"
+"a sintaxe e variáveis."
+
+#: graphs/curve_fitting/main.vala:89
+msgid ""
+"Confidence band error: \n"
+"Covariance matrix is unstable."
+msgstr ""
+"Erro de banda de confiança: \n"
+"Matriz de covariância é instável."
 
 #: graphs/file_import/parsers/columns/main.vala:35
 msgid "Custom delimiter cannot be empty"
@@ -2031,7 +2285,14 @@ msgctxt "import-mode"
 msgid "Columns"
 msgstr "Colunas"
 
-#: graphs/file_import/parsers/columns/reader.vala:107
+#: graphs/file_import/parsers/columns/reader.vala:25
+#: graphs/file_import/parsers/sql/reader.vala:129
+#: graphs/file_import/parsers/sql/reader.vala:134
+#, c-format
+msgid "Could not read \"%s\" as a date"
+msgstr "Não pôde ler \"%s\" como uma data"
+
+#: graphs/file_import/parsers/columns/reader.vala:124
 #, c-format
 msgid ""
 "Index error in %s, cannot access index %d on line %d, only %d columns were "
@@ -2040,14 +2301,21 @@ msgstr ""
 "Erro de índice em %s, não pode acessar o índice %d na linha  %d, só %d "
 "colunas foram encontradas"
 
-#: graphs/file_import/parsers/columns/reader.vala:134
+#: graphs/file_import/parsers/columns/reader.vala:153
 #, c-format
 msgid "Cannot import from file, bad value on line %d"
 msgstr "Não pode importar do arquivo, valor incorreto na linha %d"
 
-#: graphs/file_import/parsers/columns/reader.vala:153
-msgid "Failed to parse file."
-msgstr "Falha ao analisar o arquivo."
+#: graphs/file_import/parsers/columns/reader.vala:169
+#: graphs/file_import/parsers/xrdml/reader.vala:34
+#: graphs/file_import/parsers/xrdml/reader.vala:117
+msgid "The file does not contain any data points"
+msgstr "O arquivo não contém pontos de dados"
+
+#: graphs/file_import/parsers/columns/reader.vala:174
+#, c-format
+msgid "Failed to parse file: %s"
+msgstr "Falha ao analisar o arquivo: %s"
 
 #: graphs/file_import/parsers/columns/ui.vala:38
 #: graphs/file_import/parsers/spreadsheet/ui.vala:147
@@ -2055,12 +2323,12 @@ msgstr "Falha ao analisar o arquivo."
 msgid "Item %d"
 msgstr "Item %d"
 
-#: graphs/file_import/parsers/project/__init__.py:21
+#: graphs/file_import/parsers/project/parser.vala:12
 msgctxt "import-mode"
 msgid "Project"
 msgstr "Projeto"
 
-#: graphs/file_import/parsers/project/__init__.py:22 graphs/project.vala:21
+#: graphs/file_import/parsers/project/parser.vala:13 graphs/project.vala:67
 msgctxt "file-filter"
 msgid "Graphs Project File"
 msgstr "Arquivo de projeto do Gráficos"
@@ -2075,7 +2343,8 @@ msgctxt "file-filter"
 msgid "Spreadsheet"
 msgstr "Planilha"
 
-#: graphs/file_import/parsers/spreadsheet/reader.vala:13
+#: graphs/file_import/parsers/spreadsheet/reader.vala:16
+#: graphs/file_import/parsers/xrdml/reader.vala:15
 msgid "Failed to open File."
 msgstr "Falha ao abrir o arquivo."
 
@@ -2089,34 +2358,58 @@ msgctxt "file-filter"
 msgid "SQLite Database"
 msgstr "Base de dados SQLite"
 
-#: graphs/file_import/parsers/sql/reader.vala:133
+#: graphs/file_import/parsers/sql/reader.vala:165
 #, c-format
 msgid "Could not import data from table \"%s\", no numeric columns were found"
 msgstr ""
 "Não foi possível importar data da tabela \"%s\", nenhuma coluna numérica foi "
 "encontrada"
 
-#: graphs/file_import/parsers/sql/reader.vala:142
+#: graphs/file_import/parsers/sql/reader.vala:178
 msgid "No data found in table column"
 msgstr "Nenhum dado encontrado na coluna da tabela"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:24
+#: graphs/file_import/parsers/xrdml/main.vala:9
 msgctxt "import-mode"
 msgid "xrdml"
 msgstr "xrdml"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:25
+#: graphs/file_import/parsers/xrdml/main.vala:10
 msgctxt "file-filter"
 msgid "PANalytical XRDML"
 msgstr "PANalytical XRDML"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:69
+#: graphs/file_import/parsers/xrdml/reader.vala:21
+#: graphs/file_import/parsers/xrdml/reader.vala:375
+msgid "The file is not a valid XRDML file"
+msgstr "O arquivo não é um XRDML válido"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:148
+msgid "Intensity (cps)"
+msgstr "Intensidade (cps)"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:148
+msgid "Intensity (counts)"
+msgstr "Intensidade (contagem)"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:160
+#: graphs/file_import/parsers/xrdml/reader.vala:168
+msgid "The file does not contain any intensities"
+msgstr "O arquivo não contém intensidades"
+
+#: graphs/file_import/parsers/xrdml/reader.vala:190
 msgid "No positions found for the scan axis"
 msgstr "Nenhuma posição encontrada para o eixo de escaneamento"
 
-#: graphs/file_import/parsers/xrdml/__init__.py:79
-msgid "Intensity (cps)"
-msgstr "Intensidade (cps)"
+#: graphs/file_import/parsers/xrdml/ui.vala:34
+#, c-format
+msgid "Scan %d"
+msgstr "Digitalizar %d"
+
+#: graphs/file_import/parsers/xrdml/ui.vala:67
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d de %d selecionada"
 
 #: graphs/file_import/parsers/xry/parser.vala:23
 msgctxt "import-mode"
@@ -2153,38 +2446,38 @@ msgstr "Analisador falhou ao inicializar o widget de configurações."
 msgid "Defaults updated"
 msgstr "Padrões atualizados"
 
-#: graphs/file_import/file_import.vala:96
+#: graphs/file_import/file_import.vala:104
 msgctxt "file-filter"
 msgid "Supported files"
 msgstr "Arquivos suportados"
 
 #. columns
-#: graphs/file_import/file_import.vala:100
+#: graphs/file_import/file_import.vala:108
 msgctxt "file-filter"
 msgid "ASCII files"
 msgstr "Arquivos ASCII"
 
-#: graphs/item/data_item.vala:156
+#: graphs/item/data_item.vala:228
 msgid "Dataset"
 msgstr "Conjunto de dados"
 
-#: graphs/item/fill_item.vala:99
+#: graphs/item/fill_item.vala:117
 msgid "Positive Infinity"
 msgstr "Infinito positivo"
 
-#: graphs/item/fill_item.vala:100
+#: graphs/item/fill_item.vala:118
 msgid "Negative Infinity"
 msgstr "Infinito negativo"
 
-#: graphs/item/fill_item.vala:101
+#: graphs/item/fill_item.vala:119
 msgid "Custom Equation…"
 msgstr "Equação personalizada…"
 
-#: graphs/item/fill_item.vala:154
+#: graphs/item/fill_item.vala:169
 msgid "Fill"
 msgstr "Preencher"
 
-#: graphs/item/generated_data_item.vala:25
+#: graphs/item/generated_data_item.vala:22
 msgid "Generated Dataset"
 msgstr "Conjunto de dados gerados"
 
@@ -2197,12 +2490,12 @@ msgstr "Marcador"
 msgid "Label"
 msgstr "Camada"
 
-#: graphs/item/variable_item.vala:42
+#: graphs/item/variable_item.vala:43
 msgid "Variable"
 msgstr "Variável"
 
 #. Translators: Formatted with the name of a variable
-#: graphs/sidebar/edit_item/variable_box.vala:23
+#: graphs/sidebar/edit_item/variable_box.vala:25
 #, c-format
 msgid "Variable %s"
 msgstr "Variável %s"
@@ -2216,7 +2509,7 @@ msgstr "Eixo X"
 msgid "Y Axis"
 msgstr "Eixo Y"
 
-#: graphs/sidebar/figure_settings.vala:139
+#: graphs/sidebar/figure_settings.vala:145
 msgid "Defaults Updated"
 msgstr "Padrões atualizados"
 
@@ -2240,15 +2533,20 @@ msgstr "Tem certeza de que deseja excluir %s?"
 msgid "Graphs Style Editor — %s"
 msgstr "Editor de estilo de Gráficos — %s"
 
-#: graphs/style_editor/window.vala:321 graphs/style_io.py:247
+#: graphs/style_editor/window.vala:321 graphs/style_io.py:277
 msgid "X Label"
 msgstr "Rótulo X"
 
-#: graphs/style_editor/window.vala:322 graphs/style_io.py:248
+#: graphs/style_editor/window.vala:322 graphs/style_io.py:278
 msgid "Y Label"
 msgstr "Rótulo Y"
 
-#: graphs/__init__.py:41
+#: graphs/unit/date_time_unit.vala:44
+#, c-format
+msgid "Could not read \"%s\" as UNIX time in seconds"
+msgstr "Não pôde ler \"%s\" como um horário UNIX em segundos"
+
+#: graphs/__init__.py:39
 #, python-brace-format
 msgid "Could not load {font}"
 msgstr "Não foi possível carregar {font}"
@@ -2266,6 +2564,10 @@ msgstr ""
 #, c-format
 msgid "Deleted %s"
 msgstr "Excluir %s"
+
+#: graphs/actions.vala:281
+msgid "Copied figure to clipboard"
+msgstr "Figura copiada para área de transferência"
 
 #: graphs/add_equation.vala:97
 msgid "Shared with other equations"
@@ -2285,93 +2587,8 @@ msgstr "Nova janela"
 msgid "[FILE…]"
 msgstr "[ARQUIVO…]"
 
-#: graphs/curve_fitting.vala:83
-msgid ""
-"Please enter valid \n"
-"numeric parameters."
-msgstr ""
-"Por favor, insira um \n"
-"parâmetro numérico válido."
-
-#: graphs/curve_fitting.vala:84
-msgid ""
-"Constraint error: ensure \n"
-"Lower < Initial < Upper."
-msgstr ""
-"Erro de restrição: assegure \n"
-"Mínimo < Inicial < Máximo."
-
-#: graphs/curve_fitting.vala:85
-msgid ""
-"Matrix error: Data is \n"
-"insufficient for this model."
-msgstr ""
-"Erro de Matriz: Os dados são \n"
-"insuficientes para este modelo."
-
-#: graphs/curve_fitting.vala:86
-msgid ""
-"Fit failed: Max iterations \n"
-"reached without converging."
-msgstr ""
-"Ajuste falhou: Máximo de interações \n"
-"alcançado sem conversão."
-
-#: graphs/curve_fitting.vala:87
-msgid ""
-"Domain error: Equation not \n"
-"valid for this data range."
-msgstr ""
-"Erro de domínio: Equação inválida \n"
-"para este intervalo de dados."
-
-#: graphs/curve_fitting.vala:88
-msgid ""
-"Invalid equation: Check \n"
-"syntax and variables."
-msgstr ""
-"Equação inválida: Verifique \n"
-"a sintaxe e variáveis."
-
-#: graphs/curve_fitting.vala:89
-msgid ""
-"Confidence band error: \n"
-"Covariance matrix is unstable."
-msgstr ""
-"Erro de banda de confiança: \n"
-"Matriz de covariância é instável."
-
-#: graphs/curve_fitting.vala:280
-msgid "Residuals"
-msgstr "Resíduos"
-
-#: graphs/curve_fitting.vala:383
-msgid "Parameters"
-msgstr "Parâmetros"
-
-#: graphs/curve_fitting.vala:399
-msgid "Statistics"
-msgstr "Estatísticas"
-
-#: graphs/curve_fitting.vala:400
-msgid "R²"
-msgstr "R²"
-
-#: graphs/curve_fitting.vala:400
-msgid "RMSE"
-msgstr "RMSE"
-
-#: graphs/curve_fitting.vala:583
-#, c-format
-msgid "Fitting Parameters for %s"
-msgstr "Ajustando parâmetros para %s"
-
-#: graphs/data.py:340
-msgid "Failed to load project"
-msgstr "Falha ao carregar o projeto"
-
 # Aqui, parece haver um erro na string original.
-#: graphs/data.vala:629
+#: graphs/data.vala:683
 #, c-format
 msgid "Could not parse style %s, defaulting to system style"
 msgstr ""
@@ -2379,7 +2596,7 @@ msgstr ""
 "sistema"
 
 # Aqui, parece haver um erro na string original.
-#: graphs/data.vala:1071
+#: graphs/data.vala:1279
 #, c-format
 msgid "Could not find style %s, defaulting to system style"
 msgstr ""
@@ -2408,108 +2625,133 @@ msgctxt "file-filter"
 msgid "Text Files"
 msgstr "Arquivos de texto"
 
+#: graphs/history.vala:158 graphs/history.vala:164
+msgid "Invalid Item Type."
+msgstr "Item de tipo inválido."
+
 #: graphs/misc.vala:7
 msgctxt "file-filter"
 msgid "Matplotlib Style File"
 msgstr "Arquivo de estilo Matplotlib"
 
-#: graphs/operations.py:218
+#: graphs/operations.py:78 graphs/operations.py:260 graphs/operations.py:376
+msgid "Operation not supported for dates and times"
+msgstr "Operação não suportada para datas e horas"
+
+#: graphs/operations.py:252
 msgid "Unable to perform transformation, make sure the syntax is correct"
 msgstr ""
 "Não foi possível executar a transformação. Verifique se a sintaxe está "
 "correta"
 
-#: graphs/operations.py:287
+#: graphs/operations.py:327
 msgid "No data found in highlighted area"
 msgstr "Nenhum dado encontrado dentro da área destacada"
 
-#: graphs/operations.py:291
+#: graphs/operations.py:331
+msgid "Dates and numbers cannot be combined"
+msgstr "Datas e números não podem ser combinados"
+
+#: graphs/operations.py:335
 msgid "Some items lack error bars; they will be discarded"
 msgstr "Alguns itens não possuem barras de erro; eles serão descartados"
 
-#: graphs/operations.py:303
+#: graphs/operations.py:347
 msgid "Combined Data"
 msgstr "Dados combinados"
 
-#: graphs/operations.py:325 graphs/operations.py:628 graphs/operations.py:632
+#: graphs/operations.py:380 graphs/operations.py:705 graphs/operations.py:709
 msgid "No data found within the highlighted area"
 msgstr "Nenhum dado encontrado na área destacada"
 
-#: graphs/operations.py:439
+#: graphs/operations.py:504
 #, python-brace-format
 msgid "The operation on {name} did not result in a plottable equation"
 msgstr "A operação em {name} não resultou em uma equação plotável"
 
-#: graphs/operations.py:448
+#: graphs/operations.py:516
 msgid "Operation not supported for equations."
 msgstr "Operação não suportada para equações."
 
-#: graphs/operations.py:641
+#: graphs/operations.py:718
 msgid "Operation not supported for data items"
 msgstr "Operação não suportada para itens de dados"
 
-#: graphs/operations.py:644
+#: graphs/operations.py:721
 #, python-brace-format
 msgid "{name}: Error performing the operation"
 msgstr "{name}: Erro ao executar a operação"
 
-#: graphs/operations.py:653
+#: graphs/operations.py:730
 msgid "Data that was outside of the highlighted area has been discarded"
 msgstr "Os dados que estavam fora da área destacada foram descartados"
 
-#: graphs/project.py:61
+#: graphs/project.py:59
 msgid "Project file is missing data"
 msgstr "Está faltando dados no arquivo do projeto"
 
-#: graphs/project.py:82
+#: graphs/project.py:80
 msgid "Project is from a newer incompatible version of Graphs"
 msgstr "O projeto é de uma versão mais nova incompatível do Gráficos"
 
-#: graphs/project.py:313
+#: graphs/project.py:242 graphs/project.py:287 graphs/project.py:344
+#: graphs/project.py:360
+msgid "Invalid Item encountered."
+msgstr "Item inválido encontrado."
+
+#: graphs/project.py:408
 msgid "Failed to do legacy migration"
 msgstr "Falha ao fazer migração legada"
 
-#: graphs/project.py:315
+#: graphs/project.py:410
 msgid "Failed to parse project file"
 msgstr "Falha ao analisar o arquivo do projeto"
 
-#: graphs/project.py:321
+#: graphs/project.py:416
 msgid "Failed to migrate project"
 msgstr "Falha ao migrar o projeto"
 
-#: graphs/project.py:327
+#: graphs/project.py:422
 msgid "Failed to validate project"
 msgstr "Falha ao validar o projeto"
 
-#: graphs/project.vala:28
+#: graphs/project.vala:74
 msgid "Saved Project"
 msgstr "Projeto salvo"
 
-#: graphs/project.vala:43
+#: graphs/project.vala:89
 msgid "Project"
 msgstr "Projeto"
 
-#: graphs/style_io.py:108
+#: graphs/python_helper.vala:57
+msgid "Importing Legacy Projects is disallowed."
+msgstr "A importação de Projetos Legados não é recomendada."
+
+#: graphs/python_helper.vala:59
+msgid "Importing Beta Projects is disallowed."
+msgstr "A importação de Projetos Beta não é recomendada."
+
+#: graphs/style_io.py:111
 #, python-brace-format
 msgid "Missing colon in file {file}, line {line}"
 msgstr "Faltam dois pontos no arquivo {file}, linha {line}"
 
-#: graphs/style_io.py:116
+#: graphs/style_io.py:119
 #, python-brace-format
 msgid "Non-style related parameter {param} in file {file}"
 msgstr "Parâmetro não relacionado ao estilo {param} no arquivo {file}"
 
-#: graphs/style_io.py:119
+#: graphs/style_io.py:122
 #, python-brace-format
 msgid "Ignoring parameter {param} in file {file}"
 msgstr "Ignorando o parâmetro {param} no arquivo {file}"
 
-#: graphs/style_io.py:123
+#: graphs/style_io.py:126
 #, python-brace-format
 msgid "Duplicate key in file {file}, on line {line}"
 msgstr "Chave duplicada no arquivo {file}, na linha {line}"
 
-#: graphs/style_io.py:141
+#: graphs/style_io.py:144
 #, python-brace-format
 msgid ""
 "Bad value in file {file} on line {line}, custom parameter {key} is not "
@@ -2518,30 +2760,30 @@ msgstr ""
 "Valor incorreto no arquivo {file} na linha {line}, parâmetro customizado "
 "{key} não é suportado"
 
-#: graphs/style_io.py:165
+#: graphs/style_io.py:168
 #, python-brace-format
 msgid "Bad value in file {file} on line {line}"
 msgstr "Valor incorreto no arquivo {file} na linha {line}"
 
-#: graphs/style_io.py:170
+#: graphs/style_io.py:173
 #, python-brace-format
 msgid "Could not parse {filename}"
 msgstr "Não foi possível analisar {filename}"
 
-#: graphs/style_io.py:180
+#: graphs/style_io.py:183
 #, python-brace-format
 msgid "File {file}, does not contain name tag"
 msgstr "Arquivo {file}, não contém uma etiqueta de nome"
 
-#: graphs/styles.vala:160
+#: graphs/styles.vala:163
 msgid "System"
 msgstr "Sistema"
 
-#: graphs/utilities.vala:247
+#: graphs/utilities.vala:359
 msgid "All Files"
 msgstr "Todos os arquivos"
 
-#: graphs/utilities.vala:289
+#: graphs/utilities.vala:401
 msgid "Document Portal"
 msgstr "Portal de documentos"
 
@@ -2555,40 +2797,61 @@ msgstr "Parar animação"
 msgid "%s = %s"
 msgstr "%s = %s"
 
-#: graphs/window.vala:170
+#: graphs/window.vala:173
 msgid "Graphs (Development)"
 msgstr "Gráficos (Desenvolvimento)"
 
-#: graphs/window.vala:197
+#: graphs/window.vala:200
 msgid "Untitled Project"
 msgstr "Projeto sem título"
 
-#: graphs/window.vala:198
+#: graphs/window.vala:201
 msgid "Draft"
 msgstr "Rascunho"
 
 #. Translators: Window title that will be formatted with the project name.
-#: graphs/window.vala:204
+#: graphs/window.vala:207
 #, c-format
 msgid "Graphs — %s"
 msgstr "Gráficos — %s"
 
+#. Translators: Formatted with the item name
+#: graphs/window.vala:303
+#, c-format
+msgid "Could not add %s, dates and numbers cannot share an axis"
+msgstr "Não pôde adicionar %s, datas e números não podem partilhar o mesmo eixo"
+
+#: graphs/window.vala:308
+#, c-format
+msgid "Could not add %d item, dates and numbers cannot share an axis"
+msgid_plural "Could not add %d items, dates and numbers cannot share an axis"
+msgstr[0] ""
+"Não pôde adicionar item %d, data e números não podem partilhar o mesmo eixo"
+msgstr[1] ""
+"Não pôde adicionar itens %d, data e números não podem partilhar o mesmo eixo"
+
 #. Translators: Formatted with item name and data points respectively
-#: graphs/window.vala:503
+#: graphs/window.vala:522
 #, c-format
 msgid "%s is drawn with reduced detail using %d points"
 msgstr "%s é desenhado em detalhe reduzido usando %d pontos"
 
-#: graphs/window.vala:509
+#: graphs/window.vala:528
 #, c-format
 msgid "%d item is drawn with reduced detail using %d points"
 msgid_plural "%d items are drawn with reduced detail using %d points"
 msgstr[0] "%d item é desenhado em detalhe reduzido usando %d pontos"
 msgstr[1] "%d itens são desenhados em detalhe reduzido usando %d pontos"
 
-#: graphs/window.vala:531
+#: graphs/window.vala:550
 msgid "Open Location"
 msgstr "Abrir local"
+
+#~ msgid "Line and Markers"
+#~ msgstr "Linha e marcadores"
+
+#~ msgid "Failed to load project"
+#~ msgstr "Falha ao carregar o projeto"
 
 #~ msgid "Labels"
 #~ msgstr "Rótulos"
