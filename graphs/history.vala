@@ -273,8 +273,80 @@ namespace Graphs {
             _batch.append (new DataHistoryFigureSettingsChange ((owned) spec, (owned) old_value, (owned) new_value));
         }
 
-        public DataHistoryChange[] @get () {
-            return _batch.steal ();
+        private class Entry {
+            public int index;
+            public DataHistoryChange change;
+
+            public Entry (int index, DataHistoryChange change) {
+                this.index = index;
+                this.change = change;
+            }
+        }
+
+        public DataHistoryChange[]? @get () {
+            uint n = _batch.length;
+            if (n == 0) return null;
+
+            var collapsed = new HashTable<string, Entry> (str_hash, str_equal);
+            var order = new ManagedArray<string> ((int) n);
+
+            foreach (var change in _batch) {
+                if (change is DataHistoryPropertyChange) {
+                    unowned var property_change = (DataHistoryPropertyChange) change;
+                    uint index = property_change.index ();
+                    unowned var spec = property_change.spec ();
+                    unowned var new_val = property_change.new_value ();
+
+                    string key = "item:%d:%s".printf ((int) index, spec.name);
+
+                    if (!collapsed.contains (key)) {
+                        collapsed.insert (key, new Entry (order.length, change));
+                        order.append (key);
+                    } else {
+                        unowned var first_old_entry = collapsed.lookup (key);
+                        unowned var first_old_change = (DataHistoryPropertyChange) first_old_entry.change;
+                        unowned var first_old_val = first_old_change.old_value ();
+
+                        if (spec.values_cmp (first_old_val, new_val) == 0) {
+                            collapsed.remove (key);
+                            order.remove_at (first_old_entry.index);
+                        } else {
+                            first_old_entry.change = new DataHistoryPropertyChange (index, spec, first_old_val, new_val);
+
+                        }
+                    }
+                } else if (change is DataHistoryFigureSettingsChange) {
+                    unowned var figure_settings_change = (DataHistoryFigureSettingsChange) change;
+                    unowned var spec = figure_settings_change.spec ();
+                    unowned var new_val = figure_settings_change.new_value ();
+
+                    string key = "figure:%s".printf (spec.name);
+
+                    if (!collapsed.contains (key)) {
+                        collapsed.insert (key, new Entry (order.length, change));
+                        order.append (key);
+                    } else {
+                        unowned var first_old_entry = collapsed.lookup (key);
+                        unowned var first_old_change = (DataHistoryFigureSettingsChange) first_old_entry.change;
+                        unowned var first_old_val = first_old_change.old_value ();
+
+                        if (spec.values_cmp (first_old_val, new_val) == 0) {
+                            collapsed.remove (key);
+                            order.remove_at (first_old_entry.index);
+                        } else {
+                            first_old_entry.change = new DataHistoryFigureSettingsChange (spec, first_old_val, new_val);
+                        }
+                    }
+                } else return _batch.steal ();
+            }
+
+            n = order.length;
+            if (n == 0) return null;
+            DataHistoryChange[] result = new DataHistoryChange[n];
+            for (int i = 0; i < n; i++) {
+                result[i] = collapsed.lookup (order[i]).change;
+            }
+            return (owned) result;
         }
 
         public void clear () {
