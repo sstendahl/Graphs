@@ -1080,6 +1080,8 @@ namespace Graphs {
 
             this.can_undo = _data_history.can_back ();
             this.can_redo = true;
+            this.unsaved = true;
+            notify_property ("unsaved");
             add_view_history_state ();
         }
 
@@ -1130,6 +1132,8 @@ namespace Graphs {
 
             this.can_undo = true;
             this.can_redo = _data_history.can_forward ();
+            this.unsaved = true;
+            notify_property ("unsaved");
             add_view_history_state ();
         }
 
