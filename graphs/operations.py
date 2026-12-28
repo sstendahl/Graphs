@@ -705,7 +705,7 @@ class DataOperations():
         orig_xerr = data.get_xerr()
         orig_yerr = data.get_yerr()
         xdata, ydata = orig_xdata, orig_ydata
-        xerr, yerr = None, None
+        xerr, yerr = orig_xerr, orig_yerr
 
         if interaction_mode == Graphs.Mode.SELECT:
             startx, stopx = get_selected_limits(
@@ -914,7 +914,7 @@ class DataOperations():
         """Calculate derivative of all selected data."""
         xdata_arr = utilities.vector_to_ndarray(xdata)
         ydata_arr = utilities.vector_to_ndarray(ydata)
-        deriv = numpy.gradient(xdata_arr, ydata_arr)
+        deriv = numpy.gradient(ydata_arr, xdata_arr)
         return xdata, utilities.ndarray_to_vector(deriv), False, True
 
     @staticmethod
@@ -924,8 +924,8 @@ class DataOperations():
     ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
         """Calculate indefinite integral of all selected data."""
         integral = scipy.integrate.cumulative_trapezoid(
-            utilities.vector_to_ndarray(xdata),
             utilities.vector_to_ndarray(ydata),
+            utilities.vector_to_ndarray(xdata),
             initial=0,
         )
         return xdata, utilities.ndarray_to_vector(integral), False, True
