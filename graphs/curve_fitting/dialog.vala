@@ -33,16 +33,16 @@ namespace Graphs.CurveFitting {
         private unowned Adw.PreferencesGroup parameters_group { get; }
 
         [GtkChild]
-        private unowned ResultRow r2_row { get; }
+        private unowned Adw.ActionRow r2_row { get; }
 
         [GtkChild]
-        private unowned ResultRow adjusted_r2_row { get; }
+        private unowned Adw.ActionRow adjusted_r2_row { get; }
 
         [GtkChild]
-        private unowned ResultRow rmse_row { get; }
+        private unowned Adw.ActionRow rmse_row { get; }
 
         [GtkChild]
-        private unowned ResultRow sse_row { get; }
+        private unowned Adw.ActionRow sse_row { get; }
 
         [GtkChild]
         private unowned Gtk.Label error_label { get; }
@@ -96,6 +96,13 @@ namespace Graphs.CurveFitting {
                 fit_curve ();
             });
             action_map.add_action (confidence_action);
+
+            Action round_action = settings.create_action ("round-results");
+            round_action.notify.connect (() => {
+                if (fit_result == null) return;
+                fit_curve ();
+            });
+            action_map.add_action (round_action);
 
             Action optimization_action = settings.create_action ("optimization");
             optimization_action.notify.connect (() => {
@@ -258,12 +265,13 @@ namespace Graphs.CurveFitting {
             if (error != CurveFittingError.NONE) {
                 error_label.label = error.to_text ();
                 foreach (unowned ParameterBox box in parameter_boxes) {
-                    box.clear ();
+                    box.subtitle = "—";
+                    box.copy_button.sensitive = false;
                 }
-                r2_row.clear ();
-                adjusted_r2_row.clear ();
-                rmse_row.clear ();
-                sse_row.clear ();
+                r2_row.subtitle = "—";
+                adjusted_r2_row.subtitle = "—";
+                rmse_row.subtitle = "—";
+                sse_row.subtitle = "—";
                 confirm_button.set_sensitive (false);
                 fit_result = null;
 
@@ -359,12 +367,21 @@ namespace Graphs.CurveFitting {
 
             for (int i = 0; i < n_params; i++) {
                 double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
-                parameter_boxes[i].set_result (parameters[i], err);
+                parameter_boxes[i].subtitle = format_number (parameters[i]);
+                if (err > 0) parameter_boxes[i].subtitle += " ± " + format_number (err);
+                parameter_boxes[i].copy_button.sensitive = true;
             }
-            r2_row.set_result (r2);
-            adjusted_r2_row.set_result (adjusted_r2);
-            rmse_row.set_result (rmse);
-            sse_row.set_result (sse);
+            r2_row.subtitle = format_number (r2);
+            adjusted_r2_row.subtitle = format_number (adjusted_r2);
+            rmse_row.subtitle = format_number (rmse);
+            sse_row.subtitle = format_number (sse);
+        }
+
+        private string format_number (double number) {
+            if (!settings.get_boolean ("round-results")) return "%.15g".printf (number);
+
+            string text = "%#.3g".printf (number);
+            return text.has_suffix (".") ? text[0:-1] : text;
         }
 
         private void update_parameters () {
@@ -496,6 +513,7 @@ namespace Graphs.CurveFitting {
                     var p_box = new ParameterBox (param);
                     p_box.set_bounds_visible (use_bounds);
 
+                    p_box.copied.connect (on_copied);
                     p_box.initial.notify["text"].connect (update_parameters);
                     p_box.upper_bound.notify["text"].connect (update_parameters);
                     p_box.lower_bound.notify["text"].connect (update_parameters);
@@ -512,6 +530,10 @@ namespace Graphs.CurveFitting {
                 set_results (CurveFittingError.EQUATION);
                 return false;
             }
+        }
+
+        private void on_copied () {
+            toast_overlay.add_toast (new Adw.Toast (_("Copied to Clipboard")));
         }
 
         [GtkCallback]
@@ -582,7 +604,10 @@ namespace Graphs.CurveFitting {
     }
 
     [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/parameters.ui")]
-    private class ParameterBox : ResultRow {
+    private class ParameterBox : Adw.ExpanderRow {
+
+        [GtkChild]
+        public unowned Gtk.Button copy_button { get; }
 
         [GtkChild]
         public unowned Adw.EntryRow initial { get; }
@@ -594,6 +619,8 @@ namespace Graphs.CurveFitting {
         public unowned Adw.EntryRow lower_bound { get; }
 
         public FittingParameter param { get; construct set; }
+
+        public signal void copied ();
 
         public ParameterBox (FittingParameter param) {
             this.param = param;
@@ -607,31 +634,11 @@ namespace Graphs.CurveFitting {
             upper_bound.set_visible (visible);
             lower_bound.set_visible (visible);
         }
-    }
 
-    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/result.ui")]
-    private class ResultRow : Adw.ExpanderRow {
-
-        [GtkChild]
-        private unowned Adw.ActionRow unrounded { get; }
-
-        public void set_result (double number, double error = 0) {
-            this.subtitle = format_number (number);
-            unrounded.subtitle = "%.15g".printf (number);
-            if (error > 0) {
-                this.subtitle += " ± " + format_number (error);
-                unrounded.subtitle += "\n± %.15g".printf (error);
-            }
-        }
-
-        public void clear () {
-            this.subtitle = "—";
-            unrounded.subtitle = "—";
-        }
-
-        private string format_number (double number) {
-            string text = "%#.3g".printf (number);
-            return text.has_suffix (".") ? text[0:-1] : text;
+        [GtkCallback]
+        private void on_copy () {
+            get_clipboard ().set_text (subtitle);
+            copied ();
         }
     }
 }

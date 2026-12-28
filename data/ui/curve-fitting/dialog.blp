@@ -124,20 +124,40 @@ template $GraphsCurveFittingDialog: Adw.Dialog {
                 };
               };
 
-              $GraphsCurveFittingResultRow r2_row {
+              Adw.ActionRow r2_row {
                 title: _("R²");
+                subtitle-selectable: true;
+
+                styles [
+                  "property",
+                ]
               }
 
-              $GraphsCurveFittingResultRow adjusted_r2_row {
+              Adw.ActionRow adjusted_r2_row {
                 title: _("Adjusted R²");
+                subtitle-selectable: true;
+
+                styles [
+                  "property",
+                ]
               }
 
-              $GraphsCurveFittingResultRow rmse_row {
+              Adw.ActionRow rmse_row {
                 title: _("RMSE");
+                subtitle-selectable: true;
+
+                styles [
+                  "property",
+                ]
               }
 
-              $GraphsCurveFittingResultRow sse_row {
+              Adw.ActionRow sse_row {
                 title: _("SSE");
+                subtitle-selectable: true;
+
+                styles [
+                  "property",
+                ]
               }
             }
           }
@@ -287,6 +307,11 @@ menu fitting_menu {
     item {
       label: _("Show Residuals");
       action: "win.show-residuals";
+    }
+
+    item {
+      label: _("Round Results");
+      action: "win.round-results";
     }
   }
 }

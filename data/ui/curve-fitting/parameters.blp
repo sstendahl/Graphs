@@ -1,7 +1,23 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $GraphsCurveFittingParameterBox: $GraphsCurveFittingResultRow {
+template $GraphsCurveFittingParameterBox: Adw.ExpanderRow {
+  styles [
+    "property",
+  ]
+
+  [suffix]
+  Button copy_button {
+    valign: center;
+    icon-name: "edit-copy-symbolic";
+    tooltip-text: _("Copy");
+    clicked => $on_copy();
+
+    styles [
+      "flat",
+    ]
+  }
+
   Adw.EntryRow initial {
     title: _("Initial Guess");
   }

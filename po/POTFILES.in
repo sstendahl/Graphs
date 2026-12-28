@@ -4,7 +4,6 @@ data/se.sjoerd.Graphs.desktop.in
 data/se.sjoerd.Graphs.gschema.xml
 data/ui/curve-fitting/dialog.blp
 data/ui/curve-fitting/parameters.blp
-data/ui/curve-fitting/result.blp
 data/ui/dialogs/beta-disallowed.blp
 data/ui/dialogs/delete-style.blp
 data/ui/dialogs/legacy-migration-disallowed.blp

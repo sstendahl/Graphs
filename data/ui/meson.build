@@ -2,7 +2,6 @@
 blueprint_files = [
   'curve-fitting/dialog.blp',
   'curve-fitting/parameters.blp',
-  'curve-fitting/result.blp',
   'dialogs/beta-disallowed.blp',
   'dialogs/delete-style.blp',
   'dialogs/invalid-project.blp',
