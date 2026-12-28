@@ -52,10 +52,10 @@ namespace Graphs {
             _xdata = new Vector.from_variant (variant.get_child_value (0));
             _ydata = new Vector.from_variant (variant.get_child_value (1));
 
-            var xerr = variant.get_child_value (2);
-            var yerr = variant.get_child_value (3);
-            _xerr = xerr.is_of_type (new VariantType ("mad")) ? null : new Vector.from_variant (xerr);
-            _yerr = yerr.is_of_type (new VariantType ("mad")) ? null : new Vector.from_variant (yerr);
+            Variant? xerr = variant.get_child_value (2).get_maybe ();
+            Variant? yerr = variant.get_child_value (3).get_maybe ();
+            _xerr = xerr == null ? null : new Vector.from_variant (xerr);
+            _yerr = yerr == null ? null : new Vector.from_variant (yerr);
         }
     }
 
