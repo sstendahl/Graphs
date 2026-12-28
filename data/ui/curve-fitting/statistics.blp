@@ -1,0 +1,67 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GraphsCurveFittingStatisticsGroup: Adw.PreferencesGroup {
+  title: _("Statistics");
+
+  header-suffix: MenuButton {
+    valign: center;
+    icon-name: "info-symbolic";
+    tooltip-text: _("More info");
+
+    styles [
+      "flat",
+    ]
+
+    popover: Popover {
+      Label {
+        label: _(
+          "<b>R²</b>\nShare of the variation in the data explained by the fit in linear equations, where 1 is a perfect fit.\n\n<b>Adjusted R²</b>\nR² corrected for the number of parameters, in case multiple parameters are used.\n\n<b>RMSE</b>\nRoot Mean Square Error, the typical difference between the data and the fit.\n\n<b>SSE</b>\nSum of Squared Errors, the sum of all squared differences between the data and the fit. The fit makes this as small as possible."
+        );
+        use-markup: true;
+        wrap: true;
+        max-width-chars: 40;
+        margin-top: 12;
+        margin-bottom: 12;
+        margin-start: 12;
+        margin-end: 12;
+      }
+    };
+  };
+
+  Adw.ActionRow r2_row {
+    title: _("R²");
+    subtitle-selectable: true;
+
+    styles [
+      "property",
+    ]
+  }
+
+  Adw.ActionRow adjusted_r2_row {
+    title: _("Adjusted R²");
+    subtitle-selectable: true;
+
+    styles [
+      "property",
+    ]
+  }
+
+  Adw.ActionRow rmse_row {
+    title: _("RMSE");
+    subtitle-selectable: true;
+
+    styles [
+      "property",
+    ]
+  }
+
+  Adw.ActionRow sse_row {
+    title: _("SSE");
+    subtitle-selectable: true;
+
+    styles [
+      "property",
+    ]
+  }
+}

@@ -69,6 +69,14 @@ namespace Graphs {
         }
     }
 
+    [Compact]
+    public class FitMetrics {
+        public double sse;
+        public double rmse;
+        public double r2;
+        public double adjusted_r2;
+    }
+
     public enum CurveFittingError {
         NONE,
         VALUE,
@@ -91,5 +99,12 @@ namespace Graphs {
                 default: assert_not_reached ();
             }
         }
+    }
+
+    private string format_number (double number, bool round) {
+        if (!round) return "%.15g".printf (number);
+
+        string text = "%#.3g".printf (number);
+        return text.has_suffix (".") ? text[0:-1] : text;
     }
 }
