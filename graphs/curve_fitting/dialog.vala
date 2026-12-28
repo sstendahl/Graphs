@@ -3,7 +3,7 @@ namespace Graphs.CurveFitting {
     /**
      * Curve fitting dialog.
      */
-    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting.ui")]
+    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/dialog.ui")]
     private class Dialog : Adw.Dialog {
         private const string DATA_COLOR = "#1A5FB4";
         private const string FIT_COLOR = "#A51D2D";
@@ -30,10 +30,22 @@ namespace Graphs.CurveFitting {
         private unowned Adw.EntryRow custom_equation { get; }
 
         [GtkChild]
-        private unowned Gtk.Box fitting_params_box { get; }
+        private unowned Adw.PreferencesGroup parameters_group { get; }
 
         [GtkChild]
-        private unowned Gtk.TextView text_view { get; }
+        private unowned Adw.ActionRow r2_row { get; }
+
+        [GtkChild]
+        private unowned Adw.ActionRow adjusted_r2_row { get; }
+
+        [GtkChild]
+        private unowned Adw.ActionRow rmse_row { get; }
+
+        [GtkChild]
+        private unowned Adw.ActionRow sse_row { get; }
+
+        [GtkChild]
+        private unowned Gtk.Label error_label { get; }
 
         [GtkChild]
         private unowned Adw.ToastOverlay toast_overlay { get; }
@@ -52,12 +64,12 @@ namespace Graphs.CurveFitting {
         private Ast ast;
         private Vector x_fit;
         private HashTable<string, FittingParameter> fitting_parameters;
+        private ParameterBox[] parameter_boxes = {};
         private string[] free_vars = {};
         private FigureSettings canvas_settings;
         private FigureSettings residuals_settings;
         private DataHolder data;
         private FitResult? fit_result;
-        private Ast fitted_equation;
         private ListStore main_canvas_items;
         private ListStore residuals_canvas_items;
 
@@ -85,10 +97,17 @@ namespace Graphs.CurveFitting {
             });
             action_map.add_action (confidence_action);
 
+            Action round_action = settings.create_action ("round-results");
+            round_action.notify.connect (() => {
+                if (fit_result == null) return;
+                fit_curve ();
+            });
+            action_map.add_action (round_action);
+
             Action optimization_action = settings.create_action ("optimization");
             optimization_action.notify.connect (() => {
                 update_bounds_visibility ();
-                fit_curve ();
+                update_parameters ();
             });
             action_map.add_action (optimization_action);
 
@@ -146,7 +165,7 @@ namespace Graphs.CurveFitting {
             data_curve.color = DATA_COLOR;
             data_curve.markersize = 13;
             data_curve.markerstyle = POINT;
-            data_curve.linestyle = SOLID;
+            data_curve.linestyle = NONE;
             data_curve.plottype = LINE;
 
             var fitted_curve = new DataItem (style, new Vector.empty (), new Vector.empty ());
@@ -235,22 +254,24 @@ namespace Graphs.CurveFitting {
         }
 
         private void set_results (CurveFittingError error) {
-            var buffer = text_view.get_buffer ();
-            buffer.set_text ("");
-            var tag_table = buffer.get_tag_table ();
-            var bold_tag = tag_table.lookup ("bold");
-            if (bold_tag == null) bold_tag = buffer.create_tag ("bold", "weight", 700);
-
-            Gtk.TextIter end_iter;
-            buffer.get_end_iter (out end_iter);
-
             var fitted_curve = (DataItem) main_canvas_items.get_item (0);
             var fill = (FillItem) main_canvas_items.get_item (1);
             var data_curve = (DataItem) main_canvas_items.get_item (2);
             var residuals = (DataItem) residuals_canvas_items.get_item (0);
 
+            error_label.visible = error != CurveFittingError.NONE;
+            parameters_group.visible = parameter_boxes.length > 0;
+
             if (error != CurveFittingError.NONE) {
-                buffer.insert (ref end_iter, error.to_text (), -1);
+                error_label.label = error.to_text ();
+                foreach (unowned ParameterBox box in parameter_boxes) {
+                    box.subtitle = "—";
+                    box.copy_button.sensitive = false;
+                }
+                r2_row.subtitle = "—";
+                adjusted_r2_row.subtitle = "—";
+                rmse_row.subtitle = "—";
+                sse_row.subtitle = "—";
                 confirm_button.set_sensitive (false);
                 fit_result = null;
 
@@ -270,13 +291,14 @@ namespace Graphs.CurveFitting {
             if (fit_result == null) return;
 
             unowned var fitted_equation_str = fit_result.fitted_equation;
+            Ast fitted_equation;
             Program program;
             try {
                 fitted_equation = expression_to_ast (fitted_equation_str);
                 program = ast_to_program (fitted_equation);
             } catch (MathError e) { assert_not_reached (); }
             var y_fit = program.eval (x_fit);
-            double r2, rmse;
+            double r2, adjusted_r2, rmse, sse;
 
             unowned double[] covars = fit_result.covars;
             unowned double[] parameters = fit_result.parameters;
@@ -292,12 +314,15 @@ namespace Graphs.CurveFitting {
                 program.eval (xdata).data,
                 residuals_data.data,
                 n,
+                n_params,
                 out r2,
-                out rmse
+                out adjusted_r2,
+                out rmse,
+                out sse
             );
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
-            fitted_curve.name = "Y = " + ast_to_expression (fitted_equation);
+            fitted_curve.name = "Y = " + ast_to_expression (ast);
 
             if (conf_level > 0) {
                 try {
@@ -340,27 +365,43 @@ namespace Graphs.CurveFitting {
             residuals_settings.min_left = -max_residual;
             residuals_settings.max_left = max_residual;
 
-            buffer.insert_with_tags_by_name (ref end_iter, _("Parameters") + "\n", -1, "bold");
-
             for (int i = 0; i < n_params; i++) {
-                buffer.insert (ref end_iter, "%s: %.3g".printf (free_vars[i], parameters[i]), -1);
-                if (conf_level > 0) {
-                    double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
-                    buffer.insert (ref end_iter, " (± %.3g)".printf (err), -1);
-                }
-                buffer.insert (ref end_iter, "\n", -1);
+                double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
+                parameter_boxes[i].subtitle = format_number (parameters[i]);
+                if (err > 0) parameter_boxes[i].subtitle += " ± " + format_number (err);
+                parameter_boxes[i].copy_button.sensitive = true;
             }
-
-            buffer.insert_with_tags_by_name (ref end_iter, "\n" + _("Statistics") + "\n", -1, "bold");
-            string r2_rmse = "%s: %.3g\n%s: %.3g".printf (_("R²"), r2, _("RMSE"), rmse);
-            buffer.insert (ref end_iter, r2_rmse, -1);
+            r2_row.subtitle = format_number (r2);
+            adjusted_r2_row.subtitle = format_number (adjusted_r2);
+            rmse_row.subtitle = format_number (rmse);
+            sse_row.subtitle = format_number (sse);
         }
 
-        private void on_entry_change (Object object, ParamSpec p) {
-            var entry = (Adw.EntryRow) object;
-            var row = (ParameterBox) entry.get_ancestor (typeof (ParameterBox));
+        private string format_number (double number) {
+            if (!settings.get_boolean ("round-results")) return "%.15g".printf (number);
 
-            double init, low, high;
+            string text = "%#.3g".printf (number);
+            return text.has_suffix (".") ? text[0:-1] : text;
+        }
+
+        private void update_parameters () {
+            if (parameter_boxes.length == 0) return;
+
+            var error = CurveFittingError.NONE;
+            foreach (unowned ParameterBox row in parameter_boxes) {
+                var row_error = update_parameter (row);
+                if (error == CurveFittingError.NONE) error = row_error;
+            }
+
+            if (error == CurveFittingError.NONE) {
+                fit_curve ();
+            } else {
+                set_results (error);
+            }
+        }
+
+        private CurveFittingError update_parameter (ParameterBox row) {
+            double init, low = -double.INFINITY, high = double.INFINITY;
             bool value_error = false;
 
             var widget = row.initial;
@@ -372,7 +413,7 @@ namespace Graphs.CurveFitting {
             }
 
             widget = row.lower_bound;
-            if (try_evaluate_string (widget.get_text (), out low)) {
+            if (!widget.visible || try_evaluate_string (widget.get_text (), out low)) {
                 widget.remove_css_class ("error");
             } else {
                 widget.add_css_class ("error");
@@ -380,44 +421,37 @@ namespace Graphs.CurveFitting {
             }
 
             widget = row.upper_bound;
-            if (try_evaluate_string (widget.get_text (), out high)) {
+            if (!widget.visible || try_evaluate_string (widget.get_text (), out high)) {
                 widget.remove_css_class ("error");
             } else {
                 widget.add_css_class ("error");
                 value_error = true;
             }
 
-            if (value_error) {
-                set_results (CurveFittingError.VALUE);
-                return;
-            }
+            if (value_error) return CurveFittingError.VALUE;
 
             if (low >= high) {
                 row.lower_bound.add_css_class ("error");
                 row.upper_bound.add_css_class ("error");
-                set_results (CurveFittingError.BOUNDS);
-                return;
+                return CurveFittingError.BOUNDS;
             }
 
             if (!(low <= init <= high)) {
                 row.initial.add_css_class ("error");
-                set_results (CurveFittingError.BOUNDS);
-                return;
+                return CurveFittingError.BOUNDS;
             }
 
             var param = row.param;
             param.set_initial (init);
             param.set_lower_bound (low);
             param.set_upper_bound (high);
-            fit_curve ();
+            return CurveFittingError.NONE;
         }
 
         private void update_bounds_visibility () {
             bool visible = settings.get_enum ("optimization") > 0;
-            var entry = (ParameterBox) fitting_params_box.get_first_child ();
-            while (entry != null) {
-                entry.set_bounds_visible (visible);
-                entry = (ParameterBox) entry.get_next_sibling ();
+            foreach (unowned ParameterBox box in parameter_boxes) {
+                box.set_bounds_visible (visible);
             }
         }
 
@@ -452,11 +486,10 @@ namespace Graphs.CurveFitting {
         }
 
         private bool handle_new_equation (string equation) {
-            // clear existing widgets
-            Gtk.Widget widget;
-            while ((widget = fitting_params_box.get_last_child ()) != null) {
-                fitting_params_box.remove (widget);
+            foreach (unowned ParameterBox box in parameter_boxes) {
+                parameters_group.remove (box);
             }
+            parameter_boxes = {};
 
             try {
                 ast = expression_to_ast (equation);
@@ -480,16 +513,18 @@ namespace Graphs.CurveFitting {
                     var p_box = new ParameterBox (param);
                     p_box.set_bounds_visible (use_bounds);
 
-                    p_box.initial.notify["text"].connect (on_entry_change);
-                    p_box.upper_bound.notify["text"].connect (on_entry_change);
-                    p_box.lower_bound.notify["text"].connect (on_entry_change);
+                    p_box.copied.connect (on_copied);
+                    p_box.initial.notify["text"].connect (update_parameters);
+                    p_box.upper_bound.notify["text"].connect (update_parameters);
+                    p_box.lower_bound.notify["text"].connect (update_parameters);
 
-                    fitting_params_box.append (p_box);
+                    parameters_group.add (p_box);
+                    parameter_boxes += p_box;
                     new_map.set (variable, param);
                 }
                 fitting_parameters = new_map;
 
-                fit_curve ();
+                update_parameters ();
                 return true;
             } catch (MathError e) {
                 set_results (CurveFittingError.EQUATION);
@@ -497,27 +532,82 @@ namespace Graphs.CurveFitting {
             }
         }
 
+        private void on_copied () {
+            toast_overlay.add_toast (new Adw.Toast (_("Copied to Clipboard")));
+        }
+
         [GtkCallback]
         private void on_accept () {
             settings.set_enum ("equation", (int) equation.get_selected ());
             settings.set_string ("custom-equation", custom_equation.get_text ());
+            string suffix = "";
+            int n = 2;
+            while (is_suffix_taken (suffix)) {
+                suffix = @"_$n";
+                n++;
+            }
+            add_suffix (ast.root (), suffix);
 
-            Item item = new EquationItem (window.data.selected_style_params, fitted_equation) {
-                name = "Y = " + ast_to_expression (fitted_equation),
+            var style = window.data.selected_style_params;
+            var fit = new EquationItem (style, ast) {
+                name = "Y = " + ast_to_expression (ast),
             };
-            Item[] items = {item};
+            Item[] items = {fit};
+            for (int i = 0; i < free_vars.length; i++) {
+                double value = fit_result.parameters[i];
+                double error = Math.sqrt (fit_result.covars[i * free_vars.length + i]);
+                var variable = new VariableItem (free_vars[i] + suffix, value);
+                if (error > 0) {
+                    variable.min = value - error;
+                    variable.max = value + error;
+                }
+                items += variable;
+            }
+
+            int conf_level = settings.get_enum ("confidence");
+            Binding? binding = null;
+            if (conf_level > 0) {
+                string fitted = fit_result.fitted_equation;
+                string spread = "%d*sqrt(%s)".printf (conf_level, fit_result.variance);
+                var band = new FillItem (style, new Vector.empty (), new Vector.empty (), new Vector.empty ()) {
+                    name = "%s ± %dσ".printf (fit.name, conf_level),
+                };
+                try {
+                    band.set_upper_equation (expression_to_ast (@"($fitted) + $spread"));
+                    band.set_lower_equation (expression_to_ast (@"($fitted) - $spread"));
+                    binding = fit.bind_property ("color", band, "color");
+                    items += band;
+                } catch {}
+            }
             window.data.add_items (items);
+            if (binding != null) binding.unbind ();
 
             window.data.optimize_limits ();
             close ();
         }
+
+        private void add_suffix (Expression? expression, string suffix) {
+            if (expression == null) return;
+            if (expression.type () == VARIABLE && expression.name () != "x") {
+                expression.set_name (expression.name () + suffix);
+            }
+            add_suffix (expression.left (), suffix);
+            add_suffix (expression.right (), suffix);
+        }
+
+        private bool is_suffix_taken (string suffix) {
+            foreach (unowned string name in free_vars) {
+                if (window.data.get_variable_item (name + suffix) != null) return true;
+            }
+            return false;
+        }
     }
 
-    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/fitting-parameters.ui")]
-    private class ParameterBox : Gtk.Box {
+    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/parameters.ui")]
+    private class ParameterBox : Adw.ExpanderRow {
 
         [GtkChild]
-        private unowned Gtk.Label label { get; }
+        public unowned Gtk.Button copy_button { get; }
 
         [GtkChild]
         public unowned Adw.EntryRow initial { get; }
@@ -530,16 +620,25 @@ namespace Graphs.CurveFitting {
 
         public FittingParameter param { get; construct set; }
 
+        public signal void copied ();
+
         public ParameterBox (FittingParameter param) {
             this.param = param;
-            string msg = _("Fitting Parameters for %s").printf (param.get_name ());
-            label.set_markup (@"<b> $msg: </b>");
+            this.title = param.get_name ();
             initial.set_text (param.get_initial ().to_string ());
+            lower_bound.set_text (param.get_lower_bound ().to_string ());
+            upper_bound.set_text (param.get_upper_bound ().to_string ());
         }
 
         public void set_bounds_visible (bool visible) {
             upper_bound.set_visible (visible);
             lower_bound.set_visible (visible);
+        }
+
+        [GtkCallback]
+        private void on_copy () {
+            get_clipboard ().set_text (subtitle);
+            copied ();
         }
     }
 }

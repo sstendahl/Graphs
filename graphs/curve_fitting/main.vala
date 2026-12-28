@@ -52,6 +52,7 @@ namespace Graphs {
         public double[] parameters;
         public double[] covars;
         public string fitted_equation;
+        public string variance;
         public string[] derivatives;
 
         // Python cannot mutate specific field types
