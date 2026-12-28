@@ -4,6 +4,7 @@ Wrapper classes for mpl artists.
 
 Provides GObject based wrappers for mpl artists.
 """
+import math
 import time
 from itertools import islice
 
@@ -56,7 +57,8 @@ def _decimate(x_keys, ydata, nan_indices, sorted_x, x_start, x_stop, pixels):
             return None
         return numpy.arange(first, last)
 
-    bucket_size = visible_count // bucket_count
+    bucket_size = math.ceil(visible_count / bucket_count)
+    bucket_count = visible_count // bucket_size
     bucketed_end = first + bucket_size * bucket_count
     buckets = ydata[first:bucketed_end].reshape(bucket_count, bucket_size)
     bucket_starts = first + numpy.arange(bucket_count) * bucket_size
