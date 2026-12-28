@@ -137,6 +137,9 @@
     <key name="show-residuals" type="b">
       <default>false</default>
     </key>
+    <key name="round-results" type="b">
+      <default>true</default>
+    </key>
   </schema>
 
   <schema id="se.sjoerd.Graphs.actions.smoothen">

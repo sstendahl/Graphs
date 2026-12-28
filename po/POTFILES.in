@@ -2,6 +2,8 @@
 data/se.sjoerd.Graphs.metainfo.xml.in
 data/se.sjoerd.Graphs.desktop.in
 data/se.sjoerd.Graphs.gschema.xml
+data/ui/curve-fitting/dialog.blp
+data/ui/curve-fitting/parameters.blp
 data/ui/dialogs/beta-disallowed.blp
 data/ui/dialogs/delete-style.blp
 data/ui/dialogs/invalid-project.blp
@@ -43,9 +45,7 @@ data/ui/add-equation.blp
 data/ui/add-fill.blp
 data/ui/color-button.blp
 data/ui/color-row.blp
-data/ui/curve-fitting.blp
 data/ui/export-figure.blp
-data/ui/fitting-parameters.blp
 data/ui/generate-data.blp
 data/ui/item-box.blp
 data/ui/smoothen-settings.blp

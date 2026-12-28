@@ -43,6 +43,8 @@ def fit_curve(
         return Graphs.CurveFittingError.CONVERGENCE
     except (ValueError, ZeroDivisionError, OverflowError):
         return Graphs.CurveFittingError.DOMAIN
+    except TypeError:
+        return Graphs.CurveFittingError.SINGULAR
 
     if numpy.any(numpy.isinf(param_cov)):
         return Graphs.CurveFittingError.SINGULAR
@@ -57,5 +59,10 @@ def fit_curve(
     # Substitute each free variables with the calculated value.
     values = dict(zip(free_vars, params))
     result.fitted_equation = str(sympy.simplify(symbolic.subs(values)))
+
+    gradient = sympy.Matrix([
+        sympy.diff(symbolic, sympy.Symbol(name)) for name in free_vars
+    ]).subs(values)
+    result.variance = str(gradient.dot(sympy.Matrix(param_cov) * gradient))
 
     return Graphs.CurveFittingError.NONE
