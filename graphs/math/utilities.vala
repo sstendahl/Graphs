@@ -97,23 +97,13 @@ namespace Graphs.MathTools {
             return result;
         }
 
-        int[] indices = new int[point_count];
-
-        for (int i = 0; i < point_count; i++) {
-            indices[i] = i;
-        }
-
-        qsort_with_data<int> (indices, sizeof (int), (index_a, index_b) => {
-                    if (x_data.data[index_a] < x_data.data[index_b]) return -1;
-                    if (x_data.data[index_a] > x_data.data[index_b]) return 1;
-                    return 0;
-                });
+        uint[] indices = x_data.sorted_indices ();
 
         for (int i = 0; i < targets.length; i++) {
             double target = targets.data[i];
 
-            int first = indices[0];
-            int last = indices[point_count - 1];
+            uint first = indices[0];
+            uint last = indices[point_count - 1];
 
             if (target <= x_data.data[first]) {
                 result.data[i] = y_data.data[first];
@@ -138,8 +128,8 @@ namespace Graphs.MathTools {
                 }
             }
 
-            int lower = indices[low];
-            int upper = indices[high];
+            uint lower = indices[low];
+            uint upper = indices[high];
 
             double x_lower = x_data.data[lower];
             double x_upper = x_data.data[upper];
@@ -171,6 +161,17 @@ namespace Graphs.MathTools {
         } catch (MathError e) {
             return false;
         }
+    }
+
+    public static void sort_data (
+        Vector xdata, Vector ydata, Vector? xerr, Vector? yerr,
+        out Vector out_xdata, out Vector out_ydata, out Vector? out_xerr, out Vector? out_yerr
+    ) {
+        uint[] indices = xdata.sorted_indices ();
+        out_xdata = xdata.reordered (indices);
+        out_ydata = ydata.reordered (indices);
+        out_xerr = xerr == null ? null : xerr.reordered (indices);
+        out_yerr = yerr == null ? null : yerr.reordered (indices);
     }
 
     [CCode (cname = "filter_nonfinite")]
