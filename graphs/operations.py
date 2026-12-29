@@ -943,7 +943,7 @@ class DataOperations():
             numpy.fft.fftfreq(
                 xdata.get_length(),
                 xdata.get(1) - xdata.get(0),
-            )
+            ),
         )
         x_fourier = utilities.ndarray_to_vector(x_fourier)
         y_fourier = utilities.ndarray_to_vector(y_fourier)
