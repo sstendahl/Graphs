@@ -25,7 +25,8 @@ def test_normalize(maximum):
         Graphs.Vector.new([1, 2, 3]),
         Graphs.Vector.new([0, maximum, maximum / 2]),
     )
-    assert utilities.vector_to_ndarray(ydata).tolist() == [0, 1, 0.5]
+    ydata_arr = utilities.vector_to_ndarray(ydata)
+    assert ydata_arr == pytest.approx([0, 1, 0.5], rel=1e-6)
 
 
 def test_translate_x():

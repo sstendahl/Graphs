@@ -49,20 +49,19 @@ def fit_curve(
     if numpy.any(numpy.isinf(param_cov)):
         return Graphs.CurveFittingError.SINGULAR
 
+    derivatives = [
+        sympy.diff(symbolic, sympy.Symbol(name)) for name in free_vars
+    ]
+
     result.set_parameters(params)
     result.set_covars(param_cov.flatten())
-    result.set_derivatives([
-        str(sympy.diff(symbolic, sympy.Symbol(name)))
-        for name in free_vars
-    ])
+    result.set_derivatives([str(d) for d in derivatives])
 
     # Substitute each free variables with the calculated value.
     values = dict(zip(free_vars, params))
     result.fitted_equation = str(sympy.simplify(symbolic.subs(values)))
 
-    gradient = sympy.Matrix([
-        sympy.diff(symbolic, sympy.Symbol(name)) for name in free_vars
-    ]).subs(values)
+    gradient = sympy.Matrix(derivatives).subs(values)
     result.variance = str(gradient.dot(sympy.Matrix(param_cov) * gradient))
 
     return Graphs.CurveFittingError.NONE

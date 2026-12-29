@@ -22,40 +22,22 @@ namespace Graphs.CurveFitting {
 
         [GtkChild]
         private unowned Adw.ComboRow equation { get; }
-
         [GtkChild]
         private unowned Gtk.Button confirm_button { get; }
-
         [GtkChild]
         private unowned Adw.EntryRow custom_equation { get; }
-
         [GtkChild]
         private unowned Adw.PreferencesGroup parameters_group { get; }
-
         [GtkChild]
-        private unowned Adw.ActionRow r2_row { get; }
-
-        [GtkChild]
-        private unowned Adw.ActionRow adjusted_r2_row { get; }
-
-        [GtkChild]
-        private unowned Adw.ActionRow rmse_row { get; }
-
-        [GtkChild]
-        private unowned Adw.ActionRow sse_row { get; }
-
+        private unowned StatisticsGroup statistics_group { get; }
         [GtkChild]
         private unowned Gtk.Label error_label { get; }
-
         [GtkChild]
         private unowned Adw.ToastOverlay toast_overlay { get; }
-
         [GtkChild]
         private unowned Adw.OverlaySplitView split_view { get; }
-
         [GtkChild]
         private unowned Adw.Bin canvas_container { get; }
-
         [GtkChild]
         private unowned Adw.Bin residuals_container { get; }
 
@@ -268,10 +250,7 @@ namespace Graphs.CurveFitting {
                     box.subtitle = "—";
                     box.copy_button.sensitive = false;
                 }
-                r2_row.subtitle = "—";
-                adjusted_r2_row.subtitle = "—";
-                rmse_row.subtitle = "—";
-                sse_row.subtitle = "—";
+                statistics_group.clear ();
                 confirm_button.set_sensitive (false);
                 fit_result = null;
 
@@ -298,7 +277,6 @@ namespace Graphs.CurveFitting {
                 program = ast_to_program (fitted_equation);
             } catch (MathError e) { assert_not_reached (); }
             var y_fit = program.eval (x_fit);
-            double r2, adjusted_r2, rmse, sse;
 
             unowned double[] covars = fit_result.covars;
             unowned double[] parameters = fit_result.parameters;
@@ -309,16 +287,12 @@ namespace Graphs.CurveFitting {
             uint n = xdata.length;
             uint n_params = free_vars.length;
             var residuals_data = new Vector.empty (n);
-            fit_metrics (
-                data.get_ydata ().data,
-                program.eval (xdata).data,
-                residuals_data.data,
+            var metrics = fit_metrics (
+                data.get_ydata (),
+                program.eval (xdata),
+                residuals_data,
                 n,
-                n_params,
-                out r2,
-                out adjusted_r2,
-                out rmse,
-                out sse
+                n_params
             );
             residuals.data = new DataHolder (xdata, residuals_data, null, null);
             fitted_curve.data = new DataHolder (x_fit, y_fit, null, null);
@@ -365,23 +339,14 @@ namespace Graphs.CurveFitting {
             residuals_settings.min_left = -max_residual;
             residuals_settings.max_left = max_residual;
 
+            bool round = settings.get_boolean ("round-results");
             for (int i = 0; i < n_params; i++) {
                 double err = Math.sqrt (covars[i * n_params + i]) * conf_level;
-                parameter_boxes[i].subtitle = format_number (parameters[i]);
-                if (err > 0) parameter_boxes[i].subtitle += " ± " + format_number (err);
+                parameter_boxes[i].subtitle = format_number (parameters[i], round);
+                if (err > 0) parameter_boxes[i].subtitle += " ± " + format_number (err, round);
                 parameter_boxes[i].copy_button.sensitive = true;
             }
-            r2_row.subtitle = format_number (r2);
-            adjusted_r2_row.subtitle = format_number (adjusted_r2);
-            rmse_row.subtitle = format_number (rmse);
-            sse_row.subtitle = format_number (sse);
-        }
-
-        private string format_number (double number) {
-            if (!settings.get_boolean ("round-results")) return "%.15g".printf (number);
-
-            string text = "%#.3g".printf (number);
-            return text.has_suffix (".") ? text[0:-1] : text;
+            statistics_group.set_statistics (metrics, round);
         }
 
         private void update_parameters () {
@@ -600,45 +565,6 @@ namespace Graphs.CurveFitting {
                 if (window.data.get_variable_item (name + suffix) != null) return true;
             }
             return false;
-        }
-    }
-
-    [GtkTemplate (ui = "/se/sjoerd/Graphs/ui/curve-fitting/parameters.ui")]
-    private class ParameterBox : Adw.ExpanderRow {
-
-        [GtkChild]
-        public unowned Gtk.Button copy_button { get; }
-
-        [GtkChild]
-        public unowned Adw.EntryRow initial { get; }
-
-        [GtkChild]
-        public unowned Adw.EntryRow upper_bound { get; }
-
-        [GtkChild]
-        public unowned Adw.EntryRow lower_bound { get; }
-
-        public FittingParameter param { get; construct set; }
-
-        public signal void copied ();
-
-        public ParameterBox (FittingParameter param) {
-            this.param = param;
-            this.title = param.get_name ();
-            initial.set_text (param.get_initial ().to_string ());
-            lower_bound.set_text (param.get_lower_bound ().to_string ());
-            upper_bound.set_text (param.get_upper_bound ().to_string ());
-        }
-
-        public void set_bounds_visible (bool visible) {
-            upper_bound.set_visible (visible);
-            lower_bound.set_visible (visible);
-        }
-
-        [GtkCallback]
-        private void on_copy () {
-            get_clipboard ().set_text (subtitle);
-            copied ();
         }
     }
 }

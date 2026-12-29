@@ -339,3 +339,15 @@ _vector_set_masked (gdouble *restrict data, gsize len, const GtkBitset *mask,
     }
   while (gtk_bitset_iter_next (&iter, &i));
 }
+
+gdouble
+_vector_sum (gdouble *restrict data, gsize len)
+{
+  gdouble sum = 0.0;
+
+#pragma omp simd reduction(+ : sum)
+  for (gsize i = 0; i < len; i++)
+    sum += data[i];
+
+  return sum;
+}
