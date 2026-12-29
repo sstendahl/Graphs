@@ -14,8 +14,8 @@ clamp_log_lower (gdouble x)
 static gint
 value_compare_func (gconstpointer ap, gconstpointer bp, gpointer user_data)
 {
-  const gdouble a = *(const guint *)ap;
-  const gdouble b = *(const guint *)bp;
+  const gdouble a = *(const gdouble *)ap;
+  const gdouble b = *(const gdouble *)bp;
 
   return (a > b) - (a < b);
 }
@@ -237,13 +237,13 @@ graphs_vector_median (GraphsVector *self)
   const gsize len = self->data_length1;
 
   gdouble *restrict copy = g_malloc_n (len, sizeof (gdouble));
-  memcpy (copy, self->data, len);
+  memcpy (copy, self->data, len * sizeof (gdouble));
 
   g_sort_array (copy, len, sizeof (gdouble), &value_compare_func, NULL);
 
   gdouble result = (len % 2)
                        ? copy[len / 2]
-                       : ((gdouble)copy[len / 2 - 1] + copy[len / 2]) / 2.0;
+                       : (gdouble)(copy[len / 2 - 1] + copy[len / 2]) / 2.0;
 
   g_free (copy);
 
@@ -381,7 +381,8 @@ graphs_vector_set_aranged (GraphsVector *self)
   gdouble *restrict data = self->data;
   const gsize len = self->data_length1;
 
-  g_return_if_fail (len > 0);
+  if (len == 0)
+    return;
 
 #pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
