@@ -45,3 +45,5 @@ void _vector_set_constant (gdouble *restrict data, gsize len, gdouble value);
 void _vector_set_masked (gdouble *restrict data, gsize len,
                          const GtkBitset *mask,
                          const gdouble *restrict other_data);
+
+gdouble _vector_sum (gdouble *restrict data, gsize len);

@@ -89,6 +89,10 @@ namespace Graphs {
             return (owned) result;
         }
 
+        public double mean () {
+            return _sum (data) / length;
+        }
+
         public double midrange () {
             double min, max;
             _minmax (data, false, out min, out max);
@@ -121,6 +125,10 @@ namespace Graphs {
             if (mask.is_empty ()) return;
             return_if_fail (mask.get_maximum () < length);
             _set_masked (data, mask, v.data);
+        }
+
+        public double sum () {
+            return _sum (data);
         }
 
         // C Helpers
@@ -163,5 +171,8 @@ namespace Graphs {
 
         [CCode (cname = "_vector_set_masked", cheader_filename = "math/vector.h")]
         private static extern void _set_masked (double[] data, Gtk.Bitset mask, [CCode (array_length = false)] double[] other_data);
+
+        [CCode (cname = "_vector_sum", cheader_filename = "math/vector.h")]
+        private static extern double _sum (double[] data);
     }
 }

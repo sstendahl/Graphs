@@ -847,8 +847,9 @@ class DataOperations():
             magnitude = numpy.nanmax(numpy.abs(ydata_arr))
         if not magnitude > 0:
             return xdata, ydata, False, False
-        new_ydata = utilities.ndarray_to_vector(ydata_arr / magnitude)
-        return xdata, new_ydata, False, False
+        ydata = ydata.copy()
+        ydata.multiply_constant(1 / magnitude)
+        return xdata, ydata, False, False
 
     @staticmethod
     def smoothen(

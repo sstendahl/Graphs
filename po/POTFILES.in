@@ -4,6 +4,7 @@ data/se.sjoerd.Graphs.desktop.in
 data/se.sjoerd.Graphs.gschema.xml
 data/ui/curve-fitting/dialog.blp
 data/ui/curve-fitting/parameters.blp
+data/ui/curve-fitting/statistics.blp
 data/ui/dialogs/beta-disallowed.blp
 data/ui/dialogs/delete-style.blp
 data/ui/dialogs/invalid-project.blp
@@ -62,6 +63,8 @@ graphs/canvas/scales.py
 graphs/curve_fitting/__init__.py
 graphs/curve_fitting/dialog.vala
 graphs/curve_fitting/main.vala
+graphs/curve_fitting/parameter_box.vala
+graphs/curve_fitting/statistics_group.vala
 graphs/file_import/parsers/columns/main.vala
 graphs/file_import/parsers/columns/reader.vala
 graphs/file_import/parsers/columns/ui.vala
