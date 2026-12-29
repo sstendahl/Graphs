@@ -1,8 +1,6 @@
-#include "vector.h"
+#include "../graphs.h"
 
-#include <math.h>
 #include <omp.h>
-#include <stdlib.h>
 
 #define MIN_LOG_VALUE 1e-300
 #define MAX_LOG_VALUE 1e300
@@ -14,44 +12,46 @@ clamp_log_lower (gdouble x)
 }
 
 static gint
+value_compare_func (gconstpointer ap, gconstpointer bp, gpointer user_data)
+{
+  const gdouble a = *(const guint *)ap;
+  const gdouble b = *(const guint *)bp;
+
+  return (a > b) - (a < b);
+}
+
+static gint
 index_compare_func (gconstpointer ap, gconstpointer bp, gpointer user_data)
 {
   const gdouble *restrict data = (gdouble *)user_data;
-  const gdouble a = data[*(guint *)ap];
-  const gdouble b = data[*(guint *)bp];
+  const gdouble a = data[*(const guint *)ap];
+  const gdouble b = data[*(const guint *)bp];
 
-  if (a < b)
-    return -1;
-  if (a > b)
-    return 1;
-  return 0;
+  return (a > b) - (a < b);
 }
 
 void
-_vector_add_constant (gdouble *restrict data, gsize len, gdouble value)
+graphs_vector_add_constant (GraphsVector *self, gdouble value)
 {
+  g_return_if_fail (self != NULL);
+
+  gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
 #pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     data[i] += value;
 }
 
 gboolean
-_vector_arange (gdouble *restrict data, gsize len)
+graphs_vector_fill_equidistant (GraphsVector *self, gdouble start,
+                                gdouble stop, GraphsScale scale)
 {
-  if (len == 0)
-    return FALSE;
+  g_return_val_if_fail (self != NULL, FALSE);
 
-#pragma omp parallel for simd
-  for (gsize i = 0; i < len; i++)
-    data[i] = i;
+  gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
 
-  return TRUE;
-}
-
-gboolean
-_vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
-                          gdouble stop, GraphsScale scale)
-{
   if (len < 2)
     return FALSE;
 
@@ -163,9 +163,14 @@ _vector_fill_equidistant (gdouble *restrict data, gsize len, gdouble start,
   return TRUE;
 }
 
-bool
-_vector_is_sorted (const gdouble *restrict data, gsize len)
+gboolean
+graphs_vector_is_sorted (GraphsVector *self)
 {
+  g_return_val_if_fail (self != NULL, FALSE);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
   gboolean unsorted = false;
 
 #pragma omp simd reduction(|| : unsorted)
@@ -178,36 +183,83 @@ _vector_is_sorted (const gdouble *restrict data, gsize len)
   return !unsorted;
 }
 
-void
-_vector_mask_between (const gdouble *restrict data, gsize len, GtkBitset *mask,
-                      const gdouble min, const gdouble max)
+GtkBitset *
+graphs_vector_mask_between (GraphsVector *self, const gdouble min,
+                            const gdouble max)
 {
+  g_return_val_if_fail (self != NULL, NULL);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
+  GtkBitset *mask = gtk_bitset_new_empty ();
+
 #pragma omp simd
   for (guint i = 0; i < len; i++)
     {
       if (data[i] >= min && data[i] <= max)
         gtk_bitset_add (mask, i);
     }
+
+  return mask;
 }
 
-void
-_vector_masked (const gdouble *restrict data, gsize len,
-                gdouble *restrict new_data, GtkBitset *mask, gboolean inverse)
+GraphsVector *
+graphs_vector_masked (GraphsVector *self, GtkBitset *mask, gboolean inverse)
 {
+  g_return_val_if_fail (self != NULL, NULL);
+  g_return_val_if_fail (mask != NULL, NULL);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
+  const guint m_size = gtk_bitset_get_size (mask);
+  const guint n = inverse ? len - m_size : m_size;
+
+  GraphsVector *result = graphs_vector_new_empty (n);
+  gdouble *restrict new_data = result->data;
+
   guint j = 0;
   for (guint i = 0; i < len; i++)
     {
       if (gtk_bitset_contains (mask, i) != inverse)
         new_data[j++] = data[i];
     }
+
+  return result;
+}
+
+gdouble
+graphs_vector_median (GraphsVector *self)
+{
+  g_return_val_if_fail (self != NULL, FALSE);
+
+  const gsize len = self->data_length1;
+
+  gdouble *restrict copy = g_malloc_n (len, sizeof (gdouble));
+  memcpy (copy, self->data, len);
+
+  g_sort_array (copy, len, sizeof (gdouble), &value_compare_func, NULL);
+
+  gdouble result = (len % 2)
+                       ? copy[len / 2]
+                       : ((gdouble)copy[len / 2 - 1] + copy[len / 2]) / 2.0;
+
+  g_free (copy);
+
+  return result;
 }
 
 gboolean
-_vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
-                gdouble *restrict out_min, gdouble *restrict out_max)
+graphs_vector_minmax (GraphsVector *self, gdouble *restrict out_min,
+                      gdouble *restrict out_max, gboolean ignore_zero)
 {
-  if (!data || !out_min || !out_max || len == 0)
-    return FALSE;
+  g_return_val_if_fail (self != NULL, FALSE);
+  g_return_val_if_fail (out_min != NULL, FALSE);
+  g_return_val_if_fail (out_max != NULL, FALSE);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
 
   gdouble minv = INFINITY;
   gdouble maxv = -INFINITY;
@@ -241,12 +293,15 @@ _vector_minmax (const gdouble *restrict data, gsize len, gboolean ignore_zero,
 }
 
 gboolean
-_vector_minmax_index (const gdouble *restrict data, gsize len,
-                      gboolean ignore_zero, guint *restrict out_min,
-                      guint *restrict out_max)
+graphs_vector_minmax_index (GraphsVector *self, guint *restrict out_min,
+                            guint *restrict out_max, gboolean ignore_zero)
 {
-  if (!data || !out_min || !out_max || len == 0)
-    return FALSE;
+  g_return_val_if_fail (self != NULL, FALSE);
+  g_return_val_if_fail (out_min != NULL, FALSE);
+  g_return_val_if_fail (out_max != NULL, FALSE);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
 
   gdouble minv = INFINITY;
   gdouble maxv = -INFINITY;
@@ -285,49 +340,85 @@ _vector_minmax_index (const gdouble *restrict data, gsize len,
 }
 
 void
-_vector_multiply_constant (gdouble *restrict data, gsize len, gdouble value)
+graphs_vector_multiply_constant (GraphsVector *self, gdouble value)
 {
+  g_return_if_fail (self != NULL);
+
+  gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
 #pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     data[i] *= value;
 }
 
-void
-_vector_reordered (const gdouble *restrict data, gsize len,
-                   gdouble *restrict other_data, guint *restrict indices)
+GraphsVector *
+graphs_vector_reordered (GraphsVector *self, guint *restrict indices,
+                         gint ilen)
 {
+  g_return_val_if_fail (self != NULL, NULL);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
+  g_return_val_if_fail ((gsize)ilen == len, NULL);
+
+  GraphsVector *result = graphs_vector_new_empty (len);
+  gdouble *restrict other_data = result->data;
+
 #pragma omp parallel for simd
   for (guint i = 0; i < len; i++)
     other_data[i] = data[indices[i]];
-}
 
-guint *
-_vector_sorted_indices (gdouble *restrict data, gsize len, int *array_len)
-{
-  guint *indices = g_new (guint, len);
-
-#pragma omp parallel for simd
-  for (gsize i = 0; i < len; i++)
-    indices[i] = i;
-
-  g_sort_array (indices, len, sizeof (guint), &index_compare_func, data);
-
-  *array_len = len;
-  return indices;
+  return result;
 }
 
 void
-_vector_set_constant (gdouble *restrict data, gsize len, gdouble value)
+graphs_vector_set_aranged (GraphsVector *self)
 {
+  g_return_if_fail (self != NULL);
+
+  gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
+  g_return_if_fail (len > 0);
+
+#pragma omp parallel for simd
+  for (gsize i = 0; i < len; i++)
+    data[i] = i;
+}
+
+void
+graphs_vector_set_constant (GraphsVector *self, gdouble value)
+{
+  g_return_if_fail (self != NULL);
+
+  gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
 #pragma omp parallel for simd
   for (gsize i = 0; i < len; i++)
     data[i] = value;
 }
 
 void
-_vector_set_masked (gdouble *restrict data, gsize len, const GtkBitset *mask,
-                    const gdouble *restrict other_data)
+graphs_vector_set_masked (GraphsVector *self, GtkBitset *mask,
+                          GraphsVector *other)
 {
+  g_return_if_fail (self != NULL);
+  g_return_if_fail (mask != NULL);
+  g_return_if_fail (other != NULL);
+
+  gdouble *restrict data = self->data;
+  const gdouble *restrict other_data = other->data;
+  const gsize len = self->data_length1;
+
+  if (gtk_bitset_is_empty (mask))
+    return;
+
+  g_return_if_fail (gtk_bitset_get_size (mask) != len);
+  g_return_if_fail (gtk_bitset_get_maximum (mask) < len);
+
   guint i, j = 0;
 
   GtkBitsetIter iter;
@@ -340,9 +431,65 @@ _vector_set_masked (gdouble *restrict data, gsize len, const GtkBitset *mask,
   while (gtk_bitset_iter_next (&iter, &i));
 }
 
-gdouble
-_vector_sum (gdouble *restrict data, gsize len)
+void
+graphs_vector_sort (GraphsVector *self)
 {
+  g_return_if_fail (self != NULL);
+
+  g_sort_array (self->data, self->data_length1, sizeof (gdouble),
+                &value_compare_func, NULL);
+}
+
+guint *
+graphs_vector_sorted_indices (GraphsVector *self, int *array_len)
+{
+  g_return_val_if_fail (self != NULL, NULL);
+
+  const gsize len = self->data_length1;
+
+  guint *indices = g_malloc_n (len, sizeof (guint));
+
+#pragma omp parallel for simd
+  for (gsize i = 0; i < len; i++)
+    indices[i] = i;
+
+  g_sort_array (indices, len, sizeof (guint), &index_compare_func, self->data);
+
+  *array_len = len;
+  return indices;
+}
+
+gdouble
+graphs_vector_ssd (GraphsVector *self)
+{
+  g_return_val_if_fail (self != NULL, 0.0);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
+  const gdouble mean = graphs_vector_mean (self);
+
+  gdouble ssd = 0.0;
+
+#pragma omp simd reduction(+ : ssd)
+  for (gsize i = 0; i < len; i++)
+    {
+      const gdouble diff = data[i] - mean;
+
+      ssd += diff * diff;
+    }
+
+  return ssd;
+}
+
+gdouble
+graphs_vector_sum (GraphsVector *self)
+{
+  g_return_val_if_fail (self != NULL, 0.0);
+
+  const gdouble *restrict data = self->data;
+  const gsize len = self->data_length1;
+
   gdouble sum = 0.0;
 
 #pragma omp simd reduction(+ : sum)

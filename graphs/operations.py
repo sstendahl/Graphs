@@ -936,12 +936,14 @@ class DataOperations():
         ydata: Graphs.Vector,
     ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
         """Perform Fourier transformation on all selected data."""
-        xdata_arr = utilities.vector_to_ndarray(xdata)
         ydata_arr = utilities.vector_to_ndarray(ydata)
         # Shift the zero frequency to the centre, so that x is ascending
         y_fourier = numpy.fft.fftshift(numpy.fft.fft(ydata_arr)).real
         x_fourier = numpy.fft.fftshift(
-            numpy.fft.fftfreq(len(xdata_arr), xdata_arr[1] - xdata_arr[0]),
+            numpy.fft.fftfreq(
+                xdata.get_length(),
+                xdata.get(1) - xdata.get(0),
+            )
         )
         x_fourier = utilities.ndarray_to_vector(x_fourier)
         y_fourier = utilities.ndarray_to_vector(y_fourier)
@@ -974,23 +976,23 @@ class DataOperations():
         discard: bool = False,
     ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
         """Perform custom transformation."""
-        xdata_arr = utilities.vector_to_ndarray(xdata)
-        ydata_arr = utilities.vector_to_ndarray(ydata)
+        _success, min_xdata, max_xdata = xdata.minmax()
+        _success, min_ydata, max_ydata = ydata.minmax()
 
         ld = {
-            "x_min": min(xdata_arr),
-            "x_max": max(xdata_arr),
-            "y_min": min(ydata_arr),
-            "y_max": max(ydata_arr),
-            "counts": len(xdata_arr),
-            "x_mean": numpy.mean(xdata_arr),
-            "y_mean": numpy.mean(ydata_arr),
-            "x_std": numpy.std(xdata_arr),
-            "y_std": numpy.std(ydata_arr),
-            "x_median": numpy.median(xdata_arr),
-            "y_median": numpy.median(ydata_arr),
-            "x_sum": sum(xdata_arr),
-            "y_sum": sum(ydata_arr),
+            "x_min": min_xdata,
+            "x_max": max_xdata,
+            "y_min": min_ydata,
+            "y_max": max_ydata,
+            "counts": xdata.get_length(),
+            "x_mean": xdata.mean(),
+            "y_mean": ydata.mean(),
+            "x_std": xdata.std_dev(),
+            "y_std": ydata.std_dev(),
+            "x_median": xdata.median(),
+            "y_median": ydata.median(),
+            "x_sum": xdata.sum(),
+            "y_sum": ydata.sum(),
         }
 
         expr_x = ast.sympify(Graphs.expression_to_ast(input_x)).subs(ld)
@@ -998,6 +1000,9 @@ class DataOperations():
 
         f_x = sympy.lambdify((x, y), expr_x, modules="scipy")
         f_y = sympy.lambdify((x, y), expr_y, modules="scipy")
+
+        xdata_arr = utilities.vector_to_ndarray(xdata)
+        ydata_arr = utilities.vector_to_ndarray(ydata)
 
         out_x = f_x(xdata_arr, ydata_arr)
         out_y = f_y(xdata_arr, ydata_arr)
