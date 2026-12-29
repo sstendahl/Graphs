@@ -17,12 +17,15 @@ def _assert_change(old: Graphs.Vector, new: Graphs.Vector, callback):
     assert all(n == callback(o) for o, n in zip(old_arr, new_arr))
 
 
-def test_normalize():
-    """Test if normalize scales ydata to a maximum value of 1."""
-    xdata, ydata, _sort, _discard = DataOperations.normalize(
-        XDATA, YDATA,
+@pytest.mark.parametrize("maximum", [156, 49, 0.3])
+def test_normalize(maximum):
+    """Test if normalize scales ydata to a maximum value of exactly 1."""
+    # 49 * (1 / 49) is not 1
+    _xdata, ydata, _sort, _discard = DataOperations.normalize(
+        Graphs.Vector.new([1, 2, 3]),
+        Graphs.Vector.new([0, maximum, maximum / 2]),
     )
-    assert ydata.minmax()[2] == 1
+    assert utilities.vector_to_ndarray(ydata).tolist() == [0, 1, 0.5]
 
 
 def test_translate_x():
@@ -92,6 +95,34 @@ def test_cut_returns_none():
     xdata, ydata, _sort, _discard = DataOperations.cut(XDATA, YDATA)
     assert xdata is None
     assert ydata is None
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "expected"),
+    [
+        ("derivative", (), [2, 3, 4]),
+        # Sorted again, as this reverses the data
+        ("transform", ("-x", "y", True), [4, 3, 2]),
+        ("cut", (), [0, 1, 5, 6, 7]),
+        ("translate_y", (1, ), [0, 1, 2, 3, 4, 5, 6, 7]),
+    ],
+)
+def test_error_bars_with_selection(name, args, expected):
+    """Test if points keep their error bars when using a selection."""
+    vector = Graphs.Vector.new(range(8))
+    item = Graphs.DataItem()
+    item.set_data(Graphs.DataHolder.new(vector, vector, vector, vector))
+    figure_settings = Graphs.FigureSettings(
+        min_bottom=0, max_bottom=10, min_selected=0.15, max_selected=0.45,
+    )
+    success, _message = DataOperations.execute(
+        item, name, figure_settings, Graphs.Mode.SELECT, *args,
+    )
+    assert success
+    data = item.get_data()
+    assert data.get_xdata().get_length() == len(expected)
+    for error in (data.get_xerr(), data.get_yerr()):
+        assert utilities.vector_to_ndarray(error).tolist() == expected
 
 
 def test_fft_output_length():

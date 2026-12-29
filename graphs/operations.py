@@ -740,9 +740,9 @@ class DataOperations():
                     " been discarded",
                 )
                 if orig_xerr is not None:
-                    xerr = orig_xerr.masked(mask, True)
+                    xerr = orig_xerr.masked(mask, False)
                 if orig_yerr is not None:
-                    yerr = orig_yerr.masked(mask, True)
+                    yerr = orig_yerr.masked(mask, False)
             elif new_xdata is None:  # If cut action was performed
                 xdata = orig_xdata.masked(mask, True)
                 ydata = orig_ydata.masked(mask, True)
@@ -847,9 +847,8 @@ class DataOperations():
             magnitude = numpy.nanmax(numpy.abs(ydata_arr))
         if not magnitude > 0:
             return xdata, ydata, False, False
-        ydata = ydata.copy()
-        ydata.multiply_constant(1 / magnitude)
-        return xdata, ydata, False, False
+        new_ydata = utilities.ndarray_to_vector(ydata_arr / magnitude)
+        return xdata, new_ydata, False, False
 
     @staticmethod
     def smoothen(
@@ -1001,6 +1000,10 @@ class DataOperations():
 
         out_x = f_x(xdata_arr, ydata_arr)
         out_y = f_y(xdata_arr, ydata_arr)
+
+        # Constant expressions return a single number
+        out_x = numpy.broadcast_to(out_x, xdata_arr.shape)
+        out_y = numpy.broadcast_to(out_y, ydata_arr.shape)
 
         out_x = utilities.ndarray_to_vector(out_x)
         out_y = utilities.ndarray_to_vector(out_y)
