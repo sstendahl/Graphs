@@ -49,11 +49,11 @@ namespace Graphs {
             return result;
         }
 
-        public new double @get (uint index) {
+        public new double @get (uint index) requires (index < length) {
             return data[index];
         }
 
-        public new void @set (uint index, double val) {
+        public new void @set (uint index, double val) requires (index < length) {
             data[index] = val;
         }
 
@@ -122,6 +122,8 @@ namespace Graphs {
         }
 
         public void set_masked (Gtk.Bitset mask, Vector v) requires (mask.get_size () == v.length) {
+            if (mask.is_empty ()) return;
+            return_if_fail (mask.get_maximum () < length);
             _set_masked (data, mask, v.data);
         }
 
