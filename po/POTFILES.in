@@ -63,8 +63,8 @@ graphs/canvas/scales.py
 graphs/curve_fitting/__init__.py
 graphs/curve_fitting/dialog.vala
 graphs/curve_fitting/main.vala
-graphs/curve_fitting/parameter_box.blp
-graphs/curve_fitting/statistics_group.blp
+graphs/curve_fitting/parameter_box.vala
+graphs/curve_fitting/statistics_group.vala
 graphs/file_import/parsers/columns/main.vala
 graphs/file_import/parsers/columns/reader.vala
 graphs/file_import/parsers/columns/ui.vala
