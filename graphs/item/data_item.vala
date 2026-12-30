@@ -1,33 +1,34 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace Graphs {
     public class DataHolder : Object {
-        private Vector _xdata;
-        private Vector _ydata;
+        private VectorPair _xydata;
         private Vector? _xerr;
         private Vector? _yerr;
 
-        public uint length { get { return _xdata.length; } }
+        public uint length { get { return _xydata.length; } }
 
-        public DataHolder (owned Vector xdata, owned Vector ydata, owned Vector? xerr, owned Vector? yerr) {
-            _xdata = (owned) xdata;
-            _ydata = (owned) ydata;
+        public DataHolder (owned Vector xdata, owned Vector ydata, owned Vector? xerr = null, owned Vector? yerr = null) {
+            _xydata = new VectorPair ((owned) xdata, (owned) ydata);
             _xerr = (owned) xerr;
             _yerr = (owned) yerr;
         }
 
         public DataHolder.empty () {
-            _xdata = new Vector.empty ();
-            _ydata = new Vector.empty ();
+            _xydata = new VectorPair.empty ();
             _xerr = null;
             _yerr = null;
         }
 
         public unowned Vector get_xdata () {
-            return _xdata;
+            return _xydata.a;
         }
 
         public unowned Vector get_ydata () {
-            return _ydata;
+            return _xydata.b;
+        }
+
+        public unowned VectorPair get_xydata () {
+            return _xydata;
         }
 
         public unowned Vector? get_xerr () {
@@ -41,16 +42,17 @@ namespace Graphs {
         public Variant to_variant () {
             var type = new VariantType ("ad");
             return new Variant.tuple ({
-                _xdata.to_variant (),
-                _ydata.to_variant (),
+                _xydata.a.to_variant (),
+                _xydata.a.to_variant (),
                 new Variant.maybe (type, _xerr?.to_variant ()),
                 new Variant.maybe (type, _yerr?.to_variant ())
             });
         }
 
         public DataHolder.from_variant (Variant variant) {
-            _xdata = new Vector.from_variant (variant.get_child_value (0));
-            _ydata = new Vector.from_variant (variant.get_child_value (1));
+            var xdata = new Vector.from_variant (variant.get_child_value (0));
+            var ydata = new Vector.from_variant (variant.get_child_value (1));
+            _xydata = new VectorPair (xdata, ydata);
 
             Variant? xerr = variant.get_child_value (2).get_maybe ();
             Variant? yerr = variant.get_child_value (3).get_maybe ();
@@ -232,6 +234,10 @@ namespace Graphs {
 
         public unowned Vector get_ydata () {
             return data.get_ydata ();
+        }
+
+        public unowned VectorPair get_xydata () {
+            return data.get_xydata ();
         }
 
         public bool exceeds_downsample_threshold () {

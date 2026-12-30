@@ -41,11 +41,12 @@ namespace Graphs {
         private void regenerate () {
             if (_equation == null) return;
             try {
-                data = MathTools.equation_to_data (
+                var xydata = MathTools.equation_to_data (
                     _equation,
                     evaluate_string (xstart),
                     evaluate_string (xstop),
                     steps, scale);
+                data = new DataHolder (xydata.a, xydata.b);
             } catch (MathError e) { assert_not_reached (); }
         }
     }

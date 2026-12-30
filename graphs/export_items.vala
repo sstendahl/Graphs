@@ -62,10 +62,17 @@ namespace Graphs {
         }
 
         private void save_item_as_columns (Item item, File file, FigureSettings figure_settings) throws Error {
-            DataHolder data;
+            unowned double[] xdata;
+            unowned double[] ydata;
+            unowned double[]? xerr = null;
+            unowned double[]? yerr = null;
+
             if (item is DataItem) {
-                var data_item = (DataItem) item;
-                data = data_item.data;
+                var data = item.data;
+                xdata = data.get_xdata ().data;
+                ydata = data.get_ydata ().data;
+                xerr = data.get_xerr ()?.data;
+                yerr = data.get_yerr ()?.data;
             } else if (item is EquationItem) {
                 double low, high;
                 if (item.xposition == XPosition.BOTTOM) {
@@ -75,16 +82,13 @@ namespace Graphs {
                     low = figure_settings.min_top;
                     high = figure_settings.max_top;
                 }
-                data = MathTools.program_to_data (((EquationItem) item).get_program (), low, high);
+                var data = MathTools.program_to_data (((EquationItem) item).get_program (), low, high);
+                xdata = data.a.data;
+                ydata = data.b.data;
             } else return;
 
             var stream = file.replace (null, false, FileCreateFlags.NONE, null);
             var data_stream = new DataOutputStream (stream);
-
-            unowned var xdata = data.get_xdata ().data;
-            unowned var ydata = data.get_ydata ().data;
-            unowned var xerr = data.get_xerr ()?.data;
-            unowned var yerr = data.get_yerr ()?.data;
 
             if (item.xlabel != "" && item.ylabel != "") {
                 data_stream.put_string (item.xlabel);

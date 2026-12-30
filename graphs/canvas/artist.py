@@ -905,14 +905,14 @@ class EquationItemArtistWrapper(ItemArtistWrapper):
         lower = Graphs.get_value_at_fraction(-1, x_start, x_stop, scale)
         upper = Graphs.get_value_at_fraction(2, x_start, x_stop, scale)
 
-        holder = Graphs.math_tools_program_to_data(
+        pair = Graphs.math_tools_program_to_data(
             self._item.get_program(),
             lower,
             upper,
             5000,
             scale,
         )
-        data = utilities.get_xydata(holder)
+        data = utilities.get_xydata(pair)
         self._covered = (lower, upper)
         if exact:
             singularities = self._find_singularities(lower, upper)

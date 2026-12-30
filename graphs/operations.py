@@ -700,11 +700,10 @@ class DataOperations():
     ) -> tuple[bool, str]:
         """Execute the operation on the given item."""
         data = item.get_data()
-        orig_xdata = data.get_xdata()
-        orig_ydata = data.get_ydata()
+        orig_xydata = data.get_xydata()
         orig_xerr = data.get_xerr()
         orig_yerr = data.get_yerr()
-        xdata, ydata = orig_xdata, orig_ydata
+        xydata = orig_xydata
         xerr, yerr = orig_xerr, orig_yerr
 
         if interaction_mode == Graphs.Mode.SELECT:
@@ -713,19 +712,18 @@ class DataOperations():
                 interaction_mode,
                 item.get_xposition(),
             )
-            mask = orig_xdata.mask_between(startx, stopx)
+            mask = orig_xydata.a.mask_between(startx, stopx)
             # If startx and stopx are not out of range, that is,
             # if the item data is within the highlight
             if mask.is_empty():
                 return False, _("No data found within the highlighted area")
-            xdata = orig_xdata.masked(mask)
-            ydata = orig_ydata.masked(mask)
+            xydata = orig_xydata.masked(mask, False)
 
         try:
             callback = getattr(DataOperations, name)
             message = ""
-            new_xdata, new_ydata, sort, discard = callback(xdata, ydata, *args)
-            xdata, ydata = new_xdata, new_ydata
+            new_xydata, sort, discard = callback(xydata, *args)
+            xydata = new_xydata
         except NotImplementedError:
             return False, _("Operation not supported for data items")
         # May run into this exception for custom transformations:
@@ -743,32 +741,27 @@ class DataOperations():
                     xerr = orig_xerr.masked(mask, False)
                 if orig_yerr is not None:
                     yerr = orig_yerr.masked(mask, False)
-            elif new_xdata is None:  # If cut action was performed
-                xdata = orig_xdata.masked(mask, True)
-                ydata = orig_ydata.masked(mask, True)
+            elif new_xydata is None:  # If cut action was performed
+                xydata = orig_xydata.masked(mask, True)
                 if orig_xerr is not None:
                     xerr = orig_xerr.masked(mask, True)
                 if orig_yerr is not None:
                     yerr = orig_yerr.masked(mask, True)
             else:
                 logging.debug("Discard is false")
-                xdata = orig_xdata.copy()
-                xdata.set_masked(mask, new_xdata)
-                ydata = orig_ydata.copy()
-                ydata.set_masked(mask, new_ydata)
-        if sort and orig_xdata.is_sorted():
-            xdata, ydata, xerr, yerr = \
-                Graphs.math_tools_sort_data(xdata, ydata, xerr, yerr)
-        holder = Graphs.DataHolder.new(xdata, ydata, xerr, yerr)
-        item.set_data(holder)
+                xydata = orig_xydata.copy()
+                xydata.set_masked(mask, new_xydata)
+        if sort and orig_xydata.a.is_sorted():
+            xydata, xerr, yerr = \
+                Graphs.math_tools_sort_data(xydata, xerr, yerr)
+        item.set_data(Graphs.DataHolder.new(xydata.a, xydata.b, xerr, yerr))
         return True, message
 
     @staticmethod
     def translate_x(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
+        xydata: Graphs.VectorPair,
         offset: float,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """
         Translate all selected data on the x-axis.
 
@@ -777,16 +770,15 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        xdata = xdata.copy()
+        xdata = xydata.a.copy()
         xdata.add_constant(offset)
-        return xdata, ydata, True, False
+        return Graphs.VectorPair.new(xdata, xydata.b), True, False
 
     @staticmethod
     def translate_y(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
+        xydata: Graphs.VectorPair,
         offset: float,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """
         Translate all selected data on the y-axis.
 
@@ -795,16 +787,15 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        ydata = ydata.copy()
+        ydata = xydata.b.copy()
         ydata.add_constant(offset)
-        return xdata, ydata, False, False
+        return Graphs.VectorPair.new(xydata.a, ydata), False, False
 
     @staticmethod
     def multiply_x(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
+        xydata: Graphs.VectorPair,
         multiplier: float,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """
         Multiply all selected data on the x-axis.
 
@@ -813,16 +804,15 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        xdata = xdata.copy()
+        xdata = xydata.a.copy()
         xdata.multiply_constant(multiplier)
-        return xdata, ydata, True, False
+        return Graphs.VectorPair.new(xdata, xydata.b), True, False
 
     @staticmethod
     def multiply_y(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
+        xydata: Graphs.VectorPair,
         multiplier: float,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """
         Multiply all selected data on the y-axis.
 
@@ -831,39 +821,38 @@ class DataOperations():
         Will show a toast if a ValueError is raised, typically when a user
         entered an invalid number (e.g. comma instead of point separators)
         """
-        ydata = ydata.copy()
+        ydata = xydata.b.copy()
         ydata.multiply_constant(multiplier)
-        return xdata, ydata, False, False
+        return Graphs.VectorPair.new(xydata.a, ydata), False, False
 
     @staticmethod
     def normalize(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+        xydata: Graphs.VectorPair,
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Normalize all selected data."""
+        xdata, ydata = xydata.a, xydata.b
         ydata_arr = utilities.vector_to_ndarray(ydata)
         magnitude = numpy.nanmax(ydata_arr)
         if not magnitude > 0:
             magnitude = numpy.nanmax(numpy.abs(ydata_arr))
         if not magnitude > 0:
-            return xdata, ydata, False, False
+            return Graphs.VectorPair.new(xdata, ydata), False, False
         ydata = ydata.copy()
         ydata.multiply_constant(1 / magnitude)
-        return xdata, ydata, False, False
+        return Graphs.VectorPair.new(xdata, ydata), False, False
 
     @staticmethod
     def smoothen(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
+        xydata: Graphs.VectorPair,
         smooth_type: int,
         settings: Gio.Settings,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Smoothen y-data."""
-        ydata_arr = utilities.vector_to_ndarray(ydata)
+        ydata_arr = utilities.vector_to_ndarray(xydata.b)
         if smooth_type == 0:
             minimum = settings.get_int("savgol-polynomial") + 1
             window_percentage = settings.get_int("savgol-window") / 100
-            length = xdata.get_length()
+            length = xydata.get_length()
             window = max(minimum, int(length * window_percentage))
             new_ydata = scipy.signal.savgol_filter(
                 ydata_arr,
@@ -876,106 +865,102 @@ class DataOperations():
             new_ydata = numpy.convolve(ydata_arr, box, mode="same") \
                 / numpy.convolve(numpy.ones_like(ydata_arr), box, mode="same")
         new_ydata = utilities.ndarray_to_vector(new_ydata)
-        return xdata, new_ydata, False, False
+        return Graphs.VectorPair.new(xydata.a, new_ydata), False, False
 
     @staticmethod
     def center(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
+        xydata: Graphs.VectorPair,
         center_maximum: int,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """
         Center all selected data.
 
         Depending on the key, will center either on the middle coordinate, or
         on the maximum value of the data
         """
+        xdata, ydata = xydata.a, xydata.b
         if center_maximum == 0:  # Center at maximum Y
             middle_value = xdata.get(ydata.minmax_index(False)[2])
         elif center_maximum == 1:  # Center at middle
             middle_value = xdata.midrange()
         xdata = xdata.copy()
         xdata.add_constant(-middle_value)
-        return xdata, ydata, True, False
+        return Graphs.VectorPair.new(xdata, ydata), True, False
 
     @staticmethod
     def cut(
-        _xdata: Graphs.Vector,
-        _ydata: Graphs.Vector,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+        _xydata: Graphs.VectorPair,
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Cut selected data over the span that is selected."""
-        return None, None, False, False
+        return None, False, False
 
     @staticmethod
     def derivative(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+        xydata: Graphs.VectorPair,
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Calculate derivative of all selected data."""
-        xdata_arr = utilities.vector_to_ndarray(xdata)
-        ydata_arr = utilities.vector_to_ndarray(ydata)
+        xdata_arr, ydata_arr = utilities.get_xydata(xydata)
         deriv = numpy.gradient(ydata_arr, xdata_arr)
-        return xdata, utilities.ndarray_to_vector(deriv), False, True
+        vector = utilities.ndarray_to_vector(deriv)
+        return Graphs.VectorPair.new(xydata.a, vector), False, True
 
     @staticmethod
     def integral(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+        xydata: Graphs.VectorPair,
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Calculate indefinite integral of all selected data."""
         integral = scipy.integrate.cumulative_trapezoid(
-            utilities.vector_to_ndarray(ydata),
-            utilities.vector_to_ndarray(xdata),
+            utilities.vector_to_ndarray(xydata.a),
+            utilities.vector_to_ndarray(xydata.b),
             initial=0,
         )
-        return xdata, utilities.ndarray_to_vector(integral), False, True
+        vector = utilities.ndarray_to_vector(integral)
+        return Graphs.VectorPair.new(xydata.a, vector), False, True
 
     @staticmethod
     def fft(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+        xydata: Graphs.VectorPair,
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Perform Fourier transformation on all selected data."""
-        ydata_arr = utilities.vector_to_ndarray(ydata)
+        ydata_arr = utilities.vector_to_ndarray(xydata.b)
         # Shift the zero frequency to the centre, so that x is ascending
         y_fourier = numpy.fft.fftshift(numpy.fft.fft(ydata_arr)).real
         x_fourier = numpy.fft.fftshift(
             numpy.fft.fftfreq(
-                xdata.get_length(),
-                xdata.get(1) - xdata.get(0),
+                xydata.get_length(),
+                xydata.a.get(1) - xydata.a.get(0),
             ),
         )
         x_fourier = utilities.ndarray_to_vector(x_fourier)
         y_fourier = utilities.ndarray_to_vector(y_fourier)
-        return x_fourier, y_fourier, False, True
+        return Graphs.VectorPair.new(x_fourier, y_fourier), False, True
 
     @staticmethod
     def inverse_fft(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+        xydata: Graphs.VectorPair,
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Perform Inverse Fourier transformation on all selected data."""
-        xdata_arr = utilities.vector_to_ndarray(xdata)
-        ydata_arr = utilities.vector_to_ndarray(ydata)
+        xdata_arr, ydata_arr = utilities.get_xydata(xydata)
         if numpy.all(numpy.diff(xdata_arr) > 0):
             ydata_arr = numpy.fft.ifftshift(ydata_arr)
         y_signal = numpy.fft.ifft(ydata_arr).real
         frequency_step = abs(xdata_arr[1] - xdata_arr[0])
-        length = xdata.get_length()
+        length = xydata.get_length()
         times = Graphs.Vector.arange(length)
         times.multiply_constant(1 / (length * frequency_step))
         y_signal = utilities.ndarray_to_vector(y_signal)
-        return times, y_signal, False, True
+        return Graphs.VectorPair.new(times, y_signal), False, True
 
     @staticmethod
     def transform(
-        xdata: Graphs.Vector,
-        ydata: Graphs.Vector,
+        xydata: Graphs.VectorPair,
         input_x: str,
         input_y: str,
         discard: bool = False,
-    ) -> tuple[Graphs.Vector, Graphs.Vector, bool, bool]:
+    ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Perform custom transformation."""
+        xdata, ydata = xydata.a, xydata.b
+
         _success, min_xdata, max_xdata = xdata.minmax()
         _success, min_ydata, max_ydata = ydata.minmax()
 
@@ -1001,8 +986,7 @@ class DataOperations():
         f_x = sympy.lambdify((x, y), expr_x, modules="scipy")
         f_y = sympy.lambdify((x, y), expr_y, modules="scipy")
 
-        xdata_arr = utilities.vector_to_ndarray(xdata)
-        ydata_arr = utilities.vector_to_ndarray(ydata)
+        xdata_arr, ydata_arr = utilities.get_xydata(xydata)
 
         out_x = f_x(xdata_arr, ydata_arr)
         out_y = f_y(xdata_arr, ydata_arr)
@@ -1014,4 +998,4 @@ class DataOperations():
         out_x = utilities.ndarray_to_vector(out_x)
         out_y = utilities.ndarray_to_vector(out_y)
 
-        return out_x, out_y, True, discard
+        return Graphs.VectorPair.new(out_x, out_y), True, discard

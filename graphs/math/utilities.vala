@@ -72,78 +72,14 @@ namespace Graphs.MathTools {
         return ast_to_program (expr, variable).eval (input);
     }
 
-    public static DataHolder program_to_data (Program program, double xstart, double xstop, int steps = 5000, Scale scale = Scale.LINEAR) throws MathError {
+    public static VectorPair program_to_data (Program program, double xstart, double xstop, int steps = 5000, Scale scale = Scale.LINEAR) throws MathError {
         Vector xdata = new Vector.equidistant (steps, xstart, xstop, scale);
         Vector ydata = program.eval (xdata);
-
-        int filtered_size = filter_nonfinite (xdata.data, ydata.data, xdata.length);
-        if (filtered_size < xdata.length) {
-            xdata.data.resize (filtered_size);
-            ydata.data.resize (filtered_size);
-        }
-        return new DataHolder ((owned) xdata, (owned) ydata, null, null);
+        return new VectorPair (xdata, ydata).filter_nonfinite ();
     }
 
-    public static DataHolder equation_to_data (Ast equation, double xstart, double xstop, int steps = 5000, Scale scale = Scale.LINEAR) throws MathError {
+    public static VectorPair equation_to_data (Ast equation, double xstart, double xstop, int steps = 5000, Scale scale = Scale.LINEAR) throws MathError {
         return program_to_data (ast_to_program (equation), xstart, xstop, steps, scale);
-    }
-
-
-    public static Vector interpolate (Vector x_data, Vector y_data, Vector targets) {
-        var result = new Vector.empty (targets.length);
-        uint point_count = uint.min (x_data.length, y_data.length);
-
-        if (point_count == 0) {
-            return result;
-        }
-
-        uint[] indices = x_data.sorted_indices ();
-
-        for (int i = 0; i < targets.length; i++) {
-            double target = targets.data[i];
-
-            uint first = indices[0];
-            uint last = indices[point_count - 1];
-
-            if (target <= x_data.data[first]) {
-                result.data[i] = y_data.data[first];
-                continue;
-            }
-
-            if (target >= x_data.data[last]) {
-                result.data[i] = y_data.data[last];
-                continue;
-            }
-
-            uint low = 0;
-            uint high = point_count - 1;
-
-            while (high - low > 1) {
-                uint mid = (low + high) / 2;
-
-                if (x_data.data[indices[mid]] <= target) {
-                    low = mid;
-                } else {
-                    high = mid;
-                }
-            }
-
-            uint lower = indices[low];
-            uint upper = indices[high];
-
-            double x_lower = x_data.data[lower];
-            double x_upper = x_data.data[upper];
-            double y_lower = y_data.data[lower];
-            double y_upper = y_data.data[upper];
-
-            double dx = x_upper - x_lower;
-
-            result.data[i] = dx == 0
-                ? y_lower
-                : y_lower + (target - x_lower) / dx * (y_upper - y_lower);
-        }
-
-        return result;
     }
 
     public static bool validate_expression (Ast expression, bool allow_parameters = false) {
@@ -164,22 +100,13 @@ namespace Graphs.MathTools {
     }
 
     public static void sort_data (
-        Vector xdata, Vector ydata, Vector? xerr, Vector? yerr,
-        out Vector out_xdata, out Vector out_ydata, out Vector? out_xerr, out Vector? out_yerr
+        VectorPair xydata, Vector? xerr, Vector? yerr,
+        out VectorPair out_xydata, out Vector? out_xerr, out Vector? out_yerr
     ) {
-        uint[] indices = xdata.sorted_indices ();
-        out_xdata = xdata.reordered (indices);
-        out_ydata = ydata.reordered (indices);
+        uint[] indices;
+        out_xydata = xydata.sorted (out indices);
         out_xerr = xerr == null ? null : xerr.reordered (indices);
         out_yerr = yerr == null ? null : yerr.reordered (indices);
     }
-
-    [CCode (cname = "filter_nonfinite")]
-    private extern int filter_nonfinite (
-        [CCode (array_length = false)]
-        double[] xdata,
-        [CCode (array_length = false)]
-        double[] ydata,
-        size_t n
-    );
 }
+

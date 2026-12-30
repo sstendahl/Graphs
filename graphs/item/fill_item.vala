@@ -293,9 +293,7 @@ namespace Graphs {
             }
             if (bound.item is DataItem) {
                 var source = (DataItem) bound.item;
-                return MathTools.interpolate (
-                    source.get_xdata (), source.get_ydata (), target
-                );
+                return source.get_xydata ().interpolate (target);
             }
             return ((EquationItem) bound.item).get_program ().eval (target);
         }

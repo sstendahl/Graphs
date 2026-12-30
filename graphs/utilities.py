@@ -12,11 +12,13 @@ ndarray_to_vector = _utilities.ndarray_to_vector
 
 
 def get_xydata(
-    holder: Graphs.DataHolder,
+    holder: Graphs.DataHolder | Graphs.VectorPair,
 ) -> tuple[numpy.ndarray, numpy.ndarray]:
-    """Get x and y data in numpy format from a DataHolder."""
-    xdata = vector_to_ndarray(holder.get_xdata())
-    ydata = vector_to_ndarray(holder.get_ydata())
+    """Get x and y data in numpy format from a DataHolder or VectorPair."""
+    if isinstance(holder, Graphs.DataHolder):
+        return get_xydata(holder.get_xydata())
+    xdata = vector_to_ndarray(holder.a)
+    ydata = vector_to_ndarray(holder.b)
     return xdata, ydata
 
 
@@ -36,14 +38,14 @@ def equation_to_data(
     scale: Graphs.Scale = Graphs.Scale.LINEAR,
 ) -> tuple[numpy.ndarray, numpy.ndarray]:
     """Evaluate an equation."""
-    holder = Graphs.math_tools_equation_to_data(
+    pair = Graphs.math_tools_equation_to_data(
         equation,
         limits[0],
         limits[1],
         steps,
         scale,
     )
-    return get_xydata(holder)
+    return get_xydata(pair)
 
 
 def value_to_gvariant(value) -> GLib.Variant:
