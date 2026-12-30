@@ -109,4 +109,3 @@ namespace Graphs.MathTools {
         out_yerr = yerr == null ? null : yerr.reordered (indices);
     }
 }
-
