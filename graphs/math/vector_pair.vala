@@ -4,7 +4,7 @@ namespace Graphs {
      * Vector pair class serving as a wrapper around two vectors.
      * Usually these are x and y data.
      */
-    public class VectorPair {
+    public class VectorPair : Object {
         public Vector a;
         public Vector b;
 
