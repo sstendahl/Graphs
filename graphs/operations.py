@@ -910,8 +910,8 @@ class DataOperations():
     ) -> tuple[Graphs.VectorPair, bool, bool]:
         """Calculate indefinite integral of all selected data."""
         integral = scipy.integrate.cumulative_trapezoid(
-            utilities.vector_to_ndarray(xydata.a),
             utilities.vector_to_ndarray(xydata.b),
+            utilities.vector_to_ndarray(xydata.a),
             initial=0,
         )
         vector = utilities.ndarray_to_vector(integral)

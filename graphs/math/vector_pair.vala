@@ -88,8 +88,8 @@ namespace Graphs {
             return (owned) result;
         }
 
-        public VectorPair masked (Gtk.Bitset mask) {
-            return new VectorPair (a.masked (mask), b.masked (mask));
+        public VectorPair masked (Gtk.Bitset mask, bool inverse = false) {
+            return new VectorPair (a.masked (mask, inverse), b.masked (mask, inverse));
         }
 
         public void set_masked (Gtk.Bitset mask, VectorPair other) {
